@@ -1,0 +1,77 @@
+{
+  "version": 2,
+  "description": "Acu361 v1.0.1（Z-Anatomy / BodyParts3D 由来）Draco 圧縮済み GLB レイヤー定義。筋肉・骨格は初期 OFF のため、ON にした時だけ遅延読み込み（Lazy Load）します。",
+  "dracoDecoderPath": "https://www.gstatic.com/draco/versioned/decoders/1.5.7/",
+  "layers": {
+    "skin": {
+      "enabled": true,
+      "label": "外皮（皮膚）",
+      "url": "./models/skin.glb",
+      "position": [0, -1.71, 0],
+      "rotation": [0, 0, 0],
+      "scale": [0.002, 0.002, 0.002],
+      "material": {
+        "color": "#94a3b8",
+        "roughness": 0.55,
+        "metalness": 0.08,
+        "doubleSide": true
+      },
+      "credit": "Acu361 / Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0 / CC BY-SA 2.1 JP",
+      "sourceUrl": "https://github.com/Elwyn921/Acu361"
+    },
+    "muscle": {
+      "enabled": true,
+      "label": "筋肉（表層筋）",
+      "url": "./models/muscle.glb",
+      "position": [0, -1.71, 0],
+      "rotation": [0, 0, 0],
+      "scale": [0.002, 0.002, 0.002],
+      "material": {
+        "color": "#b91c1c",
+        "roughness": 0.52,
+        "metalness": 0.05,
+        "doubleSide": true
+      },
+      "credit": "Acu361 / Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0 / CC BY-SA 2.1 JP",
+      "sourceUrl": "https://github.com/Elwyn921/Acu361"
+    },
+    "bone": {
+      "enabled": true,
+      "label": "骨格（椎骨・四肢）",
+      "url": "./models/bone.glb",
+      "position": [0, -1.71, 0],
+      "rotation": [0, 0, 0],
+      "scale": [0.002, 0.002, 0.002],
+      "material": {
+        "color": "#e7dfd0",
+        "roughness": 0.62,
+        "metalness": 0.04,
+        "doubleSide": true
+      },
+      "credit": "Acu361 / Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0 / CC BY-SA 2.1 JP",
+      "sourceUrl": "https://github.com/Elwyn921/Acu361"
+    },
+    "nerve": {
+      "enabled": true,
+      "label": "神経（主要末梢神経）",
+      "url": "./models/nerve.glb",
+      "position": [0, -1.71, 0],
+      "rotation": [0, 0, 0],
+      "scale": [0.002, 0.002, 0.002],
+      "material": {
+        "color": "#fde047",
+        "emissive": "#ca8a04",
+        "emissiveIntensity": 0.35,
+        "roughness": 0.35,
+        "metalness": 0.05,
+        "doubleSide": true
+      },
+      "credit": "Acu361 / Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0 / CC BY-SA 2.1 JP",
+      "sourceUrl": "https://github.com/Elwyn921/Acu361"
+    }
+  }
+}
