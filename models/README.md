@@ -7,6 +7,7 @@
 - `nerve.glb`（約 1.6 MB / 元 11.6 MB）— 神経（初期 ON）
 - `bone.glb`（約 1.6 MB / 元 14.2 MB）— 骨格（**初期 OFF・遅延読み込み**）
 - `muscle.glb`（約 2.5 MB / 元 18.9 MB）— 筋肉（**初期 OFF・遅延読み込み**）
+- `organ.glb`（約 906 KB / 元 6.98 MB）— 臓器（**初期 OFF・遅延読み込み**・主要臓器を色分け表示）
 
 ## ライセンス・出典
 - Acu361 (CC BY-SA 4.0): <https://github.com/Elwyn921/Acu361>

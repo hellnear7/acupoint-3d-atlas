@@ -309,12 +309,15 @@
         <button id="btn-quick-bone" class="glass-panel px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-slate-400 border border-slate-600/60 hover:bg-slate-800/80 transition">
           骨格: OFF
         </button>
+        <button id="btn-quick-organ" class="glass-panel px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-slate-400 border border-slate-600/60 hover:bg-slate-800/80 transition">
+          臓器: OFF
+        </button>
         <button id="btn-toggle-layers" class="glass-panel px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-amber-300 border border-amber-400/50 hover:bg-slate-800/80 transition">
           詳細設定 ▾
         </button>
 
-        <button id="btn-toggle-labels" class="glass-panel px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-sky-300 border border-sky-400/40 hover:bg-slate-800/80 transition">
-          ラベル: ON
+        <button id="btn-toggle-labels" class="glass-panel px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-sky-300 border border-sky-400/40 hover:bg-slate-800/80 transition" title="自動・全表示・OFFを切り替え (L)">
+          ラベル: 自動
         </button>
 
         <button id="btn-toggle-lines" class="glass-panel px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-teal-300 border border-teal-400/40 hover:bg-slate-800/80 transition">
@@ -334,11 +337,12 @@
         </div>
 
         <!-- Quick Presets -->
-        <div class="grid grid-cols-4 gap-1 text-[12px]">
-          <button data-preset="standard" class="preset-btn px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition">標準</button>
-          <button data-preset="muscle" class="preset-btn px-1.5 py-1 rounded bg-rose-950/60 hover:bg-rose-900/60 border border-rose-500/40 text-rose-200 transition">筋比較</button>
-          <button data-preset="nerve" class="preset-btn px-1.5 py-1 rounded bg-amber-950/60 hover:bg-amber-900/60 border border-amber-400/50 text-amber-200 transition">神経</button>
-          <button data-preset="bone" class="preset-btn px-1.5 py-1 rounded bg-stone-800 hover:bg-stone-700 border border-stone-400/40 text-stone-200 transition">骨格</button>
+        <div class="grid grid-cols-5 gap-1 text-[12px]">
+          <button data-preset="standard" class="preset-btn px-1 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition">標準</button>
+          <button data-preset="muscle" class="preset-btn px-1 py-1 rounded bg-rose-950/60 hover:bg-rose-900/60 border border-rose-500/40 text-rose-200 transition">筋</button>
+          <button data-preset="nerve" class="preset-btn px-1 py-1 rounded bg-amber-950/60 hover:bg-amber-900/60 border border-amber-400/50 text-amber-200 transition">神経</button>
+          <button data-preset="bone" class="preset-btn px-1 py-1 rounded bg-stone-800 hover:bg-stone-700 border border-stone-400/40 text-stone-200 transition">骨格</button>
+          <button data-preset="organ" class="preset-btn px-1 py-1 rounded bg-pink-950/60 hover:bg-pink-900/60 border border-pink-400/50 text-pink-200 transition">臓器</button>
         </div>
 
         <!-- Layer Sliders -->
@@ -406,25 +410,50 @@
             </div>
             <input id="rng-nerve-op" type="range" min="0" max="100" value="92" class="w-full h-1" />
           </div>
+
+          <!-- Organ -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-pink-200 min-w-0">
+                <input id="chk-layer-organ" type="checkbox" class="rounded bg-slate-800 border-slate-600" />
+                <span class="w-2.5 h-2.5 rounded-full bg-pink-400 inline-block shrink-0"></span>
+                <span class="truncate">臓器（五臓六腑）</span>
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="status-layer-organ" class="text-[12px] text-slate-400">GLB待機</span>
+                <span id="val-organ-op" class="text-[12px] text-slate-400 tabular-nums">88%</span>
+              </div>
+            </div>
+            <input id="rng-organ-op" type="range" min="0" max="100" value="88" class="w-full h-1" />
+          </div>
         </div>
 
-        <label class="flex items-center gap-1.5 text-[13px] text-slate-300 pt-1 border-t border-slate-700/60 cursor-pointer">
-          <input id="chk-nerve-labels" type="checkbox" class="rounded bg-slate-800 border-slate-600" />
-          <span>主要神経のラベルを表示</span>
-        </label>
+        <div class="space-y-1.5 pt-1 border-t border-slate-700/60">
+          <label class="flex items-center gap-1.5 text-[13px] text-slate-300 cursor-pointer">
+            <input id="chk-nerve-labels" type="checkbox" class="rounded bg-slate-800 border-slate-600" />
+            <span>主要神経のラベルを表示</span>
+          </label>
+          <label class="flex items-center gap-1.5 text-[13px] text-pink-200 cursor-pointer">
+            <input id="chk-organ-labels" type="checkbox" class="rounded bg-slate-800 border-slate-600" />
+            <span>主要臓器のラベルを表示（経脈対応）</span>
+          </label>
+        </div>
       </div>
 
       <!-- Legend / Controls hint (Bottom Left on Desktop) -->
-      <div id="active-status" class="hidden md:flex items-center gap-2.5 absolute bottom-3 left-3 glass-panel px-3 py-1.5 rounded-full text-[13px] text-slate-300 z-20">
+      <div id="active-status" class="hidden md:flex items-center gap-2 absolute bottom-3 left-3 glass-panel px-3 py-1.5 rounded-full text-[12px] text-slate-300 z-20">
         <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>筋</span>
         <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-stone-200"></span>骨</span>
         <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-yellow-300"></span>神経</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-pink-400"></span>臓器</span>
         <span class="text-slate-600">|</span>
-        <span>左ドラッグ: 回転</span>
+        <span>左: 回転</span>
         <span class="text-slate-600">|</span>
-        <span>右ドラッグ: 平行移動</span>
+        <span>右: 移動</span>
         <span class="text-slate-600">|</span>
-        <span>ホイール: ズーム</span>
+        <span>ホイール: 接写ズーム</span>
+        <span class="text-slate-600">|</span>
+        <span>R: リセット</span>
       </div>
 
       <!-- Quiz Floating Card -->
@@ -456,10 +485,16 @@
             <h3 id="detail-name" class="text-2xl font-bold text-white leading-tight">合谷</h3>
             <p id="detail-kana" class="text-[14px] text-slate-400">ごうこく</p>
           </div>
-          <div class="flex items-center gap-1">
-            <button id="btn-detail-fav" class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-400 text-sm flex items-center justify-center transition" title="お気に入りに追加">☆</button>
-            <button id="btn-detail-close" class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-[14px] flex items-center justify-center transition" aria-label="閉じる">✕</button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btn-detail-zoom" class="h-8 px-2.5 whitespace-nowrap shrink-0 rounded-lg border border-sky-500/50 bg-sky-950/50 hover:bg-sky-800/60 text-sky-200 text-[12px] font-semibold flex items-center justify-center transition" title="このツボに接写ズーム">拡大</button>
+            <button id="btn-detail-fav" class="w-8 h-8 shrink-0 rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-400 text-sm flex items-center justify-center transition" title="お気に入りに追加">☆</button>
+            <button id="btn-detail-close" class="w-8 h-8 shrink-0 rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-[14px] flex items-center justify-center transition" aria-label="閉じる">✕</button>
           </div>
+        </div>
+
+        <div class="mt-2 flex items-center justify-between gap-1.5 text-[12px]">
+          <button id="btn-detail-prev" class="flex-1 px-2 py-1 rounded-lg bg-slate-800/75 hover:bg-slate-700 border border-slate-700 text-slate-300 transition disabled:opacity-35">◀ 同経の前穴</button>
+          <button id="btn-detail-next" class="flex-1 px-2 py-1 rounded-lg bg-slate-800/75 hover:bg-slate-700 border border-slate-700 text-slate-300 transition disabled:opacity-35">同経の次穴 ▶</button>
         </div>
 
         <div id="detail-groups" class="flex flex-wrap gap-1 mt-2.5"></div>
@@ -685,7 +720,9 @@
       notes: saved.notes,
       selectedCode: null,
       showLabels: true,
+      labelMode: 'auto', // 'auto' | 'all' | 'off'
       showNerveLabels: false,
+      showOrganLabels: false,
       showLines: true,
       showFlow: true,
       flowTourTimer: null,
@@ -696,6 +733,7 @@
         muscle: { visible: false, opacity: 0.92 },
         bone: { visible: false, opacity: 0.96 },
         nerve: { visible: true, opacity: 0.92 },
+        organ: { visible: false, opacity: 0.88 },
       },
       quiz: { activeCode: null, options: [], answered: false, score: 0, total: 0 }
     };
@@ -738,7 +776,7 @@
     const labelLayer = document.getElementById('label-layer');
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(39, container.clientWidth / container.clientHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(39, container.clientWidth / container.clientHeight, 0.01, 100);
     const cameraTarget = new THREE.Vector3(0, 0.05, 0);
     let camSpherical = { radius: 5.1, theta: 0.28, phi: 1.40 };
     let targetSpherical = { radius: 5.1, theta: 0.28, phi: 1.40 };
@@ -1432,22 +1470,85 @@
     });
 
     // ---------- D2. External GLB Lazy Loader (Acu361 / Z-Anatomy 対応) ----------
+    const organGroup = new THREE.Group(); // empty fallback container
+    scene.add(organGroup);
+
+    const activeOrganLabels = Array.isArray(meridiansData.organLabels) ? meridiansData.organLabels : [];
+    const organLabelEls = activeOrganLabels.map(item => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'pt-label';
+      el.style.background = 'rgba(80, 7, 36, 0.90)';
+      el.style.borderColor = item.color || 'rgba(244, 114, 182, 0.85)';
+      el.style.color = '#fce7f3';
+      el.style.fontSize = '13px';
+      el.style.display = 'none';
+      el.style.pointerEvents = 'auto';
+      el.style.cursor = 'pointer';
+      const mShort = MERIDIAN_MAP[item.meridian] ? MERIDIAN_MAP[item.meridian].short : '';
+      el.innerHTML = `<ruby>${item.name}<rt style="color:#fbcfe8">${item.kana || ''}</rt></ruby>${mShort ? `<span style="font-size:12px; color:${item.color || '#f9a8d4'}; margin-left:4px;">${mShort}</span>` : ''}`;
+      el.title = mShort ? `${mShort}の起始・停止・役割を表示` : '';
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (item.meridian) showMeridianInfo(item.meridian);
+      });
+      labelLayer.appendChild(el);
+      return { ...item, el };
+    });
+
+    const LAYER_KEYS = ['skin', 'muscle', 'bone', 'nerve', 'organ'];
     const glbLayerGroups = {
       skin: new THREE.Group(),
       muscle: new THREE.Group(),
       bone: new THREE.Group(),
       nerve: new THREE.Group(),
+      organ: new THREE.Group(),
     };
     const glbLayerState = {
       skin: { status: 'idle', progress: 0, materials: [] },
       muscle: { status: 'idle', progress: 0, materials: [] },
       bone: { status: 'idle', progress: 0, materials: [] },
       nerve: { status: 'idle', progress: 0, materials: [] },
+      organ: { status: 'idle', progress: 0, materials: [] },
     };
     Object.values(glbLayerGroups).forEach(g => {
       g.visible = false;
       scene.add(g);
     });
+
+    function getOrganColorHex(obj) {
+      const name = (obj.name || '').toLowerCase();
+      const group = ((obj.userData && obj.userData.group_en) || '').toLowerCase();
+      const s = `${name} ${group}`;
+      // Hide tiny lymph nodes / ducts / oral & pelvic non-visceral clutter so 五臓六腑 stay clear and fast
+      if (
+        s.includes('lymph') || s.includes(' nodes') || s.includes(' node') ||
+        s.includes('parathyroid') || s.includes('salivary') || s.includes('facial node') ||
+        s.includes('supraclavicular') || s.includes('axillary') || s.includes('inguinal') ||
+        s.includes('iliac') || s.includes('lumbar node') || s.includes('popliteal') ||
+        s.includes('genitalia') || s.includes('testis') || s.includes('epididymis') ||
+        s.includes('deferens') || s.includes('seminal') || s.includes('prostate') ||
+        s.includes('mouth') || s.includes('tongue') || s.includes('gingiva') ||
+        s.includes('palate') || s.includes('tonsil') || s.includes('thyroid') ||
+        s.includes('pineal') || s.includes('peritoneal') || s.includes('mesocolon') ||
+        s.includes('meso-appendix') || s.includes('omentum') || s.includes('larynx') ||
+        s.includes('pharynx') || s.includes('nose') || s.includes('nasal')
+      ) {
+        return null;
+      }
+      if (s.includes('lung') || s.includes('bronch') || s.includes('trachea')) return '#93c5fd';
+      if (s.includes('heart') || s.includes('atrium') || s.includes('ventricle') || s.includes('valve') || s.includes('papillary')) return '#ef4444';
+      if (s.includes('liver')) return '#b45309';
+      if (s.includes('gallbladder') || s.includes('biliary')) return '#22c55e';
+      if (s.includes('spleen')) return '#a855f7';
+      if (s.includes('stomach') || s.includes('oesophagus') || s.includes('esophagus')) return '#fb923c';
+      if (s.includes('pancreas') || s.includes('pancreatic')) return '#facc15';
+      if (s.includes('duodenum') || s.includes('jejunum') || s.includes('ileum') || s.includes('small intestine')) return '#fdba74';
+      if (s.includes('colon') || s.includes('appendix') || s.includes('caecum') || s.includes('rectum') || s.includes('taenia')) return '#d97706';
+      if (s.includes('kidney') || s.includes('suprarenal')) return '#0ea5e9';
+      if (s.includes('bladder') || s.includes('urinary') || s.includes('ureter') || s.includes('urethra')) return '#38bdf8';
+      return null;
+    }
 
     let gltfLoaderInstance = null;
     function getGltfLoader() {
@@ -1551,7 +1652,34 @@
           root.scale.set(sx, sy, sz);
 
           const mats = [];
-          if (cfg.material) {
+          if (cfg.colorByGroup) {
+            const paletteMats = new Map();
+            const getMat = (hex) => {
+              if (!paletteMats.has(hex)) {
+                const mat = new THREE.MeshStandardMaterial({
+                  color: new THREE.Color(hex),
+                  roughness: (cfg.material && cfg.material.roughness) ?? 0.48,
+                  metalness: (cfg.material && cfg.material.metalness) ?? 0.06,
+                  side: THREE.DoubleSide,
+                  transparent: true,
+                  opacity: state.layers[key].opacity
+                });
+                paletteMats.set(hex, mat);
+                mats.push(mat);
+              }
+              return paletteMats.get(hex);
+            };
+            root.traverse(obj => {
+              if (obj.isMesh) {
+                const hex = getOrganColorHex(obj);
+                if (hex === null) {
+                  obj.visible = false;
+                } else {
+                  obj.material = getMat(hex);
+                }
+              }
+            });
+          } else if (cfg.material) {
             const mCfg = cfg.material;
             const sharedMat = new THREE.MeshStandardMaterial({
               color: new THREE.Color(mCfg.color || '#cbd5e1'),
@@ -1608,8 +1736,8 @@
     }
 
     function applyLayerState() {
-      const fallbackGroups = { skin: skinGroup, muscle: muscleGroup, bone: boneGroup, nerve: nerveGroup };
-      ['skin', 'muscle', 'bone', 'nerve'].forEach(key => {
+      const fallbackGroups = { skin: skinGroup, muscle: muscleGroup, bone: boneGroup, nerve: nerveGroup, organ: organGroup };
+      LAYER_KEYS.forEach(key => {
         const cfg = (MODEL_MANIFEST.layers || {})[key];
         const glbConfigured = !!(cfg && cfg.enabled && cfg.url);
         const isOn = state.layers[key].visible && state.layers[key].opacity > 0.01;
@@ -1644,6 +1772,7 @@
 
       const qm = document.getElementById('btn-quick-muscle');
       const qb = document.getElementById('btn-quick-bone');
+      const qo = document.getElementById('btn-quick-organ');
       if (qm) {
         const on = state.layers.muscle.visible && state.layers.muscle.opacity > 0.01;
         qm.textContent = `筋肉: ${on ? 'ON' : 'OFF'}`;
@@ -1654,45 +1783,71 @@
         qb.textContent = `骨格: ${on ? 'ON' : 'OFF'}`;
         qb.className = `glass-panel px-2.5 py-1.5 rounded-lg text-[13px] font-semibold border hover:bg-slate-800/80 transition ${on ? 'text-stone-100 border-stone-300/70 bg-stone-800/60' : 'text-slate-400 border-slate-600/60'}`;
       }
+      if (qo) {
+        const on = state.layers.organ.visible && state.layers.organ.opacity > 0.01;
+        qo.textContent = `臓器: ${on ? 'ON' : 'OFF'}`;
+        qo.className = `glass-panel px-2.5 py-1.5 rounded-lg text-[13px] font-semibold border hover:bg-slate-800/80 transition ${on ? 'text-pink-200 border-pink-400/60 bg-pink-950/40' : 'text-slate-400 border-slate-600/60'}`;
+      }
 
       nerveMat.opacity = state.layers.nerve.opacity;
 
       // Sync UI sliders & checkboxes
-      ['skin', 'muscle', 'bone', 'nerve'].forEach(key => {
-        document.getElementById(`chk-layer-${key}`).checked = state.layers[key].visible;
+      LAYER_KEYS.forEach(key => {
+        const chk = document.getElementById(`chk-layer-${key}`);
+        const rng = document.getElementById(`rng-${key}-op`);
+        const val = document.getElementById(`val-${key}-op`);
+        if (chk) chk.checked = state.layers[key].visible;
         const pct = Math.round(state.layers[key].opacity * 100);
-        document.getElementById(`rng-${key}-op`).value = pct;
-        document.getElementById(`val-${key}-op`).textContent = `${pct}%`;
+        if (rng) rng.value = pct;
+        if (val) val.textContent = `${pct}%`;
       });
     }
 
     function applyPreset(name) {
       if (name === 'standard') {
-        state.layers.skin = { visible: true, opacity: 0.22 };
-        state.layers.muscle = { visible: true, opacity: 0.55 };
-        state.layers.bone = { visible: true, opacity: 0.80 };
-        state.layers.nerve = { visible: true, opacity: 0.95 };
+        state.layers.skin = { visible: true, opacity: 0.34 };
+        state.layers.muscle = { visible: false, opacity: 0.92 };
+        state.layers.bone = { visible: false, opacity: 0.96 };
+        state.layers.nerve = { visible: true, opacity: 0.92 };
+        state.layers.organ = { visible: false, opacity: 0.88 };
         state.showNerveLabels = false;
+        state.showOrganLabels = false;
       } else if (name === 'muscle') {
-        state.layers.skin = { visible: true, opacity: 0.10 };
-        state.layers.muscle = { visible: true, opacity: 0.90 };
-        state.layers.bone = { visible: true, opacity: 0.45 };
-        state.layers.nerve = { visible: false, opacity: 0.3 };
-        state.showNerveLabels = false;
-      } else if (name === 'nerve') {
         state.layers.skin = { visible: true, opacity: 0.12 };
+        state.layers.muscle = { visible: true, opacity: 0.92 };
+        state.layers.bone = { visible: false, opacity: 0.45 };
+        state.layers.nerve = { visible: false, opacity: 0.3 };
+        state.layers.organ = { visible: false, opacity: 0.88 };
+        state.showNerveLabels = false;
+        state.showOrganLabels = false;
+      } else if (name === 'nerve') {
+        state.layers.skin = { visible: true, opacity: 0.14 };
         state.layers.muscle = { visible: false, opacity: 0.2 };
-        state.layers.bone = { visible: true, opacity: 0.55 };
+        state.layers.bone = { visible: true, opacity: 0.48 };
         state.layers.nerve = { visible: true, opacity: 1.0 };
+        state.layers.organ = { visible: false, opacity: 0.88 };
         state.showNerveLabels = true;
+        state.showOrganLabels = false;
       } else if (name === 'bone') {
         state.layers.skin = { visible: false, opacity: 0.0 };
         state.layers.muscle = { visible: false, opacity: 0.0 };
-        state.layers.bone = { visible: true, opacity: 0.95 };
-        state.layers.nerve = { visible: true, opacity: 0.7 };
+        state.layers.bone = { visible: true, opacity: 0.96 };
+        state.layers.nerve = { visible: true, opacity: 0.72 };
+        state.layers.organ = { visible: false, opacity: 0.88 };
         state.showNerveLabels = false;
+        state.showOrganLabels = false;
+      } else if (name === 'organ') {
+        state.layers.skin = { visible: true, opacity: 0.18 };
+        state.layers.muscle = { visible: false, opacity: 0.2 };
+        state.layers.bone = { visible: false, opacity: 0.35 };
+        state.layers.nerve = { visible: false, opacity: 0.3 };
+        state.layers.organ = { visible: true, opacity: 0.90 };
+        state.showNerveLabels = false;
+        state.showOrganLabels = true;
       }
       document.getElementById('chk-nerve-labels').checked = state.showNerveLabels;
+      const orgChk = document.getElementById('chk-organ-labels');
+      if (orgChk) orgChk.checked = state.showOrganLabels;
       applyLayerState();
     }
 
@@ -1760,8 +1915,8 @@
     const pointsGroup = new THREE.Group();
     const pointMeshes = [];
     const pointEntries = new Map();
-    const nodeGeo = new THREE.SphereGeometry(0.026, 16, 16);
-    const haloGeo = new THREE.SphereGeometry(0.048, 14, 14);
+    const nodeGeo = new THREE.SphereGeometry(0.018, 16, 16);
+    const haloGeo = new THREE.SphereGeometry(0.032, 14, 14);
 
     ACUPOINTS.forEach(p => {
       const m = MERIDIAN_MAP[p.meridian];
@@ -1859,7 +2014,10 @@
       if (activePointers.size === 2) {
         const pts = Array.from(activePointers.values());
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        if (lastPinchDist !== null) targetSpherical.radius = Math.max(1.5, Math.min(8.5, targetSpherical.radius - (dist - lastPinchDist) * 0.012));
+        if (lastPinchDist !== null) {
+          const factor = 1 - (dist - lastPinchDist) * 0.0055;
+          targetSpherical.radius = Math.max(0.22, Math.min(9.0, targetSpherical.radius * factor));
+        }
         lastPinchDist = dist;
         return;
       }
@@ -1940,25 +2098,41 @@
     });
     renderer.domElement.addEventListener('wheel', (e) => {
       e.preventDefault();
-      targetSpherical.radius = Math.max(1.5, Math.min(8.5, targetSpherical.radius + e.deltaY * 0.0035));
+      const factor = Math.exp(e.deltaY * 0.0014);
+      targetSpherical.radius = Math.max(0.22, Math.min(9.0, targetSpherical.radius * factor));
     }, { passive: false });
+
+    renderer.domElement.addEventListener('dblclick', (e) => {
+      const code = pickPoint(e.clientX, e.clientY);
+      if (code && state.mode === 'explore') {
+        selectPoint(code, false);
+        focusCameraOnPoint(code, true);
+      }
+    });
 
     function setCameraView(preset) {
       if (preset === 'front') { targetSpherical = { radius: 5.0, theta: 0, phi: 1.44 }; targetLookAt.set(0, 0.05, 0); }
       if (preset === 'back')  { targetSpherical = { radius: 5.0, theta: Math.PI, phi: 1.44 }; targetLookAt.set(0, 0.05, 0); }
       if (preset === 'left')  { targetSpherical = { radius: 5.0, theta: -Math.PI / 2, phi: 1.44 }; targetLookAt.set(0, 0.05, 0); }
       if (preset === 'right') { targetSpherical = { radius: 5.0, theta: Math.PI / 2, phi: 1.44 }; targetLookAt.set(0, 0.05, 0); }
-      if (preset === 'top')   { targetSpherical = { radius: 3.9, theta: 0, phi: 0.22 }; targetLookAt.set(0, 0.35, 0); }
+      if (preset === 'top')   { targetSpherical = { radius: 3.4, theta: 0, phi: 0.22 }; targetLookAt.set(0, 0.45, 0); }
     }
 
-    function focusCameraOnPoint(code) {
+    function focusCameraOnPoint(code, close = false) {
       const entry = pointEntries.get(code);
       if (!entry) return;
       const p = entry.data;
-      targetLookAt.set(p.pos[0] * 0.45, p.pos[1] * 0.88, 0);
-      if (p.pos[1] > 1.65) targetSpherical = { radius: 2.3, theta: 0.2, phi: 0.35 };
-      else if (p.pos[2] < -0.06) targetSpherical = { radius: 2.6, theta: Math.PI - 0.15, phi: 1.42 };
-      else targetSpherical = { radius: 2.6, theta: 0.18, phi: 1.42 };
+      targetLookAt.set(p.pos[0], p.pos[1], p.pos[2]);
+      const dist = close ? 0.72 : 1.35;
+      if (p.pos[1] > 1.55) {
+        targetSpherical = { radius: close ? 0.65 : 1.15, theta: 0.15, phi: 0.35 };
+      } else if (p.pos[2] < -0.04) {
+        targetSpherical = { radius: dist, theta: Math.PI - 0.18, phi: 1.42 };
+      } else if (Math.abs(p.pos[0]) > 0.22 && Math.abs(p.pos[2]) < 0.04) {
+        targetSpherical = { radius: dist, theta: p.pos[0] > 0 ? 1.15 : -1.15, phi: 1.42 };
+      } else {
+        targetSpherical = { radius: dist, theta: 0.22, phi: 1.42 };
+      }
     }
 
     window.addEventListener('resize', () => {
@@ -2044,40 +2218,63 @@
       camera.lookAt(cameraTarget);
 
       const w = container.clientWidth, h = container.clientHeight;
-      const showLabelsNow = state.showLabels && !(state.mode === 'quiz' && !state.quiz.answered);
+      const isFilteredTight = pointEntries.size > 0 && Array.from(pointEntries.values()).filter(e => e.visible).length <= 20;
+      const showLabelsBase = state.labelMode !== 'off' && !(state.mode === 'quiz' && !state.quiz.answered);
 
       pointEntries.forEach((entry, code) => {
         if (!entry.visible) return;
         const isSelected = code === state.selectedCode || (state.mode === 'quiz' && code === state.quiz.activeCode);
         const isHovered = code === hoveredCode;
-        const pulse = isSelected ? (1.30 + Math.sin(t * 5.2) * 0.22) : (isHovered ? 1.32 : 1.0);
+        const pulse = isSelected ? (1.28 + Math.sin(t * 5.2) * 0.16) : (isHovered ? 1.25 : 1.0);
 
+        let minCamDist = Infinity;
         entry.meshes.forEach(m => {
-          m.scale.setScalar(pulse);
-          m.material.emissiveIntensity = isSelected ? (1.15 + Math.sin(t * 5.2) * 0.35) : (isHovered ? 1.1 : 0.7);
+          const d = camera.position.distanceTo(m.position);
+          if (d < minCamDist) minCamDist = d;
+          // Shrink markers dynamically when zoomed in so exact anatomical location stays clear
+          const distScale = Math.max(0.14, Math.min(1.15, d * 0.24));
+          m.scale.setScalar(distScale * pulse);
+          m.material.emissiveIntensity = isSelected ? (1.15 + Math.sin(t * 5.2) * 0.3) : (isHovered ? 1.1 : 0.72);
         });
         entry.halos.forEach(h => {
+          const d = camera.position.distanceTo(h.position);
+          const distScale = Math.max(0.14, Math.min(1.15, d * 0.24));
           if (isSelected) {
-            const hs = 1.05 + (t * 1.4 % 1) * 1.15;
-            h.scale.setScalar(hs);
-            h.material.opacity = (1 - (t * 1.4 % 1)) * 0.7;
+            const hs = 1.0 + (t * 1.4 % 1) * 1.1;
+            h.scale.setScalar(distScale * hs);
+            h.material.opacity = (1 - (t * 1.4 % 1)) * 0.65;
           } else if (isHovered) {
-            h.scale.setScalar(1.25);
+            h.scale.setScalar(distScale * 1.25);
             h.material.opacity = 0.38;
           } else {
             h.material.opacity = 0;
           }
         });
 
-        if (showLabelsNow) {
-          tempVec.copy(entry.meshes[0].position).project(camera);
+        const showThisLabel = showLabelsBase && (
+          state.labelMode === 'all' ||
+          isSelected ||
+          isHovered ||
+          isFilteredTight ||
+          minCamDist < 1.65
+        );
+
+        if (showThisLabel) {
+          // Pick closer bilateral mesh for label anchoring
+          let anchorMesh = entry.meshes[0];
+          if (entry.meshes.length > 1) {
+            const d0 = camera.position.distanceTo(entry.meshes[0].position);
+            const d1 = camera.position.distanceTo(entry.meshes[1].position);
+            anchorMesh = d1 < d0 ? entry.meshes[1] : entry.meshes[0];
+          }
+          tempVec.copy(anchorMesh.position).project(camera);
           const inFront = tempVec.z < 1 && tempVec.x >= -1 && tempVec.x <= 1 && tempVec.y >= -1 && tempVec.y <= 1;
           if (inFront) {
             entry.labelEl.style.display = 'block';
             entry.labelEl.style.left = `${(tempVec.x * 0.5 + 0.5) * w}px`;
             entry.labelEl.style.top = `${(-tempVec.y * 0.5 + 0.5) * h}px`;
             entry.labelEl.classList.toggle('selected', isSelected);
-            entry.labelEl.style.opacity = isSelected || isHovered ? '1' : '0.84';
+            entry.labelEl.style.opacity = isSelected || isHovered ? '1' : '0.88';
           } else {
             entry.labelEl.style.display = 'none';
           }
@@ -2102,9 +2299,26 @@
         }
       });
 
+      // Project organ labels
+      organLabelEls.forEach(ol => {
+        if (!state.showOrganLabels || !state.layers.organ.visible) {
+          ol.el.style.display = 'none';
+          return;
+        }
+        tempVec.set(ol.pos[0], ol.pos[1], ol.pos[2]).project(camera);
+        if (tempVec.z < 1 && tempVec.x >= -1 && tempVec.x <= 1 && tempVec.y >= -1 && tempVec.y <= 1) {
+          ol.el.style.display = 'block';
+          ol.el.style.left = `${(tempVec.x * 0.5 + 0.5) * w}px`;
+          ol.el.style.top = `${(-tempVec.y * 0.5 + 0.5) * h}px`;
+        } else {
+          ol.el.style.display = 'none';
+        }
+      });
+
       // Animate qi flow pulses along meridian pathways (流注の方向)
       if (state.showFlow) {
         const upAxis = new THREE.Vector3(0, 1, 0);
+        const flowDistScale = Math.max(0.28, Math.min(1.0, camSpherical.radius * 0.28));
         Object.values(meridianFlowsMap).forEach(flows => {
           flows.forEach(fl => {
             if (!fl.head.visible) return;
@@ -2116,15 +2330,15 @@
 
             fl.head.position.copy(pos);
             fl.tail.position.copy(posTail);
-            fl.arrow.position.copy(pos).addScaledVector(tan, 0.022);
+            fl.arrow.position.copy(pos).addScaledVector(tan, 0.022 * flowDistScale);
             fl.arrow.quaternion.setFromUnitVectors(upAxis, tan);
 
             // Fade smoothly near start/end of channel
             const edgeFade = Math.min(1, Math.min(u, 1 - u) * 8);
             const pulseS = 0.78 + Math.sin(t * 7 + fl.offset * 10) * 0.22;
-            fl.head.scale.setScalar(edgeFade * pulseS);
-            fl.tail.scale.setScalar(edgeFade);
-            fl.arrow.scale.setScalar(edgeFade);
+            fl.head.scale.setScalar(edgeFade * pulseS * flowDistScale);
+            fl.tail.scale.setScalar(edgeFade * flowDistScale);
+            fl.arrow.scale.setScalar(edgeFade * flowDistScale);
           });
         });
       }
@@ -2358,10 +2572,24 @@
       });
 
       updateFavButton();
+      const sameMeridian = ACUPOINTS.filter(pt => pt.meridian === p.meridian);
+      const curIdx = sameMeridian.findIndex(pt => pt.code === code);
+      const prevBtn = document.getElementById('btn-detail-prev');
+      const nextBtn = document.getElementById('btn-detail-next');
+      if (prevBtn) {
+        prevBtn.disabled = curIdx <= 0;
+        prevBtn.dataset.targetCode = curIdx > 0 ? sameMeridian[curIdx - 1].code : '';
+        prevBtn.textContent = curIdx > 0 ? `◀ ${sameMeridian[curIdx - 1].name}` : '◀ 前穴なし';
+      }
+      if (nextBtn) {
+        nextBtn.disabled = curIdx < 0 || curIdx >= sameMeridian.length - 1;
+        nextBtn.dataset.targetCode = (curIdx >= 0 && curIdx < sameMeridian.length - 1) ? sameMeridian[curIdx + 1].code : '';
+        nextBtn.textContent = (curIdx >= 0 && curIdx < sameMeridian.length - 1) ? `${sameMeridian[curIdx + 1].name} ▶` : '次穴なし ▶';
+      }
       document.getElementById('detail-note').value = state.notes[code] || '';
       document.getElementById('detail-panel').classList.remove('hidden');
 
-      if (shouldFocus) focusCameraOnPoint(code);
+      if (shouldFocus) focusCameraOnPoint(code, false);
       sync3DVisibility();
     }
 
@@ -2471,6 +2699,11 @@
       if (state.layers.bone.visible && state.layers.bone.opacity < 0.2) state.layers.bone.opacity = 0.96;
       applyLayerState();
     });
+    document.getElementById('btn-quick-organ').addEventListener('click', () => {
+      state.layers.organ.visible = !state.layers.organ.visible;
+      if (state.layers.organ.visible && state.layers.organ.opacity < 0.2) state.layers.organ.opacity = 0.88;
+      applyLayerState();
+    });
     document.getElementById('btn-toggle-layers').addEventListener('click', () => {
       layerPanel.classList.toggle('hidden');
     });
@@ -2483,7 +2716,7 @@
       btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
     });
 
-    ['skin', 'muscle', 'bone', 'nerve'].forEach(key => {
+    LAYER_KEYS.forEach(key => {
       document.getElementById(`chk-layer-${key}`).addEventListener('change', (e) => {
         state.layers[key].visible = e.target.checked;
         applyLayerState();
@@ -2498,6 +2731,13 @@
 
     document.getElementById('chk-nerve-labels').addEventListener('change', (e) => {
       state.showNerveLabels = e.target.checked;
+    });
+    document.getElementById('chk-organ-labels').addEventListener('change', (e) => {
+      state.showOrganLabels = e.target.checked;
+      if (state.showOrganLabels && !state.layers.organ.visible) {
+        state.layers.organ.visible = true;
+        applyLayerState();
+      }
     });
 
     document.getElementById('btn-focus-nerve').addEventListener('click', () => {
@@ -2584,14 +2824,19 @@
       btn.addEventListener('click', () => setCameraView(btn.dataset.view));
     });
 
-    document.getElementById('btn-toggle-labels').addEventListener('click', (e) => {
-      state.showLabels = !state.showLabels;
-      e.target.textContent = `ラベル: ${state.showLabels ? 'ON' : 'OFF'}`;
-      e.target.classList.toggle('text-sky-300', state.showLabels);
-      e.target.classList.toggle('border-sky-400/40', state.showLabels);
-      e.target.classList.toggle('text-slate-400', !state.showLabels);
+    function cycleLabelMode() {
+      const order = ['auto', 'all', 'off'];
+      const next = order[(order.indexOf(state.labelMode) + 1) % order.length];
+      state.labelMode = next;
+      state.showLabels = next !== 'off';
+      const btn = document.getElementById('btn-toggle-labels');
+      btn.textContent = next === 'auto' ? 'ラベル: 自動' : next === 'all' ? 'ラベル: 全表示' : 'ラベル: OFF';
+      btn.classList.toggle('text-sky-300', next !== 'off');
+      btn.classList.toggle('border-sky-400/40', next !== 'off');
+      btn.classList.toggle('text-slate-400', next === 'off');
       sync3DVisibility();
-    });
+    }
+    document.getElementById('btn-toggle-labels').addEventListener('click', cycleLabelMode);
 
     document.getElementById('btn-toggle-lines').addEventListener('click', (e) => {
       state.showLines = !state.showLines;
@@ -2682,6 +2927,42 @@
       if (!state.selectedCode) return;
       state.notes[state.selectedCode] = e.target.value;
       saveState();
+    });
+
+    document.getElementById('btn-detail-zoom').addEventListener('click', () => {
+      if (state.selectedCode) focusCameraOnPoint(state.selectedCode, true);
+    });
+    document.getElementById('btn-detail-prev').addEventListener('click', (e) => {
+      const code = e.currentTarget.dataset.targetCode;
+      if (code) selectPoint(code, true);
+    });
+    document.getElementById('btn-detail-next').addEventListener('click', (e) => {
+      const code = e.currentTarget.dataset.targetCode;
+      if (code) selectPoint(code, true);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'Escape') {
+        layerPanel.classList.add('hidden');
+        document.getElementById('meridian-info-card').classList.add('hidden');
+        if (state.mode === 'explore') {
+          state.selectedCode = null;
+          document.getElementById('detail-panel').classList.add('hidden');
+          sync3DVisibility();
+        }
+      } else if (e.key === 'r' || e.key === 'R') {
+        setCameraView('front');
+      } else if (e.key === 'm' || e.key === 'M') {
+        document.getElementById('btn-quick-muscle').click();
+      } else if (e.key === 'b' || e.key === 'B') {
+        document.getElementById('btn-quick-bone').click();
+      } else if (e.key === 'o' || e.key === 'O') {
+        document.getElementById('btn-quick-organ').click();
+      } else if (e.key === 'l' || e.key === 'L') {
+        cycleLabelMode();
+      }
     });
 
     document.getElementById('btn-mode-explore').addEventListener('click', () => setMode('explore'));

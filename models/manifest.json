@@ -72,6 +72,24 @@
       "credit": "Acu361 / Z-Anatomy / BodyParts3D",
       "license": "CC BY-SA 4.0 / CC BY-SA 2.1 JP",
       "sourceUrl": "https://github.com/Elwyn921/Acu361"
+    },
+    "organ": {
+      "enabled": true,
+      "label": "臓器（五臓六腑）",
+      "url": "./models/organ.glb",
+      "position": [0, -1.71, 0],
+      "rotation": [0, 0, 0],
+      "scale": [0.002, 0.002, 0.002],
+      "colorByGroup": true,
+      "material": {
+        "color": "#fb7185",
+        "roughness": 0.48,
+        "metalness": 0.06,
+        "doubleSide": true
+      },
+      "credit": "Acu361 / Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0 / CC BY-SA 2.1 JP",
+      "sourceUrl": "https://github.com/Elwyn921/Acu361"
     }
   }
 }
