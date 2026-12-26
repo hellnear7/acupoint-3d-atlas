@@ -257,11 +257,20 @@
             </div>
             <div id="flow-tour-status" class="hidden text-cyan-300 font-semibold pt-0.5"></div>
           </div>
-          <div class="flex items-center justify-between text-[13px]">
-            <span class="text-slate-400">表示する経脈を選択</span>
-            <div class="flex gap-2">
-              <button id="btn-meridian-all" class="text-sky-400 hover:text-sky-300">全選択</button>
-              <button id="btn-meridian-none" class="text-slate-400 hover:text-slate-200">全解除</button>
+          <div class="space-y-1.5 text-[12px] bg-slate-900/60 border border-slate-700/60 rounded-lg p-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-300 font-semibold">ツボ（穴）表示</span>
+              <div class="flex gap-2">
+                <button id="btn-meridian-all" class="text-sky-400 hover:text-sky-300">全選択</button>
+                <button id="btn-meridian-none" class="text-slate-400 hover:text-slate-200">全解除</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-300 font-semibold">経絡線（ライン）</span>
+              <div class="flex gap-2">
+                <button id="btn-meridian-lines-all" class="text-teal-400 hover:text-teal-300">線全表示</button>
+                <button id="btn-meridian-lines-none" class="text-slate-400 hover:text-slate-200">線全非表示</button>
+              </div>
             </div>
           </div>
           <div id="meridian-list" class="space-y-1.5"></div>
@@ -502,9 +511,16 @@
         <div class="mt-3 space-y-2.5 text-[14px]">
           <!-- Anatomy Comparison Box (NEW) -->
           <div class="bg-slate-900/85 rounded-lg p-2.5 border border-rose-500/35 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[12px] font-bold text-rose-300">深層構造（筋・神経との位置関係）</span>
-              <button id="btn-focus-nerve" class="text-[12px] text-amber-300 hover:text-amber-200 underline decoration-dotted">神経透視で見る</button>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12px] font-bold text-rose-300 whitespace-nowrap">深層構造</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-highlight-muscle" class="text-[12px] px-1.5 py-0.5 whitespace-nowrap rounded border border-rose-400/50 bg-rose-950/60 hover:bg-rose-800/70 text-rose-200 font-semibold transition">関連筋を強調</button>
+                <button id="btn-focus-nerve" class="text-[12px] whitespace-nowrap text-amber-300 hover:text-amber-200 underline decoration-dotted">神経透視</button>
+              </div>
+            </div>
+            <div id="detail-muscle-hl-status" class="hidden text-[12px] text-rose-200 bg-rose-950/50 border border-rose-500/40 rounded px-2 py-1 flex items-center justify-between gap-2">
+              <span id="detail-muscle-hl-text" class="truncate"></span>
+              <button id="btn-clear-muscle-hl" class="shrink-0 text-rose-300 hover:text-white underline">解除</button>
             </div>
             <div class="flex items-start gap-1.5 text-[13px]">
               <span class="shrink-0 px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-200 text-[12px] font-semibold">筋</span>
@@ -715,6 +731,9 @@
       selectedRegions: new Set(),
       selectedEvidence: new Set(),
       enabledMeridians: new Set(MERIDIANS.map(m => m.id)),
+      enabledMeridianLines: new Set(MERIDIANS.map(m => m.id)),
+      muscleHighlightMode: 'none', // 'none' | 'acupoint' | 'manual'
+      highlightedMuscleBase: null,
       favoritesOnly: false,
       favorites: new Set(saved.favorites),
       notes: saved.notes,
@@ -1623,6 +1642,132 @@
       wrap.classList.remove('hidden');
     }
 
+    const MUSCLE_DICT = Array.isArray(meridiansData.muscleDict) ? meridiansData.muscleDict : [];
+    const muscleEntries = []; // { mesh, baseName, lowName, jp, kana, baseColor, isTendon }
+    let hoveredMuscleEntry = null;
+
+    function normalizeGlbName(rawName) {
+      // Three.js GLTFLoader sanitizes spaces and dots into underscores/strips dots (e.g. "Tibialis_anterior_musclel")
+      return (rawName || '')
+        .replace(/\.[lr]$/i, '')
+        .replace(/_/g, ' ')
+        .replace(/\b(muscle|tendon|aponeurosis|ligament|fascia)[lr]$/i, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function lookupMuscleInfo(rawName) {
+      const base = normalizeGlbName(rawName);
+      const low = base.toLowerCase();
+      for (const entry of MUSCLE_DICT) {
+        if (entry.match.some(pat => low.includes(pat))) {
+          return { base, jp: entry.jp, kana: entry.kana };
+        }
+      }
+      return { base, jp: null, kana: null };
+    }
+
+    function getAcupointMusclePatterns(p) {
+      if (!p || !p.muscle) return [];
+      const pats = new Set();
+      MUSCLE_DICT.forEach(entry => {
+        if (p.muscle.includes(entry.jp)) {
+          entry.match.forEach(m => pats.add(m.toLowerCase()));
+        }
+      });
+      return Array.from(pats);
+    }
+
+    function getAcupointMuscleLabels(p) {
+      if (!p || !p.muscle) return [];
+      return MUSCLE_DICT.filter(entry => p.muscle.includes(entry.jp)).map(e => `${e.jp}（${e.kana}）`);
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    const MUSCLE_PALETTE = ['#a63232', '#bc4338', '#8f292e', '#c95443', '#9d3b37', '#b2363e', '#d1624e'];
+
+    function applyMuscleHighlight() {
+      const hlBtn = document.getElementById('btn-highlight-muscle');
+      const hlBox = document.getElementById('detail-muscle-hl-status');
+      const hlText = document.getElementById('detail-muscle-hl-text');
+      const op = state.layers.muscle.opacity;
+      const mode = state.muscleHighlightMode;
+
+      let patterns = [];
+      let labelSummary = '';
+      if (mode === 'acupoint' && state.selectedCode) {
+        const pt = pointEntries.get(state.selectedCode)?.data;
+        patterns = getAcupointMusclePatterns(pt);
+        const labels = getAcupointMuscleLabels(pt);
+        labelSummary = labels.length > 0 ? `強調中：${labels.slice(0, 2).join('・')}` : '関連筋データなし';
+      } else if (mode === 'manual' && state.highlightedMuscleBase) {
+        const info = lookupMuscleInfo(state.highlightedMuscleBase);
+        patterns = [info.base.toLowerCase()];
+        labelSummary = info.jp ? `強調中：${info.jp}（${info.kana}）` : `強調中：${info.base}`;
+      }
+
+      const activeHL = patterns.length > 0;
+      let matchedCount = 0;
+      if (hlBtn) {
+        const isPtHL = mode === 'acupoint';
+        hlBtn.textContent = isPtHL ? '強調解除' : '関連筋を強調';
+        hlBtn.className = isPtHL
+          ? 'text-[12px] px-1.5 py-0.5 rounded border border-rose-300 bg-rose-600 hover:bg-rose-500 text-white font-semibold transition'
+          : 'text-[12px] px-1.5 py-0.5 rounded border border-rose-400/50 bg-rose-950/60 hover:bg-rose-800/70 text-rose-200 font-semibold transition';
+      }
+      if (hlBox && hlText) {
+        if (activeHL && state.layers.muscle.visible) {
+          hlText.textContent = labelSummary;
+          hlBox.classList.remove('hidden');
+        } else {
+          hlBox.classList.add('hidden');
+        }
+      }
+
+      if (muscleEntries.length === 0) return;
+
+      muscleEntries.forEach(entry => {
+        const mat = entry.mesh.material;
+        const isMatch = activeHL && (
+          mode === 'manual'
+            ? entry.lowName === patterns[0]
+            : patterns.some(pat => entry.lowName.includes(pat))
+        );
+        if (!activeHL) {
+          mat.color.set(entry.baseColor);
+          mat.emissive.set('#000000');
+          mat.emissiveIntensity = 0;
+          mat.opacity = op;
+          mat.depthWrite = op > 0.65;
+        } else if (isMatch) {
+          matchedCount += 1;
+          mat.color.set('#ff6b57');
+          mat.emissive.set('#991b1b');
+          mat.emissiveIntensity = 0.7;
+          mat.opacity = Math.max(0.96, op);
+          mat.depthWrite = true;
+        } else {
+          mat.color.set('#64748b');
+          mat.emissive.set('#000000');
+          mat.emissiveIntensity = 0;
+          mat.opacity = Math.min(0.14, op * 0.22);
+          mat.depthWrite = false;
+        }
+        mat.needsUpdate = true;
+      });
+      if (activeHL && hlBox && hlText && muscleEntries.length > 0) {
+        hlText.textContent = matchedCount > 0 ? `${labelSummary}（${matchedCount}部位）` : `該当筋なし（${labelSummary}）`;
+      }
+    }
+
     function ensureLayerModelLoaded(key) {
       const cfg = (MODEL_MANIFEST.layers || {})[key];
       const st = glbLayerState[key];
@@ -1652,7 +1797,41 @@
           root.scale.set(sx, sy, sz);
 
           const mats = [];
-          if (cfg.colorByGroup) {
+          if (key === 'muscle') {
+            muscleEntries.length = 0;
+            root.traverse(obj => {
+              if (!obj.isMesh) return;
+              const rawName = (obj.userData && obj.userData.name) || obj.name || (obj.parent && obj.parent.name) || '';
+              const low = normalizeGlbName(rawName).toLowerCase();
+              // Hide small bursae / tendon sheaths / retinacula to clarify muscle boundaries
+              if (low.includes('bursa') || low.includes('tendon sheath') || low.includes('retinaculum')) {
+                obj.visible = false;
+                return;
+              }
+              const info = lookupMuscleInfo(rawName);
+              const isTendon = low.includes('tendon') || low.includes('aponeurosis') || low.includes('linea alba') || low.includes('fascia');
+              const baseColor = isTendon ? '#d6c8b8' : MUSCLE_PALETTE[hashString(info.base) % MUSCLE_PALETTE.length];
+              const mat = new THREE.MeshStandardMaterial({
+                color: new THREE.Color(baseColor),
+                roughness: isTendon ? 0.58 : 0.50,
+                metalness: 0.04,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: state.layers.muscle.opacity
+              });
+              obj.material = mat;
+              mats.push(mat);
+              muscleEntries.push({
+                mesh: obj,
+                baseName: info.base,
+                lowName: info.base.toLowerCase(),
+                jp: info.jp,
+                kana: info.kana,
+                baseColor,
+                isTendon
+              });
+            });
+          } else if (cfg.colorByGroup) {
             const paletteMats = new Map();
             const getMat = (hex) => {
               if (!paletteMats.has(hex)) {
@@ -1748,13 +1927,17 @@
         fallbackGroups[key].visible = showFallback;
         glbLayerGroups[key].visible = isOn && usingGlb;
         if (usingGlb) {
-          const op = state.layers[key].opacity;
-          const dwThreshold = key === 'skin' ? 0.82 : 0.65;
-          glbLayerState[key].materials.forEach(mat => {
-            mat.opacity = op;
-            mat.depthWrite = op > dwThreshold;
-            mat.needsUpdate = true;
-          });
+          if (key === 'muscle' && muscleEntries.length > 0) {
+            applyMuscleHighlight();
+          } else {
+            const op = state.layers[key].opacity;
+            const dwThreshold = key === 'skin' ? 0.82 : 0.65;
+            glbLayerState[key].materials.forEach(mat => {
+              mat.opacity = op;
+              mat.depthWrite = op > dwThreshold;
+              mat.needsUpdate = true;
+            });
+          }
         }
         updateLayerStatusBadge(key);
       });
@@ -2073,7 +2256,35 @@
         hoverTooltip.style.left = `${e.clientX}px`;
         hoverTooltip.style.top = `${e.clientY}px`;
         hoverTooltip.classList.remove('hidden');
+        hoveredMuscleEntry = null;
+      } else if (state.layers.muscle.visible && glbLayerState.muscle.status === 'loaded' && muscleEntries.length > 0) {
+        updatePointerNDC(e.clientX, e.clientY);
+        raycaster.setFromCamera(pointerNDC, camera);
+        const visibleMuscles = muscleEntries.filter(me => me.mesh.visible).map(me => me.mesh);
+        const hits = raycaster.intersectObjects(visibleMuscles, false);
+        if (hits.length > 0) {
+          const hitMesh = hits[0].object;
+          const entry = muscleEntries.find(me => me.mesh === hitMesh);
+          hoveredMuscleEntry = entry || null;
+          if (entry) {
+            renderer.domElement.style.cursor = 'pointer';
+            document.getElementById('tt-dot').style.backgroundColor = entry.baseColor;
+            document.getElementById('tt-name').innerHTML = entry.jp ? `<ruby>${entry.jp}<rt>${entry.kana || ''}</rt></ruby>` : entry.baseName;
+            document.getElementById('tt-code').textContent = '筋肉';
+            document.getElementById('tt-sub').textContent = entry.jp ? entry.baseName : '';
+            document.getElementById('tt-anat').textContent = 'クリックでこの筋の範囲を強調表示';
+            hoverTooltip.style.left = `${e.clientX}px`;
+            hoverTooltip.style.top = `${e.clientY}px`;
+            hoverTooltip.classList.remove('hidden');
+            return;
+          }
+        } else {
+          hoveredMuscleEntry = null;
+        }
+        renderer.domElement.style.cursor = 'grab';
+        hoverTooltip.classList.add('hidden');
       } else {
+        hoveredMuscleEntry = null;
         renderer.domElement.style.cursor = 'grab';
         hoverTooltip.classList.add('hidden');
       }
@@ -2084,7 +2295,26 @@
       if (activePointers.size < 2) lastPinchDist = null;
       if (isDragging && !dragMoved) {
         const code = pickPoint(e.clientX, e.clientY);
-        if (code && state.mode === 'explore') selectPoint(code, false);
+        if (code && state.mode === 'explore') {
+          selectPoint(code, false);
+        } else if (state.layers.muscle.visible && glbLayerState.muscle.status === 'loaded' && muscleEntries.length > 0) {
+          updatePointerNDC(e.clientX, e.clientY);
+          raycaster.setFromCamera(pointerNDC, camera);
+          const hits = raycaster.intersectObjects(muscleEntries.filter(me => me.mesh.visible).map(me => me.mesh), false);
+          if (hits.length > 0) {
+            const entry = muscleEntries.find(me => me.mesh === hits[0].object);
+            if (entry) {
+              if (state.muscleHighlightMode === 'manual' && state.highlightedMuscleBase === entry.baseName) {
+                state.muscleHighlightMode = 'none';
+                state.highlightedMuscleBase = null;
+              } else {
+                state.muscleHighlightMode = 'manual';
+                state.highlightedMuscleBase = entry.baseName;
+              }
+              applyMuscleHighlight();
+            }
+          }
+        }
       }
       isDragging = false;
       isPanning = false;
@@ -2165,13 +2395,13 @@
       document.getElementById('empty-notice').classList.toggle('hidden', filtered.length > 0);
 
       Object.entries(meridianLinesMap).forEach(([mId, meshes]) => {
-        const enabled = state.enabledMeridians.has(mId) && state.showLines;
+        const lineEnabled = state.enabledMeridianLines.has(mId) && state.showLines;
         const hasMatch = filtered.some(p => p.meridian === mId);
         meshes.forEach(mesh => {
-          mesh.visible = enabled;
-          if (enabled) mesh.material.opacity = (!anyFilter || hasMatch) ? 0.56 : 0.10;
+          mesh.visible = lineEnabled;
+          if (lineEnabled) mesh.material.opacity = (!anyFilter || hasMatch) ? 0.56 : 0.10;
         });
-        const flowVisible = state.enabledMeridians.has(mId) && state.showFlow;
+        const flowVisible = state.enabledMeridianLines.has(mId) && state.showFlow;
         const flows = meridianFlowsMap[mId] || [];
         flows.forEach(fl => {
           const activeOp = (!anyFilter || hasMatch) ? 1.0 : 0.18;
@@ -2444,17 +2674,20 @@
       wrap.innerHTML = '';
       MERIDIANS.forEach(m => {
         const count = ACUPOINTS.filter(p => p.meridian === m.id).length;
-        const enabled = state.enabledMeridians.has(m.id);
+        const ptsOn = state.enabledMeridians.has(m.id);
+        const lineOn = state.enabledMeridianLines.has(m.id);
+        const activeAny = ptsOn || lineOn;
         const row = document.createElement('div');
-        row.className = `flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-[14px] cursor-pointer transition ${enabled ? 'bg-slate-800/80 border-slate-600/80 text-slate-100' : 'bg-slate-900/50 border-slate-800 text-slate-500'}`;
+        row.className = `flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg border text-[13px] cursor-pointer transition ${activeAny ? 'bg-slate-800/80 border-slate-600/80 text-slate-100' : 'bg-slate-900/50 border-slate-800 text-slate-500'}`;
         row.innerHTML = `
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${m.color}; opacity:${enabled ? 1 : 0.35}"></span>
-            <div class="min-w-0 leading-tight"><div class="font-semibold truncate">${m.name}</div><div class="text-[12px] text-slate-400 truncate">${m.kana} <span class="text-cyan-300/80">(${['LU','HT','PC'].includes(m.id)?'胸→手':['LI','SI','TE'].includes(m.id)?'手→頭':['ST','BL','GB'].includes(m.id)?'頭→足':['SP','KI','LR'].includes(m.id)?'足→胸':'下→上'})</span></div></div>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${m.color}; opacity:${activeAny ? 1 : 0.3}"></span>
+            <div class="min-w-0 leading-tight"><div class="font-semibold truncate">${m.short} <span class="text-[12px] text-slate-400 font-normal">(${count})</span></div><div class="text-[12px] text-slate-400 truncate">${m.shortKana} <span class="text-cyan-300/80">${['LU','HT','PC'].includes(m.id)?'胸→手':['LI','SI','TE'].includes(m.id)?'手→頭':['ST','BL','GB'].includes(m.id)?'頭→足':['SP','KI','LR'].includes(m.id)?'足→胸':'下→上'}</span></div></div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span class="text-[12px] px-1.5 py-0.5 rounded bg-slate-900/80 text-slate-400">${count}穴</span>
-            <button class="info-btn text-[12px] px-1.5 py-0.5 rounded bg-cyan-900/70 hover:bg-cyan-600 border border-cyan-500/40 text-cyan-100 transition">解説</button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button class="line-toggle-btn text-[12px] px-1.5 py-0.5 rounded border transition ${lineOn ? 'bg-teal-900/70 border-teal-400/60 text-teal-100' : 'bg-slate-900/70 border-slate-700 text-slate-500 hover:text-slate-300'}" title="経絡線のみ ON/OFF">線</button>
+            <button class="pts-toggle-btn text-[12px] px-1.5 py-0.5 rounded border transition ${ptsOn ? 'bg-sky-900/70 border-sky-400/60 text-sky-100' : 'bg-slate-900/70 border-slate-700 text-slate-500 hover:text-slate-300'}" title="ツボ（穴）のみ ON/OFF">穴</button>
+            <button class="info-btn text-[12px] px-1.5 py-0.5 rounded bg-cyan-900/60 hover:bg-cyan-600 border border-cyan-500/40 text-cyan-100 transition">解説</button>
             <button class="solo-btn text-[12px] px-1.5 py-0.5 rounded bg-slate-700/70 hover:bg-sky-600 text-slate-200 transition">単独</button>
           </div>
         `;
@@ -2463,12 +2696,28 @@
             showMeridianInfo(m.id);
             return;
           }
+          if (e.target.classList.contains('line-toggle-btn')) {
+            if (state.enabledMeridianLines.has(m.id)) state.enabledMeridianLines.delete(m.id);
+            else state.enabledMeridianLines.add(m.id);
+            renderMeridianList();
+            sync3DVisibility();
+            return;
+          }
+          if (e.target.classList.contains('pts-toggle-btn')) {
+            if (state.enabledMeridians.has(m.id)) state.enabledMeridians.delete(m.id);
+            else state.enabledMeridians.add(m.id);
+            renderMeridianList();
+            sync3DVisibility();
+            return;
+          }
           if (e.target.classList.contains('solo-btn')) {
             state.enabledMeridians = new Set([m.id]);
+            state.enabledMeridianLines = new Set([m.id]);
             showMeridianInfo(m.id);
+          } else {
+            if (state.enabledMeridians.has(m.id)) state.enabledMeridians.delete(m.id);
+            else state.enabledMeridians.add(m.id);
           }
-          else if (state.enabledMeridians.has(m.id)) state.enabledMeridians.delete(m.id);
-          else state.enabledMeridians.add(m.id);
           renderMeridianList();
           sync3DVisibility();
         });
@@ -2590,6 +2839,7 @@
       document.getElementById('detail-panel').classList.remove('hidden');
 
       if (shouldFocus) focusCameraOnPoint(code, false);
+      if (state.muscleHighlightMode === 'acupoint') applyMuscleHighlight();
       sync3DVisibility();
     }
 
@@ -2740,6 +2990,27 @@
       }
     });
 
+    document.getElementById('btn-highlight-muscle').addEventListener('click', () => {
+      if (state.muscleHighlightMode === 'acupoint') {
+        state.muscleHighlightMode = 'none';
+        applyMuscleHighlight();
+      } else {
+        state.muscleHighlightMode = 'acupoint';
+        state.highlightedMuscleBase = null;
+        if (!state.layers.muscle.visible) state.layers.muscle.visible = true;
+        state.layers.muscle.opacity = 0.96;
+        if (state.layers.skin.opacity > 0.22) state.layers.skin.opacity = 0.16;
+        applyLayerState();
+        applyMuscleHighlight();
+        if (state.selectedCode) focusCameraOnPoint(state.selectedCode, true);
+      }
+    });
+    document.getElementById('btn-clear-muscle-hl').addEventListener('click', () => {
+      state.muscleHighlightMode = 'none';
+      state.highlightedMuscleBase = null;
+      applyMuscleHighlight();
+    });
+
     document.getElementById('btn-focus-nerve').addEventListener('click', () => {
       applyPreset('nerve');
       if (state.selectedCode) focusCameraOnPoint(state.selectedCode);
@@ -2786,6 +3057,10 @@
       state.selectedRegions.clear();
       state.selectedEvidence.clear();
       state.enabledMeridians = new Set(MERIDIANS.map(m => m.id));
+      state.enabledMeridianLines = new Set(MERIDIANS.map(m => m.id));
+      state.muscleHighlightMode = 'none';
+      state.highlightedMuscleBase = null;
+      applyMuscleHighlight();
       state.favoritesOnly = false;
       document.getElementById('chk-favorites-only').checked = false;
       renderEffectChips();
@@ -2816,6 +3091,16 @@
     });
     document.getElementById('btn-meridian-none').addEventListener('click', () => {
       state.enabledMeridians.clear();
+      renderMeridianList();
+      sync3DVisibility();
+    });
+    document.getElementById('btn-meridian-lines-all').addEventListener('click', () => { stopFlowTour();
+      state.enabledMeridianLines = new Set(MERIDIANS.map(m => m.id));
+      renderMeridianList();
+      sync3DVisibility();
+    });
+    document.getElementById('btn-meridian-lines-none').addEventListener('click', () => {
+      state.enabledMeridianLines.clear();
       renderMeridianList();
       sync3DVisibility();
     });
@@ -2873,6 +3158,7 @@
       const mId = TOUR_ORDER[state.flowTourIndex];
       const m = MERIDIAN_MAP[mId];
       state.enabledMeridians = new Set([mId]);
+      state.enabledMeridianLines = new Set([mId]);
       state.showLines = true;
       state.showFlow = true;
       const flBtn = document.getElementById('btn-toggle-flow');
@@ -2898,6 +3184,7 @@
       if (state.flowTourTimer) {
         stopFlowTour();
         state.enabledMeridians = new Set(MERIDIANS.map(m => m.id));
+        state.enabledMeridianLines = new Set(MERIDIANS.map(m => m.id));
         renderMeridianList();
         sync3DVisibility();
       } else {
@@ -2947,6 +3234,11 @@
       if (e.key === 'Escape') {
         layerPanel.classList.add('hidden');
         document.getElementById('meridian-info-card').classList.add('hidden');
+        if (state.muscleHighlightMode !== 'none') {
+          state.muscleHighlightMode = 'none';
+          state.highlightedMuscleBase = null;
+          applyMuscleHighlight();
+        }
         if (state.mode === 'explore') {
           state.selectedCode = null;
           document.getElementById('detail-panel').classList.add('hidden');
