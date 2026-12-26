@@ -167,6 +167,7 @@ export class Layers {
   }
 
   meshes(key, base, side = null) {
+    // side を渡さなければ左右とも
     return (this.layers.get(key).byBase.get(base) ?? []).filter(m => !side || m.userData.part.side === side);
   }
   box(key, bases, side = null) {

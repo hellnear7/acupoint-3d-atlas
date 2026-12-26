@@ -7,7 +7,7 @@ await build({
   stdin: {
     contents: `
       export {
-        AmbientLight, Bone, BufferAttribute, BufferGeometry, Box3, CatmullRomCurve3, Color, ConeGeometry, DirectionalLight, DoubleSide,
+        AmbientLight, Bone, BoxGeometry, BufferAttribute, BufferGeometry, Box3, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide,
         Float32BufferAttribute, Group, HemisphereLight, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera,
         Quaternion, Raycaster, RingGeometry, Scene, Skeleton, SkinnedMesh, SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry,
         Uint16BufferAttribute, Vector2, Vector3, WebGLRenderer, Euler, MathUtils

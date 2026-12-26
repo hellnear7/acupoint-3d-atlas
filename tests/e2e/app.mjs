@@ -24,6 +24,7 @@ export class App {
     await this.page.goto(`/${path}`);
     await expect(this.$('#boot')).toBeHidden({ timeout: 30_000 });
   }
+  examField(name) { return this.$(`.exam [data-field="${name}"]`).textContent(); }
   field(name) { return this.$(`#detail [data-field="${name}"]`); }
   /** 入口を移り、切り替わり終わるまで待つ。待たないと、前の画面を読んでしまう。 */
   async section(id) {
@@ -111,21 +112,39 @@ export class App {
     }
     return false;
   }
-  /** 画面の中央に、光っている色がどれくらいの割合であるか。 */
-  async litShare() {
+  frame() { return this.$('#view canvas').screenshot(); }
+  /** 2 枚の画面の、はっきり違う所の割合。描くたびに 1 段階ほど色が揺れる画素は数えない。 */
+  async changed(a, b) {
+    return this.page.evaluate(async list => {
+      const [x, y] = await Promise.all(list.map(async data => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${data}`;
+        await img.decode();
+        const c = document.createElement('canvas'), g = c.getContext('2d');
+        c.width = img.width; c.height = img.height;
+        g.drawImage(img, 0, 0);
+        return g.getImageData(0, 0, c.width, c.height).data;
+      }));
+      let n = 0;
+      for (let i = 0; i < x.length; i += 4) if (Math.abs(x[i] - y[i]) + Math.abs(x[i + 1] - y[i + 1]) + Math.abs(x[i + 2] - y[i + 2]) > 30) n += 1;
+      return n / (x.length / 4);
+    }, [a, b].map(s => s.toString('base64')));
+  }
+  /** 画面の中央（whole なら全体）に、光っている色がどれくらいの割合であるか。 */
+  async litShare({ whole = false } = {}) {
     const png = (await this.$('#view canvas').screenshot()).toString('base64');
-    return this.page.evaluate(async data => {
+    return this.page.evaluate(async ([data, all]) => {
       const img = new Image();
       img.src = `data:image/png;base64,${data}`;
       await img.decode();
       const c = document.createElement('canvas');
       const w = (c.width = img.width), h = (c.height = img.height), g = c.getContext('2d');
       g.drawImage(img, 0, 0);
-      const d = g.getImageData(w / 4, h / 4, w / 2, h / 2).data;
+      const d = (all ? g.getImageData(0, 0, w, h) : g.getImageData(w / 4, h / 4, w / 2, h / 2)).data;
       let n = 0;
       for (let i = 0; i < d.length; i += 4) if (d[i] > 170 && d[i] - d[i + 2] > 90 && d[i + 1] > 90) n += 1;
       return n / (d.length / 4);
-    }, png);
+    }, [png, whole]);
   }
   highlight() { return this.$('#view').getAttribute('data-highlight'); }
 

@@ -1,0 +1,2381 @@
+{
+ "version": 1,
+ "id": "low-back-pain",
+ "name": "腰が痛い",
+ "kana": "こしがいたい",
+ "intro": "患者を想定して答えを選ぶ。問診と検査の結果を選ぶと、道が進み、原因の候補の可能性が上がったり下がったりする。別の答えも選んで、道がどう変わるかを見比べる。",
+ "disclaimer": "学習用で、診断の代わりにはならない。自分や身近な人の痛みを判断するためには使わず、医療機関に相談する。施術者が「痛みの原因はここだ」と告げることは、診断に当たる可能性がある。",
+ "disclaimerSources": [
+  "nagano",
+  "ejim"
+ ],
+ "undetermined": {
+  "text": "ここまでの問診と検査では、可能性がはっきり上がった候補が無い。間違えたわけではなく、腰痛ではよくある結果。",
+  "facts": [
+   "国際的な総説は、ほとんどの腰痛で、痛みのもとの組織を特定できないとしている。",
+   "山口県の整形外科の 320 人では、局所麻酔の注射なども使って 78% で原因を挙げられたという報告がある。問診と徒手の検査だけの数字ではない。"
+  ],
+  "sources": [
+   "lancet2018",
+   "yamaguchi"
+  ]
+ },
+ "followUp": {
+  "items": [
+   "急に始まった腰痛は、最初の 6 週で大きく軽くなることが多い。",
+   "数週間たっても良くならない、悪くなる、日常生活に困るときは、受診をすすめる。",
+   "途中で危険なサインが出たら、いつでも受診・紹介に切り替える。"
+  ],
+  "sources": [
+   "course",
+   "nhs-back"
+  ]
+ },
+ "alerts": [
+  {
+   "outcome": "refer-now",
+   "item": "emergency"
+  },
+  {
+   "outcome": "refer-today",
+   "item": "today"
+  },
+  {
+   "outcome": "refer-soon",
+   "item": "soon"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "root",
+   "name": "腰の神経の根元の圧迫（椎間板ヘルニアなど）",
+   "kana": "",
+   "short": "神経の根元",
+   "about": "飛び出した椎間板などが神経の根元に触れて、脚の痛みやしびれが出る。",
+   "confirm": "MRI の所見と症状が合うかを医療機関で確かめる。画像に写っていても、痛みの原因とは限らない。",
+   "targets": [
+    "roots",
+    "disc"
+   ],
+   "sources": [
+    "brinjikji2015",
+    "nhs-disc"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "stenosis",
+   "name": "腰部脊柱管狭窄症",
+   "kana": "ようぶせきちゅうかんきょうさくしょう",
+   "short": "狭窄症",
+   "about": "神経の通り道が狭くなり、立つ・歩くと脚が痛みやしびれ、前かがみや座ると楽になる。",
+   "confirm": "画像と、姿勢による症状の変化を合わせて医療機関で確かめる。",
+   "targets": [
+    "canal"
+   ],
+   "sources": [
+    "suri2010"
+   ],
+   "unverified": [],
+   "shortKana": "きょうさくしょう"
+  },
+  {
+   "id": "piriformis",
+   "name": "お尻での坐骨神経の圧迫（梨状筋症候群など）",
+   "kana": "",
+   "short": "梨状筋",
+   "about": "お尻の奥の筋肉の近くで坐骨神経が圧迫される。腰の原因を先に考えてから疑う。",
+   "confirm": "決まった確かめ方は定まっていない。腰の原因が無いかを先に医療機関で見てもらう。",
+   "targets": [
+    "piriformis",
+    "sciatic"
+   ],
+   "sources": [
+    "martin2015"
+   ],
+   "unverified": [
+    "確かめ方が定まっていないことの出典"
+   ],
+   "shortKana": "りじょうきん"
+  },
+  {
+   "id": "sij",
+   "name": "仙腸関節の痛み",
+   "kana": "せんちょうかんせつ",
+   "short": "仙腸関節",
+   "about": "背骨の土台の仙骨と骨盤のつなぎ目の痛み。お尻の上の骨の出っ張りの近くが痛む。",
+   "confirm": "関節への局所麻酔の注射で痛みが引くかを見る方法が、研究の基準に使われている。",
+   "targets": [
+    "sij"
+   ],
+   "sources": [
+    "aafp-sij"
+   ],
+   "unverified": [],
+   "shortKana": "せんちょうかんせつ"
+  },
+  {
+   "id": "disc",
+   "name": "椎間板の痛み",
+   "kana": "ついかんばん",
+   "short": "椎間板",
+   "about": "背骨の骨と骨の間のクッションから来る痛み。",
+   "confirm": "椎間板の造影で痛みが再現するかを見る方法が研究で使われるが、日常の診療で行うものではない。",
+   "targets": [
+    "disc"
+   ],
+   "sources": [
+    "laslett2005"
+   ],
+   "unverified": [
+    "日常の診療での扱い"
+   ],
+   "shortKana": "ついかんばん"
+  },
+  {
+   "id": "facet",
+   "name": "椎間関節の痛み",
+   "kana": "ついかんかんせつ",
+   "short": "椎間関節",
+   "about": "背骨の後ろ側の小さな関節の痛み。",
+   "confirm": "問診と徒手の検査では見分けられないとされる。局所麻酔の注射で確かめる。",
+   "targets": [
+    "facet"
+   ],
+   "sources": [
+    "facet-consensus"
+   ],
+   "unverified": [],
+   "shortKana": "ついかんかんせつ"
+  },
+  {
+   "id": "muscle",
+   "name": "筋肉・筋膜の痛み",
+   "kana": "",
+   "short": "筋肉",
+   "about": "腰やお尻の筋肉に、押すといつもの痛みが出る所がある。",
+   "confirm": "確かめる決まった基準が無い。ほかの原因が無いことと合わせて考える。",
+   "targets": [
+    "back-muscles"
+   ],
+   "sources": [
+    "petersen2017"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "hip",
+   "name": "股関節の痛み",
+   "kana": "こかんせつ",
+   "short": "股関節",
+   "about": "股関節の病気が、鼠径部やお尻、ももの痛みとして出る。",
+   "confirm": "股関節の X 線などを医療機関で確かめる。X 線で変形があっても、痛みの原因とは限らない。",
+   "targets": [
+    "hip-joint"
+   ],
+   "sources": [
+    "metcalfe2019"
+   ],
+   "unverified": [],
+   "shortKana": "こかんせつ"
+  }
+ ],
+ "items": [
+  {
+   "id": "emergency",
+   "type": "check",
+   "name": "すぐ救急のサイン",
+   "ask": "患者に、いま次のどれかがあるか",
+   "list": [
+    "尿や便が出にくい・漏れる、性機能が急に変わった",
+    "陰部・肛門のまわりの感覚が鈍い",
+    "両脚の痛み・しびれ・力の入りにくさ。または片脚でも、感覚が無くなった、力がはっきり弱い、日に日に弱くなる",
+    "突然始まった、腰・背中・お腹の激しい痛み（ほかの症状が無くても）",
+    "胸の痛み・顔色の悪さ・息苦しさ・気を失う、のどれか",
+    "お腹に脈打つしこりがある",
+    "脇腹から鼠径部への激しい痛みに、熱・吐いて水分がとれない・妊娠・60 歳を過ぎている、のどれかが重なる",
+    "大きな事故や、高い所から落ちたあとの痛み"
+   ],
+   "why": "馬尾症候群・大動脈の病気・背骨のけがを見落とさないため。これらのサインは、無くても病気を否定できない（馬尾症候群の各サインの感度は 0.19〜0.43）。",
+   "answers": [
+    {
+     "id": "yes",
+     "label": "1 つでもある",
+     "effects": [],
+     "short": "ある"
+    },
+    {
+     "id": "unclear",
+     "label": "分からない",
+     "effects": [],
+     "short": "分からない"
+    },
+    {
+     "id": "no",
+     "label": "どれも無い",
+     "effects": [],
+     "short": "ない"
+    }
+   ],
+   "sources": [
+    "nhs-back",
+    "nhs-sciatica",
+    "nhs-disc",
+    "nhs-aaa",
+    "msd-dissection",
+    "ces2019",
+    "gpn-renal",
+    "tochigi"
+   ],
+   "unverified": [
+    "急ぐ度合いは主に英国の公的医療の案内による。日本の消防庁の救急受診ガイドとは照らし合わせていない。",
+    "突然の激しい痛みは、同じ英国の案内でも救急とするページと当日の受診とするページがある。安全側の救急に置いた。",
+    "お腹の脈打つしこりを救急に置いたのは、このアプリの判断。"
+   ],
+   "label": "すぐ救急のサイン"
+  },
+  {
+   "id": "today",
+   "type": "check",
+   "name": "当日中に受診のサイン",
+   "ask": "次のどれかがあるか",
+   "list": [
+    "熱・寒気がある、全身の具合が悪い（熱が無くても、感染を否定はできない）",
+    "脇腹から鼠径部へ、波のように来る激しい痛み",
+    "痛みが急に悪くなっている",
+    "がんにかかったことがある人の腰痛で、強い・悪くなっていく・横になると痛む・夜に眠れない・胴を巻くように痛む、のどれか"
+   ],
+   "why": "背骨の感染、尿路結石、がんによる脊髄の圧迫などを考えるため。脊椎の感染のうち、熱があったのは 55.1% だけだった。",
+   "answers": [
+    {
+     "id": "yes",
+     "label": "1 つでもある",
+     "effects": [],
+     "short": "ある"
+    },
+    {
+     "id": "unclear",
+     "label": "分からない",
+     "effects": [],
+     "short": "分からない"
+    },
+    {
+     "id": "no",
+     "label": "どれも無い",
+     "effects": [],
+     "short": "ない"
+    }
+   ],
+   "sources": [
+    "nhs-back",
+    "nhs-stone",
+    "infection",
+    "scot-mscc"
+   ],
+   "unverified": [
+    "急ぐ度合いは英国の公的医療の案内による。日本の区分は確かめられていない。",
+    "がんの項目を当日中に置いたのは、このアプリの判断。出典は、疑うときは緊急の紹介が欠かせないとしている。"
+   ],
+   "label": "当日中のサイン"
+  },
+  {
+   "id": "soon",
+   "type": "check",
+   "name": "数日のうちに受診のサイン",
+   "ask": "次のどれかがあるか",
+   "list": [
+    "がんにかかったことがある",
+    "70 歳を過ぎている・骨粗しょう症がある・ステロイドを長く使っている人に、新しく腰痛が出た（きっかけが無くても）",
+    "急に背が縮んだ、背中が丸くなった",
+    "最近、背中や腰に手術・注射・鍼を受けた。または、免疫を下げる病気や薬がある人に、新しく腰痛が出た",
+    "理由の分からない体重減少がある"
+   ],
+   "why": "がん・骨折・感染を考えるため。急性腰痛の人の 80.4% は一般的な危険なサインに 1 つ以上当てはまるが、重い病気は 0.9% だった。そのため「50 歳を過ぎている」のように、単独では当てにならない項目は入れていない。糖尿病は脊椎の感染で一番多い背景（17.9%）だが、一覧には入れていない。糖尿病の人では、熱や具合の悪さが無いかをよく聞く。",
+   "answers": [
+    {
+     "id": "yes",
+     "label": "1 つでもある",
+     "effects": [],
+     "short": "ある"
+    },
+    {
+     "id": "unclear",
+     "label": "分からない",
+     "effects": [],
+     "short": "分からない"
+    },
+    {
+     "id": "no",
+     "label": "どれも無い",
+     "effects": [],
+     "short": "ない"
+    }
+   ],
+   "sources": [
+    "henschke2009",
+    "nhs-back",
+    "infection",
+    "inf-acu",
+    "fx-cochrane",
+    "downie",
+    "msd-fx",
+    "flag-guides"
+   ],
+   "unverified": [
+    "項目の組み合わせ方は、出典の数値をもとにこのアプリで決めたもの。日本の腰痛診療ガイドラインの一覧とは照らし合わせていない。",
+    "「夜に痛む」を入れていない理由になる数値。英国の案内は、夜に悪くなる痛みを通常の受診の項目にしている。",
+    "糖尿病を一覧に入れていないのは、このアプリの判断。熱の無い感染を見落とすことがある。"
+   ],
+   "label": "数日のうちのサイン"
+  },
+  {
+   "id": "inflammatory",
+   "type": "check",
+   "name": "炎症による腰痛の特徴",
+   "ask": "45 歳になる前に始まり、3 か月以上続いている腰痛で、次の 2 つ以上があるか",
+   "list": [
+    "朝のこわばりが 30 分より長く続く",
+    "動くと楽になり、休んでも良くならない",
+    "夜の後半だけ、痛みで目が覚める",
+    "左右のお尻が交互に痛む"
+   ],
+   "why": "体軸性脊椎関節炎（背骨や骨盤の関節に炎症が起きる病気）を考えるため。4 つのうち 2 つ以上で可能性が上がる（陽性尤度比 3.7）。ただし、専門医に紹介されたあとの集団では 1.1〜1.4 と弱い。",
+   "badge": "受診をすすめる特徴の確認",
+   "answers": [
+    {
+     "id": "yes",
+     "label": "条件に当てはまり、2 つ以上ある",
+     "effects": [],
+     "short": "ある"
+    },
+    {
+     "id": "unclear",
+     "label": "分からない",
+     "effects": [],
+     "short": "分からない"
+    },
+    {
+     "id": "no",
+     "label": "当てはまらない（45 歳以降に始まった、3 か月未満を含む）",
+     "effects": [],
+     "short": "ない"
+    }
+   ],
+   "sources": [
+    "axspa",
+    "axspa-ref"
+   ],
+   "unverified": [],
+   "label": "炎症の特徴"
+  },
+  {
+   "id": "spread",
+   "type": "question",
+   "name": "痛みの広がり",
+   "ask": "痛みやしびれは、どこまで広がるか",
+   "why": "膝より下まで届く脚の痛みは、神経の根元が関わる手がかりになる。鼠径部の痛みは、股関節も考える。",
+   "answers": [
+    {
+     "id": "below-knee",
+     "label": "膝より下まで",
+     "effects": [
+      {
+       "candidate": "root",
+       "dir": "up",
+       "why": "膝より下まで届く痛みは、坐骨神経痛を見分ける 5 項目の 1 つ。単独の尤度比は出典に無い。",
+       "source": "sciatica-model"
+      }
+     ],
+     "short": "膝より下"
+    },
+    {
+     "id": "groin",
+     "label": "鼠径部・ももの前",
+     "effects": [
+      {
+       "candidate": "hip",
+       "dir": "up",
+       "why": "鼠径部の痛みがあると、股関節の病気の可能性が約 7 倍という報告がある（下肢痛 97 人）。尤度比ではない。",
+       "source": "groin"
+      }
+     ],
+     "short": "鼠径部"
+    },
+    {
+     "id": "buttock",
+     "label": "お尻・ももの裏まで",
+     "effects": [],
+     "note": "お尻やももへの広がりだけでは、どの候補も動かさない。",
+     "short": "お尻"
+    },
+    {
+     "id": "back",
+     "label": "腰だけ",
+     "effects": [],
+     "note": "腰だけの痛みでは、どの候補も動かさない。",
+     "short": "腰だけ"
+    }
+   ],
+   "sources": [
+    "sciatica-model",
+    "groin"
+   ],
+   "unverified": [
+    "広がり方ごとの尤度比"
+   ],
+   "label": "痛みの広がり"
+  },
+  {
+   "id": "walking",
+   "type": "question",
+   "name": "歩いたときの脚の症状",
+   "ask": "立つ・歩くと脚が痛みやしびれ、前かがみになるか座ると楽になるか",
+   "why": "神経の通り道が狭い人は、腰を反らすと症状が出て、前かがみで楽になる。立ち止まるだけで（姿勢を変えずに）楽になるなら、脚の血管の病気を考え、医療機関で確かめる。",
+   "answers": [
+    {
+     "id": "yes",
+     "label": "なる",
+     "effects": [
+      {
+       "candidate": "stenosis",
+       "lr": 3.7,
+       "source": "suri2010",
+       "note": "脚の痛みやしびれのある 469 人。前かがみで楽になることだけを見た値は、研究により 1.7〜8.8 と幅がある。"
+      }
+     ],
+     "short": "なる"
+    },
+    {
+     "id": "stand",
+     "label": "立ち止まるだけで楽になる（姿勢は関係ない）",
+     "effects": [],
+     "short": "止まれば楽"
+    },
+    {
+     "id": "no",
+     "label": "ならない",
+     "effects": [
+      {
+       "candidate": "stenosis",
+       "lr": 0.23,
+       "source": "suri2010",
+       "note": "脚の痛みやしびれのある 469 人"
+      }
+     ],
+     "short": "ならない"
+    },
+    {
+     "id": "unclear",
+     "label": "はっきりしない",
+     "effects": [],
+     "note": "はっきりしない答えでは、可能性を動かさない。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "suri2010",
+    "petersen2017",
+    "msd-lss"
+   ],
+   "unverified": [],
+   "label": "歩いたときの症状"
+  },
+  {
+   "id": "place",
+   "type": "question",
+   "name": "いちばん痛い所",
+   "ask": "いちばん痛い所を、指 1 本で示してもらう",
+   "why": "お尻の上の骨の出っ張り（上後腸骨棘）から 2 cm 以内を示せるなら、仙腸関節の手がかりになる。ただし、仙腸関節以外の腰痛でも 3 人に 1 人は示せる。",
+   "answers": [
+    {
+     "id": "psis",
+     "label": "お尻の上の骨の出っ張り",
+     "effects": [
+      {
+       "candidate": "sij",
+       "lr": 2.3,
+       "source": "tonosu2018",
+       "note": "日本の 154 人。人数から計算した値。別の研究では、陽性 1.4・陰性 0.61 と弱い。"
+      }
+     ],
+     "short": "骨の出っ張り"
+    },
+    {
+     "id": "center",
+     "label": "腰の真ん中",
+     "effects": [
+      {
+       "candidate": "sij",
+       "lr": 0.34,
+       "source": "tonosu2018",
+       "note": "日本の 154 人。人数から計算した値。別の研究では、陽性 1.4・陰性 0.61 と弱い。"
+      }
+     ],
+     "short": "真ん中"
+    },
+    {
+     "id": "side",
+     "label": "腰の横の筋肉",
+     "effects": [
+      {
+       "candidate": "sij",
+       "lr": 0.34,
+       "source": "tonosu2018",
+       "note": "日本の 154 人。人数から計算した値。別の研究では、陽性 1.4・陰性 0.61 と弱い。"
+      }
+     ],
+     "short": "横の筋肉"
+    },
+    {
+     "id": "wide",
+     "label": "広くて示せない",
+     "effects": [
+      {
+       "candidate": "sij",
+       "lr": 0.34,
+       "source": "tonosu2018",
+       "note": "日本の 154 人。人数から計算した値。別の研究では、陽性 1.4・陰性 0.61 と弱い。"
+      }
+     ],
+     "short": "示せない"
+    }
+   ],
+   "sources": [
+    "tonosu2018",
+    "petersen2017"
+   ],
+   "unverified": [],
+   "label": "いちばん痛い所"
+  },
+  {
+   "id": "slr",
+   "type": "test",
+   "name": "下肢伸展挙上テスト",
+   "kana": "かししんてんきょじょうテスト",
+   "aka": "SLR",
+   "purpose": "膝を伸ばしたまま脚を上げて坐骨神経を引き伸ばし、腰の神経の根元（L5・S1）が過敏になっていないかを見る。",
+   "steps": [
+    "仰向けに寝てもらい、検査する脚の横に立つ",
+    "片手を膝の皿のすぐ上、もう片手をかかとの後ろに当て、膝を伸ばしたまま、ゆっくり上げる",
+    "最初に症状が出た所で止め、角度と症状の場所を聞く",
+    "角度を保ったまま足首を反らせ、症状が変わるかを見る",
+    "反対の脚も同じように行い、左右を比べる"
+   ],
+   "positive": "いつもの脚の痛み・しびれが再現する。足首を反らせると強まるなら、神経によるものと考える材料になる。",
+   "falsePositive": "ももの裏の張りだけなら陽性としない。ハムストリングスの硬さでも痛む。",
+   "cautions": [
+    "痛みやしびれが強くなったら、その場で止める。",
+    "症状が出る角度は 30〜70 度とする資料があるが、角度よりも、いつもの症状が出るかを見る。"
+   ],
+   "targets": [
+    "roots",
+    "sciatic"
+   ],
+   "limits": "調べた集団で精度が大きく変わる。手術を受ける人では感度 0.92・特異度 0.28、脚の痛みで専門外来を受診した 54 人では 0.69・0.84。",
+   "answers": [
+    {
+     "id": "pos",
+     "label": "いつもの脚の痛みが出た",
+     "effects": [
+      {
+       "candidate": "root",
+       "lr": 4.3,
+       "source": "suri2011",
+       "note": "脚の痛みで専門外来を受診した 54 人。別の研究では 1.0〜5.4。"
+      }
+     ],
+     "short": "陽性"
+    },
+    {
+     "id": "neg",
+     "label": "出なかった",
+     "effects": [
+      {
+       "candidate": "root",
+       "lr": 0.37,
+       "source": "suri2011",
+       "note": "同じ 54 人"
+      }
+     ],
+     "short": "陰性"
+    },
+    {
+     "id": "unclear",
+     "label": "ももの裏が張るだけ・はっきりしない・行わなかった",
+     "effects": [],
+     "note": "ももの裏が張るだけのときや、行わなかったときは、可能性を動かさない。別の検査で確かめる。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "suri2011",
+    "petersen2017",
+    "cochrane2010",
+    "scaia2012",
+    "pesonen2021"
+   ],
+   "unverified": [
+    "検査を止める条件を明記した出典。「強くなったら止める」は一般的な配慮。"
+   ],
+   "label": "下肢伸展挙上",
+   "animation": "slr"
+  },
+  {
+   "id": "slump",
+   "type": "test",
+   "name": "スランプテスト",
+   "aka": "Slump test",
+   "purpose": "座って背中・首・膝・足首を順に動かし、背骨の中の神経から坐骨神経までの過敏さを見る。SLR ではっきりしないときに使う。",
+   "steps": [
+    "台の端に深く座り、両手を背中の後ろで組んでもらう",
+    "頭は起こしたまま、腰と背中を丸めてもらう",
+    "あごを胸に近づけて、首を曲げてもらう。片手を肩に添えて姿勢を保つ",
+    "検査する側の膝を、ゆっくり伸ばしてもらう",
+    "膝を伸ばした位置で、足首を反らせる",
+    "症状が出た位置で首を起こし、軽くなるかを確かめる"
+   ],
+   "positive": "いつもの脚の症状が出て、首を起こすか膝をゆるめると軽くなる。",
+   "falsePositive": "症状の無い 84 人でも、97.6% がどこかの段階で張りなどを感じた。膝を伸ばした段階では、ももの裏が 38.1%、膝の裏が 40.1%。張りだけなら陽性としない。",
+   "cautions": [
+    "どの段階でも、いつもの症状が出たら、そこから先へ進めない。",
+    "脚へ広がる強い痛みがあるときは行わない（二次資料による）。"
+   ],
+   "targets": [
+    "dura",
+    "roots",
+    "sciatic"
+   ],
+   "limits": "特異度は研究により 0.83 と 0.23 で、大きく食い違う。",
+   "answers": [
+    {
+     "id": "pos",
+     "label": "いつもの症状が出て、首を起こすと軽くなった",
+     "effects": [
+      {
+       "candidate": "root",
+       "lr": 3.61,
+       "source": "gonzalez2020",
+       "note": "神経根症の疑いで MRI を受けた 864 人を 4 群に分けたうちの 1 群"
+      }
+     ],
+     "short": "陽性"
+    },
+    {
+     "id": "neg",
+     "label": "出なかった",
+     "effects": [
+      {
+       "candidate": "root",
+       "lr": 0.25,
+       "source": "gonzalez2020",
+       "note": "同じ 1 群"
+      }
+     ],
+     "short": "陰性"
+    },
+    {
+     "id": "unclear",
+     "label": "はっきりしない・行わなかった",
+     "effects": [],
+     "note": "はっきりしないか、行わなかったときは、可能性を動かさない。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "gonzalez2020",
+    "apta2012",
+    "walsh2007",
+    "petersen2017",
+    "pt-slump"
+   ],
+   "unverified": [],
+   "label": "スランプテスト",
+   "animation": "slump"
+  },
+  {
+   "id": "neuro",
+   "type": "test",
+   "name": "神経のはたらき（反射・筋力・感覚）",
+   "kana": "",
+   "aka": "L4・L5・S1",
+   "purpose": "反射・力・感覚が、同じ神経の高さにそろって弱くなっていないかを見る。",
+   "steps": [
+    "膝の下の腱を軽くたたき、左右の反応を比べる（L4）",
+    "足首を支えてアキレス腱を軽くたたき、左右の反応を比べる（S1）",
+    "足の親指を反らせたまま保ってもらい、下へ押して力を比べる（L5）",
+    "片脚立ちで、かかと上げを 10 回できるかを見る（S1）",
+    "内くるぶし（L4）・足の甲（L5）・足の外側（S1）に軽く触れ、左右の感じ方を比べる"
+   ],
+   "positive": "痛みの範囲・反射・力・感覚のうち 3 つ以上が、同じ神経の高さで弱い。",
+   "falsePositive": "高齢の人はアキレス腱の反射が弱くなる。痛みで力が入らないこともある。感覚の範囲は隣の神経と重なり、個人差もある。",
+   "cautions": [
+    "かかと上げは、転ばないように手を支える。",
+    "先のとがった道具で感覚を調べるときは、1 人ごとに捨てる。"
+   ],
+   "targets": [
+    "roots",
+    "calf",
+    "shin"
+   ],
+   "limits": "1 つだけの異常では当てにならない。3 つ以上そろったときの陽性尤度比は L4 で 5.0、L5 で 2.2、S1 で 4.7。",
+   "answers": [
+    {
+     "id": "worse",
+     "label": "力がはっきり弱い・日に日に弱くなる、感覚が無い、両脚にしびれか力の入りにくさがある、のどれか（ほかに当てはまっても、これを選ぶ）",
+     "effects": [],
+     "short": "はっきり弱い・両脚"
+    },
+    {
+     "id": "match",
+     "label": "痛みの範囲・反射・力・感覚のうち 3 つ以上が、同じ高さで弱い（力の弱さは、わずか）",
+     "effects": [
+      {
+       "candidate": "root",
+       "lr": 2.2,
+       "source": "petersen2017",
+       "note": "3 つの高さの中で一番低い L5 の値を使う。"
+      }
+     ],
+     "short": "3 つ以上"
+    },
+    {
+     "id": "partial",
+     "label": "1 つか 2 つだけ弱い・はっきりしない・行わなかった",
+     "effects": [],
+     "note": "1 つか 2 つだけの異常や、はっきりしない・行わなかったときは、可能性を動かさない。",
+     "short": "1〜2 つ"
+    },
+    {
+     "id": "none",
+     "label": "左右とも弱くない",
+     "effects": [
+      {
+       "candidate": "root",
+       "lr": 0.74,
+       "source": "suri2011",
+       "note": "アキレス腱反射が正常なときの値。54 人"
+      }
+     ],
+     "short": "弱くない"
+    },
+    {
+     "id": "brisk",
+     "label": "反射が左右とも強く出すぎる",
+     "effects": [],
+     "short": "強すぎる"
+    }
+   ],
+   "sources": [
+    "suri2011",
+    "petersen2017",
+    "ooi2021",
+    "msd-reflex",
+    "msd-sense",
+    "nhs-sciatica"
+   ],
+   "unverified": [
+    "力の弱さがどの程度なら救急かの、日本の基準",
+    "足の甲（L5）・足の外側（S1）の範囲と、範囲の重なり・個人差の出典",
+    "高齢の人でアキレス腱の反射が弱くなることの、十分な出典"
+   ],
+   "label": "神経のはたらき",
+   "animation": "neuro"
+  },
+  {
+   "id": "fnst",
+   "type": "test",
+   "name": "大腿神経伸張テスト",
+   "kana": "だいたいしんけいしんちょうテスト",
+   "aka": "FNST",
+   "purpose": "うつ伏せで膝を曲げて大腿神経を引き伸ばし、腰の上の方の神経の根元（L2〜L4）が過敏になっていないかを見る。",
+   "steps": [
+    "うつ伏せに寝てもらう",
+    "検査する側の足首を持ち、膝をゆっくり曲げる",
+    "ももの前に、いつもの症状が出るかを聞く",
+    "反応が弱ければ、ももを少し持ち上げて股関節を反らせる"
+   ],
+   "positive": "ももの前に、いつもの痛みやしびれが出る。",
+   "falsePositive": "ももの前の筋肉の張りだけなら陽性としない（ももの筋肉の硬さで痛むことは、出典では確かめられていない）。",
+   "cautions": [
+    "痛みやしびれが強くなったら、その場で止める。"
+   ],
+   "targets": [
+    "femoral",
+    "roots"
+   ],
+   "limits": "出典にしたのは 54 人の研究 1 件。L3 の圧迫があったのは 10 人だけで、陽性尤度比 5.7 の確かさは低い。論文に書かれた誤差の範囲（2.3〜4.4）は 5.7 を含まず、誤植とみられる。",
+   "answers": [
+    {
+     "id": "pos",
+     "label": "ももの前に、いつもの症状が出た",
+     "effects": [
+      {
+       "candidate": "root",
+       "lr": 5.7,
+       "weak": "54 人の研究 1 件で、値の確かさが低い",
+       "source": "suri2011",
+       "note": "L3 の値"
+      }
+     ],
+     "short": "陽性"
+    },
+    {
+     "id": "neg",
+     "label": "出なかった",
+     "effects": [
+      {
+       "candidate": "root",
+       "dir": "none",
+       "why": "下がるのは L2〜L4 の神経の根元だけで、L5・S1 には当てはまらないため、動かさない。",
+       "source": "suri2011"
+      }
+     ],
+     "short": "陰性"
+    },
+    {
+     "id": "unclear",
+     "label": "はっきりしない・行わなかった",
+     "effects": [],
+     "note": "はっきりしないか、行わなかったときは、可能性を動かさない。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "suri2011",
+    "pt-fnst"
+   ],
+   "unverified": [
+    "偽陽性の原因",
+    "検査を止める条件を明記した出典"
+   ],
+   "label": "大腿神経伸張",
+   "animation": "fnst"
+  },
+  {
+   "id": "romberg",
+   "type": "test",
+   "name": "ロンベルグテスト",
+   "aka": "Romberg test",
+   "purpose": "足をそろえて目を閉じ、ふらつきが強くなるかを見る。狭窄症で、足の位置を感じる力が落ちていないかの手がかりにする。",
+   "steps": [
+    "すぐ横に立ち、いつでも支えられるようにする",
+    "両足をそろえて立ってもらい、目を開けたまま安定しているかを見る",
+    "目を閉じて、10 秒立ってもらう",
+    "足をその場に保つために、体を動かして補っていないかを見る"
+   ],
+   "positive": "目を閉じて立つと、足をその場に保つために、体を動かして補わないといけない。",
+   "falsePositive": "糖尿病などの神経の病気、耳や小脳の病気、加齢でもふらつく。",
+   "cautions": [
+    "転ばないように、必ず支えられる位置に立つ。1 人では行わない。"
+   ],
+   "targets": [
+    "canal"
+   ],
+   "limits": "精度を調べたのは、専門外来の腰痛の患者 93 人の研究。",
+   "answers": [
+    {
+     "id": "pos",
+     "label": "体を動かして補わないと、足をその場に保てない",
+     "effects": [
+      {
+       "candidate": "stenosis",
+       "lr": 4.2,
+       "source": "suri2010",
+       "note": "専門外来の腰痛の患者 93 人"
+      }
+     ],
+     "short": "陽性"
+    },
+    {
+     "id": "neg",
+     "label": "安定して立てる",
+     "effects": [
+      {
+       "candidate": "stenosis",
+       "lr": 0.67,
+       "source": "suri2010",
+       "note": "同じ 93 人"
+      }
+     ],
+     "short": "陰性"
+    },
+    {
+     "id": "unclear",
+     "label": "はっきりしない・行わなかった",
+     "effects": [],
+     "note": "はっきりしないか、行わなかったときは、可能性を動かさない。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "suri2010",
+    "pt-romberg"
+   ],
+   "unverified": [
+    "もとの研究での細かい手順（二次資料による）",
+    "ふらつくほかの原因（糖尿病・小脳・加齢）の出典"
+   ],
+   "label": "ロンベルグテスト",
+   "animation": "romberg"
+  },
+  {
+   "id": "piriformis-stretch",
+   "type": "test",
+   "name": "座位梨状筋ストレッチテスト",
+   "kana": "ざいりじょうきんストレッチテスト",
+   "aka": "Seated piriformis stretch",
+   "purpose": "座って膝を伸ばし、ももを内側へ寄せて、お尻の奥で坐骨神経が圧迫される症状が出るかを見る。",
+   "steps": [
+    "台の端に座り、股関節を 90 度に曲げる",
+    "片手の指を、座ると当たる骨の外側からお尻の奥に当てる",
+    "もう片手で、膝を伸ばす",
+    "伸ばしたまま、ももを内側へ寄せて内向きに回す",
+    "当てた指の所に、いつもの痛みが出るかを聞く"
+   ],
+   "positive": "お尻の奥に、いつもの痛みが出る。",
+   "falsePositive": "膝を伸ばすため、神経の根元の症状やももの裏の張りでも痛むと考えられる（推測）。",
+   "cautions": [
+    "腰や仙腸関節の、より多い原因を先に調べる。",
+    "痛みやしびれが強くなったら、その場で止める。"
+   ],
+   "targets": [
+    "piriformis",
+    "sciatic"
+   ],
+   "limits": "出典にしたのは 33 人の研究 1 件で、比べた相手（圧迫が無かった人）は 10 人だけ。",
+   "answers": [
+    {
+     "id": "pos",
+     "label": "お尻の奥に、いつもの痛みが出た",
+     "effects": [
+      {
+       "candidate": "piriformis",
+       "lr": 5.22,
+       "weak": "33 人の研究 1 件だけ",
+       "source": "martin2014"
+      }
+     ],
+     "short": "陽性"
+    },
+    {
+     "id": "neg",
+     "label": "出なかった",
+     "effects": [
+      {
+       "candidate": "piriformis",
+       "lr": 0.53,
+       "source": "martin2014",
+       "note": "33 人"
+      }
+     ],
+     "short": "陰性"
+    },
+    {
+     "id": "unclear",
+     "label": "はっきりしない・行わなかった",
+     "effects": [],
+     "note": "はっきりしないか、行わなかったときは、可能性を動かさない。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "martin2014",
+    "martin2015"
+   ],
+   "unverified": [
+    "一般の腰痛の患者での精度"
+   ],
+   "label": "梨状筋ストレッチ",
+   "animation": "piriformis-stretch"
+  },
+  {
+   "id": "sij-cluster",
+   "type": "test",
+   "name": "仙腸関節の誘発テスト（5 つの組み合わせ）",
+   "kana": "",
+   "aka": "Laslett の組み合わせ",
+   "purpose": "仙腸関節に、向きを変えて 5 通りの力をかけ、いつもの痛みがいくつで出るかを数える。1 つだけでは当てにならない。",
+   "steps": [
+    "離開: 仰向けで、左右の骨盤の前の出っ張りに両手を当て、後ろ外側へ押す",
+    "大腿スラスト: 仰向けで股関節を 90 度に曲げ、片手を仙骨の下に入れ、ももの骨に沿って後ろへ押す",
+    "圧迫: 横向きに寝てもらい、上になった骨盤の縁を真下へ押す",
+    "ゲンスレン: 台の端で片脚を下ろし、反対の膝を胸に抱えた姿勢で、下ろした脚を下へ押す。左右とも行う",
+    "仙骨スラスト: うつ伏せで、仙骨の真ん中を真下へ押す"
+   ],
+   "positive": "5 つのうち 3 つ以上で、いつものお尻の痛みが出る。押された不快感や、違う場所の痛みは数えない。",
+   "falsePositive": "腰や股関節が原因の痛みでも出る。",
+   "cautions": [
+    "少しずつ力を強め、1 回の圧で痛みが出たら、それ以上押さない。",
+    "骨折・感染・炎症の病気を疑うときは行わない（一般的な配慮で、出典なし）。",
+    "痛みを出して確かめる検査で、施術ではない。"
+   ],
+   "targets": [
+    "sij"
+   ],
+   "limits": "メタ解析（5 研究）で、陽性尤度比 2.13、陰性尤度比 0.33。いろいろな組み合わせをまとめた値で、確実性は「とても低い」とされる。「5 つのうち 3 つ以上」だけの研究では 4.2 と 0.12。",
+   "answers": [
+    {
+     "id": "pos",
+     "label": "3 つ以上で出た",
+     "effects": [
+      {
+       "candidate": "sij",
+       "lr": 2.13,
+       "source": "saueressig2021",
+       "note": "5 研究のメタ解析"
+      }
+     ],
+     "short": "陽性"
+    },
+    {
+     "id": "neg",
+     "label": "0〜2 つだった",
+     "effects": [
+      {
+       "candidate": "sij",
+       "lr": 0.33,
+       "source": "saueressig2021",
+       "note": "5 研究のメタ解析"
+      }
+     ],
+     "short": "陰性"
+    },
+    {
+     "id": "unclear",
+     "label": "はっきりしない・行わなかった",
+     "effects": [],
+     "note": "はっきりしないか、行わなかったときは、可能性を動かさない。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "saueressig2021",
+    "petersen2017",
+    "aafp-sij",
+    "laslett-pt"
+   ],
+   "unverified": [
+    "ゲンスレンで、どちらの脚を下ろす側を調べる側とするか（資料で逆になっているため、左右とも行う形にした）"
+   ],
+   "label": "仙腸関節の誘発テスト",
+   "animation": "sij-cluster"
+  },
+  {
+   "id": "centralization",
+   "type": "test",
+   "name": "反復運動での痛みの動き",
+   "kana": "",
+   "aka": "痛みの中心化",
+   "purpose": "同じ向きの動きを繰り返し、痛みの場所が腰の真ん中へ寄ってくるか（中心化）を見る。",
+   "steps": [
+    "立ってもらい、いま一番遠くまで痛む場所と強さを記録する",
+    "できる所まで前に曲げて戻す。10 回ほど繰り返し、そのたびに痛みの場所を聞く",
+    "同じように、後ろへ反らす動きを繰り返す",
+    "うつ伏せで、腕を使って上体を起こす動きも試す",
+    "終わったあとも変化が残っているかを確かめる"
+   ],
+   "positive": "繰り返すうちに、遠くの痛みが腰の真ん中へ近づく。",
+   "falsePositive": "痛みで生活が大きく制限されている人や、気持ちの苦痛が強い人では、当てになりにくい（特異度が 94% から 80〜89% に下がった）。",
+   "cautions": [
+    "痛みが脚の方へ広がったら、その向きの動きは続けない。",
+    "数回では変わらず、繰り返すと変わることがある。"
+   ],
+   "targets": [
+    "disc"
+   ],
+   "limits": "中心化しなくても、椎間板の可能性はほとんど下がらない（陰性尤度比 0.66）。",
+   "answers": [
+    {
+     "id": "central",
+     "label": "腰の真ん中へ近づいた",
+     "effects": [
+      {
+       "candidate": "disc",
+       "lr": 3.06,
+       "source": "han2023",
+       "note": "長く続く腰痛の患者のメタ解析"
+      }
+     ],
+     "short": "真ん中へ"
+    },
+    {
+     "id": "same",
+     "label": "変わらない",
+     "effects": [
+      {
+       "candidate": "disc",
+       "lr": 0.66,
+       "source": "han2023",
+       "note": "同じメタ解析"
+      }
+     ],
+     "short": "変わらない"
+    },
+    {
+     "id": "spread",
+     "label": "脚の方へ広がった",
+     "effects": [],
+     "note": "その向きの動きは続けない。神経が関わっていないかを確かめる。",
+     "short": "脚へ広がる"
+    },
+    {
+     "id": "unclear",
+     "label": "はっきりしない・行わなかった",
+     "effects": [],
+     "note": "はっきりしないか、行わなかったときは、可能性を動かさない。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "han2023",
+    "davies2004",
+    "apta2012",
+    "laslett2005"
+   ],
+   "unverified": [
+    "広がったときに止めるという基準を明記した出典"
+   ],
+   "label": "反復運動",
+   "animation": "centralization"
+  },
+  {
+   "id": "kemp",
+   "type": "test",
+   "name": "ケンプテスト",
+   "aka": "Kemp's test",
+   "purpose": "腰を反らせて回し、背骨の後ろの小さな関節に負担をかけて、いつもの痛みが出るかを見る。",
+   "steps": [
+    "後ろに立ち、両肩を支える",
+    "肩を支えながら、腰をできる所まで反らせてもらう",
+    "痛む側へ、回しながら横に倒す",
+    "痛みが出た場所（腰の片側か、脚まで広がるか）を聞く",
+    "反対側も同じように行う"
+   ],
+   "positive": "腰の片側に、いつもの痛みが出る。",
+   "falsePositive": "反らせる動きは、椎間板・仙腸関節・筋肉・狭窄症でも痛む。",
+   "cautions": [
+    "ふらつく人、骨折を疑う人には行わない（一般的な配慮で、出典なし）。"
+   ],
+   "targets": [
+    "facet"
+   ],
+   "limits": "5 研究を集めたレビューで、似た方法の 2 研究ずつをまとめた陽性尤度比は 0.65 と 0.86。陽性でも可能性は上がらない。山口県の研究だけは感度 0.71・特異度 0.86 と良く、結果が食い違う。",
+   "answers": [
+    {
+     "id": "pos",
+     "label": "腰の片側に、いつもの痛みが出た",
+     "effects": [
+      {
+       "candidate": "facet",
+       "dir": "none",
+       "why": "集めた研究の値では、陽性でも可能性が上がらないため、動かさない。椎間関節の痛みかどうかは、この検査では見分けられない。",
+       "source": "stuber2014"
+      }
+     ],
+     "short": "陽性"
+    },
+    {
+     "id": "neg",
+     "label": "出なかった",
+     "effects": [
+      {
+       "candidate": "facet",
+       "dir": "none",
+       "why": "研究で結果が食い違うため、動かさない。",
+       "source": "petersen2017"
+      }
+     ],
+     "short": "陰性"
+    },
+    {
+     "id": "unclear",
+     "label": "はっきりしない・行わなかった",
+     "effects": [],
+     "note": "はっきりしないか、行わなかったときは、可能性を動かさない。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "stuber2014",
+    "facet-consensus",
+    "yamaguchi",
+    "petersen2017",
+    "pt-kemp"
+   ],
+   "unverified": [
+    "研究ごとの陽性の決め方",
+    "椎間板・仙腸関節・筋肉でも痛むことの出典"
+   ],
+   "label": "ケンプテスト",
+   "animation": "kemp"
+  },
+  {
+   "id": "palpation",
+   "type": "test",
+   "name": "筋肉の触診",
+   "kana": "きんにくのしょくしん",
+   "aka": "圧痛と硬さ",
+   "purpose": "腰とお尻の筋肉を触り、押すといつもの痛みが出る所があるかを見る。",
+   "steps": [
+    "うつ伏せか横向きで、痛む筋肉がゆるむ姿勢をとる",
+    "筋肉の線維と直角に指を動かし、硬い帯のような所を探す",
+    "その中で一番敏感な点を、数秒押す",
+    "いつもの痛みか、どこへ広がるかを聞く",
+    "反対側の同じ場所と比べる"
+   ],
+   "positive": "押すと「いつもの痛みはこれだ」と分かる痛みが出る。",
+   "falsePositive": "押せば誰でもある程度は痛む。いつもと違う痛みは陽性としない。",
+   "cautions": [
+    "あざが出やすい人、血を固まりにくくする薬を飲む人、骨粗しょう症が強い人には、強く押さない（一般的な配慮で、出典なし）。"
+   ],
+   "targets": [
+    "back-muscles"
+   ],
+   "limits": "正しさを比べる基準が定まっていない。山口県の研究では、筋膜性の腰痛に対する圧痛の値が、感度 0.70・特異度 0.61。検査する人どうしの一致は中くらい（κ 0.45）。",
+   "answers": [
+    {
+     "id": "pos",
+     "label": "いつもの痛みが出る所があった",
+     "effects": [
+      {
+       "candidate": "muscle",
+       "dir": "up",
+       "why": "正しさを比べる基準が定まっていないため、数値は使わず 1 段階だけ上げる。",
+       "source": "lucas2009"
+      }
+     ],
+     "short": "陽性"
+    },
+    {
+     "id": "neg",
+     "label": "無かった",
+     "effects": [
+      {
+       "candidate": "muscle",
+       "dir": "none",
+       "why": "正しさを比べる基準が定まっていないため、動かさない。",
+       "source": "lucas2009"
+      }
+     ],
+     "short": "陰性"
+    },
+    {
+     "id": "unclear",
+     "label": "はっきりしない・行わなかった",
+     "effects": [],
+     "note": "はっきりしないか、行わなかったときは、可能性を動かさない。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "lucas2009",
+    "rathbone2017",
+    "petersen2017",
+    "yamaguchi"
+   ],
+   "unverified": [
+    "触診するときの姿勢を書いた出典"
+   ],
+   "label": "筋肉の触診",
+   "animation": "palpation"
+  },
+  {
+   "id": "hip-rotation",
+   "type": "test",
+   "name": "股関節の内旋",
+   "kana": "こかんせつのないせん",
+   "aka": "Hip internal rotation",
+   "purpose": "股関節を内側へ回して、動きの狭さと鼠径部の痛みを見る。股関節の痛みを腰痛と間違えないために行う。",
+   "steps": [
+    "うつ伏せで、検査する側の膝を 90 度に曲げる",
+    "片手で骨盤を押さえ、浮かないようにする",
+    "もう片手で、すねを外側へ倒す（ももは内側へ回る）",
+    "止まる所か、骨盤が動き始めた所で止め、左右の角度を比べる",
+    "鼠径部に、いつもの痛みが出るかを聞く"
+   ],
+   "positive": "反対側より明らかに狭く、鼠径部にいつもの痛みが出る。",
+   "falsePositive": "腰痛の人でも、股関節の内旋が狭い・左右差があることは多い。狭いだけでは、股関節が原因とは言えない。",
+   "cautions": [
+    "人工股関節の人では、無理に回さない（一般的な配慮で、出典なし）。"
+   ],
+   "targets": [
+    "hip-joint"
+   ],
+   "limits": "X 線での変形性股関節症に対する値（4 研究）。対象は主に股関節や鼠径部が痛む人で、腰痛と見分ける精度ではない。",
+   "answers": [
+    {
+     "id": "pos",
+     "label": "狭く、鼠径部が痛む",
+     "effects": [
+      {
+       "candidate": "hip",
+       "lr": 3.2,
+       "source": "metcalfe2019",
+       "note": "内旋の制限の値"
+      }
+     ],
+     "short": "陽性"
+    },
+    {
+     "id": "neg",
+     "label": "左右差も痛みも無い",
+     "effects": [
+      {
+       "candidate": "hip",
+       "lr": 0.43,
+       "source": "metcalfe2019",
+       "note": "内旋の制限が無いときの値"
+      }
+     ],
+     "short": "陰性"
+    },
+    {
+     "id": "unclear",
+     "label": "狭いだけ・痛むだけ・はっきりしない・行わなかった",
+     "effects": [],
+     "note": "狭いだけ・痛むだけのときや、行わなかったときは、可能性を動かさない。",
+     "short": "不明"
+    }
+   ],
+   "sources": [
+    "metcalfe2019",
+    "apta2012",
+    "hip-lbp"
+   ],
+   "unverified": [],
+   "label": "股関節の内旋",
+   "animation": "hip-rotation"
+  }
+ ],
+ "flow": {
+  "start": "emergency",
+  "nodes": [
+   {
+    "id": "emergency",
+    "item": "emergency",
+    "next": {
+     "yes": "refer-now",
+     "unclear": "refer-check-today",
+     "no": "today"
+    }
+   },
+   {
+    "id": "today",
+    "item": "today",
+    "next": {
+     "yes": "refer-today",
+     "unclear": "refer-check-today",
+     "no": "soon"
+    }
+   },
+   {
+    "id": "soon",
+    "item": "soon",
+    "next": {
+     "yes": "refer-soon",
+     "unclear": "refer-check",
+     "no": "inflammatory"
+    }
+   },
+   {
+    "id": "inflammatory",
+    "item": "inflammatory",
+    "next": {
+     "yes": "refer-plan",
+     "unclear": "refer-check",
+     "no": "spread"
+    }
+   },
+   {
+    "id": "spread",
+    "item": "spread",
+    "next": {
+     "below-knee": "walking",
+     "groin": "hip-rotation",
+     "buttock": "place",
+     "back": "place"
+    }
+   },
+   {
+    "id": "walking",
+    "item": "walking",
+    "next": {
+     "yes": "romberg",
+     "stand": "refer-vessel",
+     "no": "slr",
+     "unclear": "slr"
+    }
+   },
+   {
+    "id": "romberg",
+    "item": "romberg",
+    "next": {
+     "pos": "slr",
+     "neg": "slr",
+     "unclear": "slr"
+    }
+   },
+   {
+    "id": "slr",
+    "item": "slr",
+    "next": {
+     "pos": "neuro",
+     "neg": "slump",
+     "unclear": "slump"
+    }
+   },
+   {
+    "id": "slump",
+    "item": "slump",
+    "next": {
+     "pos": "neuro",
+     "neg": "piriformis-stretch",
+     "unclear": "neuro"
+    }
+   },
+   {
+    "id": "hip-rotation",
+    "item": "hip-rotation",
+    "next": {
+     "pos": "summary",
+     "neg": "fnst",
+     "unclear": "fnst"
+    }
+   },
+   {
+    "id": "fnst",
+    "item": "fnst",
+    "next": {
+     "pos": "neuro",
+     "neg": "place",
+     "unclear": "place"
+    }
+   },
+   {
+    "id": "neuro",
+    "item": "neuro",
+    "next": {
+     "worse": "refer-now",
+     "match": "summary",
+     "partial": [
+      {
+       "when": {
+        "node": "spread",
+        "answer": "groin"
+       },
+       "to": "place"
+      },
+      {
+       "to": "piriformis-stretch"
+      }
+     ],
+     "none": [
+      {
+       "when": {
+        "node": "spread",
+        "answer": "groin"
+       },
+       "to": "place"
+      },
+      {
+       "to": "piriformis-stretch"
+      }
+     ],
+     "brisk": "refer-soon"
+    }
+   },
+   {
+    "id": "piriformis-stretch",
+    "item": "piriformis-stretch",
+    "next": {
+     "pos": "summary",
+     "neg": "place",
+     "unclear": "place"
+    }
+   },
+   {
+    "id": "place",
+    "item": "place",
+    "next": {
+     "psis": "sij-cluster",
+     "center": "centralization",
+     "side": "centralization",
+     "wide": "centralization"
+    }
+   },
+   {
+    "id": "sij-cluster",
+    "item": "sij-cluster",
+    "next": {
+     "pos": "summary",
+     "neg": "centralization",
+     "unclear": "centralization"
+    }
+   },
+   {
+    "id": "centralization",
+    "item": "centralization",
+    "next": {
+     "central": "summary",
+     "same": "kemp",
+     "spread": [
+      {
+       "when": {
+        "node": "spread",
+        "answer": "below-knee"
+       },
+       "to": "neuro-late"
+      },
+      {
+       "to": "slr-late"
+      }
+     ],
+     "unclear": "kemp"
+    }
+   },
+   {
+    "id": "slr-late",
+    "item": "slr",
+    "label": "下肢伸展挙上（2）",
+    "note": "繰り返す動きで脚へ広がったので、神経の根元を確かめる。",
+    "next": {
+     "pos": "neuro-late",
+     "neg": "kemp",
+     "unclear": "kemp"
+    }
+   },
+   {
+    "id": "neuro-late",
+    "item": "neuro",
+    "label": "神経のはたらき（2）",
+    "note": "繰り返す動きで脚へ広がったので、神経のはたらきを確かめる。前に調べていても、変わっていないかをもう一度見る。",
+    "next": {
+     "worse": "refer-now",
+     "match": "summary",
+     "partial": "kemp",
+     "none": "kemp",
+     "brisk": "refer-soon"
+    }
+   },
+   {
+    "id": "kemp",
+    "item": "kemp",
+    "next": {
+     "pos": "palpation",
+     "neg": "palpation",
+     "unclear": "palpation"
+    }
+   },
+   {
+    "id": "palpation",
+    "item": "palpation",
+    "next": {
+     "pos": [
+      {
+       "when": {
+        "node": "spread",
+        "answer": "buttock"
+       },
+       "to": "piriformis-late"
+      },
+      {
+       "to": "summary"
+      }
+     ],
+     "neg": [
+      {
+       "when": {
+        "node": "spread",
+        "answer": "buttock"
+       },
+       "to": "piriformis-late"
+      },
+      {
+       "to": "summary"
+      }
+     ],
+     "unclear": [
+      {
+       "when": {
+        "node": "spread",
+        "answer": "buttock"
+       },
+       "to": "piriformis-late"
+      },
+      {
+       "to": "summary"
+      }
+     ]
+    }
+   },
+   {
+    "id": "piriformis-late",
+    "item": "piriformis-stretch",
+    "label": "梨状筋ストレッチ（2）",
+    "note": "お尻の痛みなので、腰の原因を先に調べたあとで、お尻の奥も確かめる。",
+    "next": {
+     "pos": "summary",
+     "neg": "hip-late",
+     "unclear": "hip-late"
+    }
+   },
+   {
+    "id": "hip-late",
+    "item": "hip-rotation",
+    "label": "股関節の内旋（2）",
+    "note": "お尻の痛みは、股関節から来ることもあるので確かめる。",
+    "next": {
+     "pos": "summary",
+     "neg": "summary",
+     "unclear": "summary"
+    }
+   }
+  ],
+  "overview": {
+   "groups": [
+    {
+     "id": "signs",
+     "label": "危険なサインの確認",
+     "sub": [],
+     "nodes": [
+      "emergency",
+      "today",
+      "soon",
+      "inflammatory"
+     ]
+    },
+    {
+     "id": "spread",
+     "label": "痛みの広がり",
+     "sub": [],
+     "nodes": [
+      "spread"
+     ]
+    },
+    {
+     "id": "nerve",
+     "label": "腰とお尻の神経",
+     "sub": [
+      "ロンベルグ・下肢伸展挙上",
+      "スランプ・神経のはたらき",
+      "梨状筋ストレッチ"
+     ],
+     "nodes": [
+      "walking",
+      "romberg",
+      "slr",
+      "slump",
+      "neuro",
+      "piriformis-stretch"
+     ]
+    },
+    {
+     "id": "front",
+     "label": "股関節・ももの前の神経",
+     "sub": [
+      "股関節の内旋",
+      "大腿神経伸張"
+     ],
+     "nodes": [
+      "hip-rotation",
+      "fnst"
+     ]
+    },
+    {
+     "id": "place",
+     "label": "いちばん痛い所",
+     "sub": [],
+     "nodes": [
+      "place"
+     ]
+    },
+    {
+     "id": "back",
+     "label": "腰の関節・椎間板・筋肉",
+     "sub": [
+      "仙腸関節の誘発・反復運動",
+      "ケンプ・筋肉の触診"
+     ],
+     "nodes": [
+      "sij-cluster",
+      "centralization",
+      "slr-late",
+      "neuro-late",
+      "kemp",
+      "palpation"
+     ]
+    },
+    {
+     "id": "buttock",
+     "label": "お尻の奥と股関節",
+     "sub": [
+      "梨状筋ストレッチ",
+      "股関節の内旋"
+     ],
+     "nodes": [
+      "piriformis-late",
+      "hip-late"
+     ]
+    },
+    {
+     "id": "end",
+     "label": "まとめ",
+     "sub": [],
+     "nodes": [
+      "summary"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "signs",
+     "to": "spread",
+     "label": "無い"
+    },
+    {
+     "from": "spread",
+     "to": "nerve",
+     "label": "膝より下"
+    },
+    {
+     "from": "spread",
+     "to": "front",
+     "label": "鼠径部"
+    },
+    {
+     "from": "spread",
+     "to": "place",
+     "label": "お尻・腰だけ"
+    },
+    {
+     "from": "front",
+     "to": "nerve",
+     "label": "大腿神経が陽性"
+    },
+    {
+     "from": "front",
+     "to": "place",
+     "label": "陽性でない"
+    },
+    {
+     "from": "front",
+     "to": "end",
+     "label": "股関節が陽性"
+    },
+    {
+     "from": "nerve",
+     "to": "place",
+     "label": "決め手が無い"
+    },
+    {
+     "from": "nerve",
+     "to": "end",
+     "label": "所見がそろう・梨状筋が陽性"
+    },
+    {
+     "from": "place",
+     "to": "back",
+     "label": "場所ごとに"
+    },
+    {
+     "from": "back",
+     "to": "buttock",
+     "label": "お尻の痛みのとき"
+    },
+    {
+     "from": "back",
+     "to": "end",
+     "label": "決め手がある・終わったら"
+    },
+    {
+     "from": "buttock",
+     "to": "end",
+     "label": "終わったら"
+    }
+   ]
+  }
+ },
+ "outcomes": [
+  {
+   "id": "refer-now",
+   "kind": "refer",
+   "urgency": "now",
+   "name": "すぐ救急へ",
+   "title": "検査を進めず、すぐ救急へ",
+   "text": "119 番に電話するか、救急外来につなぐ。施術はしない。",
+   "do": [
+    "本人を 1 人にしない",
+    "いつから、どの症状が、どう変わったかを書いて渡す",
+    "意識や息に異常があれば、救急車を待つ間も様子を見る"
+   ],
+   "sources": [
+    "nhs-back",
+    "nhs-sciatica",
+    "nhs-disc",
+    "nhs-aaa"
+   ],
+   "unverified": [
+    "「施術はしない」はこのアプリの判断で、直接書いた出典は確かめられていない"
+   ],
+   "tag": "救急へ"
+  },
+  {
+   "id": "refer-today",
+   "kind": "refer",
+   "urgency": "today",
+   "name": "当日中に受診",
+   "title": "検査を進めず、当日中に受診へ",
+   "text": "夜間や休日でも、その日のうちに医療機関で見てもらう。施術はしない。脚の力や感覚が弱くなる、尿や便が出にくい・漏れる、陰部の感覚が鈍いときは、すぐ救急へ。",
+   "do": [
+    "夜間・休日の窓口（救急相談 #7119。無い地域では、地元の夜間・休日の窓口）を伝える",
+    "当てはまったサインを書いて、本人に渡す",
+    "悪くなったら待たずに救急へ、と伝える"
+   ],
+   "sources": [
+    "nhs-back",
+    "nhs-stone",
+    "scot-mscc"
+   ],
+   "unverified": [
+    "日本での受診先の区分",
+    "救急相談 #7119 を使える地域",
+    "「施術はしない」はこのアプリの判断"
+   ],
+   "tag": "当日中に受診"
+  },
+  {
+   "id": "refer-soon",
+   "kind": "refer",
+   "urgency": "soon",
+   "name": "数日のうちに受診",
+   "title": "検査を進めず、数日のうちに受診・紹介へ",
+   "text": "整形外科などで見てもらう。それまで施術はしない。脚の力や感覚が弱くなる、尿や便が出にくい・漏れる、陰部の感覚が鈍いときは、すぐ救急へ。熱が出た・痛みが急に悪くなったときは、当日中に受診する。",
+   "do": [
+    "当てはまったサインを書いて、本人に渡す",
+    "紹介状を書けるなら添える",
+    "受診したあとの結果を聞く日を決める"
+   ],
+   "sources": [
+    "nhs-back",
+    "ejim"
+   ],
+   "unverified": [
+    "「数日のうち」という期限の出典",
+    "「施術はしない」はこのアプリの判断"
+   ],
+   "tag": "数日で受診"
+  },
+  {
+   "id": "refer-plan",
+   "kind": "refer",
+   "urgency": "plan",
+   "name": "リウマチを診る科へ",
+   "title": "急がないが、リウマチを診る科への受診をすすめる",
+   "text": "背骨の関節の炎症が続く病気の可能性を、血液検査や画像で確かめてもらう。",
+   "do": [
+    "当てはまった特徴と、いつ始まったかを書いて渡す",
+    "診断がつくまで、痛みの原因を決めつけない"
+   ],
+   "sources": [
+    "axspa",
+    "axspa-ref"
+   ],
+   "unverified": [],
+   "tag": "リウマチ科へ"
+  },
+  {
+   "id": "refer-vessel",
+   "kind": "refer",
+   "urgency": "plan",
+   "name": "血管を診る科へ",
+   "title": "脚の血管の病気を、医療機関で確かめる",
+   "text": "立ち止まるだけで楽になる脚の痛みは、神経ではなく血管が狭いために起きることがある。",
+   "do": [
+    "足の冷え・色・脈の左右差があれば、書いて渡す",
+    "急に脚が強く痛む・白くなる・冷たくなる・しびれる・動かしにくくなる、のどれかがあれば、すぐ救急へ",
+    "安静にしていても脚が痛む、傷が治らないときは、当日中に受診する"
+   ],
+   "sources": [
+    "suri2010",
+    "msd-lss",
+    "msd-artery",
+    "nhs-pad"
+   ],
+   "unverified": [
+    "急ぐ度合いの日本の基準。「当日中」は、英国の案内（急がない受診）より早めに置いた"
+   ],
+   "tag": "血管の科へ"
+  },
+  {
+   "id": "refer-check-today",
+   "kind": "refer",
+   "urgency": "today",
+   "name": "確かめる（当日中）",
+   "title": "分からないまま、検査を進めない",
+   "text": "急ぐサインが確かめられない。本人や家族にもう一度聞き、それでも分からなければ、当日中に医療機関で見てもらう。",
+   "do": [
+    "聞きにくい項目（排尿・排便・陰部の感覚）は、理由を添えて聞く",
+    "確かめられたら「戻る」で答え直す"
+   ],
+   "sources": [
+    "ces2019"
+   ],
+   "unverified": [
+    "「当日中」は、見落としを避けるためのこのアプリの判断"
+   ],
+   "tag": "確かめる"
+  },
+  {
+   "id": "refer-check",
+   "kind": "refer",
+   "urgency": "check",
+   "name": "確かめる",
+   "title": "分からないまま、検査を進めない",
+   "text": "本人や家族にもう一度聞く。それでも分からなければ、医療機関で先に見てもらう。",
+   "do": [
+    "診察券・お薬手帳・健診の結果を見せてもらう",
+    "確かめられたら「戻る」で答え直す"
+   ],
+   "sources": [],
+   "unverified": [
+    "確かめられないときの扱いは、このアプリの判断"
+   ],
+   "tag": "確かめる"
+  },
+  {
+   "id": "summary",
+   "kind": "summary",
+   "name": "まとめ",
+   "title": "ここまでで分かったこと"
+  }
+ ],
+ "sources": [
+  {
+   "id": "scot-mscc",
+   "title": "スコットランド緩和ケア指針: がんによる脊髄の圧迫",
+   "url": "https://www.palliativecareguidelines.scot.nhs.uk/scottish-palliative-care-guidelines/palliative-emergencies/malignant-spinal-cord-compression/",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "msd-artery",
+   "title": "MSD マニュアル プロフェッショナル版: 急性末梢動脈閉塞症",
+   "url": "https://www.msdmanuals.com/ja-jp/professional/04-心血管疾患/末梢動脈疾患/急性末梢動脈閉塞症",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "nhs-pad",
+   "title": "NHS: Peripheral arterial disease",
+   "url": "https://www.nhs.uk/conditions/peripheral-arterial-disease-pad/",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "henschke2009",
+   "title": "急性腰痛 1,172 人での重い病気と危険なサインの頻度（Henschke 2009）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19790051/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "nhs-back",
+   "title": "NHS: Back pain（英国の公的医療の案内）",
+   "url": "https://www.nhs.uk/conditions/back-pain/",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "nhs-sciatica",
+   "title": "NHS: Sciatica",
+   "url": "https://www.nhs.uk/conditions/sciatica/",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "nhs-disc",
+   "title": "NHS: Slipped disc",
+   "url": "https://www.nhs.uk/conditions/slipped-disc/",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "msd-dissection",
+   "title": "MSD マニュアル プロフェッショナル版: 大動脈解離",
+   "url": "https://www.msdmanuals.com/ja-jp/professional/04-心血管疾患/大動脈とその分枝の疾患/大動脈解離",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "gpn-renal",
+   "title": "GPnotebook: 尿路結石の痛みの紹介基準",
+   "url": "https://gpnotebook.com/pages/renal-medicine/referral-criteria-from-primary-care-renal-colic",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "tochigi",
+   "title": "栃木県: 救急車を上手に使いましょう",
+   "url": "https://www.pref.tochigi.lg.jp/e02/kyuukyuusha.html",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "flag-guides",
+   "title": "各国の指針にある危険なサインの比較（16 指針）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27376890/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "msd-lss",
+   "title": "MSD マニュアル プロフェッショナル版: 腰部脊柱管狭窄症",
+   "url": "https://www.msdmanuals.com/ja-jp/professional/06-筋骨格系疾患と結合組織疾患/頸部痛および背部痛/腰部脊柱管狭窄症",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "brinjikji2015",
+   "title": "症状の無い人の背骨の画像の変化（Brinjikji 2015）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25430861/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "laslett2005",
+   "title": "中心化と椎間板造影（Laslett 2005）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15996606/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "nhs-aaa",
+   "title": "NHS: Abdominal aortic aneurysm",
+   "url": "https://www.nhs.uk/conditions/abdominal-aortic-aneurysm/",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "nhs-stone",
+   "title": "NHS: Kidney stones",
+   "url": "https://www.nhs.uk/conditions/kidney-stones/",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "ces2019",
+   "title": "馬尾症候群の症状・徴候の精度（7 研究 569 人）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31132655/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "fx-cochrane",
+   "title": "椎体骨折の危険なサイン（Cochrane 2023）",
+   "url": "https://doi.org/10.1002/14651858.CD014461.pub2",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "downie",
+   "title": "骨折・がんの危険なサインの精度（Downie 2013）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3898572/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "msd-fx",
+   "title": "MSD マニュアル プロフェッショナル版: 脊椎圧迫骨折",
+   "url": "https://www.msdmanuals.com/ja-jp/professional/22-外傷と中毒/骨折/脊椎圧迫骨折",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "infection",
+   "title": "脊椎の感染の危険なサイン（40 研究 2,224 例）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6911279/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "inf-acu",
+   "title": "鍼のあとの硬膜外膿瘍の症例報告",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4960080/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "axspa",
+   "title": "炎症性腰痛の 4 つの特徴の精度（Rudwaleit 2006）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16447233/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "axspa-ref",
+   "title": "専門医に紹介されたあとの集団での炎症性腰痛（Poddubnyy 2018）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336095/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "sciatica-model",
+   "title": "脚の痛みのある 395 人での坐骨神経痛の見分け方（Stynes 2018）",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0191852",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "groin",
+   "title": "鼠径部痛・内旋制限と股関節の病気（下肢痛 97 人、Brown 2004）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15021166/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "suri2010",
+   "title": "腰部脊柱管狭窄症の診察の精度（JAMA 2010）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3260477/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "petersen2017",
+   "title": "腰痛の臨床分類の系統的レビュー（Petersen 2017）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5429540/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "tonosu2018",
+   "title": "仙腸関節の痛みの点数法の検証（日本の 154 人、Tonosu 2018）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6118337/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "cochrane2010",
+   "title": "椎間板ヘルニアによる神経根症の診察（Cochrane 2010）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20166095/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "suri2011",
+   "title": "腰の神経根の圧迫に対する診察の精度（54 人、Suri 2011）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2978791/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "scaia2012",
+   "title": "SLR の系統的レビュー（Scaia 2012）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23220802/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "pesonen2021",
+   "title": "SLR の手順と信頼性（Pesonen 2021）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7992338/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "gonzalez2020",
+   "title": "神経根症の疑いで MRI を受けた 864 人での SLR とスランプ",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7579046/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "apta2012",
+   "title": "腰痛の診療ガイドライン（米国理学療法士協会 2012）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4893951/",
+   "kind": "ガイドライン",
+   "read": "全文"
+  },
+  {
+   "id": "walsh2007",
+   "title": "症状の無い 84 人でのスランプテストの反応",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2565641/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "pt-slump",
+   "title": "Physiotutors: Slump Test",
+   "url": "https://www.physiotutors.com/wiki/slump-test/",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "ooi2021",
+   "title": "腱反射の手技（Ooi 2021）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8075597/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "msd-reflex",
+   "title": "MSD マニュアル プロフェッショナル版: 反射の評価",
+   "url": "https://www.msdmanuals.com/ja-jp/professional/07-神経疾患/神経学的診察/反射の評価",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "msd-sense",
+   "title": "Merck Manual Professional: How To Assess Sensation",
+   "url": "https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-sensation",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "pt-fnst",
+   "title": "Physiotutors: Prone Knee Bending / Femoral Nerve Test",
+   "url": "https://www.physiotutors.com/?p=9639",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "pt-romberg",
+   "title": "Physiotutors: Modified Romberg Sign",
+   "url": "https://www.physiotutors.com/wiki/modified-romberg-sign/",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "martin2015",
+   "title": "深殿部症候群の診察（Martin 2015）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4718497/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "martin2014",
+   "title": "殿部での坐骨神経の圧迫の検査の精度（33 人、Martin 2014）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24217716/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "laslett-pt",
+   "title": "Physiotutors: Cluster of Laslett",
+   "url": "https://www.physiotutors.com/wiki/cluster-of-Laslett/",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "aafp-sij",
+   "title": "仙腸関節の痛みの診断と治療（米国家庭医学会の雑誌 2022）",
+   "url": "https://www.aafp.org/pubs/afp/issues/2022/0300/p239.html",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "saueressig2021",
+   "title": "仙腸関節の誘発テスト群のメタ解析（Saueressig 2021）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34210160/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "han2023",
+   "title": "椎間板・仙腸関節・椎間関節の検査の系統的レビュー（Han 2023）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37096189/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "davies2004",
+   "title": "痛みの中心化の手順（Davies & Blackwood 2004）",
+   "url": "https://bcmj.org/node/1828",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "stuber2014",
+   "title": "ケンプテストの系統的レビュー（Stuber 2014）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4139762/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "facet-consensus",
+   "title": "椎間関節の痛みの合意指針（Cohen 2020）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7362874/",
+   "kind": "ガイドライン",
+   "read": "全文"
+  },
+  {
+   "id": "yamaguchi",
+   "title": "山口県の整形外科を受診した腰痛 320 人の内訳（Suzuki 2016）",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0160454",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "pt-kemp",
+   "title": "Physiotutors: Kemp's Test",
+   "url": "https://www.physiotutors.com/wiki/kemps-test/",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "lucas2009",
+   "title": "筋の触診の信頼性の系統的レビュー（Lucas 2009）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19158550/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "rathbone2017",
+   "title": "筋の触診の、検査する人どうしの一致（Rathbone 2017）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28098584/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "metcalfe2019",
+   "title": "変形性股関節症の診察の精度（JAMA 2019）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7583647/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "hip-lbp",
+   "title": "腰痛と股関節の回旋の制限（Sadeghisani 2015）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26751745/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "course",
+   "title": "急性腰痛の経過（33 集団 11,166 人）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3414626/",
+   "kind": "論文",
+   "read": "全文"
+  },
+  {
+   "id": "lancet2018",
+   "title": "腰痛の国際的な総説（Lancet 2018）",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29573870/",
+   "kind": "論文",
+   "read": "抄録"
+  },
+  {
+   "id": "nagano",
+   "title": "長野市: 施術所の広告と診断についての案内",
+   "url": "https://www.city.nagano.nagano.jp/n105500/contents/p005569.html",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "ejim",
+   "title": "厚生労働省 eJIM: 鍼についての案内",
+   "url": "https://www.ejim.mhlw.go.jp/public/overseas/c02/01.html",
+   "kind": "公的",
+   "read": "全文"
+  }
+ ]
+}

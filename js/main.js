@@ -13,10 +13,12 @@ import { loadSaved, save } from './core/storage.js';
 import { organColor } from './features/organs.js';
 import { createPoints } from './features/points.js';
 import { createAnatomy } from './features/anatomy.js';
+import { createExam } from './features/exam.js';
 import { createQuiz } from './features/quiz.js';
+import { Body } from './viewer/body.js';
 
 const $ = id => document.getElementById(id);
-const SECTIONS = [['points', 'ツボ', 'point', createPoints], ['anatomy', '骨・筋肉', 'bone', createAnatomy], ['quiz', 'クイズ', 'quiz', createQuiz]];
+const SECTIONS = [['points', 'ツボ', 'point', createPoints], ['anatomy', '骨・筋肉', 'bone', createAnatomy], ['exam', '検査', 'exam', createExam], ['quiz', 'クイズ', 'quiz', createQuiz]];
 
 async function getJson(url) {
   const res = await fetch(url, { cache: 'no-cache' });
@@ -79,7 +81,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
 
   let current = null, openDetail = false, sheetBefore = null, sheetAuto = false;
   const ui = {
-    panel: $('panel'), detail: $('detail'), status,
+    app, panel: $('panel'), detail: $('detail'), status, flow: $('flow'), flowMap: $('flow-map'), likelihood: $('flow-likelihood'), player: $('stage-player'),
     showDetail(key, ...content) {
       const same = openDetail && ui.detail.dataset.key === key;
       const top = same ? ui.detail.scrollTop : 0;
@@ -117,8 +119,15 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
       t.style.transform = `translate(${Math.min(at.x + 14, W - t.offsetWidth - 8)}px, ${Math.min(at.y + 14, H - t.offsetHeight - 8)}px)`;
     },
   };
+  let examFiles = null;
   const ctx = {
     data, shared, stage, layers, labels, markers, lines, ui,
+    /** 検査だけで使うファイル。初めて検査を開いたときに読み、読めなければ null（ほかの入口は使える）。次に開くと読み直す。 */
+    loadExam: () => (examFiles ??= Promise.all(['./data/rig.json', './data/animations.json', './data/symptoms/index.json'].map(getJson))
+      .then(([rig, { animations }, { symptoms }]) => ({ rig, animations, symptoms, body: new Body(stage, layers, rig) }))
+      .catch(err => { console.warn('検査のデータを読み込めませんでした', err); examFiles = null; return null; })),
+    /** 症状のデータは大きいので、開いたときに読む。読めなければ null。 */
+    loadSymptom: ({ file }) => getJson(`./data/symptoms/${file}`).catch(err => { console.warn('症状のデータを読み込めませんでした', err); return null; }),
     go(path, { replace: swap = false } = {}) {
       if (location.hash === `#/${path}`) return route();
       if (swap) { history.replaceState(null, '', `#/${path}`); route(); } else location.hash = `#/${path}`;
@@ -172,7 +181,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
     if (e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key.toLowerCase();
     if (key === 'escape') { if (!$('display-menu').hidden) ctx.display.toggleMenu(false); else current.escape?.(); }
-    else if (key === 'r') stage.home();
+    else if (key === 'r') { if (current.home) current.home(); else stage.home(); }
     else if (key === 'l') ctx.display.cycleLabels();
     else { const layer = { m: 'muscle', b: 'bone', o: 'organ', s: 'skin', n: 'nerve' }[key]; if (layer) ctx.display.setLayer(layer, { visible: !ctx.display.state.layers[layer].visible }); }
   });
