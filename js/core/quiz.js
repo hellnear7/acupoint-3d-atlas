@@ -10,11 +10,12 @@ export function shuffle(items, random = Math.random) {
 
 /**
  * 1 問を作る。items は { id, label, near } の配列で、near が同じものを誤答に優先して使う。
+ * answerId を渡すと、それを正解にする（まちがえた問題をもう一度出すとき）。
  * label が正解と同じものは、見分けがつかないので誤答にしない。
  */
-export function makeQuestion(items, { exclude = null, random = Math.random, choices = 4 } = {}) {
+export function makeQuestion(items, { exclude = null, answerId = null, random = Math.random, choices = 4 } = {}) {
   const pool = items.length > 1 ? items.filter(i => i.id !== exclude) : items;
-  const answer = pool[Math.floor(random() * pool.length)];
+  const answer = answerId ? items.find(i => i.id === answerId) : pool[Math.floor(random() * pool.length)];
   const used = new Set([answer.label]);
   const wrong = [];
   const others = shuffle(items.filter(i => i.id !== answer.id), random);
