@@ -77,7 +77,7 @@ export class Stage {
 
   /** 全身がちょうど収まる距離。縦長でも横長でも切れないようにする。 */
   #homeRadius() {
-    const t = Math.tan((this.camera.fov * Math.PI) / 360);
+    const t = this.halfHeight;
     return clamp(Math.max(1.78 / (t * this.#usable()), 0.72 / (t * this.camera.aspect)), RADIUS.min, RADIUS.max);
   }
 
@@ -87,6 +87,8 @@ export class Stage {
   invalidate() { this.dirty = true; }
 
   // --- カメラ ---
+  /** 距離 1 のとき、画面の縦半分に入る長さ。 */
+  get halfHeight() { return Math.tan((this.camera.fov * Math.PI) / 360); }
   /** target を中心に見る。theta は正面が 0、体の左側が +90 度。 */
   flyTo({ target, radius, theta, phi }) {
     this.homeView = false;
@@ -119,7 +121,7 @@ export class Stage {
     this.#resize();
     const c = box.getCenter(new Vector3());
     const size = box.getSize(new Vector3());
-    const t = Math.tan((this.camera.fov * Math.PI) / 360);
+    const t = this.halfHeight;
     const half = Math.max(size.y / 2 / this.#usable(), Math.hypot(size.x, size.z) / 2 / Math.min(1, this.camera.aspect));
     this.flyTo({ target: c.toArray(), radius: Math.max(min, (half * margin) / t), theta, phi });
   }
@@ -135,7 +137,7 @@ export class Stage {
   }
   pan(dx, dy) {
     this.homeView = false;
-    const k = (this.now.radius * 2 * Math.tan((this.camera.fov * Math.PI) / 360)) / this.container.clientHeight;
+    const k = (this.now.radius * 2 * this.halfHeight) / this.container.clientHeight;
     const right = new Vector3().setFromMatrixColumn(this.camera.matrix, 0);
     const up = new Vector3().setFromMatrixColumn(this.camera.matrix, 1);
     this.goal.target.addScaledVector(right, -dx * k).addScaledVector(up, dy * k);

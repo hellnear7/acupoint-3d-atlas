@@ -309,6 +309,9 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .label3d.hand { background: #ff6a45; border-color: #fff; color: #2b0d03; font-size: 13.5px; }
 .label3d.hand b { margin-right: 6px; padding: 0 5px; border-radius: 4px; background: rgb(0 0 0 / .72); color: #fff; font-size: 12px; font-weight: 600; }
 .label3d.hand[data-who="self"] { background: #9ad7f5; color: #06283a; }
+.label3d.hand[data-who="spot"] { background: #fff; color: #2b0d03; }
+.label3d.hand:is([data-aside="left"], [data-aside="right"])::before { content: ""; position: absolute; top: calc(50% - 1px); width: 16px; height: 2px; background: #fff; }
+.label3d.hand[data-aside="left"]::before { left: 100%; } .label3d.hand[data-aside="right"]::before { right: 100%; }
 .label3d.hand[data-who="ask"] { background: #fff3c4; color: #3d2c00; }
 #stage-player { bottom: 12px; display: grid; justify-items: center; gap: 6px; }
 #stage-player:empty { display: none; }

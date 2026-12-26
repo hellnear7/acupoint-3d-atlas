@@ -188,7 +188,7 @@ export class Body {
     this.stage.invalidate();
   }
 
-  /** 矢印を出す。at は場所の名前、dir は 3D の向き。push は体を押す矢印で、動く向きの矢印より太くする。 */
+  /** 矢印を出す。at は場所の名前、dir は 3D の向き。push は体を押す矢印で、動く向きの矢印より太くする。size は大きさ（指など、小さい所では縮める）。 */
   point(arrows) { this.pointing = arrows; this.#follow(); }
   #follow() {
     this.glow.forEach((m, i) => {
@@ -201,11 +201,11 @@ export class Body {
       g.visible = this.root.visible && Boolean(a);
       if (!a) return;
       const dir = new Vector3(...a.dir).normalize();
-      const thick = a.push ? 1.9 : 1;
-      g.scale.set(thick, 1, thick);
+      const size = a.size ?? 1, thick = size * (a.push ? 1.9 : 1);
+      g.scale.set(thick, size, thick);
       // 押す矢印は、先が体に触れる所で終わる
       g.quaternion.setFromUnitVectors(UP, dir);
-      g.position.copy(this.at(a.at)).addScaledVector(dir, a.push ? -0.29 : 0.03);
+      g.position.copy(this.at(a.at)).addScaledVector(dir, a.push ? -0.28 * size - 0.01 : 0.03);
     });
   }
 }

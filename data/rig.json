@@ -48,6 +48,7 @@
   "inner-ankle": { "joint": "ankle", "at": [0.1, -1.56, -0.06], "pair": true },
   "instep": { "joint": "ankle", "at": [0.18, -1.6, 0.04], "pair": true },
   "big-toe": { "joint": "toe", "at": [0.148, -1.645, 0.215], "pair": true },
+  "toe-tip": { "joint": "ankle", "at": [0.148, -1.56, 0.3], "pair": true },
   "outer-foot": { "joint": "ankle", "at": [0.24, -1.67, 0.03], "pair": true },
   "forefoot": { "joint": "ankle", "at": [0.19, -1.66, 0.1], "pair": true },
   "shoulder-top": { "joint": "thorax", "at": [0.24, 1.12, -0.06], "pair": true },

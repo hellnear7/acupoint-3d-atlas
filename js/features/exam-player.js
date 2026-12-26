@@ -4,7 +4,7 @@ import { Timeline } from '../core/timeline.js';
 
 const D = Math.PI / 180;
 /** 3D の上の札の種類。だれの動きか、何を確かめるのか。 */
-const WHO = { op: '施術者', self: '本人', ask: '確かめる' };
+const WHO = { op: '施術者', self: '本人', ask: '確かめる', spot: '' };
 
 /** 狭い画面では、手の札が体を隠すので 1 つにする。 */
 const narrow = matchMedia('(max-width: 719.98px)');
@@ -19,7 +19,7 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
   const caption = h('p', { class: 'caption', id: 'frame-caption' });
   const controls = h('div', { class: 'tools player', role: 'group', 'aria-label': '動きの操作' }, button('btn-frame-back', 'back', '1 コマ戻る', () => step(-1)), playButton, button('btn-frame-next', 'next', '1 コマ進む', () => step(1)), count, h('button', { type: 'button', id: 'btn-exam-view', onclick: home }, '向きを戻す'));
 
-  const handsOf = frame => (frame.hands ?? []).slice(0, narrow.matches ? 1 : hands.length);
+  const handsOf = frame => (frame.hands ?? []).filter((n, i) => i < (narrow.matches && n.who !== 'spot' ? 1 : hands.length));
   function sync() {
     const { playing, index, frames } = line;
     replace(playButton, icon(playing ? 'pause' : 'play'));
@@ -35,20 +35,27 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
     const { view, arrows } = line.frame, notes = handsOf(line.frame);
     body.point(arrows);
     body.focusSide(line.frame.side ?? side);
-    hands.forEach((el, i) => { const n = notes[i]; el.dataset.who = n?.who ?? ''; replace(el, n && h('b', {}, WHO[n.who]), n?.text); });
-    look(view);
+    hands.forEach((el, i) => { const n = notes[i]; el.dataset.who = n?.who ?? ''; el.dataset.aside = n?.aside ?? ''; replace(el, n && WHO[n.who] && h('b', {}, WHO[n.who]), n?.text); });
     sync();
+    measure();
+    look(view);
     pose();
   }
-  /** コマの終わりの形での位置を中心に見る。狭い画面では、横が切れないように離れる。 */
+  /** コマの終わりの形での位置を中心に見る。横が狭いときは離れ、下の説明とボタンに隠れる分だけ上へ寄せる。 */
   function look({ at, turn, tilt, distance }) {
     const { full, posture, table } = line.frame, s = line.state();
     body.set(posture, posture, 1, full, { table });
     const target = body.at(at).toArray();
     body.set(s.from, s.to, s.t, s.pose, { table });
     const { clientWidth: w, clientHeight: hgt } = stage.container;
-    stage.flyTo({ target, radius: distance * Math.max(1, 1.5 / (w / hgt)), theta: turn * D, phi: tilt * D });
+    const covered = Math.min(0.45, labels.bottom / hgt), theta = turn * D, phi = tilt * D;
+    const radius = distance * Math.max(1 + covered * 0.6, 1.5 / (w / hgt)), down = radius * stage.halfHeight * covered;
+    // カメラの上向きの逆へ、見る中心をずらす
+    const up = [-Math.cos(phi) * Math.sin(theta), Math.sin(phi), -Math.cos(phi) * Math.cos(theta)];
+    stage.flyTo({ target: target.map((v, i) => v - up[i] * down), radius, theta, phi });
   }
+  /** 説明とボタンの高さだけ、札を置く場所を空ける。 */
+  function measure() { labels.bottom = bar.childElementCount ? stage.container.getBoundingClientRect().bottom - bar.getBoundingClientRect().top : 0; }
   function home() { if (line) look(line.frame.view); else stage.home('front'); }
   /** 札を上に置くと、同じ所の矢印を隠すか。 */
   const covers = n => (line.frame.arrows ?? []).some(a => a.at === n.at && (a.push ? a.dir[1] < -0.3 : a.dir[1] > 0.3));
@@ -56,7 +63,7 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
     const s = line.state();
     body.set(s.from, s.to, s.t, s.pose, { table: line.frame.table });
     const notes = handsOf(line.frame);
-    notes.forEach((n, i) => labels.set(`hand:${i}`, { show: true, priority: 12 - i, below: covers(n), at: [body.at(n.at).toArray()] }));
+    notes.forEach((n, i) => labels.set(`hand:${i}`, { show: true, priority: 12 - i, below: covers(n), aside: n.aside, at: [body.at(n.at).toArray()] }));
     for (let i = notes.length; i < hands.length; i++) labels.set(`hand:${i}`, { show: false });
   }
   /** 今のコマを、姿勢・矢印・札まで描き直す。 */
@@ -99,12 +106,13 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
       body.point([]);
       body.set('stand', 'stand', 1, {});
       replace(bar);
+      measure();
       if (target?.view) {
         const { at, turn, tilt, distance } = target.view;
         stage.flyTo({ target: body.at(at).toArray(), radius: distance, theta: turn * D, phi: tilt * D });
       } else { stage.home('front'); stage.rotate(0.5, 0); }
     },
-    stop() { line = null; stage.setAnimating('exam', false); hands.forEach((el, i) => labels.set(`hand:${i}`, { show: false })); },
+    stop() { line = null; labels.bottom = 0; stage.setAnimating('exam', false); hands.forEach((el, i) => labels.set(`hand:${i}`, { show: false })); },
     goTo,
     home,
     refresh,

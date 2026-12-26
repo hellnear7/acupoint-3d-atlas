@@ -1,6 +1,6 @@
 {
  "version": 1,
- "description": "検査の手順の動き。frames の step は、症状のファイルの検査の steps の何番目か（0 から）。角度は度。hands の who は、op が施術者の手、self が本人の動き、ask が確かめること。swing は繰り返す動き。手順を伝えるための模式で、実際の可動域ではない。",
+ "description": "検査の手順の動き。frames の step は、症状のファイルの検査の steps の何番目か（0 から）。角度は度。hands の who は、op が施術者の手、self が本人の動き、ask が確かめること、spot が触れる場所。aside は札を場所の左右どちらに置くか。swing は繰り返す動き。手順を伝えるための模式で、実際の可動域ではない。",
  "animations": {
   "slr": {
    "side": "R",
@@ -566,9 +566,9 @@
      "posture": "supine",
      "view": {
       "at": "big-toeR",
-      "turn": -62,
-      "tilt": 62,
-      "distance": 1.5
+      "turn": -72,
+      "tilt": 76,
+      "distance": 1.35
      },
      "pose": {
       "toeR": {
@@ -577,12 +577,12 @@
      },
      "hands": [
       {
-       "at": "big-toeR",
+       "at": "toe-tipR",
        "who": "op",
        "text": "親指を下へ押す"
       },
       {
-       "at": "ankleR",
+       "at": "heelR",
        "who": "self",
        "text": "親指を反らせたまま保つ"
       }
@@ -592,10 +592,11 @@
        "at": "big-toeR",
        "dir": [
         0,
-        0.15,
+        0.1,
         1
        ],
-       "push": true
+       "push": true,
+       "size": 0.45
       }
      ],
      "swing": {
@@ -656,26 +657,29 @@
      "step": 4,
      "posture": "supine",
      "view": {
-      "at": "ankleR",
-      "turn": -20,
-      "tilt": 55,
-      "distance": 2.6
+      "at": "instepR",
+      "turn": -12,
+      "tilt": 40,
+      "distance": 1.5
      },
      "hands": [
       {
        "at": "inner-ankleR",
-       "who": "op",
-       "text": "内くるぶし L4"
+       "who": "spot",
+       "text": "L4 内くるぶし",
+       "aside": "right"
       },
       {
        "at": "instepR",
-       "who": "op",
-       "text": "足の甲 L5"
+       "who": "spot",
+       "text": "L5 足の甲",
+       "aside": "left"
       },
       {
        "at": "outer-footR",
-       "who": "op",
-       "text": "足の外側 S1"
+       "who": "spot",
+       "text": "S1 足の外側",
+       "aside": "left"
       }
      ]
     }
@@ -1083,10 +1087,10 @@
      "step": 1,
      "posture": "supine",
      "view": {
-      "at": "hipR",
+      "at": "thigh-frontR",
       "turn": -78,
       "tilt": 70,
-      "distance": 4.0
+      "distance": 4.6
      },
      "pose": {
       "hipR": {
