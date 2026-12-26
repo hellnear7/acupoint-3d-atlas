@@ -10,11 +10,11 @@ const TEST_FIELDS = ['purpose', 'steps', 'positive', 'cautions', 'targets', 'lim
 /** 1 つの検査で原因を決めつける言い方。否定（「決まったわけではない」など）は許す。 */
 const DECIDE = /確定(?!申告)|除外|断定|間違いない|原因は.{0,12}(です|だ)(?![^。]{0,14}(告げ|ない))/;
 
-/** 始まりから先の、すべての道。[{ node, answer }] の列を返す。 */
-export function* everyPath(exam, path = []) {
-  const { at: node, outcome } = exam.walk(path);
-  if (outcome) { yield { path, outcome }; return; }
-  for (const a of exam.item(node).answers) yield* everyPath(exam, [...path, { node, answer: a.id }]);
+/** 始まりから先の、すべての道をたどり、[{ node, answer }] の列と終わりを visit に渡す。 */
+export function everyPath(exam, visit, node = exam.data.flow.start, path = []) {
+  const outcome = exam.outcomes.get(node);
+  if (outcome) return visit(path, outcome);
+  for (const a of exam.item(node).answers) everyPath(exam, visit, exam.next(node, a.id, path), [...path, { node, answer: a.id }]);
 }
 
 export function checkSymptom(data, { rig, animations }) {
@@ -31,10 +31,16 @@ export function checkSymptom(data, { rig, animations }) {
     const item = items.get(n.item);
     if (!item) { problems.push(`${n.id}: 中身 ${n.item} が無い`); continue; }
     for (const a of item.answers) bad(n.next[a.id], `${n.id}: 「${a.label}」の行き先が無い（行き止まり）`);
-    for (const [answer, to] of Object.entries(n.next)) {
+    for (const [answer, next] of Object.entries(n.next)) {
       bad(item.answers.some(a => a.id === answer), `${n.id}: 答え ${answer} は無い`);
-      bad(exam.node(to) || exam.outcomes.has(to), `${n.id}: 行き先 ${to} が無い（行き止まり）`);
+      const list = [next].flat().map(r => (typeof r === 'string' ? { to: r } : r));
+      for (const [i, { to, when }] of list.entries()) {
+        bad(exam.node(to) || exam.outcomes.has(to), `${n.id}: 行き先 ${to} が無い（行き止まり）`);
+        bad(!when || exam.answer(when.node, when.answer), `${n.id}: 条件 ${when?.node} / ${when?.answer} が無い`);
+        bad(Boolean(when) === i < list.length - 1, `${n.id}: 「${answer}」の最後の行き先だけを、条件の無いものにする（どの条件にも合わないと行き止まり）`);
+      }
     }
+    if (nodes.find(m => m.item === n.item) !== n) bad(n.label && n.note, `${n.id}: 同じ検査を 2 回使うときは、短い名前（label）と理由（note）が要る`);
   }
   const candidates = new Set(data.candidates.map(c => c.id));
   for (const i of data.items) for (const a of i.answers) for (const e of a.effects) bad(candidates.has(e.candidate), `${i.id}/${a.id}: 候補 ${e.candidate} が無い`);
@@ -47,7 +53,7 @@ export function checkSymptom(data, { rig, animations }) {
     if (state.get(id)) return;
     state.set(id, 'open');
     reached.add(id);
-    for (const to of Object.values(exam.node(id)?.next ?? {})) visit(to);
+    for (const { to } of exam.routes(id)) visit(to);
     state.set(id, 'done');
   };
   visit(start);
@@ -58,29 +64,52 @@ export function checkSymptom(data, { rig, animations }) {
 
   // --- 危険なサイン ---
   const checks = new Set(data.items.filter(i => i.type === 'check').map(i => i.id));
-  const must = data.alerts.map(a => a.item);
-  let paths = 0, longest = 0;
+  let paths = 0, longest = 0, fewest = Infinity;
   const ends = new Map();
-  for (const { path, outcome } of everyPath(exam)) {
+  // 問診の答えごとに、検査で調べることがある候補
+  const looked = new Map();
+  everyPath(exam, (path, outcome) => {
     paths += 1;
     longest = Math.max(longest, path.length);
     ends.set(outcome.id, (ends.get(outcome.id) ?? 0) + 1);
     const seen = new Set();
     for (const s of path) {
       const item = exam.item(s.node);
-      if (item.type === 'test') bad(must.every(m => seen.has(m)), `${s.node}: 危険なサインの確認を通らずに検査へ進む道がある`);
+      if (item.type === 'test') bad([...checks].every(c => seen.has(c)), `${s.node}: 危険なサインの確認を通らずに検査へ進む道がある`);
       seen.add(item.id);
+    }
+    if (outcome.kind === 'summary') {
+      const tests = path.map(s => exam.item(s.node)).filter(i => i.type === 'test');
+      if (exam.summary(path).undetermined) fewest = Math.min(fewest, tests.length);
+      for (const s of path) if (exam.item(s.node).type === 'question') {
+        const key = `${s.node}/${s.answer}`;
+        if (!looked.has(key)) looked.set(key, new Set());
+        for (const t of tests) for (const a of t.answers) for (const e of a.effects) looked.get(key).add(e.candidate);
+      }
     }
     // 「高い」「低い」は、同じ向きの所見が 2 つ以上あるときだけ
     for (const [id, r] of exam.likelihood(path)) {
       bad(r.label !== '高い' || r.supports.length >= 2, `${id}: 所見 1 つで「高い」になる道がある`);
       bad(r.label !== '低い' || r.opposes.length >= 2, `${id}: 所見 1 つで「低い」になる道がある`);
     }
-  }
+  });
   bad(data.alerts.length > 0, '途中で危険なサインに気づいたときの行き先が無い');
   for (const a of data.alerts) bad(exam.outcomes.get(a.outcome)?.kind === 'refer' && checks.has(a.item), `alerts: ${a.outcome} / ${a.item} が正しくない`);
-  for (const n of nodes) if (checks.has(n.item)) bad(exam.outcomes.get(n.next.yes)?.kind === 'refer', `${n.id}: 危険なサインがあっても受診・紹介に進まない`);
-  for (const m of must) for (const n of nodes) if (n.item === m) bad(exam.outcomes.get(n.next.unclear)?.kind === 'refer', `${n.id}: 分からないまま検査へ進める`);
+  for (const n of nodes) if (checks.has(n.item)) for (const [answer, why] of [['yes', '危険なサインがあっても受診・紹介に進まない'], ['unclear', '分からないまま検査へ進める']]) bad(exam.routes(n.id).filter(r => r.answer === answer).every(r => exam.outcomes.get(r.to)?.kind === 'refer'), `${n.id}: ${why}`);
+
+  // --- おおまかな図 ---
+  const { overview } = data.flow;
+  if (overview) {
+    const group = new Map(overview.groups.flatMap(g => g.nodes.map(n => [n, g.id])));
+    bad(overview.groups.flatMap(g => g.nodes).length === group.size, 'おおまかな図: 2 つの箱に入っている点がある');
+    const drawn = new Set(overview.links.map(l => `${l.from}>${l.to}`)), real = new Set();
+    for (const id of [...nodes.map(n => n.id), ...data.outcomes.filter(o => o.kind !== 'refer').map(o => o.id)]) {
+      bad(group.has(id), `おおまかな図: ${id} が、どの箱にも入っていない`);
+      for (const { to } of exam.routes(id)) if (exam.outcomes.get(to)?.kind !== 'refer' && group.get(id) !== group.get(to)) real.add(`${group.get(id)}>${group.get(to)}`);
+    }
+    for (const l of real) bad(drawn.has(l), `おおまかな図: ${l} の線が無い`);
+    for (const l of drawn) bad(real.has(l), `おおまかな図: ${l} の線は、詳しい流れに無い`);
+  }
 
   // --- 中身 ---
   const sources = new Set(data.sources.map(s => s.id));
@@ -106,11 +135,19 @@ export function checkSymptom(data, { rig, animations }) {
       }
     }
   }
+  for (const x of [...data.candidates, ...data.outcomes.filter(o => o.kind === 'refer')]) {
+    bad(x.sources?.length > 0 && x.sources.every(s => sources.has(s)), `${x.id}: 出典が無いか、出典の一覧に無い`);
+    bad(Array.isArray(x.unverified), `${x.id}: 未確認の欄が無い`);
+  }
   for (const id of [...data.candidates.flatMap(c => c.targets), ...data.items.flatMap(i => i.targets ?? [])]) bad(rig.targets[id], `強調する場所 ${id} が無い`);
   const text = JSON.stringify({ c: data.candidates, i: data.items, o: data.outcomes, u: data.undetermined, f: data.followUp });
   for (const s of text.match(/[^"。]+/g)) bad(!DECIDE.test(s), `決めつける言い方: ${s}`);
   bad(/診断の代わりに/.test(data.disclaimer), '学習用で診断の代わりにならない、という断りが無い');
-  return { problems: [...new Set(problems)], paths, longest, ends: Object.fromEntries(ends), counts: { candidates: data.candidates.length, questions: data.items.filter(i => i.type !== 'test').length, tests: data.items.filter(i => i.type === 'test').length } };
+  const skipped = [...looked].map(([key, set]) => {
+    const [node, answer] = key.split('/');
+    return { node: exam.item(node).name, answer: exam.answer(node, answer).label, candidates: data.candidates.filter(c => !set.has(c.id)).map(c => c.short) };
+  }).filter(x => x.candidates.length);
+  return { problems: [...new Set(problems)], paths, longest, fewest, skipped, ends: Object.fromEntries(ends), counts: { candidates: data.candidates.length, questions: data.items.filter(i => i.type !== 'test').length, tests: data.items.filter(i => i.type === 'test').length } };
 }
 
 /** 動きのデータが指す場所と部品が、実際にあるか。 */
@@ -120,7 +157,7 @@ export function checkRig({ rig, animations }) {
   const joints = new Set(Object.entries(rig.joints).flatMap(([k, d]) => (d.pair ? [`${k}L`, `${k}R`] : [k])));
   for (const [name, a] of Object.entries(animations)) for (const [i, f] of a.frames.entries()) {
     for (const id of [f.view.at, ...(f.hands ?? []).map(x => x.at), ...(f.arrows ?? []).map(x => x.at)]) if (!spots.has(id)) problems.push(`${name} ${i + 1} コマ目: 場所 ${id} が無い`);
-    for (const j of [...Object.keys(f.pose ?? {}), ...(f.swing ? [f.swing.joint] : [])]) if (!joints.has(j)) problems.push(`${name} ${i + 1} コマ目: 関節 ${j} が無い`);
+    for (const j of [...Object.keys(f.pose ?? {}), ...Object.keys(f.swing ?? {})]) if (!joints.has(j) && j !== 'body') problems.push(`${name} ${i + 1} コマ目: 関節 ${j} が無い`);
   }
   const parts = {};
   for (const [id, t] of Object.entries(rig.targets)) {
@@ -150,8 +187,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`すべての道 ${r.paths} 通り（最長 ${r.longest} 手順）の行き先: ${Object.entries(r.ends ?? {}).map(([k, v]) => `${k} ${v}`).join(' / ')}`);
     console.log(`行き止まり・輪・危険なサインの抜け・必須の項目の欠け・決めつける言い方: ${r.problems.length} 件`);
     r.problems.forEach(p => console.log(`  - ${p}`));
-    const open = data.items.filter(i => i.unverified.length);
-    console.log(`未確認の項目がある手順: ${open.length} 件`);
+    if (r.fewest < Infinity) console.log(`「特定できない」に着くまでの検査は、一番少ない道で ${r.fewest} 個`);
+    console.log(`問診の答えによって、どの道でも検査で調べない候補: ${r.skipped?.length ?? 0} 件`);
+    r.skipped?.forEach(x => console.log(`  - ${x.node}「${x.answer}」: ${x.candidates.join('・')}`));
+    const open = [...data.items, ...data.candidates, ...data.outcomes].filter(i => i.unverified?.length);
+    console.log(`未確認の項目があるもの: ${open.length} 件`);
     open.forEach(i => console.log(`  - ${i.name}: ${i.unverified.join('／')}`));
   }
   process.exit(failed ? 1 : 0);

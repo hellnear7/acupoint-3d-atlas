@@ -11,11 +11,12 @@ export function expandPairs(defs, link = 'parent') {
   }
   return out;
 }
-const PAIRED_JOINTS = new Set(['hip', 'knee', 'ankle', 'shoulder', 'elbow', 'wrist']);
+const PAIRED_JOINTS = new Set(['hip', 'knee', 'ankle', 'toe', 'shoulder', 'elbow', 'wrist']);
 
 /**
  * 関節の角度（度）を、x・y・z の回転（ラジアン）にする。
- * flex: 曲げる（腰・首は前へ、股関節・肩はももや腕を前へ、膝は後ろへ、足首は反らせる）。abd: 外へ開く。rot: 内へ回す。side: 体の右へ倒す。twist: 体の右へ回す。
+ * flex: 曲げる（腰・首は前へ、股関節・肩はももや腕を前へ、膝は後ろへ、足首・足の親指は反らせる）。abd: 外へ開く。rot: 内へ回す。side: 体の右へ倒す。twist: 体の右へ回す。
+ * 関節ではない body だけは lift を持ち、体全体を上へ動かす（つま先立ちなど）。
  */
 export function toEuler(joint, { flex = 0, abd = 0, rot = 0, side = 0, twist = 0 } = {}) {
   const left = joint.endsWith('L') ? 1 : -1;
@@ -23,12 +24,12 @@ export function toEuler(joint, { flex = 0, abd = 0, rot = 0, side = 0, twist = 0
   if (base === 'hip' || base === 'shoulder') return [-flex * D, -left * rot * D, left * abd * D];
   if (base === 'knee') return [flex * D, 0, left * abd * D];
   if (base === 'elbow') return [-flex * D, 0, 0];
-  if (base === 'ankle') return [-flex * D, 0, 0];
+  if (base === 'ankle' || base === 'toe') return [-flex * D, 0, 0];
   if (base === 'wrist') return [-flex * D, 0, 0];
   return [flex * D, -twist * D, side * D];
 }
 
-const KEYS = ['flex', 'abd', 'rot', 'side', 'twist'];
+const KEYS = ['flex', 'abd', 'rot', 'side', 'twist', 'lift'];
 /** 2 つの姿勢の間。t は 0〜1。 */
 export function mixPose(a, b, t) {
   const out = {};
@@ -45,11 +46,21 @@ export const ease = t => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
+/** 姿勢に、別の動きを k 倍して足す。 */
+export function addPose(pose, extra, k) {
+  const out = { ...pose };
+  for (const [j, angles] of Object.entries(extra)) {
+    out[j] = { ...out[j] };
+    for (const [a, v] of Object.entries(angles)) out[j][a] = (out[j][a] ?? 0) + v * k;
+  }
+  return out;
+}
+
 /**
  * 体の表面や骨の 1 点が、どの関節にどれだけ付いて動くか。{ 関節の名前: 重み } で、合計は 1。
  * 境目をまたぐ所は 2 つ以上の関節に分け、曲げたときに皮膚がちぎれないようにする。
  */
-export function weightsAt(x, y) {
+export function weightsAt(x, y, z = 0) {
   const s = x >= 0 ? 'L' : 'R', ax = Math.abs(x), w = {};
   const add = (j, v) => { if (v > 0.001) w[j] = (w[j] ?? 0) + v; };
   let arm = y > 0.4 ? smooth(0.29, 0.36, ax) : smooth(0.33, 0.4, ax);
@@ -65,7 +76,10 @@ export function weightsAt(x, y) {
   const leg = smooth(crease + 0.1, crease - 0.12, y) * smooth(-0.01, 0.03, ax + (y < -0.2 ? 0.03 : 0));
   if (leg > 0) {
     const knee = smooth(-0.76, -0.93, y), ankle = smooth(-1.5, -1.6, y);
-    add(`hip${s}`, body * leg * (1 - knee)); add(`knee${s}`, body * leg * knee * (1 - ankle)); add(`ankle${s}`, body * leg * knee * ankle);
+    add(`hip${s}`, body * leg * (1 - knee)); add(`knee${s}`, body * leg * knee * (1 - ankle)); 
+    // 足の親指だけは、力を調べる検査で別に動かす
+    const toe = smooth(0.158, 0.184, z) * smooth(0.187, 0.174, ax);
+    add(`ankle${s}`, body * leg * knee * ankle * (1 - toe)); add(`toe${s}`, body * leg * knee * ankle * toe);
   }
   const trunk = body * (1 - leg);
   if (trunk > 0.001) {

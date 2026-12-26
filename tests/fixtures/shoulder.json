@@ -37,7 +37,11 @@
    "confirm": "テスト用",
    "targets": [
     "disc"
-   ]
+   ],
+   "sources": [
+    "s"
+   ],
+   "unverified": []
   }
  ],
  "items": [
@@ -161,7 +165,8 @@
    ],
    "sources": [
     "s"
-   ]
+   ],
+   "unverified": []
   },
   {
    "id": "summary",

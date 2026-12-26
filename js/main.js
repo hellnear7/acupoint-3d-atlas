@@ -33,7 +33,7 @@ async function boot() {
   $('boot-detail').textContent = '';
   let files;
   try {
-    files = await Promise.all(['./data/acupoints.json', './data/meridians.json', './data/anatomy.json', './models/manifest.json', './data/terms.json', './data/rig.json', './data/animations.json', './data/symptoms/index.json'].map(getJson));
+    files = await Promise.all(['./data/acupoints.json', './data/meridians.json', './data/anatomy.json', './models/manifest.json', './data/terms.json'].map(getJson));
   } catch (err) {
     console.warn('データを読み込めませんでした', err);
     $('boot-title').textContent = 'データを読み込めませんでした';
@@ -51,7 +51,7 @@ async function boot() {
   }
 }
 
-function start(acupoints, meridianData, anatomyData, manifest, { terms }, rig, { animations }, { symptoms }) {
+function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
   const meridians = meridianData.meridians.map(m => ({ ...m, ...meridianData.meridianDetails[m.id] }));
   const anatomy = new Anatomy(anatomyData);
   const data = {
@@ -61,7 +61,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }, rig, {
     meridians, meridianById: new Map(meridians.map(m => [m.id, m])), tourOrder: meridianData.tourOrder, groupKana: meridianData.groupKana,
     nerveLabels: meridianData.nerveLabels, organLabels: meridianData.organLabels,
     kana: new Kana([...Object.entries(terms), ...anatomyData.parts.concat(anatomyData.families).filter(i => i.ja.length > 1).map(i => [i.ja.replace(/ /g, ''), i.kana.replace(/ /g, '')])]),
-    anatomy, links: new PointLinks(acupoints.acupoints, anatomy), manifest, sources: anatomyData.sources, rig, animations, symptoms,
+    anatomy, links: new PointLinks(acupoints.acupoints, anatomy), manifest, sources: anatomyData.sources,
   };
   const saved = loadSaved(localStorage);
   const shared = { favorites: new Set(saved.favorites), notes: saved.notes, filter: emptyFilter(), lines: new Set(meridians.map(m => m.id)) };
@@ -81,7 +81,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }, rig, {
 
   let current = null, openDetail = false, sheetBefore = null, sheetAuto = false;
   const ui = {
-    panel: $('panel'), detail: $('detail'), status, flow: $('flow'), flowMap: $('flow-map'), likelihood: $('flow-likelihood'), player: $('stage-player'),
+    app, panel: $('panel'), detail: $('detail'), status, flow: $('flow'), flowMap: $('flow-map'), likelihood: $('flow-likelihood'), player: $('stage-player'),
     showDetail(key, ...content) {
       const same = openDetail && ui.detail.dataset.key === key;
       const top = same ? ui.detail.scrollTop : 0;
@@ -119,8 +119,13 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }, rig, {
       t.style.transform = `translate(${Math.min(at.x + 14, W - t.offsetWidth - 8)}px, ${Math.min(at.y + 14, H - t.offsetHeight - 8)}px)`;
     },
   };
+  let examFiles = null;
   const ctx = {
-    data, shared, stage, layers, labels, markers, lines, ui, body: new Body(stage, layers, rig),
+    data, shared, stage, layers, labels, markers, lines, ui,
+    /** 検査だけで使うファイル。初めて検査を開いたときに読み、読めなければ null（ほかの入口は使える）。次に開くと読み直す。 */
+    loadExam: () => (examFiles ??= Promise.all(['./data/rig.json', './data/animations.json', './data/symptoms/index.json'].map(getJson))
+      .then(([rig, { animations }, { symptoms }]) => ({ rig, animations, symptoms, body: new Body(stage, layers, rig) }))
+      .catch(err => { console.warn('検査のデータを読み込めませんでした', err); examFiles = null; return null; })),
     /** 症状のデータは大きいので、開いたときに読む。読めなければ null。 */
     loadSymptom: ({ file }) => getJson(`./data/symptoms/${file}`).catch(err => { console.warn('症状のデータを読み込めませんでした', err); return null; }),
     go(path, { replace: swap = false } = {}) {
@@ -176,7 +181,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }, rig, {
     if (e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key.toLowerCase();
     if (key === 'escape') { if (!$('display-menu').hidden) ctx.display.toggleMenu(false); else current.escape?.(); }
-    else if (key === 'r') stage.home();
+    else if (key === 'r') { if (current.home) current.home(); else stage.home(); }
     else if (key === 'l') ctx.display.cycleLabels();
     else { const layer = { m: 'muscle', b: 'bone', o: 'organ', s: 'skin', n: 'nerve' }[key]; if (layer) ctx.display.setLayer(layer, { visible: !ctx.display.state.layers[layer].visible }); }
   });

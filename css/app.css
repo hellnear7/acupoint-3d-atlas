@@ -283,7 +283,15 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .sources { font-size: 13px; display: grid; gap: 5px; }
 .btn.alert { border-color: var(--shu); color: var(--shu); }
 .change { background: #fff6e2; color: var(--ink); border-left: 4px solid #e59a2f; }
-.outcome { padding: 16px; }
+.outcome { padding: 14px 16px; }
+.outcome.now { background: var(--shu-soft); color: #8d2612; }
+.outcome.today { background: #ffdccb; color: #8a3208; }
+.outcome.soon { background: #fde7cc; color: #7a3e00; }
+.outcome.plan, .outcome.check { background: var(--ai-soft); color: var(--ink); }
+.alert-choices { display: grid; gap: 10px; margin-top: 4px; }
+.alert-choices h3 { color: inherit; font-size: 15px; }
+.alert-choices .btn { margin-top: 8px; }
+@media (min-width: 720px) { .alert-choices { max-height: 50vh; overflow-y: auto; } }
 .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 7px; margin-top: 10px; background: #fff; }
 .card h3 { font: 600 17px/1.5 var(--serif); color: var(--ink); margin: 0; }
 .side-title { font-size: 14px !important; font-family: var(--sans) !important; font-weight: 700 !important; }
@@ -299,34 +307,59 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .meter[data-level="1"] i.on, .meter[data-level="2"] i.on { background: #d9730d; }
 .meter[data-level="1"], .meter[data-level="2"] { color: #8f4700; }
 .label3d.hand { background: #ff6a45; border-color: #fff; color: #2b0d03; font-size: 13.5px; }
-#stage-player { bottom: 12px; justify-content: center; }
+.label3d.hand b { margin-right: 6px; padding: 0 5px; border-radius: 4px; background: rgb(0 0 0 / .72); color: #fff; font-size: 12px; font-weight: 600; }
+.label3d.hand[data-who="self"] { background: #9ad7f5; color: #06283a; }
+.label3d.hand[data-who="ask"] { background: #fff3c4; color: #3d2c00; }
+#stage-player { bottom: 12px; display: grid; justify-items: center; gap: 6px; }
+#stage-player:empty { display: none; }
+.caption { max-width: min(560px, 100%); padding: 6px 12px; border-radius: 9px; background: rgb(18 31 40 / .9); color: #fff; font-size: 14px; line-height: 1.5; }
+.caption .model { margin-left: 8px; font-size: 12px; color: #b9ccd8; white-space: nowrap; }
 .player span { align-self: center; padding: 0 10px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-#app[data-section="exam"] #stage-bottom, #app[data-section="exam"] #stage-top > :last-child { display: none; }
+/* 寝た姿勢では「前・後・左・右」が体の向きと合わないので、検査では出さない */
+#app[data-section="exam"] #stage-bottom, #app[data-section="exam"] #stage-top { display: none; }
 /* 答えのボタンは、説明を読んでいる間も見えるようにする */
 @media (min-width: 720px) and (min-height: 700px) {
   .answers { position: sticky; bottom: 0; z-index: 1; margin: 0 -16px; padding: 10px 16px 12px; background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -8px 14px rgb(31 43 50 / .06); }
   .exam #btn-to-answers { display: none; }
 }
 #btn-to-answers { position: sticky; bottom: 8px; z-index: 1; }
-.flow-scroll { overflow: auto; height: 100%; width: 100%; scrollbar-width: thin; }
+.flow-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; width: 100%; }
+.flow-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 12px; border-bottom: 1px solid var(--paper-3); }
+.flow-bar .segment button { min-height: 32px; padding: 0 12px; }
+.flow-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; color: var(--ink-2); }
+.flow-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.flow-legend i { width: 20px; height: 13px; border-radius: 3px; border: 1.5px solid #a79d88; background: #fff; }
+.flow-legend .now { background: #ffb52e; border-color: #8f4700; } .flow-legend .done { background: var(--ai-soft); border-color: var(--ai); }
+.flow-legend .off { border-style: dashed; background: transparent; } .flow-legend .end { border: 4px double #a79d88; }
+.flow-scroll { overflow: auto; min-height: 0; scrollbar-width: thin; }
 .flow { display: block; margin: 0 auto; font-family: var(--sans); }
-.flow .edge path { fill: none; stroke: #b3aa97; stroke-width: 1.4; }
+.flow .edge path { fill: none; stroke: #a59b86; stroke-width: 1.5; }
 .flow .edge.off path { stroke-dasharray: 3 5; stroke: #d5cdbc; }
 .flow .edge.done path { stroke: var(--ai); stroke-width: 3.5; }
-.flow .edge text { font-size: 12px; fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.flow .edge text { font-size: 12px; fill: var(--ink-2); }
+.flow .edge.off text { fill: var(--ink-3); }
 .flow .edge.done text { fill: var(--ai); font-weight: 700; }
-.flow marker path { stroke: none !important; fill: #b3aa97 !important; stroke-dasharray: none !important; }
+.flow .edge .back { fill: var(--paper); }
+.flow marker path { stroke: none !important; fill: #a59b86 !important; stroke-dasharray: none !important; }
 .flow marker .done { fill: var(--ai) !important; } .flow marker .off { fill: #d5cdbc !important; }
-.flow .node rect { fill: #fff; stroke: #a79d88; stroke-width: 1.4; }
-.flow .node text { font-size: 12.5px; fill: var(--ink); font-weight: 600; }
-.flow .node.question rect { rx: 23px; }
-.flow .node.check rect { stroke: #b98a2c; }
-.flow .node.off rect { fill: var(--paper); stroke: #d5cdbc; stroke-dasharray: 4 4; } .flow .node.off text { fill: var(--ink-3); font-weight: 400; }
-.flow .node.done rect { fill: var(--ai-soft); stroke: var(--ai); stroke-width: 2.2; }
-.flow .node.now rect { fill: #ffb52e; stroke: #8f4700; stroke-width: 3; } .flow .node.now text { fill: #3d1d00; font-weight: 700; }
+.flow .box, .flow .inner { fill: #fff; stroke: #a79d88; stroke-width: 1.4; }
+.flow .inner { fill: none; }
+.flow .title { font-size: 13.5px; fill: var(--ink); font-weight: 600; }
+.flow .node.t-check .box { stroke: #b98a2c; }
+.flow .node.off .box { fill: var(--paper); stroke: #cfc6b3; stroke-dasharray: 4 4; } .flow .node.off .title { fill: var(--ink-3); font-weight: 400; }
+.flow .node.done .box { fill: var(--ai-soft); stroke: var(--ai); stroke-width: 2.2; }
+.flow .node.next .box { stroke: #8f4700; stroke-width: 2; }
+.flow .node.now .box { fill: #ffb52e; stroke: #8f4700; stroke-width: 3; } .flow .node.now .title { fill: #3d1d00; font-weight: 700; }
 .flow [role="button"] { cursor: pointer; }
-.flow .exit rect { fill: var(--shu-soft); stroke: #d99a8b; } .flow .exit text { font-size: 12px; fill: #8d2612; }
-.flow .exit.done rect { fill: var(--shu); stroke: var(--shu); } .flow .exit.done text { fill: #fff; font-weight: 700; }
+.flow .row rect { fill: var(--paper-2); } .flow .row text { font-size: 12.5px; fill: var(--ink); }
+.flow .row.plain rect { fill: none; } .flow .now .row.plain text { fill: #3d1d00; }
+.flow .row.now rect { fill: var(--shu-soft); } .flow .row.now text { fill: #8d2612; }
+.flow .row.today rect { fill: #ffdccb; } .flow .row.today text { fill: #8a3208; }
+.flow .row.soon rect { fill: #fde7cc; } .flow .row.soon text { fill: #7a3e00; }
+.flow .row.plan rect, .flow .row.check rect { fill: #e3edf2; } .flow .row.plan text, .flow .row.check text { fill: var(--ai); }
+.flow .off .row rect { opacity: .55; } .flow .off .row text { opacity: .75; }
+.flow .row.on rect { fill: var(--ai) !important; } .flow .row.on text { fill: #fff !important; font-weight: 700; }
+.flow .row.on.now rect { fill: var(--shu) !important; } .flow .row.on.today rect { fill: #b34a12 !important; } .flow .row.on.soon rect { fill: #a85a00 !important; }
 @media (min-width: 1160px) {
   #app[data-section="exam"]:has(#flow:not([hidden])) { grid-template: "nav panel flow" 47% "nav panel stage" minmax(0, 1fr) / 84px 412px 1fr; }
   #flow { grid-area: flow; display: grid; grid-template-columns: minmax(0, 1fr) 300px; border-bottom: 1px solid var(--line); }
@@ -336,7 +369,16 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 }
 @media (max-width: 1159.98px) {
   #flow { display: none; }
-  .map-slot { height: 62vh; margin: 0 -16px; }
+  .panel-body.with-map { padding: 0; }
+  #panel:has(.with-map) { display: flex; flex-direction: column; overflow: hidden; }
+  .with-map { flex: 1; min-height: 0; display: block; }
+  .map-slot { height: 100%; }
 }
 .note details { border: 0; padding: 4px 0 0; }
 .note summary { text-decoration: underline; }
+/* 動きの無い手順では、スマホの 3D を低くして、一覧と答えを見せる */
+@media (max-width: 719.98px) {
+  #app[data-stage="small"][data-sheet="mid"] { --stage-h: 108px; }
+  #app[data-stage="small"][data-sheet="mid"] #stage-status { bottom: 14px; }
+  .caption { font-size: 13px; }
+}

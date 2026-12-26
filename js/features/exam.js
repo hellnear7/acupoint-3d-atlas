@@ -7,60 +7,112 @@ import { createExamMap } from './exam-map.js';
 import { createPlayer } from './exam-player.js';
 
 const TYPE = { check: '危険なサインの確認', question: '問診', test: '検査' };
+const BODY_LAYERS = ['skin', 'bone', 'nerve'];
 const MOVES = { 2: '2 段階上がる', 1: '1 段階上がる', 0: '動かない', [-1]: '1 段階下がる', [-2]: '2 段階下がる' };
 
 export function createExam(ctx) {
-  const { data, stage, body, labels, ui, go, loadSymptom } = ctx;
+  const { data, labels, ui, go, loadSymptom, loadExam, stage } = ctx;
   const display = makeDisplay([]);
-  let active = false, symptom = null, exam = null, map = null;
-  let path = [], view = 0, tab = 'step', confirming = null, alerting = false, current = null, message = null;
+  // 検査だけで使うもの。この入口を初めて開いたときに読む
+  let rig = null, animations = null, symptoms = null, body = null, player = null;
+  let active = false, symptom = null, exam = null, map = null, shown = null;
+  let path = [], view = 0, tab = 'step', confirming = null, alerting = false, restarting = false, entering = false, current = null, message = null, before = null, shownAt = 0, turn = 0;
 
-  const player = createPlayer({ stage, labels, body, rig: data.rig, bar: ui.player, onFrame: markStep });
+  /** 検査で使うファイルを読む。読めなければ false。 */
+  async function setup() {
+    if (player) return true;
+    replace(ui.panel, h('div', { class: 'panel-body exam' }, h('p', { role: 'status' }, '検査のデータを読み込んでいます')));
+    const files = await loadExam();
+    if (!files) return false;
+    if (player) return true;
+    ({ rig, animations, symptoms, body } = files);
+    player = createPlayer({ stage, labels, body, rig, bar: ui.player, onFrame: markStep });
+    return true;
+  }
+  function renderFailure(retry) {
+    ui.flow.hidden = true;
+    replace(ui.panel, h('div', { class: 'panel-head' }, h('h1', {}, '症状から調べる')), h('div', { class: 'panel-body exam' },
+      h('p', { class: 'note warn', role: 'alert', id: 'exam-failed' }, '検査のデータを読み込めなかった。通信の状態を確かめて、もう一度読み込む。ツボ・骨と筋肉・クイズは、このまま使える。'),
+      h('button', { type: 'button', class: 'btn primary', id: 'btn-exam-reload', onclick: retry }, icon('reset'), 'もう一度読み込む')));
+  }
   const text = t => data.kana.split(t).map(s => (s.kana ? ruby(s.text, s.kana) : s.text));
   const name = x => (x.kana ? ruby(x.name, x.kana) : text(x.name));
 
   // ---------- 症状を選ぶ ----------
   function renderChooser() {
-    exam = null;
     ui.flow.hidden = true;
+    current = null;
+    shown = null;
+    stageSize(false);
     player.rest();
     body.highlight([]);
+    const resume = s => exam && s.id === symptom && path.length > 0;
     replace(ui.panel, h('div', { class: 'panel-head' }, h('h1', {}, '症状から調べる')),
       h('div', { class: 'panel-body exam' },
         h('p', {}, '問診と検査で、痛みの原因の候補を絞っていく考え方を練習する。'),
+        h('p', {}, '患者を想定して答えを選ぶ。別の答えも試して、道の違いを見比べる。'),
         h('p', { class: 'note warn' }, '学習用で、診断の代わりにはならない。'),
         h('h2', {}, '症状を選ぶ'),
-        h('ul', {}, data.symptoms.map(s => h('li', {}, h('a', { class: 'btn primary symptom', href: `#/exam/${s.id}` }, h('span', {}, s.name), icon('next')))))));
+        h('ul', {}, symptoms.map(s => h('li', {}, h('a', { class: 'btn primary symptom', href: `#/exam/${s.id}` }, h('span', {}, s.name, resume(s) && `（続きから: ${path.length} 個まで答えた）`), icon('next')))))));
   }
 
   // ---------- 進む・戻る ----------
-  /** 見る手順を変える。ブラウザの「戻る」でも 1 つ前の手順に戻れるように、手順の番号だけを履歴に積む。 */
-  function open(index, { push = true } = {}) {
+  // 履歴に積むのは手順の番号だけ。trail は積んだ番号の並びで、depth はそのうち今いる所。
+  // 画面の「戻る」は、1 つ前の履歴が 1 つ前の手順ならブラウザの「戻る」と同じにする。混ぜて使っても、行ったり来たりにならない。
+  let trail = [], depth = 0, waiting = false;
+  const entry = () => ({ exam: symptom, step: view, depth });
+
+  /** 見る手順を変える。 */
+  function open(index, { push = true, step = false } = {}) {
+    if (step) tab = 'step';
+    restarting = false;
+    // 途中で気づいた受診から戻るときは、そのときの答えの列に戻す
+    if (path.at(-1)?.alert && index < path.length) { path = before; message = exam.lastChange(path); }
     view = Math.max(0, Math.min(path.length, index));
     confirming = null;
     alerting = false;
-    if (push) history.pushState({ exam: symptom, step: view }, '');
+    if (push) { depth += 1; trail = [...trail.slice(0, depth), view]; history.pushState(entry(), ''); }
     render();
   }
+  function back() {
+    if (waiting) return;
+    if (depth > 0 && trail[depth - 1] === view - 1) { waiting = true; history.back(); } else open(view - 1);
+  }
+  /** 2 回続けて押したとき、次の手順の同じ場所にある答えまで選ばないようにする。 */
+  const twice = e => {
+    const touch = e.pointerType ? e.pointerType === 'touch' : e.detail > 0 && matchMedia('(pointer: coarse)').matches;
+    return e.detail > 1 || (touch && performance.now() - shownAt < 350);
+  };
   function choose(answer) {
     const same = path[view]?.answer === answer;
     if (same) return open(view + 1);
-    if (path.length > view + 1 && confirming !== answer) { confirming = answer; return renderStep(); }
+    if (path.length > view + 1 && confirming !== answer) { confirming = answer; renderStep(); return document.getElementById('confirm-change').scrollIntoView({ block: 'nearest' }); }
     path = exam.answerAt(path, view, answer);
     message = exam.lastChange(path);
     open(path.length);
   }
-  function alertTo(outcome) { path = exam.alertAt(path, view, outcome); message = null; open(path.length); }
-  function restart() { path = []; message = null; open(0); }
+  function alertTo(outcome) { before = path; path = exam.alertAt(path, view, outcome); message = null; open(path.length); }
+  /** 答えが 2 つ以上あるときは、消してよいかを確かめる。 */
+  function restart() {
+    if (path.length >= 2 && !restarting) { restarting = true; renderStep(); ui.panel.scrollTop = 0; return; }
+    path = [];
+    message = null;
+    tab = 'step';
+    if (depth > 0 && !waiting) { waiting = true; history.go(-depth); } else open(0, { push: false });
+  }
 
   // ---------- 画面 ----------
+  /** スマホで、動きの無い手順では 3D を低くし、一覧と答えを広く見せる。 */
+  const stageSize = small => { if (small) ui.app.dataset.stage = 'small'; else delete ui.app.dataset.stage; };
   function render() {
     current = view < path.length ? path[view].node : exam.walk(path).at;
     renderStep();
     map.render(path, view);
     renderLikelihood(ui.likelihood);
+    stageSize(!exam.item(current)?.animation);
     show3d();
     ui.panel.scrollTop = 0;
+    shownAt = performance.now();
   }
   function renderStep() {
     const item = exam.item(current), outcome = exam.outcomes.get(current);
@@ -68,18 +120,27 @@ export function createExam(ctx) {
       h('button', { type: 'button', role: 'tab', dataset: { exam: id }, 'aria-selected': String(tab === id), onclick: () => { tab = id; renderStep(); map.render(path, view); } }, l)));
     const head = h('div', { class: 'panel-head' },
       h('div', { class: 'row between' }, h('h1', {}, exam.data.name), h('span', { class: 'row', style: { gap: '2px' } },
-        h('button', { type: 'button', class: 'btn quiet', id: 'btn-exam-back', disabled: view === 0, onclick: () => open(view - 1) }, icon('back'), '戻る'),
+        h('button', { type: 'button', class: 'btn quiet', id: 'btn-exam-back', disabled: view === 0, onclick: back }, icon('back'), '戻る'),
         h('button', { type: 'button', class: 'btn quiet', id: 'btn-exam-restart', disabled: path.length === 0, onclick: restart }, icon('reset'), '最初から'))), tabs);
     const main = tab === 'step' ? (outcome ? renderOutcome(outcome) : renderItem(item)) : tab === 'likelihood' ? h('div', {}) : h('div', { class: 'map-slot' });
-    replace(ui.panel, head, h('div', { class: 'panel-body exam', dataset: { node: current } }, main));
+    const later = view < path.length;
+    const notices = [
+      restarting && h('div', { class: 'note warn', role: 'alert', id: 'confirm-restart' }, h('p', {}, `${path.length} 個の答えがすべて消える。`), h('div', { class: 'row', style: { 'margin-top': '8px' } }, h('button', { type: 'button', class: 'btn primary', id: 'btn-restart-yes', onclick: restart }, '最初からにする'), h('button', { type: 'button', class: 'btn', onclick: () => { restarting = false; renderStep(); } }, 'やめる'))),
+      later && h('div', { class: 'note row between', id: 'looking-back' }, h('span', {}, `手順 ${view + 1} を見返し中。可能性もこの時点のもの`), h('button', { type: 'button', class: 'btn', id: 'btn-latest', onclick: () => open(path.length) }, 'いまの手順へ戻る')),
+    ];
+    replace(ui.panel, head, h('div', { class: `panel-body exam${tab === 'map' ? ' with-map' : ''}`, dataset: { node: current } }, tab !== 'map' && notices, main));
+    watchAnswers();
     if (tab === 'likelihood') renderLikelihood(main);
     // スマホでは、フローチャートを一覧の場所に出す
     ui.flow.hidden = false;
-    (tab === 'map' ? main : ui.flowMap).append(map.el);
+    // 同じ場所に入れ直すと、図の見ている位置が最初に戻るので、変わるときだけ移す
+    const slot = tab === 'map' ? main : ui.flowMap;
+    if (map.el.parentElement !== slot) slot.append(map.el);
   }
 
   const sec = (title, ...content) => h('section', {}, h('h3', {}, title), content);
   const list = items => h('ul', { class: 'dots' }, items.map(t => h('li', {}, text(t))));
+  const unsure = list => list?.length > 0 && h('div', { class: 'note', dataset: { field: 'unverified' } }, h('b', {}, '未確認: '), list.join('／'));
   const sourceList = ids => h('ul', { class: 'sources' }, ids.map(id => { const s = exam.sources.get(id); return h('li', {}, h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title), h('span', { class: 'muted' }, `（${s.kind}・${s.read === '抄録' ? '要約だけを確認' : '本文を確認'}）`)); }));
 
   function renderItem(item) {
@@ -87,46 +148,51 @@ export function createExam(ctx) {
     return [
       view === path.length && message && renderChange(message),
       view === 0 && path.length === 0 && h('div', { class: 'note', id: 'exam-intro' }, h('p', {}, h('b', {}, '学習用で、診断の代わりにはならない。')), h('details', {}, h('summary', {}, '使い方と注意'), h('p', {}, exam.data.intro), h('p', {}, exam.data.disclaimer))),
-      h('div', { class: 'step-head' }, h('span', { class: `tag ${item.type === 'check' ? 'warn' : item.type === 'test' ? 'info' : ''}` }, TYPE[item.type]), h('h2', { dataset: { field: 'title' } }, name(item)), item.aka && h('p', { class: 'en' }, item.aka)),
+      exam.node(current).note && h('p', { class: 'note', id: 'node-note' }, exam.node(current).note),
+      h('div', { class: 'step-head' }, h('span', { class: `tag ${item.type === 'check' ? 'warn' : item.type === 'test' ? 'info' : ''}` }, item.badge ?? TYPE[item.type]), h('h2', { dataset: { field: 'title' } }, name(item)), item.aka && h('p', { class: 'en' }, item.aka)),
       item.ask && h('p', { class: 'ask' }, item.ask),
       item.list && list(item.list),
       item.purpose && sec('目的', h('p', { dataset: { field: 'purpose' } }, text(item.purpose))),
       item.steps && sec('手順', h('ol', { class: 'steps', dataset: { field: 'steps' } }, item.steps.map((t, i) => h('li', {}, h('button', { type: 'button', dataset: { step: i }, onclick: () => player.goTo(exam.animation(item).frames.findIndex(f => f.step === i)) }, h('span', { class: 'n' }, String(i + 1)), h('span', {}, text(t))))))),
-      item.targets && sec('調べている所', h('p', { dataset: { field: 'targets' } }, item.targets.map((id, i) => [i > 0 && '・', name(data.rig.targets[id])]))),
+      item.targets && sec('調べている所', h('p', { dataset: { field: 'targets' } }, item.targets.map((id, i) => [i > 0 && '・', name(rig.targets[id])]))),
       item.positive && sec('陽性の見方', h('p', { dataset: { field: 'positive' } }, text(item.positive))),
       item.cautions && sec('注意すること', h('div', { dataset: { field: 'cautions' } }, list(item.cautions))),
       renderAnswers(item, answered),
-      h('button', { type: 'button', class: 'btn primary', id: 'btn-to-answers', onclick: () => document.getElementById('answers').scrollIntoView({ block: 'start', behavior: 'smooth' }) }, item.type === 'test' ? '結果を選ぶ' : '答えを選ぶ'),
+      item.type === 'test' && h('button', { type: 'button', class: 'btn primary', id: 'btn-to-answers', onclick: () => document.getElementById('answers').scrollIntoView({ block: 'start' }) }, '結果の欄へ', icon('next')),
       item.falsePositive && h('details', {}, h('summary', {}, h('b', {}, '間違えやすいもの')), h('p', { dataset: { field: 'falsePositive' } }, text(item.falsePositive))),
       item.why && h('details', {}, h('summary', {}, h('b', {}, 'なぜ聞くか')), h('p', {}, text(item.why))),
       renderEvidence(item),
-      item.type !== 'check' && renderAlert(),
     ];
   }
   function renderAnswers(item, answered) {
     const later = path.length - view - 1;
     return h('section', { class: 'answers', id: 'answers', 'aria-label': '結果を選ぶ' }, h('h3', {}, item.type === 'test' ? '結果を選ぶ' : '答えを選ぶ'),
-      item.answers.map(a => h('button', { type: 'button', class: `option${a.id === answered ? ' chosen' : ''}`, dataset: { answer: a.id }, onclick: () => choose(a.id) }, h('span', {}, a.label), a.id === answered && h('span', { class: 'mark' }, '選んだ答え'))),
-      confirming && h('div', { class: 'note warn', role: 'alert', id: 'confirm-change' }, h('p', {}, `「${exam.answer(current, confirming).label}」に変えると、この先の ${later} 個の答えが消えます。`),
-        h('div', { class: 'row', style: { 'margin-top': '8px' } }, h('button', { type: 'button', class: 'btn primary', id: 'btn-change', onclick: () => choose(confirming) }, '変える'), h('button', { type: 'button', class: 'btn', onclick: () => { confirming = null; renderStep(); } }, 'やめる'))));
+      item.answers.map(a => h('button', { type: 'button', class: `option${a.id === answered ? ' chosen' : ''}`, dataset: { answer: a.id }, onclick: e => { if (!twice(e)) choose(a.id); } }, h('span', {}, a.label), a.id === answered && h('span', { class: 'mark' }, '選んだ答え'))),
+      confirming && h('div', { class: 'note warn', role: 'alert', id: 'confirm-change' }, h('p', {}, `「${exam.answer(current, confirming).label}」に変えると、この先の ${later} 個の答えが消える。`),
+        h('div', { class: 'row', style: { 'margin-top': '8px' } }, h('button', { type: 'button', class: 'btn primary', id: 'btn-change', onclick: () => choose(confirming) }, '変える'), h('button', { type: 'button', class: 'btn', onclick: () => { confirming = null; renderStep(); } }, 'やめる'))),
+      renderAlert());
   }
+  /** 一度「無い」と答えたサインに、あとから気づいたときの出口。 */
   function renderAlert() {
+    const passed = exam.data.alerts.filter(a => path.slice(0, view).some(s => exam.node(s.node)?.item === a.item));
+    if (!passed.length) return null;
     if (!alerting) return h('button', { type: 'button', class: 'btn alert', id: 'btn-alert', onclick: () => { alerting = true; renderStep(); document.getElementById('alert-choices').scrollIntoView({ block: 'nearest' }); } }, '途中で危険なサインに気づいた');
-    return h('div', { class: 'note danger', id: 'alert-choices' }, h('p', {}, h('b', {}, 'どちらに当てはまるか')),
-      exam.data.alerts.map(a => { const item = exam.items.get(a.item); return h('div', { style: { 'margin-top': '10px' } }, list(item.list), h('button', { type: 'button', class: 'btn', dataset: { alert: a.outcome }, onclick: () => alertTo(a.outcome) }, `${item.name}がある`)); }),
+    return h('div', { class: 'alert-choices', id: 'alert-choices' }, h('p', {}, h('b', {}, 'どれに当てはまるか')),
+      passed.map(a => { const item = exam.items.get(a.item), o = exam.outcomes.get(a.outcome); return h('section', { class: `note outcome ${o.urgency}` }, h('h3', {}, item.name), list(item.list), h('button', { type: 'button', class: 'btn', dataset: { alert: a.outcome }, onclick: () => alertTo(a.outcome) }, `この中にある → ${o.name}`)); }),
       h('button', { type: 'button', class: 'btn quiet', onclick: () => { alerting = false; renderStep(); } }, '閉じる'));
   }
 
   /** 動くはずの答えなのに、段階が変わらなかったとき。 */
   function stay({ to, move }) {
-    if (to === '高い' || to === '低い') return `${to}のまま（これより${move > 0 ? '上' : '下'}は無い）`;
+    if (to === (move > 0 ? '高い' : '低い')) return `${to}のまま（これより${move > 0 ? '上' : '下'}は無い）`;
+    if (to === '高い' || to === '低い') return `${to}のまま。${move > 0 ? '支える' : '反する'}所見が 1 つ加わった`;
     return `${to}のまま。「${move > 0 ? '高い' : '低い'}」になるには、${move > 0 ? '支える' : '反する'}所見がもう 1 つ要る`;
   }
   /** 直前の答えで、可能性がどう動いたか。 */
   function renderChange({ item, answer, changes }) {
     const line = c => h('li', {}, h('b', {}, name(c.candidate)), ': ', c.move === 0 ? `動かない（${c.to}）` : c.from === c.to ? stay(c) : [c.from, ' → ', h('b', {}, c.to)]);
     return h('div', { class: 'note change', id: 'last-change', role: 'status' }, h('p', {}, h('b', {}, text(item.name)), `「${answer.label}」`),
-      changes.length ? h('ul', {}, changes.map(line)) : h('p', {}, item.type === 'check' ? '次へ進む。無いことは、病気を否定する決め手にはならない。' : answer.note ?? 'この結果だけでは、可能性は変わらない。'));
+      changes.length ? h('ul', {}, changes.map(line)) : h('p', {}, answer.note ?? (item.type === 'check' ? '次へ進む。無いことは、病気を否定する決め手にはならない。' : 'この結果だけでは、可能性は変わらない。')));
   }
 
   function renderEvidence(item) {
@@ -135,7 +201,7 @@ export function createExam(ctx) {
     return h('details', { id: 'evidence' }, h('summary', {}, h('b', {}, '確かさと出典')),
       item.limits && h('p', { dataset: { field: 'limits' } }, item.limits),
       effects.length > 0 && [h('p', { class: 'muted' }, '尤度比は、その結果で可能性がどれだけ動くかの数値。1 から離れるほど大きく動く。'), h('ul', { class: 'dots' }, effects.map(({ a, e }) => h('li', {}, `「${a.label}」 `, name(exam.candidates.get(e.candidate)), ': ', reason(e))))],
-      item.unverified.length > 0 && h('div', { class: 'note', dataset: { field: 'unverified' } }, h('b', {}, '未確認: '), item.unverified.join('／')),
+      unsure(item.unverified),
       h('div', { dataset: { field: 'sources' } }, sourceList(item.sources)));
   }
 
@@ -146,18 +212,19 @@ export function createExam(ctx) {
   function renderLikelihood(el) {
     const now = exam.likelihood(path.slice(0, view === path.length ? path.length : view + 1));
     replace(el, h('h2', { class: 'side-title' }, '原因の候補の可能性'),
-      h('ul', { class: 'candidates' }, [...now].map(([id, r]) => { const c = exam.candidates.get(id); return h('li', { dataset: { candidate: id, level: r.level ?? 'none' } }, h('span', { class: 'who', title: c.name }, ruby(c.short, c.shortKana)), meter(r), (r.supports.length > 0 || r.opposes.length > 0) && h('span', { class: 'muted' }, `支える所見 ${r.supports.length}・反する所見 ${r.opposes.length}`)); })),
+      h('ul', { class: 'candidates' }, [...now].map(([id, r]) => { const c = exam.candidates.get(id); return h('li', { dataset: { candidate: id, level: r.level ?? 'none' } }, h('span', { class: 'who', title: c.name }, ruby(c.short, c.shortKana)), meter(r), r.level !== null && h('span', { class: 'muted' }, r.supports.length + r.opposes.length > 0 ? `支える所見 ${r.supports.length}・反する所見 ${r.opposes.length}` : '調べたが、動かす所見は無い')); })),
       h('p', { class: 'muted' }, '「高い」「低い」になるのは、同じ向きの所見が 2 つ以上あるときだけ。どれも原因を決めるものではない。'));
   }
 
   // ---------- 終わり ----------
+  const tags = list => h('div', { class: 'chips' }, list.map(({ candidate: c }) => h('span', { class: 'tag', title: c.name }, ruby(c.short, c.shortKana))));
   function renderOutcome(o) {
-    const again = h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => open(path.length - 1) }, icon('back'), '1 つ前に戻って、別の答えを試す'), h('button', { type: 'button', class: 'btn', onclick: restart }, icon('reset'), '最初から'));
+    const again = h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: back }, icon('back'), '1 つ前に戻って、別の答えを試す'), h('button', { type: 'button', class: 'btn', onclick: restart }, icon('reset'), '最初から'));
     const last = path.at(-1);
     if (o.kind === 'refer') return [
-      h('div', { class: `note danger outcome ${o.urgency}`, id: 'outcome', dataset: { outcome: o.id } }, h('h2', {}, o.title), h('p', {}, o.text)),
-      h('p', { class: 'muted' }, last.alert ? `「${exam.item(last.node).name}」の途中で気づいた危険なサインによる。` : `「${exam.item(last.node).name}」で「${exam.answer(last.node, last.answer).label}」を選んだため。`),
-      sec('すること', list(o.do)), h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList(o.sources)), again];
+      h('div', { class: `note outcome ${o.urgency}`, id: 'outcome', dataset: { outcome: o.id } }, h('h2', {}, o.title), h('p', {}, o.text)),
+      h('p', { class: 'muted' }, last.alert ? `「${exam.item(last.node)?.name ?? exam.label(last.node)}」で気づいた危険なサインによる。` : `「${exam.item(last.node).name}」で「${exam.answer(last.node, last.answer).label}」を選んだため。`),
+      sec('すること', list(o.do)), unsure(o.unverified), h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList(o.sources)), again];
     const s = exam.summary(path);
     const reasons = r => [r.supports.length > 0 && h('p', {}, '支える所見: ', r.supports.map(x => `${x.item}（${x.answer}）`).join('、')), r.opposes.length > 0 && h('p', {}, '反する所見: ', r.opposes.map(x => `${x.item}（${x.answer}）`).join('、'))];
     const { undetermined, followUp } = exam.data;
@@ -165,67 +232,116 @@ export function createExam(ctx) {
       message && renderChange(message),
       h('div', { id: 'outcome', dataset: { outcome: o.id, undetermined: s.undetermined } }, h('h2', {}, s.undetermined ? 'ここまででは、原因を特定できない' : o.title)),
       s.undetermined ? [h('p', {}, undetermined.text), list(undetermined.facts)] : [h('p', {}, '次の候補を考える材料がある。原因が決まったわけではない。'),
-        s.likely.map(r => h('section', { class: 'card', dataset: { likely: r.candidate.id } }, h('div', { class: 'row between' }, h('h3', {}, name(r.candidate)), meter(r)), h('p', {}, text(r.candidate.about)), reasons(r), h('p', {}, h('b', {}, '確かめるには: '), text(r.candidate.confirm))))],
+        s.likely.map(r => h('section', { class: 'card', dataset: { likely: r.candidate.id } }, h('div', { class: 'row between' }, h('h3', {}, name(r.candidate)), meter(r)), h('p', {}, text(r.candidate.about)), reasons(r), h('p', {}, h('b', {}, '確かめるには: '), text(r.candidate.confirm)), unsure(r.candidate.unverified)))],
+      s.hints.length > 0 && h('section', { id: 'hints' }, h('h3', {}, '問診では手がかりがあったもの'), h('ul', { class: 'dots' }, s.hints.map(r => h('li', { dataset: { hint: r.candidate.id } }, h('b', {}, name(r.candidate)), `: ${r.supports.map(x => `${x.item}「${x.answer}」`).join('、')}`))), h('p', { class: 'muted' }, '問診の答えだけで上がった可能性で、検査の支えは無い。')),
       s.unlikely.length > 0 && sec('可能性が下がったもの', h('ul', { class: 'dots' }, s.unlikely.map(r => h('li', {}, r.candidate.name, `（${r.label}）`))), h('p', { class: 'muted' }, '下がっただけで、無いと決まったわけではない。')),
-      s.untouched.length + s.open.length > 0 && sec('まだ分からないもの', h('div', { class: 'chips' }, [...s.untouched, ...s.open].map(({ candidate: c }) => h('span', { class: 'tag', title: c.name }, ruby(c.short, c.shortKana)))), h('p', { class: 'muted' }, 'この道では調べていないか、手がかりが打ち消し合っている。別の答えを選ぶと、別の道で調べられる。')),
+      s.open.length > 0 && sec('調べたが、どちらとも言えないもの', tags(s.open), h('p', { class: 'muted' }, '結果が可能性を動かさなかったか、支える所見と反する所見が打ち消し合った。')),
+      s.untouched.length > 0 && sec('この道では手がかりが無かったもの', tags(s.untouched), h('p', { class: 'muted' }, '調べていないか、結果がはっきりしなかった。前に戻って別の答えを選ぶと、別の道で調べられる。')),
       sec('次にすること', list(followUp.items)),
       h('p', { class: 'note warn', id: 'disclaimer' }, exam.data.disclaimer),
-      h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList([...new Set([...(s.undetermined ? undetermined.sources : []), ...followUp.sources, ...exam.data.disclaimerSources])])),
+      h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList([...new Set([...(s.undetermined ? undetermined.sources : []), ...followUp.sources, ...s.likely.flatMap(r => r.candidate.sources), ...exam.data.disclaimerSources])])),
+      renderAlert(),
       again];
   }
 
   // ---------- 3D ----------
   function markStep(i) { for (const b of ui.panel.querySelectorAll('[data-step]')) b.setAttribute('aria-current', String(Number(b.dataset.step) === i)); }
-  let shown = null;
-  function show3d() {
+  /** again は、体が後から届いたときの描き直し。動きは最初からにせず、いまのコマのまま出す。 */
+  function show3d({ again = false } = {}) {
     const item = exam.item(current);
-    if (shown === current) return;
+    if (shown === current && !again) return;
+    const same = shown === current;
     shown = current;
     const animation = item && exam.animation(item);
     const likely = exam.outcomes.get(current)?.kind === 'summary' ? exam.summary(path).likely.flatMap(r => r.candidate.targets) : [];
     body.highlight(item?.targets ?? likely, animation?.side ?? null);
-    if (animation) player.start(animation); else player.rest();
+    if (animation && same) player.refresh(); else if (animation) player.start(animation, item.steps); else player.rest(rig.targets[likely[0]]);
+    labels.set('exam:target', { show: false });
+    const target = rig.targets[likely[0]];
+    if (target?.view) { replace(labels.items.get('exam:target').el, name(target)); labels.set('exam:target', { show: true, priority: 20, at: [body.at(target.view.at).toArray()] }); }
+  }
+  labels.add('exam:target', h('div', { class: 'active' }), [[0, 0, 0]]);
+  /** 結果の欄が見えている間は、そこへ移るボタンを消す。残すと、決めるボタンに見える。 */
+  let watcher = null;
+  function watchAnswers() {
+    watcher?.disconnect();
+    const button = document.getElementById('btn-to-answers'), answers = document.getElementById('answers');
+    if (!button || !answers) return;
+    watcher = new IntersectionObserver(([e]) => { button.hidden = e.isIntersecting; }, { root: ui.panel, threshold: 0.15 });
+    watcher.observe(answers);
   }
 
-  addEventListener('popstate', e => { if (active && exam && e.state?.exam === symptom) open(e.state.step, { push: false }); });
+  /** 必要なモデルが届いたら体を出す。失敗して読み直したときも、ここを通る。 */
+  async function prepare() {
+    if (!body) return;
+    const ok = await body.load(BODY_LAYERS);
+    if (!active || !ok || ready) return;
+    ready = true;
+    body.show(true);
+    if (current) show3d({ again: true }); else player.rest();
+  }
+  let ready = false;
+  ctx.layers.onLoad(() => { if (active && !ready) prepare(); });
+
+  addEventListener('popstate', e => {
+    waiting = false;
+    if (!active || !exam || e.state?.exam !== symptom) return;
+    depth = e.state.depth;
+    open(e.state.step, { push: false });
+  });
+
+  async function route([id]) {
+    const mine = ++turn;
+    ui.hideDetail();
+    const ok = await setup();
+    if (!active || mine !== turn) return;
+    if (!ok) return renderFailure(() => route([id]));
+    if (!ready) prepare();
+    const known = symptoms.find(s => s.id === id);
+    // ほかの入口から戻ったときは、途中の手順を開く
+    const resume = entering && !known && exam && path.length > 0;
+    entering = false;
+    if (resume) return go(`exam/${symptom}`, { replace: true });
+    if (!known) return renderChooser();
+    if (symptom !== id || !exam) {
+      const next = await loadSymptom(known);
+      if (!active || mine !== turn) return;
+      if (!next) { ui.status.show('symptom', h('span', {}, '検査のデータを読み込めませんでした。開き直してください'), 6000); return go('exam'); }
+      if (symptom !== id) { path = []; view = 0; message = null; }
+      symptom = id;
+      exam = new Exam(next, animations);
+      map = createExamMap(exam, { onOpen: i => open(i, { step: true }) });
+    }
+    const past = history.state;
+    if (past?.exam === symptom) { depth = past.depth; view = Math.min(past.step, path.length); } else { depth = 0; trail = [view]; }
+    history.replaceState(entry(), '');
+    render();
+  }
 
   return {
-    async enter() {
+    enter() {
       active = true;
-      shown = null;
+      entering = true;
+      ready = false;
       ctx.display.use(display, { exam: true });
-      ui.status.show('load', h('span', {}, '3D を読み込んでいます'));
-      const ok = await body.load(['skin', 'bone', 'nerve']);
-      if (!active) return;
-      ui.status.show('load', null);
-      body.show(ok);
-      shown = null;
-      if (exam) show3d(); else player.rest();
+      ctx.display.watch(BODY_LAYERS);
+      BODY_LAYERS.forEach(k => ctx.layers.load(k));
     },
     leave() {
       active = false;
-      player.stop();
-      body.show(false);
+      shown = null;
+      ctx.display.watch([]);
+      stageSize(false);
+      labels.set('exam:target', { show: false });
+      player?.stop();
+      body?.show(false);
       ui.flow.hidden = true;
       replace(ui.player);
     },
-    async route([id]) {
-      const known = data.symptoms.find(s => s.id === id);
-      ui.hideDetail();
-      if (!known) return renderChooser();
-      if (symptom !== id || !exam) {
-        const next = await loadSymptom(known);
-        if (!active) return;
-        if (!next) { ui.status.show('fail', h('span', {}, '検査のデータを読み込めませんでした。開き直してください'), 6000); return go('exam'); }
-        if (symptom !== id) { path = []; view = 0; message = null; }
-        symptom = id;
-        exam = new Exam(next, data.animations);
-        map = createExamMap(exam, { onOpen: i => open(i) });
-      }
-      history.replaceState({ exam: symptom, step: view }, '');
-      render();
-    },
+    route,
     refresh3d() {},
-    escape() { if (exam && view > 0) open(view - 1); },
+    /** キーボードの R。寝た姿勢では全身を前から見ても分からないので、この手順の向きに戻す。 */
+    home() { player?.home(); },
+    escape() { if (exam && current && view > 0) back(); },
   };
 }

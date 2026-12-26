@@ -10,6 +10,7 @@
   "hip": { "at": [0.165, 0.02, -0.03], "parent": "pelvis", "pair": true },
   "knee": { "at": [0.165, -0.845, -0.045], "parent": "hip", "pair": true },
   "ankle": { "at": [0.15, -1.555, -0.085], "parent": "knee", "pair": true },
+  "toe": { "at": [0.148, -1.665, 0.17], "parent": "ankle", "pair": true },
   "shoulder": { "at": [0.315, 1.03, -0.06], "parent": "thorax", "pair": true },
   "elbow": { "at": [0.465, 0.485, -0.08], "parent": "shoulder", "pair": true },
   "wrist": { "at": [0.525, 0.01, 0.03], "parent": "elbow", "pair": true }
@@ -46,7 +47,7 @@
   "achilles": { "joint": "knee", "at": [0.15, -1.47, -0.15], "pair": true },
   "inner-ankle": { "joint": "ankle", "at": [0.1, -1.56, -0.06], "pair": true },
   "instep": { "joint": "ankle", "at": [0.18, -1.6, 0.04], "pair": true },
-  "big-toe": { "joint": "ankle", "at": [0.165, -1.66, 0.12], "pair": true },
+  "big-toe": { "joint": "toe", "at": [0.148, -1.645, 0.215], "pair": true },
   "outer-foot": { "joint": "ankle", "at": [0.24, -1.67, 0.03], "pair": true },
   "forefoot": { "joint": "ankle", "at": [0.19, -1.66, 0.1], "pair": true },
   "shoulder-top": { "joint": "thorax", "at": [0.24, 1.12, -0.06], "pair": true },
@@ -56,18 +57,18 @@
   "ischium": { "joint": "pelvis", "at": [0.09, -0.1, -0.14], "pair": true }
  },
  "targets": {
-  "roots": { "name": "腰の神経の根元", "kana": "", "parts": { "nerve": ["Cauda equina"] }, "spots": ["disc45", "disc51"] },
+  "roots": { "name": "腰の神経の根元", "kana": "", "parts": { "nerve": ["Cauda equina"] }, "spots": ["disc45", "disc51"], "view": { "at": "disc51", "turn": 150, "tilt": 80, "distance": 2.6 } },
   "sciatic": { "name": "坐骨神経", "kana": "ざこつしんけい", "parts": { "nerve": ["Sciatic nerve", "Tibial nerve", "Common fibular nerve"] } },
   "femoral": { "name": "大腿神経", "kana": "だいたいしんけい", "parts": { "nerve": ["Femoral nerve", "Anterior cutaneous branches of femoral nerve"] } },
   "dura": { "name": "背骨の中の神経と膜", "kana": "", "parts": { "nerve": ["White matter of spinal cord", "Cauda equina"] } },
-  "canal": { "name": "神経の通り道（脊柱管）", "kana": "", "parts": { "nerve": ["Cauda equina"] }, "spots": ["canal"] },
-  "disc": { "name": "椎間板", "kana": "ついかんばん", "spots": ["disc45", "disc51"] },
-  "facet": { "name": "椎間関節", "kana": "ついかんかんせつ", "spots": ["facet45L", "facet45R", "facet51L", "facet51R"] },
-  "sij": { "name": "仙腸関節", "kana": "せんちょうかんせつ", "spots": ["sijL", "sijR"] },
-  "piriformis": { "name": "梨状筋", "kana": "りじょうきん", "parts": { "muscle": ["Piriformis muscle"] } },
-  "back-muscles": { "name": "腰とお尻の筋肉", "kana": "", "parts": { "muscle": ["Quadratus lumborum muscle", "Gluteus medius muscle", "Iliocostalis lumborum muscle", "Longissimus thoracis muscle", "Multifidus lumborum muscle"] } },
+  "canal": { "name": "神経の通り道（脊柱管）", "kana": "", "parts": { "nerve": ["Cauda equina"] }, "spots": ["canal"], "view": { "at": "canal", "turn": 150, "tilt": 80, "distance": 2.6 } },
+  "disc": { "name": "椎間板", "kana": "ついかんばん", "spots": ["disc45", "disc51"], "view": { "at": "disc45", "turn": 120, "tilt": 80, "distance": 2.6 } },
+  "facet": { "name": "椎間関節", "kana": "ついかんかんせつ", "spots": ["facet45L", "facet45R", "facet51L", "facet51R"], "view": { "at": "facet45R", "turn": 180, "tilt": 78, "distance": 2.4 } },
+  "sij": { "name": "仙腸関節", "kana": "せんちょうかんせつ", "spots": ["sijL", "sijR"], "view": { "at": "sacrum", "turn": 180, "tilt": 74, "distance": 2.6 } },
+  "piriformis": { "name": "梨状筋", "kana": "りじょうきん", "parts": { "muscle": ["Piriformis muscle"] }, "view": { "at": "buttockR", "turn": 195, "tilt": 80, "distance": 2.8 } },
+  "back-muscles": { "name": "腰とお尻の筋肉", "kana": "", "parts": { "muscle": ["Quadratus lumborum muscle", "Gluteus medius muscle", "Iliocostalis lumborum muscle", "Longissimus thoracis muscle", "Multifidus lumborum muscle"] }, "view": { "at": "waist", "turn": 180, "tilt": 80, "distance": 3.2 } },
   "calf": { "name": "ふくらはぎの筋肉", "kana": "", "parts": { "muscle": ["Medial head of gastrocnemius", "Lateral head of gastrocnemius", "Soleus muscle"] } },
   "shin": { "name": "すねの筋肉", "kana": "", "parts": { "muscle": ["Tibialis anterior muscle", "Extensor hallucis longus"] } },
-  "hip-joint": { "name": "股関節", "kana": "こかんせつ", "spots": ["hip-jointL", "hip-jointR"], "parts": {} }
+  "hip-joint": { "name": "股関節", "kana": "こかんせつ", "spots": ["hip-jointL", "hip-jointR"], "view": { "at": "hip-jointR", "turn": -25, "tilt": 82, "distance": 3 } }
  }
 }

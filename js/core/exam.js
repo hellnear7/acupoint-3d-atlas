@@ -4,7 +4,7 @@
 // 前の手順に戻るときは列を短くするだけで済み、答える順番で結果が変わることもない。
 
 export const LEVELS = ['低い', 'やや低い', 'どちらとも言えない', 'やや高い', '高い'];
-export const NO_CLUE = 'まだ手がかりなし';
+export const NO_CLUE = '手がかりなし';
 
 /** 尤度比から動く幅を決める。1 つの検査で 2 段階より大きくは動かさない。 */
 export function stepFromRatio(lr) {
@@ -33,18 +33,43 @@ export class Exam {
     this.outcomes = new Map(data.outcomes.map(o => [o.id, o]));
   }
   node(id) { return this.nodes.get(id) ?? null; }
+  /** 手順か行き先の、画面に出す名前。同じ検査を 2 か所で使うときは、点に付けた短い名前を使う。 */
+  label(id) { return this.node(id)?.label ?? this.item(id)?.label ?? this.outcomes.get(id).name; }
   animation(item) { return item.animation ? this.animations[item.animation] ?? null : null; }
   item(nodeId) { return this.items.get(this.node(nodeId)?.item) ?? null; }
   answer(nodeId, answerId) { return this.item(nodeId)?.answers.find(a => a.id === answerId) ?? null; }
+
+  /**
+   * この点から出る道の一覧。[{ answer, to, when, rest }]
+   * 行き先は、それまでの答えで変わることがある（when: { node, answer } の答えを選んでいたときだけ通る道）。rest は、どの when にも合わなかったときの道。
+   * path を渡すと、もう答えた手順に照らして、通れる道だけにする。まだ答えていない条件は、どちらもあり得るものとして残す。
+   */
+  routes(id, path = []) {
+    return Object.entries(this.node(id)?.next ?? {}).flatMap(([answer, next]) => {
+      const all = [next].flat().map(n => (typeof n === 'string' ? { to: n } : n)), open = [];
+      for (const r of all) {
+        const said = r.when && path.find(s => s.node === r.when.node);
+        if (said && said.answer !== r.when.answer) continue;
+        open.push({ answer, to: r.to, when: r.when ?? null, rest: !r.when && all.length > 1 });
+        if (!r.when || said) break;
+      }
+      return open;
+    });
+  }
+  /** 答えの先の点。before は、その手順より前の答えの列。 */
+  next(id, answer, before) {
+    const said = w => before.some(s => s.node === w.node && s.answer === w.answer), next = this.node(id)?.next[answer];
+    return Array.isArray(next) ? next.find(r => !r.when || said(r.when))?.to : next;
+  }
 
   /** 答えの列から、通った点と今いる点を求める。path は [{ node, answer }]。 */
   walk(path) {
     let at = this.data.flow.start;
     const visited = [];
-    for (const step of path) {
+    for (const [i, step] of path.entries()) {
       if (step.node !== at) throw new Error(`手順の並びがおかしい: ${step.node}（今は ${at}）`);
       visited.push(at);
-      at = step.alert ?? this.node(at).next[step.answer];
+      at = step.alert ?? this.next(at, step.answer, path.slice(0, i));
       if (!at) throw new Error(`行き先が無い: ${step.node} / ${step.answer}`);
     }
     return { visited, at, outcome: this.outcomes.get(at) ?? null };
@@ -63,7 +88,7 @@ export class Exam {
       for (const e of a?.effects ?? []) {
         const r = result.get(e.candidate), move = stepOf(e);
         r.score += move;
-        (move > 0 ? r.supports : move < 0 ? r.opposes : r.neutral).push({ node: step.node, item: this.item(step.node).name, answer: a.label, move, effect: e });
+        (move > 0 ? r.supports : move < 0 ? r.opposes : r.neutral).push({ node: step.node, type: this.item(step.node).type, item: this.item(step.node).name, answer: a.label, move, effect: e });
       }
     }
     for (const r of result.values()) Object.assign(r, this.#level(r));
@@ -88,11 +113,15 @@ export class Exam {
     };
   }
 
-  /** まとめ。やや高い以上の候補が無ければ「特定できない」。 */
+  /**
+   * まとめ。likely は、検査の所見に支えられて「やや高い」以上になった候補。1 つも無ければ「特定できない」。
+   * 問診の答えだけで上がった候補は hints に分ける。検査で何も出ていないのに、原因の候補が残ったように見せないため。
+   */
   summary(path) {
     const all = [...this.likelihood(path)].map(([id, r]) => ({ candidate: this.candidates.get(id), ...r }));
     const by = f => all.filter(f).sort((a, b) => (b.level ?? 0) - (a.level ?? 0) || b.supports.length - a.supports.length);
-    const likely = by(r => r.level >= 1);
-    return { likely, unlikely: by(r => r.level !== null && r.level < 0).reverse(), open: by(r => r.level === 0), untouched: by(r => r.level === null), undetermined: likely.length === 0 };
+    const tested = r => r.supports.some(s => s.type === 'test');
+    const likely = by(r => r.level >= 1 && tested(r));
+    return { likely, hints: by(r => r.level >= 1 && !tested(r)), unlikely: by(r => r.level !== null && r.level < 0).reverse(), open: by(r => r.level === 0), untouched: by(r => r.level === null), undetermined: likely.length === 0 };
   }
 }

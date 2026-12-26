@@ -95,15 +95,15 @@ export class Body {
     const total = sources.reduce((n, m) => n + m.geometry.attributes.position.count, 0);
     const position = new Float32Array(total * 3), joint = new Uint16Array(total * 4), weight = new Float32Array(total * 4), faces = [];
     const v = new Vector3();
-    const strongest = (x, y) => Object.entries(weightsAt(x, y)).sort((a, b) => b[1] - a[1]);
+    const strongest = (x, y, z) => Object.entries(weightsAt(x, y, z)).sort((a, b) => b[1] - a[1]);
     let at = 0;
     for (const m of sources) {
       const p = m.geometry.attributes.position, middle = this.#middle(m);
-      const rigid = key === 'bone' ? [[strongest(middle.x, middle.y)[0][0], 1]] : null;
+      const rigid = key === 'bone' ? [[strongest(middle.x, middle.y, middle.z)[0][0], 1]] : null;
       for (let i = 0; i < p.count; i++) {
         const o = at + i;
         v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).toArray(position, o * 3);
-        const w = rigid ?? strongest(v.x, v.y).slice(0, 4), sum = w.reduce((s, [, x]) => s + x, 0);
+        const w = rigid ?? strongest(v.x, v.y, v.z).slice(0, 4), sum = w.reduce((s, [, x]) => s + x, 0);
         w.forEach(([name, x], j) => { joint[o * 4 + j] = this.names.indexOf(name); weight[o * 4 + j] = x / sum; });
       }
       const index = m.geometry.index;
@@ -138,6 +138,7 @@ export class Body {
     const a = this.rig.postures[from], b = this.rig.postures[to];
     const q = p => new Quaternion().setFromEuler(new Euler(...p.root.map(x => x * D)));
     this.root.quaternion.slerpQuaternions(q(a), q(b), t);
+    this.root.position.y = pose.body?.lift ?? 0;
     for (const n of this.names) this.bones.get(n).rotation.set(...toEuler(n, pose[n]));
     this.root.updateMatrixWorld(true);
     const settled = t > 0.5 ? b : a;
@@ -162,10 +163,10 @@ export class Body {
   /** 名前は rig.json の targets。side を渡すと、場所の印はその側だけに出す。光らせる部品は、もとの上に重ねて描く。 */
   async highlight(ids, side = null) {
     const targets = ids.map(id => this.rig.targets[id]), request = (this.request = Symbol('highlight'));
-    this.glowing = [...new Set(targets.flatMap(t => t.spots ?? []))].filter(s => !side || !/[LR]$/.test(s) || s.endsWith(side)).slice(0, this.glow.length);
+    this.marks = [...new Set(targets.flatMap(t => t.spots ?? []))];
+    this.focusSide(side);
     for (const m of this.lit) { m.geometry.dispose(); m.removeFromParent(); }
     this.lit = [];
-    this.#follow();
     const wanted = targets.flatMap(t => Object.entries(t.parts ?? {}).flatMap(([layer, bases]) => bases.map(base => [layer, base])));
     await Promise.all([...new Set(wanted.map(([layer]) => layer))].map(l => this.layers.load(l)));
     // 読んでいる間に別の手順へ進んでいたら、古い方は捨てる
@@ -180,7 +181,14 @@ export class Body {
     this.stage.invalidate();
   }
 
-  /** 矢印を出す。at は場所の名前、dir は 3D の向き。 */
+  /** 場所の印を、片側（'L'・'R'）だけにする。null なら両側。 */
+  focusSide(side) {
+    this.glowing = (this.marks ?? []).filter(s => !side || !/[LR]$/.test(s) || s.endsWith(side)).slice(0, this.glow.length);
+    this.#follow();
+    this.stage.invalidate();
+  }
+
+  /** 矢印を出す。at は場所の名前、dir は 3D の向き。push は体を押す矢印で、動く向きの矢印より太くする。 */
   point(arrows) { this.pointing = arrows; this.#follow(); }
   #follow() {
     this.glow.forEach((m, i) => {
@@ -193,7 +201,9 @@ export class Body {
       g.visible = this.root.visible && Boolean(a);
       if (!a) return;
       const dir = new Vector3(...a.dir).normalize();
-      // push は体を押す矢印。先が体に触れる所で終わる
+      const thick = a.push ? 1.9 : 1;
+      g.scale.set(thick, 1, thick);
+      // 押す矢印は、先が体に触れる所で終わる
       g.quaternion.setFromUnitVectors(UP, dir);
       g.position.copy(this.at(a.at)).addScaledVector(dir, a.push ? -0.29 : 0.03);
     });

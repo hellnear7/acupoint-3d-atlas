@@ -3,16 +3,23 @@ import { h, icon, replace } from '../ui/dom.js';
 import { Timeline } from '../core/timeline.js';
 
 const D = Math.PI / 180;
+/** 3D の上の札の種類。だれの動きか、何を確かめるのか。 */
+const WHO = { op: '施術者', self: '本人', ask: '確かめる' };
+
+/** 狭い画面では、手の札が体を隠すので 1 つにする。 */
+const narrow = matchMedia('(max-width: 719.98px)');
 
 export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
-  let line = null, side = null, lastText = null;
+  let line = null, steps = [], side = null;
   const hands = [0, 1, 2].map(i => labels.add(`hand:${i}`, h('div', { class: 'hand' }), [[0, 0, 0]]));
 
   const button = (id, ic, label, act) => h('button', { type: 'button', id, 'aria-label': label, title: label, onclick: act }, icon(ic));
   const playButton = button('btn-play', 'pause', '止める', () => (line.playing ? pause() : play()));
   const count = h('span', { id: 'frame-count', role: 'status' });
-  const controls = h('div', { class: 'tools player', role: 'group', 'aria-label': '動きの操作' }, button('btn-frame-back', 'back', '1 コマ戻る', () => step(-1)), playButton, button('btn-frame-next', 'next', '1 コマ進む', () => step(1)), count);
+  const caption = h('p', { class: 'caption', id: 'frame-caption' });
+  const controls = h('div', { class: 'tools player', role: 'group', 'aria-label': '動きの操作' }, button('btn-frame-back', 'back', '1 コマ戻る', () => step(-1)), playButton, button('btn-frame-next', 'next', '1 コマ進む', () => step(1)), count, h('button', { type: 'button', id: 'btn-exam-view', onclick: home }, '向きを戻す'));
 
+  const handsOf = frame => (frame.hands ?? []).slice(0, narrow.matches ? 1 : hands.length);
   function sync() {
     const { playing, index, frames } = line;
     replace(playButton, icon(playing ? 'pause' : 'play'));
@@ -20,15 +27,18 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
     playButton.title = playing ? '止める' : '動かす';
     playButton.dataset.playing = String(playing);
     count.textContent = `${index + 1} / ${frames.length}`;
-    onFrame(line.frame.step);
+    const { step } = line.frame;
+    replace(caption, h('b', {}, `${step + 1} `), steps[step], h('span', { class: 'model' }, '動きは模式'));
+    onFrame(step);
   }
-  function show(settled = false) {
-    const { view, arrows, hands: notes = [] } = line.frame;
+  function show() {
+    const { view, arrows } = line.frame, notes = handsOf(line.frame);
     body.point(arrows);
-    hands.forEach((el, i) => { el.textContent = notes[i]?.text ?? ''; });
+    body.focusSide(line.frame.side ?? side);
+    hands.forEach((el, i) => { const n = notes[i]; el.dataset.who = n?.who ?? ''; replace(el, n && h('b', {}, WHO[n.who]), n?.text); });
     look(view);
     sync();
-    pose(settled);
+    pose();
   }
   /** コマの終わりの形での位置を中心に見る。狭い画面では、横が切れないように離れる。 */
   function look({ at, turn, tilt, distance }) {
@@ -39,12 +49,18 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
     const { clientWidth: w, clientHeight: hgt } = stage.container;
     stage.flyTo({ target, radius: distance * Math.max(1, 1.5 / (w / hgt)), theta: turn * D, phi: tilt * D });
   }
+  function home() { if (line) look(line.frame.view); else stage.home('front'); }
+  /** 札を上に置くと、同じ所の矢印を隠すか。 */
+  const covers = n => (line.frame.arrows ?? []).some(a => a.at === n.at && (a.push ? a.dir[1] < -0.3 : a.dir[1] > 0.3));
   function pose() {
     const s = line.state();
     body.set(s.from, s.to, s.t, s.pose, { table: line.frame.table });
-    (line.frame.hands ?? []).forEach((n, i) => labels.set(`hand:${i}`, { show: true, priority: 12 - i, at: [body.at(n.at).toArray()] }));
-    for (let i = (line.frame.hands ?? []).length; i < hands.length; i++) labels.set(`hand:${i}`, { show: false });
+    const notes = handsOf(line.frame);
+    notes.forEach((n, i) => labels.set(`hand:${i}`, { show: true, priority: 12 - i, below: covers(n), at: [body.at(n.at).toArray()] }));
+    for (let i = notes.length; i < hands.length; i++) labels.set(`hand:${i}`, { show: false });
   }
+  /** 今のコマを、姿勢・矢印・札まで描き直す。 */
+  function refresh() { if (line) { show(); animate(); } }
   function play() { const from = line.index; line.play(); if (line.index !== from) show(); else sync(); animate(); }
   function pause() { line.pause(); sync(); animate(); }
   function step(d) { goTo(line.index + d); }
@@ -65,27 +81,32 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
   return {
     controls,
     /** 検査の動きを始める。動きを減らす設定の人には、止めた状態で最初のコマを見せる。 */
-    start(animation) {
+    start(animation, texts) {
+      steps = texts;
+      side = animation.side ?? null;
       line = new Timeline(animation, rig);
-      side = animation.side;
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (calm) line.go(0, { settled: true }); else line.playing = true;
-      replace(bar, controls);
+      replace(bar, caption, controls);
       show();
       animate();
     },
-    /** 動きの無い手順では、立った体を見せる。 */
-    rest() {
+    /** 動きの無い手順では、立った体を見せる。target を渡すと、その場所へ寄る。 */
+    rest(target = null) {
       line = null;
       stage.setAnimating('exam', false);
       hands.forEach((el, i) => labels.set(`hand:${i}`, { show: false }));
       body.point([]);
       body.set('stand', 'stand', 1, {});
       replace(bar);
-      stage.home('front');
-      stage.rotate(0.5, 0);
+      if (target?.view) {
+        const { at, turn, tilt, distance } = target.view;
+        stage.flyTo({ target: body.at(at).toArray(), radius: distance, theta: turn * D, phi: tilt * D });
+      } else { stage.home('front'); stage.rotate(0.5, 0); }
     },
     stop() { line = null; stage.setAnimating('exam', false); hands.forEach((el, i) => labels.set(`hand:${i}`, { show: false })); },
-    goTo, get active() { return Boolean(line); }, get side() { return side; },
+    goTo,
+    home,
+    refresh,
   };
 }

@@ -21,6 +21,8 @@ export class DisplayControls {
     this.status = status;
     this.state = makeDisplay([]);
     this.options = {};
+    /** 層のボタンとは別に使っている層（検査の体など）。読み込みと失敗の知らせに含める。 */
+    this.watched = new Set();
     this.toggles = new Map();
 
     const views = h('div', { class: 'tools', role: 'group', 'aria-label': '見る向き' },
@@ -57,7 +59,9 @@ export class DisplayControls {
     }
     this.onChange();
   }
+  watch(keys) { this.watched = new Set(keys); this.#progress(); }
   setLayer(key, change) {
+    if (this.options.exam) return;
     Object.assign(this.state.layers[key], change);
     this.apply();
     if (!this.menu.hidden) this.#renderMenu();
@@ -101,7 +105,8 @@ export class DisplayControls {
 
   #progress() {
     const jp = Object.fromEntries(LAYERS.map(([k, l]) => [k, l]));
-    const loading = LAYERS.map(([k]) => this.layers.get(k)).filter(l => l.status === 'loading' && l.visible).map(l => `${jp[l.key]}${l.progress ? ` ${l.progress}%` : ''}`), failed = LAYERS.map(([k]) => this.layers.get(k)).filter(l => l.status === 'error' && l.visible);
+    const using = l => l.visible || this.watched.has(l.key);
+    const loading = LAYERS.map(([k]) => this.layers.get(k)).filter(l => l.status === 'loading' && using(l)).map(l => `${jp[l.key]}${l.progress ? ` ${l.progress}%` : ''}`), failed = LAYERS.map(([k]) => this.layers.get(k)).filter(l => l.status === 'error' && using(l));
     this.status.show('load', loading.length > 0 && h('span', {}, `${loading.join('・')}の 3D を読み込んでいます`));
     this.status.show('fail', failed.length > 0 && [h('span', {}, `${failed.map(l => jp[l.key]).join('・')}の 3D を読み込めませんでした`),
       h('button', { type: 'button', onclick: () => failed.forEach(l => this.layers.load(l.key)) }, 'もう一度読み込む')]);

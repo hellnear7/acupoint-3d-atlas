@@ -17,11 +17,12 @@ export class Labels {
     this.items.set(key, { el, at: at.map(p => new Vector3(...p)), show: false, priority: 0 });
     return el;
   }
-  set(key, { show, priority = 0, at }) {
+  set(key, { show, priority = 0, at, below = false }) {
     const it = this.items.get(key);
     if (!it) return;
     it.show = show;
     it.priority = priority;
+    it.below = below;
     if (at) it.at = at.map(p => new Vector3(...p));
     this.dirty = true;
   }
@@ -40,12 +41,13 @@ export class Labels {
     }
     shown.sort((a, b) => b.it.priority - a.it.priority || a.d - b.d);
     const boxes = [];
-    const { clientWidth: W } = this.container;
+    const { clientWidth: W, clientHeight: H } = this.container;
     const sizes = shown.map(({ it }) => [it.el.offsetWidth, it.el.offsetHeight]);
     shown.forEach(({ it, p }, i) => {
       const [w, hgt] = sizes[i];
       const x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, p.x));
-      const box = { l: x - w / 2, r: x + w / 2, t: p.y - hgt - 10, b: p.y - 10 };
+      const top = Math.max(4, Math.min(H - hgt - 4, it.below ? p.y + 14 : p.y - hgt - 10));
+      const box = { l: x - w / 2, r: x + w / 2, t: top, b: top + hgt };
       const over = () => boxes.find(b => box.l < b.r + 2 && box.r > b.l - 2 && box.t < b.b + 2 && box.b > b.t - 2);
       if (it.priority >= 10) for (let b = over(); b; b = over()) { box.t = b.b + 4; box.b = box.t + hgt; }
       const hit = it.priority < 10 && Boolean(over());
