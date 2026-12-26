@@ -101,11 +101,11 @@ test('陰性が続くと次の検査に進み、最後は「特定できない�
   await expect(app.$('#hints [data-hint="sij"]')).toBeVisible();
 });
 
-test('神経のはたらきで、感覚が無い・両脚とも弱いと分かったら、救急へ進む', async ({ page }) => {
+test('神経のはたらきで、感覚が無い・両脚の力が入りにくいと分かったら、救急へ進む', async ({ page }) => {
   const app = new ExamApp(page);
   await app.start(...START, 'below-knee', 'no', 'pos');
   await expect(app.$('[data-answer="worse"]')).toContainText('感覚が無い');
-  await expect(app.$('[data-answer="worse"]')).toContainText('両脚とも弱い');
+  await expect(app.$('[data-answer="worse"]')).toContainText('両脚にしびれか力の入りにくさがある');
   await app.choose('worse');
   expect(await app.outcome()).toBe('refer-now');
 });
@@ -116,6 +116,9 @@ test('陽性でも可能性が動かない検査では、その理由と、確�
   await expect(app.$('#last-change')).toContainText('この検査では見分けられない');
   await app.choose('neg');
   await expect(app.$('[data-open="facet"]')).toContainText('局所麻酔の注射');
+  // 出典で確かめていない内容には、どこに出しても「未確認」を付ける
+  await expect(app.$('[data-open="disc"]')).toContainText('未確認: 日常の診療での扱い');
+  await expect(app.$('[data-open="facet"]')).not.toContainText('未確認');
 });
 
 test('お尻の痛みでは、腰の検査のあとに、お尻の奥と股関節まで調べる', async ({ page }) => {
