@@ -1,0 +1,10 @@
+{
+ "version": 1,
+ "care": [
+  {
+   "id": "low-back-pain",
+   "symptom": "low-back-pain",
+   "file": "low-back-pain.json"
+  }
+ ]
+}

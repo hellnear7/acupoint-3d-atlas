@@ -233,6 +233,8 @@ export function createExam(ctx) {
 
   // ---------- 終わり ----------
   const tags = list => h('div', { class: 'chips' }, list.map(({ candidate: c }) => h('span', { class: 'tag', title: c.name }, ruby(c.short, c.shortKana))));
+  /** 施術への道。受診・紹介になったときは出さない。 */
+  const careLink = (cause, label) => exam.data.care && h('a', { class: 'btn', dataset: { care: cause }, href: `#/care/${exam.data.care.id}/${cause}` }, label, icon('next'));
   function renderOutcome(o) {
     const again = h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: back }, icon('back'), '1 つ前に戻って、別の答えを試す'), h('button', { type: 'button', class: 'btn', onclick: askRestart }, icon('reset'), '最初から'));
     const last = path.at(-1);
@@ -248,11 +250,12 @@ export function createExam(ctx) {
       message && renderChange(message),
       h('div', { id: 'outcome', dataset: { outcome: o.id, undetermined: s.undetermined } }, h('h2', {}, s.undetermined ? 'ここまででは、原因を特定できない' : o.title)),
       s.undetermined ? [h('p', {}, undetermined.text), list(undetermined.facts)] : [h('p', {}, '次の候補を考える材料がある。原因が決まったわけではない。'),
-        s.likely.map(r => h('section', { class: 'card', dataset: { likely: r.candidate.id } }, h('div', { class: 'row between' }, h('h3', {}, name(r.candidate)), meter(r)), h('p', {}, text(r.candidate.about)), reasons(r), h('p', {}, h('b', {}, '確かめるには: '), text(r.candidate.confirm)), unsure(r.candidate.unverified)))],
+        s.likely.map(r => h('section', { class: 'card', dataset: { likely: r.candidate.id } }, h('div', { class: 'row between' }, h('h3', {}, name(r.candidate)), meter(r)), h('p', {}, text(r.candidate.about)), reasons(r), h('p', {}, h('b', {}, '確かめるには: '), text(r.candidate.confirm)), unsure(r.candidate.unverified), careLink(r.candidate.id, 'この候補の施術を見る')))],
       s.hints.length > 0 && h('section', { id: 'hints' }, h('h3', {}, '問診では手がかりがあったもの'), h('ul', { class: 'dots' }, s.hints.map(r => h('li', { dataset: { hint: r.candidate.id } }, h('b', {}, name(r.candidate)), `: ${r.supports.map(x => `${x.item}「${x.answer}」`).join('、')}`))), h('p', { class: 'muted' }, '問診の答えだけで上がった可能性で、検査の支えは無い。')),
       s.unlikely.length > 0 && sec('可能性が下がったもの', h('ul', { class: 'dots' }, s.unlikely.map(r => h('li', {}, r.candidate.name, `（${r.label}）`))), h('p', { class: 'muted' }, '下がっただけで、無いと決まったわけではない。')),
       s.open.length > 0 && sec('調べたが、どちらとも言えないもの', h('ul', { class: 'dots' }, s.open.map(r => h('li', { dataset: { open: r.candidate.id } }, h('b', {}, name(r.candidate)), ': ', text(r.candidate.confirm), r.candidate.unverified.length > 0 && h('span', { class: 'muted', dataset: { field: 'unverified' } }, ` 未確認: ${r.candidate.unverified.join('／')}`)))), h('p', { class: 'muted' }, '結果が可能性を動かさなかったか、支える所見と反する所見が打ち消し合った。')),
       s.untouched.length > 0 && sec('この道では手がかりが無かったもの', tags(s.untouched), h('p', { class: 'muted' }, '調べていないか、結果がはっきりしなかった。前に戻って別の答えを選ぶと、別の道で調べられる。')),
+      s.undetermined && careLink(exam.data.care?.undetermined, '原因を特定できない腰痛の施術を見る'),
       sec('次にすること', list(followUp.items)),
       h('p', { class: 'note warn', id: 'disclaimer' }, exam.data.disclaimer),
       h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList([...new Set([...(s.undetermined ? undetermined.sources : []), ...s.open.flatMap(r => r.candidate.sources), ...followUp.sources, ...s.likely.flatMap(r => r.candidate.sources), ...exam.data.disclaimerSources])])),

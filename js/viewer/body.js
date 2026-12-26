@@ -26,6 +26,8 @@ export class Body {
       b.position.copy(this.rest.get(n)).sub(parent ? this.rest.get(parent) : new Vector3());
       (parent ? this.bones.get(parent) : this.root).add(b);
     }
+    /** 立った姿勢での、親の関節から見た位置。 */
+    this.home = new Map(this.names.map(n => [n, this.bones.get(n).position.clone()]));
     this.root.updateMatrixWorld(true);
     this.skeleton = new Skeleton(this.names.map(n => this.bones.get(n)));
     this.meshes = new Map();
@@ -141,7 +143,9 @@ export class Body {
     this.root.position.y = pose.body?.lift ?? 0;
     const one = new Quaternion();
     for (const n of this.names) {
-      const { quaternion } = this.bones.get(n);
+      const { quaternion, position } = this.bones.get(n), slide = pose[n]?.slide;
+      position.copy(this.home.get(n));
+      if (slide) position.z += slide;
       quaternion.identity();
       for (const [axis, angle] of turns(n, pose[n])) if (angle) quaternion.multiply(one.setFromAxisAngle(AXES[axis], angle));
     }

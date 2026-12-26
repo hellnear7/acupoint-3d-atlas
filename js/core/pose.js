@@ -17,6 +17,7 @@ const PAIRED_JOINTS = new Set(['hip', 'knee', 'ankle', 'toe', 'shoulder', 'elbow
  * 関節の角度（度）を、軸ごとの回転 [軸, ラジアン] の並びにする。並びの後ろのものほど、骨に近い所で先に回す。
  * flex: 曲げる（腰・首は前へ、股関節・肩はももや腕を前へ、膝は後ろへ、足首・足の親指は反らせる、手首は手のひらの側へ）。abd: 外へ開く。rot: 内へ回す。side: 体の右へ倒す。twist: 体の右へ回す。
  * 肩だけの front は、横へ上げた腕を前へ寄せる。肘の rot は、手のひらを下へ向ける（回内）。手首の dev は、小指の側へ曲げる。
+ * 膝と足首の slide は、すねや足を前へずらす量（モデルの長さ）。引き出しテストで使う。
  * 関節ではない body だけは lift を持ち、体全体を上へ動かす（つま先立ちなど）。
  */
 export function turns(joint, { flex = 0, abd = 0, rot = 0, side = 0, twist = 0, front = 0, dev = 0 } = {}) {
@@ -26,14 +27,14 @@ export function turns(joint, { flex = 0, abd = 0, rot = 0, side = 0, twist = 0, 
   // 腕は、骨の軸でひねってから上げる。順番が逆だと、横へ上げた腕のひねりが、前後の動きになってしまう
   if (base === 'shoulder') return [y(-left * front), x(-flex), z(left * abd), y(-left * rot)];
   if (base === 'hip') return [x(-flex), y(-left * rot), z(left * abd)];
-  if (base === 'knee') return [x(flex), z(left * abd)];
+  if (base === 'knee') return [x(flex), z(left * abd), y(-left * rot)];
   if (base === 'elbow') return [x(-flex), y(left * rot)];
   if (base === 'wrist') return [x(-flex), z(left * dev)];
   if (base === 'ankle' || base === 'toe') return [x(-flex)];
   return [x(flex), y(-twist), z(side)];
 }
 
-const KEYS = ['flex', 'abd', 'rot', 'side', 'twist', 'front', 'dev', 'lift'];
+const KEYS = ['flex', 'abd', 'rot', 'side', 'twist', 'front', 'dev', 'lift', 'slide'];
 /** 2 つの姿勢の間。t は 0〜1。 */
 export function mixPose(a, b, t) {
   const out = {};

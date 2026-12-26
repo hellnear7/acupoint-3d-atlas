@@ -14,11 +14,12 @@ import { organColor } from './features/organs.js';
 import { createPoints } from './features/points.js';
 import { createAnatomy } from './features/anatomy.js';
 import { createExam } from './features/exam.js';
+import { createCare } from './features/care.js';
 import { createQuiz } from './features/quiz.js';
 import { Body } from './viewer/body.js';
 
 const $ = id => document.getElementById(id);
-const SECTIONS = [['points', 'ツボ', 'point', createPoints], ['anatomy', '骨・筋肉', 'bone', createAnatomy], ['exam', '検査', 'exam', createExam], ['quiz', 'クイズ', 'quiz', createQuiz]];
+const SECTIONS = [['points', 'ツボ', 'point', createPoints], ['anatomy', '骨・筋肉', 'bone', createAnatomy], ['exam', '検査', 'exam', createExam], ['care', '施術', 'care', createCare], ['quiz', 'クイズ', 'quiz', createQuiz]];
 
 async function getJson(url) {
   const res = await fetch(url, { cache: 'no-cache' });
@@ -127,6 +128,10 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
     loadExam: () => (examFiles ??= Promise.all(['./data/rig.json', './data/animations.json', './data/symptoms/index.json'].map(getJson))
       .then(([rig, { animations }, { symptoms }]) => ({ rig, animations, symptoms, body: new Body(stage, layers, rig) }))
       .catch(err => { console.warn('検査のデータを読み込めませんでした', err); examFiles = null; return null; })),
+    /** 原因の候補ごとの施術。候補の名前は症状のデータにあるので、一緒に読む。[症状, 施術] の並び。 */
+    loadCare: () => getJson('./data/care/index.json')
+      .then(({ care }) => Promise.all(care.map(c => Promise.all([getJson(`./data/symptoms/${c.symptom}.json`), getJson(`./data/care/${c.file}`)]))))
+      .catch(err => { console.warn('施術のデータを読み込めませんでした', err); return null; }),
     /** 部位ごとの検査の一覧。症状の流れにある検査も一緒に並べるので、症状のデータも読む。 */
     loadTests: symptoms => getJson('./data/tests/index.json')
       .then(async index => [index, await Promise.all(index.files.map(f => getJson(`./data/tests/${f}`))), await Promise.all(symptoms.map(s => getJson(`./data/symptoms/${s.file}`)))])

@@ -5925,6 +5925,5568 @@
      ]
     }
    ]
+  },
+  "care-root-slider": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 55
+      },
+      "ankleR": {
+       "flex": -24
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "足首を下げたまま、脚を上げる"
+      },
+      {
+       "at": "knee-frontR",
+       "who": "op",
+       "text": "膝は伸ばす",
+       "aside": "left"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        1,
+        -0.35
+       ]
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 55
+      },
+      "ankleR": {
+       "flex": -24
+      },
+      "neck": {
+       "flex": 24
+      },
+      "head": {
+       "flex": 14
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "self",
+       "text": "同時に首を前へ曲げる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "chin",
+       "dir": [
+        0,
+        0.4,
+        1
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 6.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": 8
+      },
+      "ankleR": {
+       "flex": -10
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "膝を伸ばしたまま下ろす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        -1,
+        0.3
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 6.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": 8
+      },
+      "ankleR": {
+       "flex": 20
+      },
+      "neck": {
+       "flex": -14
+      },
+      "head": {
+       "flex": -8
+      }
+     },
+     "hands": [
+      {
+       "at": "forefootR",
+       "who": "op",
+       "text": "足首を反らせる"
+      },
+      {
+       "at": "chin",
+       "who": "self",
+       "text": "首を反らす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "forefootR",
+       "dir": [
+        0,
+        0.2,
+        -1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 8
+      },
+      "ankleR": {
+       "flex": 20
+      },
+      "neck": {
+       "flex": -14
+      },
+      "head": {
+       "flex": -8
+      }
+     },
+     "hands": [
+      {
+       "at": "kneeR",
+       "who": "op",
+       "text": "片方を張るときに、もう片方をゆるめる"
+      }
+     ],
+     "swing": {
+      "hipR": {
+       "flex": 47
+      },
+      "ankleR": {
+       "flex": -44
+      },
+      "neck": {
+       "flex": 38
+      },
+      "head": {
+       "flex": 22
+      }
+     }
+    }
+   ]
+  },
+  "care-root-slider-sit": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": -70,
+      "tilt": 80,
+      "distance": 5.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "lumbar": {
+       "flex": 22
+      },
+      "thorax": {
+       "flex": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "背中と腰を丸める"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": -70,
+      "tilt": 80,
+      "distance": 5.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "lumbar": {
+       "flex": 22
+      },
+      "thorax": {
+       "flex": 20
+      },
+      "neck": {
+       "flex": 24
+      },
+      "head": {
+       "flex": 14
+      },
+      "kneeR": {
+       "flex": 100
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "self",
+       "text": "首を前へ曲げながら",
+       "aside": "right"
+      },
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "膝を曲げる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": -70,
+      "tilt": 80,
+      "distance": 5.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "lumbar": {
+       "flex": 22
+      },
+      "thorax": {
+       "flex": 20
+      },
+      "neck": {
+       "flex": -14
+      },
+      "head": {
+       "flex": -8
+      },
+      "kneeR": {
+       "flex": 22
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "self",
+       "text": "首を反らしながら",
+       "aside": "right"
+      },
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "膝を伸ばす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        1,
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": -70,
+      "tilt": 80,
+      "distance": 5.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "lumbar": {
+       "flex": 22
+      },
+      "thorax": {
+       "flex": 20
+      },
+      "neck": {
+       "flex": 24
+      },
+      "head": {
+       "flex": 14
+      },
+      "kneeR": {
+       "flex": 100
+      }
+     },
+     "hands": [
+      {
+       "at": "kneeR",
+       "who": "op",
+       "text": "2 つの動きを交互にくり返す"
+      }
+     ],
+     "swing": {
+      "kneeR": {
+       "flex": -78
+      },
+      "neck": {
+       "flex": -38
+      },
+      "head": {
+       "flex": -22
+      }
+     }
+    }
+   ]
+  },
+  "care-stenosis-distraction": {
+   "side": null,
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 60,
+      "tilt": 54,
+      "distance": 5.0
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "専用の台に、うつ伏せになる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 80,
+      "tilt": 72,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 14
+      },
+      "hipR": {
+       "flex": 14
+      },
+      "lumbar": {
+       "flex": 10
+      }
+     },
+     "hands": [
+      {
+       "at": "kneeR",
+       "who": "op",
+       "text": "台の下半分を、足のほうへ引きながら下げる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "kneeR",
+       "dir": [
+        0,
+        -0.45,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 80,
+      "tilt": 72,
+      "distance": 5.0
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "腰が軽く伸びて曲がる動きを、ゆっくりくり返す"
+      }
+     ],
+     "swing": {
+      "hipL": {
+       "flex": 14
+      },
+      "hipR": {
+       "flex": 14
+      },
+      "lumbar": {
+       "flex": 10
+      }
+     },
+     "times": 1
+    }
+   ]
+  },
+  "care-stenosis-neural": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 50
+      },
+      "ankleR": {
+       "flex": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "足首を反らし、膝を伸ばして上げる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        1,
+        -0.35
+       ]
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 42
+      },
+      "ankleR": {
+       "flex": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "thigh-backR",
+       "who": "ask",
+       "text": "張りを感じ始めた所で止める"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 42
+      },
+      "ankleR": {
+       "flex": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "forefootR",
+       "who": "op",
+       "text": "足首を下げる・反らすをくり返す"
+      }
+     ],
+     "swing": {
+      "ankleR": {
+       "flex": -42
+      }
+     }
+    }
+   ]
+  },
+  "care-stenosis-hip": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -60,
+      "tilt": 64,
+      "distance": 4.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": 80
+      },
+      "kneeR": {
+       "flex": 85
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "ask",
+       "text": "股関節の動きの狭さを確かめる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -56,
+      "tilt": 60,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 22,
+       "abd": 22,
+       "rot": -12
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "股関節の手技を使う"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        -0.3,
+        0.2,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -60,
+      "tilt": 64,
+      "distance": 4.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": -8
+      },
+      "hipL": {
+       "flex": 100
+      },
+      "kneeL": {
+       "flex": 110
+      }
+     },
+     "hands": [
+      {
+       "at": "thigh-frontR",
+       "who": "self",
+       "text": "固い筋肉のストレッチと、弱い筋肉の運動"
+      }
+     ]
+    }
+   ]
+  },
+  "care-piriformis-init": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "buttockR",
+      "turn": 55,
+      "tilt": 48,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "buttockR",
+       "who": "op",
+       "text": "梨状筋の、押すと痛む点を探す"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "buttockR",
+      "turn": 55,
+      "tilt": 48,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "buttockR",
+       "who": "op",
+       "text": "痛みが減るまで、20〜60 秒押す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "buttockR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 14,
+      "tilt": 70,
+      "distance": 4.4
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "抵抗に対して、細かく力を入れる",
+       "aside": "right"
+      }
+     ],
+     "swing": {
+      "hipR": {
+       "rot": 8
+      }
+     }
+    },
+    {
+     "step": 3,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 14,
+      "tilt": 70,
+      "distance": 4.4
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 90
+      },
+      "hipR": {
+       "rot": 34
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "最後に、梨状筋を伸ばす",
+       "aside": "right"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        1,
+        -0.2,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "care-piriformis-stretch": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "hipR",
+      "turn": -34,
+      "tilt": 70,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "hipR": {
+       "flex": 100,
+       "abd": -24,
+       "rot": -20
+      },
+      "kneeR": {
+       "flex": 112
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "self",
+       "text": "脚を組み、足を反対の膝の横に置く"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "hipR",
+      "turn": -34,
+      "tilt": 70,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "hipR": {
+       "flex": 112,
+       "abd": -34,
+       "rot": -20
+      },
+      "kneeR": {
+       "flex": 118
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "self",
+       "text": "膝を、反対側の肩のほうへ"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-frontR",
+       "dir": [
+        0.8,
+        0.5,
+        -0.5
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "hipR",
+      "turn": -110,
+      "tilt": 74,
+      "distance": 4.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "hipR": {
+       "flex": 112,
+       "abd": -34,
+       "rot": -20
+      },
+      "kneeR": {
+       "flex": 118
+      }
+     },
+     "hands": [
+      {
+       "at": "buttockR",
+       "who": "ask",
+       "text": "お尻が伸びる所で止める"
+      }
+     ]
+    }
+   ]
+  },
+  "care-piriformis-glide": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": -70,
+      "tilt": 80,
+      "distance": 5.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "flex": -14
+      },
+      "head": {
+       "flex": -8
+      },
+      "kneeR": {
+       "flex": 100
+      },
+      "ankleR": {
+       "flex": 18
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "self",
+       "text": "首を反らし、膝を曲げ、足首を反らす",
+       "aside": "left"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": -70,
+      "tilt": 80,
+      "distance": 5.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "flex": 24
+      },
+      "head": {
+       "flex": 14
+      },
+      "kneeR": {
+       "flex": 24
+      },
+      "ankleR": {
+       "flex": -24
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "首を曲げ、膝を伸ばし、足首を下げる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        1,
+        0.5
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": -70,
+      "tilt": 80,
+      "distance": 5.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "flex": -14
+      },
+      "head": {
+       "flex": -8
+      },
+      "kneeR": {
+       "flex": 100
+      },
+      "ankleR": {
+       "flex": 18
+      }
+     },
+     "hands": [
+      {
+       "at": "kneeR",
+       "who": "self",
+       "text": "痛みの出る手前で、交互にくり返す"
+      }
+     ],
+     "swing": {
+      "kneeR": {
+       "flex": -76
+      },
+      "ankleR": {
+       "flex": -42
+      },
+      "neck": {
+       "flex": 38
+      },
+      "head": {
+       "flex": 22
+      }
+     }
+    }
+   ]
+  },
+  "care-sij-met": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": -40,
+      "tilt": 62,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 70
+      },
+      "kneeR": {
+       "flex": 70
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "op",
+       "text": "最初に抵抗を感じる所まで曲げる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": -40,
+      "tilt": 62,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 70
+      },
+      "kneeR": {
+       "flex": 70
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "op",
+       "text": "動かないように支える"
+      },
+      {
+       "at": "thigh-backR",
+       "who": "self",
+       "text": "脚を後ろへ伸ばす向きに力を入れる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "thigh-backR",
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": -40,
+      "tilt": 62,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 70
+      },
+      "kneeR": {
+       "flex": 70
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "op",
+       "text": "7〜10 秒保つ。4 回"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": -40,
+      "tilt": 62,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 92
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "op",
+       "text": "力を抜き、さらに曲げる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-frontR",
+       "dir": [
+        0.4,
+        0,
+        -1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": -40,
+      "tilt": 62,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 92
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "op",
+       "text": "全部で 3 回くり返す"
+      }
+     ]
+    }
+   ]
+  },
+  "care-disc-pressup": {
+   "side": null,
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 80,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": -4,
+       "abd": 4,
+       "rot": 15
+      },
+      "elbowL": {
+       "flex": 84
+      },
+      "shoulderR": {
+       "flex": -4,
+       "abd": 4,
+       "rot": 15
+      },
+      "elbowR": {
+       "flex": 84
+      },
+      "lumbar": {
+       "flex": -24
+      },
+      "thorax": {
+       "flex": -26
+      },
+      "neck": {
+       "flex": -10
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "腕で押し上げ、腰を反らす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "shoulder-topR",
+       "dir": [
+        0,
+        1,
+        0.3
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 80,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": -4,
+       "abd": 4,
+       "rot": 15
+      },
+      "elbowL": {
+       "flex": 84
+      },
+      "shoulderR": {
+       "flex": -4,
+       "abd": 4,
+       "rot": 15
+      },
+      "elbowR": {
+       "flex": 84
+      },
+      "lumbar": {
+       "flex": -24
+      },
+      "thorax": {
+       "flex": -26
+      },
+      "neck": {
+       "flex": -10
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "いちばん反らした所で 5 秒"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 80,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": -24,
+       "abd": 16,
+       "rot": 30
+      },
+      "elbowL": {
+       "flex": 144
+      },
+      "shoulderR": {
+       "flex": -24,
+       "abd": 16,
+       "rot": 30
+      },
+      "elbowR": {
+       "flex": 144
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "ゆっくり戻す"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 80,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": -24,
+       "abd": 16,
+       "rot": 30
+      },
+      "elbowL": {
+       "flex": 144
+      },
+      "shoulderR": {
+       "flex": -24,
+       "abd": 16,
+       "rot": 30
+      },
+      "elbowR": {
+       "flex": 144
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "1 回ごとに、少しずつ高く"
+      }
+     ],
+     "swing": {
+      "lumbar": {
+       "flex": -24
+      },
+      "thorax": {
+       "flex": -26
+      },
+      "neck": {
+       "flex": -10
+      },
+      "shoulderL": {
+       "flex": 20,
+       "abd": -12,
+       "rot": -15
+      },
+      "elbowL": {
+       "flex": -60
+      },
+      "shoulderR": {
+       "flex": 20,
+       "abd": -12,
+       "rot": -15
+      },
+      "elbowR": {
+       "flex": -60
+      }
+     },
+     "times": 1
+    },
+    {
+     "step": 4,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 80,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": -24,
+       "abd": 16,
+       "rot": 30
+      },
+      "elbowL": {
+       "flex": 144
+      },
+      "shoulderR": {
+       "flex": -24,
+       "abd": 16,
+       "rot": 30
+      },
+      "elbowR": {
+       "flex": 144
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "ask",
+       "text": "痛みは中心へ集まるか、脚へ広がるか"
+      }
+     ]
+    }
+   ]
+  },
+  "care-disc-pa": {
+   "side": null,
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 62,
+      "tilt": 56,
+      "distance": 3.4
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "1 つずつ軽く押し、痛む高さを探す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 62,
+      "tilt": 56,
+      "distance": 3.4
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "いちばん痛む高さを、小さく揺らす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ],
+     "swing": {
+      "lumbar": {
+       "flex": -3
+      }
+     }
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 62,
+      "tilt": 56,
+      "distance": 3.4
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "残りの高さにも、症状が出ない強さで"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ],
+     "swing": {
+      "lumbar": {
+       "flex": -3
+      }
+     }
+    },
+    {
+     "step": 3,
+     "posture": "stand",
+     "view": {
+      "at": "waist",
+      "turn": -78,
+      "tilt": 82,
+      "distance": 6.4
+     },
+     "pose": {
+      "pelvis": {
+       "flex": -6
+      },
+      "hipL": {
+       "flex": -6
+      },
+      "hipR": {
+       "flex": -6
+      },
+      "lumbar": {
+       "flex": -18
+      },
+      "thorax": {
+       "flex": -12
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "ask",
+       "text": "反らしたときの痛みを確かめ直す"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 80,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": -24,
+       "abd": 16,
+       "rot": 30
+      },
+      "elbowL": {
+       "flex": 144
+      },
+      "shoulderR": {
+       "flex": -24,
+       "abd": 16,
+       "rot": 30
+      },
+      "elbowR": {
+       "flex": 144
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "続けて、うつ伏せの上体起こし"
+      }
+     ],
+     "swing": {
+      "lumbar": {
+       "flex": -24
+      },
+      "thorax": {
+       "flex": -26
+      },
+      "neck": {
+       "flex": -10
+      },
+      "shoulderL": {
+       "flex": 20,
+       "abd": -12,
+       "rot": -15
+      },
+      "elbowL": {
+       "flex": -60
+      },
+      "shoulderR": {
+       "flex": 20,
+       "abd": -12,
+       "rot": -15
+      },
+      "elbowR": {
+       "flex": -60
+      }
+     },
+     "times": 1
+    }
+   ]
+  },
+  "care-facet-pa": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 62,
+      "tilt": 54,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "facet45R",
+       "who": "op",
+       "text": "片側の関節の上を軽く押し、痛む所を探す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "facet45R",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 62,
+      "tilt": 54,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "facet45R",
+       "who": "op",
+       "text": "弱い圧を、小さく揺らして 30 秒"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "facet45R",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ],
+     "swing": {
+      "lumbar": {
+       "flex": -3
+      }
+     }
+    },
+    {
+     "step": 2,
+     "posture": "stand",
+     "view": {
+      "at": "waist",
+      "turn": 180,
+      "tilt": 80,
+      "distance": 5.6
+     },
+     "pose": {
+      "lumbar": {
+       "flex": -12,
+       "side": 14
+      },
+      "thorax": {
+       "flex": -6,
+       "side": 10
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "ask",
+       "text": "反らす・横へ倒す動きを確かめ直す"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 62,
+      "tilt": 54,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "facet45R",
+       "who": "op",
+       "text": "良くなれば続け、変わらなければ別の高さへ"
+      }
+     ]
+    }
+   ]
+  },
+  "care-facet-snag": {
+   "side": null,
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": 150,
+      "tilt": 78,
+      "distance": 4.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "棘突起に、手の小指側を当てる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": 150,
+      "tilt": 78,
+      "distance": 4.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "圧をかけて保つ"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        0.15,
+        1
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": 120,
+      "tilt": 80,
+      "distance": 4.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "lumbar": {
+       "flex": -16
+      },
+      "thorax": {
+       "flex": -10
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "圧を保ったまま"
+      },
+      {
+       "at": "shoulder-topR",
+       "who": "self",
+       "text": "つらい向きへ、ゆっくり動く"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        0.15,
+        1
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": 120,
+      "tilt": 80,
+      "distance": 4.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "shoulder-topR",
+       "who": "self",
+       "text": "痛みなく動ける所まで動き、戻る"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        0.15,
+        1
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ],
+     "swing": {
+      "lumbar": {
+       "flex": -16
+      },
+      "thorax": {
+       "flex": -10
+      }
+     },
+     "times": 1
+    }
+   ]
+  },
+  "care-muscle-press": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.8
+     },
+     "hands": [
+      {
+       "at": "backR",
+       "who": "op",
+       "text": "押すといつもの痛みが出る点を探す"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "backR",
+       "who": "op",
+       "text": "ゆっくり圧を上げ、強さを確かめる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "backR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "backR",
+       "who": "op",
+       "text": "中間の強さで押し続ける"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "backR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "backR",
+       "who": "op",
+       "text": "時間が来たら離し、休む"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "prone",
+     "view": {
+      "at": "buttockR",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.2
+     },
+     "hands": [
+      {
+       "at": "buttockR",
+       "who": "op",
+       "text": "くり返して、次の点へ"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "buttockR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  "care-muscle-release": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "backR",
+       "who": "op",
+       "text": "指の関節で、ゆっくり圧をかける"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "backR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "backR",
+       "who": "op",
+       "text": "筋肉を伸ばす向きにずらし、止まる所で保つ"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "backR",
+       "dir": [
+        0,
+        -0.3,
+        1
+       ],
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "backR",
+       "who": "op",
+       "text": "ゆるむか、120 秒たつまで保つ"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "prone",
+     "view": {
+      "at": "backL",
+      "turn": -40,
+      "tilt": 50,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "backL",
+       "who": "op",
+       "text": "場所を変えてくり返す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "backL",
+       "dir": [
+        0,
+        -0.3,
+        1
+       ],
+       "size": 0.8
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "care-hip-distraction": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -56,
+      "tilt": 60,
+      "distance": 4.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 22,
+       "abd": 22,
+       "rot": -12
+      }
+     },
+     "hands": [
+      {
+       "at": "kneeR",
+       "who": "op",
+       "text": "少し曲げて開き、外へひねった角度に置く"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -56,
+      "tilt": 60,
+      "distance": 4.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 22,
+       "abd": 22,
+       "rot": -12
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "足の先のほうへ、ゆっくり引く"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        -0.35,
+        0.2,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -56,
+      "tilt": 60,
+      "distance": 4.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 22,
+       "abd": 22,
+       "rot": -12
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "引く・ゆるめるを、小さくくり返す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        -0.35,
+        0.2,
+        1
+       ]
+      }
+     ],
+     "swing": {
+      "pelvis": {
+       "side": 1.6
+      }
+     }
+    }
+   ]
+  },
+  "care-hip-glide": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -48,
+      "tilt": 62,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 88
+      },
+      "kneeR": {
+       "flex": 95
+      }
+     },
+     "hands": [
+      {
+       "at": "thigh-frontR",
+       "who": "op",
+       "text": "ももの付け根に、ベルトを掛ける"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -48,
+      "tilt": 62,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 88
+      },
+      "kneeR": {
+       "flex": 95
+      }
+     },
+     "hands": [
+      {
+       "at": "thigh-frontR",
+       "who": "op",
+       "text": "ももの骨を、外か足のほうへ引く"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "thigh-frontR",
+       "dir": [
+        -1,
+        0,
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -48,
+      "tilt": 62,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 88
+      },
+      "kneeR": {
+       "flex": 95
+      }
+     },
+     "hands": [
+      {
+       "at": "thigh-frontR",
+       "who": "op",
+       "text": "小さく揺らしながらくり返す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "thigh-frontR",
+       "dir": [
+        -1,
+        0,
+        0.5
+       ]
+      }
+     ],
+     "swing": {
+      "hipR": {
+       "abd": 5
+      }
+     }
+    }
+   ]
+  },
+  "care-hip-ir": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 14,
+      "tilt": 72,
+      "distance": 4.6
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 90
+      },
+      "hipR": {
+       "rot": 32
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "反対の骨盤が浮き始めるまで、内へひねる",
+       "aside": "right"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        1,
+        -0.2,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "sacrum",
+      "turn": 24,
+      "tilt": 58,
+      "distance": 3.8
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 90
+      },
+      "hipR": {
+       "rot": 32
+      }
+     },
+     "hands": [
+      {
+       "at": "psisL",
+       "who": "op",
+       "text": "反対の骨盤を下へ、小さく揺らして押す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "psisL",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ],
+     "swing": {
+      "pelvis": {
+       "twist": 3
+      }
+     }
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "buttockR",
+      "turn": 55,
+      "tilt": 50,
+      "distance": 3.4
+     },
+     "hands": [
+      {
+       "at": "buttockR",
+       "who": "op",
+       "text": "固い筋肉を伸ばすか、もむ"
+      }
+     ]
+    }
+   ]
+  },
+  "care-general-pa": {
+   "side": null,
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 62,
+      "tilt": 56,
+      "distance": 3.4
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "弱い圧で、痛みと固さを調べる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 62,
+      "tilt": 56,
+      "distance": 3.4
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "いちばん痛む高さを、小さく揺らす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ],
+     "swing": {
+      "lumbar": {
+       "flex": -3
+      }
+     }
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 62,
+      "tilt": 56,
+      "distance": 3.4
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "残りの高さにも、症状が出ない強さで"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ],
+     "swing": {
+      "lumbar": {
+       "flex": -3
+      }
+     }
+    },
+    {
+     "step": 3,
+     "posture": "stand",
+     "view": {
+      "at": "waist",
+      "turn": -78,
+      "tilt": 82,
+      "distance": 6.4
+     },
+     "pose": {
+      "pelvis": {
+       "flex": -6
+      },
+      "hipL": {
+       "flex": -6
+      },
+      "hipR": {
+       "flex": -6
+      },
+      "lumbar": {
+       "flex": -18
+      },
+      "thorax": {
+       "flex": -12
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "ask",
+       "text": "反らす動きを確かめ直す"
+      }
+     ]
+    }
+   ]
+  },
+  "care-general-massage": {
+   "side": null,
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.8
+     },
+     "hands": [
+      {
+       "at": "backR",
+       "who": "op",
+       "text": "心地よい強さでさする"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "backR",
+       "dir": [
+        0,
+        0,
+        -1
+       ]
+      },
+      {
+       "at": "backL",
+       "dir": [
+        0,
+        0,
+        -1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "backR",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "backR",
+       "who": "op",
+       "text": "固い所を、ゆっくりもむ"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "backR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "waist",
+      "turn": 60,
+      "tilt": 52,
+      "distance": 3.8
+     },
+     "hands": [
+      {
+       "at": "backR",
+       "who": "op",
+       "text": "軽くさすって終える"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "backR",
+       "dir": [
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "at": "backL",
+       "dir": [
+        0,
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "thomas": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.0
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "op",
+       "text": "片手を、腰の下に入れる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 118
+      },
+      "kneeL": {
+       "flex": 125
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontL",
+       "who": "op",
+       "text": "反対の膝を、胸へ近づける"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-frontL",
+       "dir": [
+        0,
+        -0.3,
+        -1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 118
+      },
+      "kneeL": {
+       "flex": 125
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "ask",
+       "text": "腰の反りが消えた所で止める"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 118
+      },
+      "kneeL": {
+       "flex": 125
+      },
+      "hipR": {
+       "flex": 14
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "ask",
+       "text": "脚を伸ばしたままでいられるか"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 118
+      },
+      "kneeL": {
+       "flex": 125
+      },
+      "hipR": {
+       "flex": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "thigh-backR",
+       "who": "ask",
+       "text": "ももが浮いたら、角度を測る"
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "posture": "supine",
+     "view": {
+      "at": "hipL",
+      "turn": 78,
+      "tilt": 74,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipR": {
+       "flex": 118
+      },
+      "kneeR": {
+       "flex": 125
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontL",
+       "who": "op",
+       "text": "反対側も行い、左右を比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "faber": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -30,
+      "tilt": 50,
+      "distance": 4.6
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -30,
+      "tilt": 50,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 62,
+       "abd": 44,
+       "rot": -42
+      },
+      "kneeR": {
+       "flex": 112
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "足首を、反対の膝の上に乗せる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -30,
+      "tilt": 50,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 62,
+       "abd": 44,
+       "rot": -42
+      },
+      "kneeR": {
+       "flex": 112
+      }
+     },
+     "hands": [
+      {
+       "at": "asisL",
+       "who": "op",
+       "text": "反対側の骨盤を押さえる",
+       "aside": "right"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "asisL",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -30,
+      "tilt": 50,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 56,
+       "abd": 54,
+       "rot": -46
+      },
+      "kneeR": {
+       "flex": 112
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "op",
+       "text": "膝を、ゆっくり下へ押す",
+       "aside": "left"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-frontR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -30,
+      "tilt": 50,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 62,
+       "abd": 44,
+       "rot": -42
+      },
+      "kneeR": {
+       "flex": 112
+      }
+     },
+     "hands": [
+      {
+       "at": "groinR",
+       "who": "ask",
+       "text": "痛みの場所を、指で示してもらう"
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "posture": "supine",
+     "view": {
+      "at": "hipL",
+      "turn": 30,
+      "tilt": 50,
+      "distance": 4.6
+     },
+     "pose": {
+      "hipL": {
+       "flex": 62,
+       "abd": 44,
+       "rot": -42
+      },
+      "kneeL": {
+       "flex": 112
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontL",
+       "who": "op",
+       "text": "反対側と、膝の下がり方と痛みを比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "trendelenburg": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 180,
+      "tilt": 82,
+      "distance": 5.4
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "つかまれる物のそばで、背中を向ける"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 180,
+      "tilt": 82,
+      "distance": 5.4
+     },
+     "hands": [
+      {
+       "at": "iliacR",
+       "who": "op",
+       "text": "両手を骨盤の上の縁に当てる",
+       "aside": "right"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 180,
+      "tilt": 82,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 24
+      },
+      "kneeL": {
+       "flex": 78
+      }
+     },
+     "hands": [
+      {
+       "at": "heelL",
+       "who": "self",
+       "text": "片足を床から離す"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 180,
+      "tilt": 82,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 24,
+       "abd": 1
+      },
+      "kneeL": {
+       "flex": 78
+      },
+      "pelvis": {
+       "side": -8
+      },
+      "hipR": {
+       "abd": -6
+      },
+      "lumbar": {
+       "side": 8
+      }
+     },
+     "hands": [
+      {
+       "at": "iliacL",
+       "who": "ask",
+       "text": "骨盤が下がるか、体が傾くか",
+       "aside": "left"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "iliacL",
+       "dir": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 180,
+      "tilt": 82,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": 24
+      },
+      "kneeR": {
+       "flex": 78
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "反対の脚でも行い、比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "ely": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 80,
+      "tilt": 74,
+      "distance": 5.0
+     }
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 80,
+      "tilt": 74,
+      "distance": 5.0
+     },
+     "hands": [
+      {
+       "at": "sacrum",
+       "who": "op",
+       "text": "骨盤を軽く押さえる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "sacrum",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 80,
+      "tilt": 74,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipR": {
+       "flex": 0
+      },
+      "kneeR": {
+       "flex": 110
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "足首を持ち、膝をゆっくり曲げる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        -0.3,
+        -1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 80,
+      "tilt": 74,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipR": {
+       "flex": 14
+      },
+      "kneeR": {
+       "flex": 118
+      },
+      "pelvis": {
+       "flex": 6
+      }
+     },
+     "hands": [
+      {
+       "at": "buttockR",
+       "who": "ask",
+       "text": "お尻が浮き始めたら止める"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "buttockR",
+       "dir": [
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "prone",
+     "view": {
+      "at": "kneeL",
+      "turn": -80,
+      "tilt": 74,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 0
+      },
+      "kneeL": {
+       "flex": 110
+      }
+     },
+     "hands": [
+      {
+       "at": "heelL",
+       "who": "op",
+       "text": "反対側と比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "ober": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": 90,
+      "tilt": 64,
+      "distance": 5.2
+     },
+     "hands": [
+      {
+       "at": "iliacR",
+       "who": "self",
+       "text": "調べる側を上にして寝る"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": 90,
+      "tilt": 64,
+      "distance": 5.2
+     },
+     "pose": {
+      "hipL": {
+       "flex": 55
+      },
+      "kneeL": {
+       "flex": 80
+      }
+     },
+     "hands": [
+      {
+       "at": "kneeL",
+       "who": "op",
+       "text": "下の脚を曲げて、安定させる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": 90,
+      "tilt": 64,
+      "distance": 5.2
+     },
+     "pose": {
+      "hipL": {
+       "flex": 55
+      },
+      "kneeL": {
+       "flex": 80
+      }
+     },
+     "hands": [
+      {
+       "at": "iliacR",
+       "who": "op",
+       "text": "骨盤を押さえる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "iliacR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": 90,
+      "tilt": 64,
+      "distance": 5.2
+     },
+     "pose": {
+      "hipL": {
+       "flex": 55
+      },
+      "kneeL": {
+       "flex": 80
+      },
+      "hipR": {
+       "flex": -8,
+       "abd": 28
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "op",
+       "text": "膝を曲げて開き、後ろへ引く"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-frontR",
+       "dir": [
+        -0.4,
+        0.4,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": 90,
+      "tilt": 64,
+      "distance": 5.2
+     },
+     "pose": {
+      "hipL": {
+       "flex": 55
+      },
+      "kneeL": {
+       "flex": 80
+      },
+      "hipR": {
+       "flex": -8,
+       "abd": 4
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "ask",
+       "text": "支えをゆるめ、脚が下りるか"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-frontR",
+       "dir": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": 90,
+      "tilt": 64,
+      "distance": 5.2
+     },
+     "hands": [
+      {
+       "at": "iliacR",
+       "who": "op",
+       "text": "反対側も行い、左右を比べる"
+      }
+     ]
+    }
+   ]
+  },
+  "knee-anterior-drawer": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 4.2
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "soleR",
+       "who": "self",
+       "text": "膝を 90 度に曲げ、足の裏を台につける"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topR",
+       "who": "ask",
+       "text": "すねが後ろへ落ち込んでいないか"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "instepR",
+       "who": "op",
+       "text": "足先に軽く腰をかけ、固定する"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topR",
+       "who": "op",
+       "text": "両手で、すねの上を包む"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topR",
+       "who": "op",
+       "text": "すねを前へ引く"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "tibia-topR",
+       "dir": [
+        0,
+        0.75,
+        0.65
+       ],
+       "size": 0.8
+      }
+     ],
+     "swing": {
+      "kneeR": {
+       "slide": 0.05
+      }
+     }
+    },
+    {
+     "step": 5,
+     "posture": "supine",
+     "view": {
+      "at": "kneeL",
+      "turn": 74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipL": {
+       "flex": 48
+      },
+      "kneeL": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topL",
+       "who": "op",
+       "text": "反対側と、動く量・止まり方を比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "lachman": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 4.2
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 20
+      },
+      "kneeR": {
+       "flex": 26
+      }
+     },
+     "hands": [
+      {
+       "at": "thigh-frontR",
+       "who": "op",
+       "text": "膝のすぐ上のももを止める"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 20
+      },
+      "kneeR": {
+       "flex": 26
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topR",
+       "who": "op",
+       "text": "すねの上を、内側からつかむ"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 20
+      },
+      "kneeR": {
+       "flex": 26
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topR",
+       "who": "op",
+       "text": "20〜30 度で、前へすばやく引く"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "tibia-topR",
+       "dir": [
+        0,
+        1,
+        0.1
+       ],
+       "size": 0.8
+      }
+     ],
+     "swing": {
+      "kneeR": {
+       "slide": 0.05
+      }
+     }
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 20
+      },
+      "kneeR": {
+       "flex": 26
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topR",
+       "who": "ask",
+       "text": "最後に、かたく止まるか"
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "posture": "supine",
+     "view": {
+      "at": "kneeL",
+      "turn": 74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipL": {
+       "flex": 20
+      },
+      "kneeL": {
+       "flex": 26
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topL",
+       "who": "op",
+       "text": "反対側と比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "knee-posterior-drawer": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 4.2
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      },
+      "hipL": {
+       "flex": 48
+      },
+      "kneeL": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "soleR",
+       "who": "self",
+       "text": "両膝を 90 度に曲げる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      },
+      "hipL": {
+       "flex": 48
+      },
+      "kneeL": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topR",
+       "who": "ask",
+       "text": "横から見て、すねが落ち込んでいないか"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      },
+      "hipL": {
+       "flex": 48
+      },
+      "kneeL": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "instepR",
+       "who": "op",
+       "text": "足先に軽く腰をかけ、固定する"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      },
+      "hipL": {
+       "flex": 48
+      },
+      "kneeL": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topR",
+       "who": "op",
+       "text": "親指を、膝の下の出っ張りに置く"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      },
+      "hipL": {
+       "flex": 48
+      },
+      "kneeL": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topR",
+       "who": "op",
+       "text": "すねを、ゆっくり後ろへ押す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "tibia-topR",
+       "dir": [
+        0,
+        -0.75,
+        -0.65
+       ],
+       "push": true,
+       "size": 0.8
+      }
+     ],
+     "swing": {
+      "kneeR": {
+       "slide": -0.05
+      }
+     }
+    },
+    {
+     "step": 5,
+     "posture": "supine",
+     "view": {
+      "at": "kneeL",
+      "turn": 74,
+      "tilt": 72,
+      "distance": 2.9
+     },
+     "pose": {
+      "hipR": {
+       "flex": 48
+      },
+      "kneeR": {
+       "flex": 92
+      },
+      "hipL": {
+       "flex": 48
+      },
+      "kneeL": {
+       "flex": 92
+      }
+     },
+     "hands": [
+      {
+       "at": "tibia-topL",
+       "who": "op",
+       "text": "反対側と比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "valgus-stress": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -8,
+      "tilt": 40,
+      "distance": 4.4
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -8,
+      "tilt": 32,
+      "distance": 3.4
+     },
+     "hands": [
+      {
+       "at": "knee-outR",
+       "who": "op",
+       "text": "膝の外側に手を当てる",
+       "aside": "left"
+      },
+      {
+       "at": "inner-ankleR",
+       "who": "op",
+       "text": "足首の内側に手を当てる",
+       "aside": "right"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -8,
+      "tilt": 32,
+      "distance": 3.4
+     },
+     "pose": {
+      "hipR": {
+       "abd": -3
+      },
+      "kneeR": {
+       "flex": 0,
+       "abd": 9
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-outR",
+       "who": "op",
+       "text": "膝を内へ、ゆっくり押す",
+       "aside": "left"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-outR",
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      },
+      {
+       "at": "heelR",
+       "dir": [
+        -1,
+        0,
+        0
+       ],
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -20,
+      "tilt": 46,
+      "distance": 3.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": 20,
+       "abd": -3
+      },
+      "kneeR": {
+       "flex": 28,
+       "abd": 9
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-outR",
+       "who": "op",
+       "text": "20〜30 度に曲げて、同じように",
+       "aside": "left"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-outR",
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "kneeL",
+      "turn": 8,
+      "tilt": 32,
+      "distance": 3.4
+     },
+     "pose": {
+      "hipL": {
+       "abd": -3
+      },
+      "kneeL": {
+       "flex": 0,
+       "abd": 9
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-inL",
+       "who": "ask",
+       "text": "すき間の開き・止まり方・痛みを比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "varus-stress": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -8,
+      "tilt": 40,
+      "distance": 4.4
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -8,
+      "tilt": 32,
+      "distance": 3.4
+     },
+     "hands": [
+      {
+       "at": "knee-inR",
+       "who": "op",
+       "text": "膝の内側に手を当てる",
+       "aside": "right"
+      },
+      {
+       "at": "outer-ankleR",
+       "who": "op",
+       "text": "足首の外側に手を当てる",
+       "aside": "left"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -8,
+      "tilt": 32,
+      "distance": 3.4
+     },
+     "pose": {
+      "hipR": {
+       "abd": 3
+      },
+      "kneeR": {
+       "flex": 0,
+       "abd": -9
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-inR",
+       "who": "op",
+       "text": "膝を外へ、ゆっくり押す",
+       "aside": "right"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-inR",
+       "dir": [
+        -1,
+        0,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      },
+      {
+       "at": "heelR",
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -20,
+      "tilt": 46,
+      "distance": 3.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": 20,
+       "abd": 3
+      },
+      "kneeR": {
+       "flex": 28,
+       "abd": -9
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-inR",
+       "who": "op",
+       "text": "20〜30 度に曲げて、同じように",
+       "aside": "right"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-inR",
+       "dir": [
+        -1,
+        0,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "kneeL",
+      "turn": 8,
+      "tilt": 32,
+      "distance": 3.4
+     },
+     "pose": {
+      "hipL": {
+       "abd": 3
+      },
+      "kneeL": {
+       "flex": 0,
+       "abd": -9
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-outL",
+       "who": "ask",
+       "text": "すき間の開き・止まり方・痛みを比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "mcmurray": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -56,
+      "tilt": 62,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 108
+      },
+      "kneeR": {
+       "flex": 128
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "股関節と膝を、深く曲げる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -56,
+      "tilt": 62,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 108
+      },
+      "kneeR": {
+       "flex": 128
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-inR",
+       "who": "op",
+       "text": "指を、膝の内と外のすき間に当てる"
+      },
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "かかとを持つ"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -56,
+      "tilt": 62,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 66
+      },
+      "kneeR": {
+       "flex": 62,
+       "abd": 5,
+       "rot": -24
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "外へひねり、膝を内へ押しながら伸ばす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-outR",
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -56,
+      "tilt": 62,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 66
+      },
+      "kneeR": {
+       "flex": 62,
+       "abd": -5,
+       "rot": 24
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "内へひねり、膝を外へ押しながら伸ばす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-inR",
+       "dir": [
+        -1,
+        0,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -56,
+      "tilt": 62,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 80
+      },
+      "kneeR": {
+       "flex": 84
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-inR",
+       "who": "ask",
+       "text": "音・引っかかり・痛みの位置"
+      }
+     ]
+    }
+   ]
+  },
+  "apley": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 60,
+      "tilt": 72,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 0
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     }
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 60,
+      "tilt": 72,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 0
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "thigh-backR",
+       "who": "op",
+       "text": "もも裏を軽く押さえ、ももを止める"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "thigh-backR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.7
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 60,
+      "tilt": 72,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 0
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "soleR",
+       "who": "op",
+       "text": "下へ押しながら、内と外へひねる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "soleR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.9
+      }
+     ],
+     "swing": {
+      "kneeR": {
+       "rot": 24
+      }
+     }
+    },
+    {
+     "step": 3,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 60,
+      "tilt": 72,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 0
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "上へ引きながら、同じようにひねる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        1,
+        0
+       ]
+      }
+     ],
+     "swing": {
+      "kneeR": {
+       "rot": 24
+      }
+     }
+    },
+    {
+     "step": 4,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 60,
+      "tilt": 72,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
+       "flex": 0
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-inR",
+       "who": "ask",
+       "text": "押すときと引くときの、どちらで痛むか"
+      }
+     ]
+    }
+   ]
+  },
+  "patellar-tap": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -40,
+      "tilt": 56,
+      "distance": 3.6
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "patellaR",
+      "turn": -40,
+      "tilt": 52,
+      "distance": 2.4
+     },
+     "hands": [
+      {
+       "at": "thigh-frontR",
+       "who": "op",
+       "text": "膝のほうへ、押し下げるように絞る"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "thigh-frontR",
+       "dir": [
+        0,
+        -0.2,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "patellaR",
+      "turn": -40,
+      "tilt": 52,
+      "distance": 2.4
+     },
+     "hands": [
+      {
+       "at": "thigh-frontR",
+       "who": "op",
+       "text": "絞った手を、そのまま止める"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "patellaR",
+      "turn": -40,
+      "tilt": 52,
+      "distance": 2.4
+     },
+     "hands": [
+      {
+       "at": "patellaR",
+       "who": "op",
+       "text": "膝の皿を、下へ軽くたたくように押す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "patellaR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "patellaR",
+      "turn": -40,
+      "tilt": 52,
+      "distance": 2.4
+     },
+     "hands": [
+      {
+       "at": "patellaR",
+       "who": "ask",
+       "text": "骨に当たる感じ・浮き上がる感じ"
+      }
+     ]
+    }
+   ]
+  },
+  "pf-compression": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -40,
+      "tilt": 56,
+      "distance": 3.6
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "patellaR",
+      "turn": -40,
+      "tilt": 52,
+      "distance": 2.4
+     },
+     "hands": [
+      {
+       "at": "patellaR",
+       "who": "op",
+       "text": "膝の皿を、軽く押しつける"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "patellaR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "patellaR",
+      "turn": -40,
+      "tilt": 52,
+      "distance": 2.4
+     },
+     "hands": [
+      {
+       "at": "patellaR",
+       "who": "ask",
+       "text": "いつもの痛みが出るか"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "patellaR",
+      "turn": -40,
+      "tilt": 52,
+      "distance": 2.4
+     },
+     "hands": [
+      {
+       "at": "patellaR",
+       "who": "op",
+       "text": "皿の上の縁を、軽く押さえる"
+      },
+      {
+       "at": "thigh-frontR",
+       "who": "self",
+       "text": "ももの前に、ゆっくり力を入れる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "patellaR",
+       "dir": [
+        0,
+        -0.9,
+        0.4
+       ],
+       "push": true,
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "patellaL",
+      "turn": 40,
+      "tilt": 52,
+      "distance": 2.4
+     },
+     "hands": [
+      {
+       "at": "patellaL",
+       "who": "op",
+       "text": "反対側でも行い、痛みを比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "ankle-anterior-drawer": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "kneeR",
+      "turn": -66,
+      "tilt": 80,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipL": {
+       "flex": 88
+      },
+      "hipR": {
+       "flex": 88
+      },
+      "kneeL": {
+       "flex": 70
+      },
+      "kneeR": {
+       "flex": 70
+      }
+     }
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "ankleR",
+      "turn": -72,
+      "tilt": 78,
+      "distance": 1.9
+     },
+     "pose": {
+      "hipL": {
+       "flex": 88
+      },
+      "hipR": {
+       "flex": 88
+      },
+      "kneeL": {
+       "flex": 70
+      },
+      "kneeR": {
+       "flex": 70
+      }
+     },
+     "hands": [
+      {
+       "at": "shinR",
+       "who": "op",
+       "text": "すねの下のほうを、前から止める"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "shinR",
+       "dir": [
+        0,
+        0,
+        -1
+       ],
+       "push": true,
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "ankleR",
+      "turn": -72,
+      "tilt": 78,
+      "distance": 1.9
+     },
+     "pose": {
+      "hipL": {
+       "flex": 88
+      },
+      "hipR": {
+       "flex": 88
+      },
+      "kneeL": {
+       "flex": 70
+      },
+      "kneeR": {
+       "flex": 70
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "かかとを、後ろから包む"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "ankleR",
+      "turn": -72,
+      "tilt": 78,
+      "distance": 1.9
+     },
+     "pose": {
+      "hipL": {
+       "flex": 88
+      },
+      "hipR": {
+       "flex": 88
+      },
+      "kneeL": {
+       "flex": 70
+      },
+      "kneeR": {
+       "flex": 70
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "かかとを、前へゆっくり引く"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "size": 0.8
+      }
+     ],
+     "swing": {
+      "ankleR": {
+       "slide": 0.045
+      }
+     }
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "ankleL",
+      "turn": 72,
+      "tilt": 78,
+      "distance": 1.9
+     },
+     "pose": {
+      "hipL": {
+       "flex": 88
+      },
+      "hipR": {
+       "flex": 88
+      },
+      "kneeL": {
+       "flex": 70
+      },
+      "kneeR": {
+       "flex": 70
+      }
+     },
+     "hands": [
+      {
+       "at": "heelL",
+       "who": "op",
+       "text": "動く量と止まり方を、反対側と比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "thompson": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 56,
+      "tilt": 62,
+      "distance": 3.8
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "足を、台の端から出す"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "calfL",
+      "turn": -56,
+      "tilt": 62,
+      "distance": 2.8
+     },
+     "hands": [
+      {
+       "at": "calfL",
+       "who": "op",
+       "text": "健側のふくらはぎを、軽くつまむ"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "calfL",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.6
+      }
+     ],
+     "swing": {
+      "ankleL": {
+       "flex": -14
+      }
+     },
+     "side": "L"
+    },
+    {
+     "step": 2,
+     "posture": "prone",
+     "view": {
+      "at": "calfL",
+      "turn": -56,
+      "tilt": 62,
+      "distance": 2.8
+     },
+     "hands": [
+      {
+       "at": "forefootL",
+       "who": "ask",
+       "text": "足先が下がるのを確かめる"
+      }
+     ],
+     "side": "L"
+    },
+    {
+     "step": 3,
+     "posture": "prone",
+     "view": {
+      "at": "calfR",
+      "turn": 56,
+      "tilt": 62,
+      "distance": 2.8
+     },
+     "hands": [
+      {
+       "at": "calfR",
+       "who": "op",
+       "text": "調べる側を、同じ強さでつまむ"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "calfR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "prone",
+     "view": {
+      "at": "kneeR",
+      "turn": 14,
+      "tilt": 58,
+      "distance": 3.8
+     },
+     "hands": [
+      {
+       "at": "forefootR",
+       "who": "ask",
+       "text": "左右の動きを比べる"
+      }
+     ]
+    }
+   ]
+  },
+  "homans": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "calfR",
+      "turn": -72,
+      "tilt": 70,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "calfR",
+       "who": "ask",
+       "text": "片脚の腫れ・熱・赤み・圧痛は無いか"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -60,
+      "tilt": 64,
+      "distance": 4.4
+     },
+     "hands": [
+      {
+       "at": "calfR",
+       "who": "ask",
+       "text": "1 つでもあれば、行わず受診をすすめる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "calfR",
+      "turn": -72,
+      "tilt": 70,
+      "distance": 3.0
+     },
+     "hands": [
+      {
+       "at": "kneeR",
+       "who": "self",
+       "text": "膝を伸ばす"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "calfR",
+      "turn": -72,
+      "tilt": 70,
+      "distance": 3.0
+     },
+     "pose": {
+      "ankleR": {
+       "flex": 24
+      }
+     },
+     "hands": [
+      {
+       "at": "forefootR",
+       "who": "op",
+       "text": "足首を、ゆっくり反らせる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "forefootR",
+       "dir": [
+        0,
+        0.2,
+        -1
+       ],
+       "size": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  "tarsal-tinel": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "ankleR",
+      "turn": 40,
+      "tilt": 60,
+      "distance": 2.6
+     },
+     "pose": {
+      "hipR": {
+       "rot": -34,
+       "abd": 10
+      }
+     },
+     "hands": [
+      {
+       "at": "inner-ankleR",
+       "who": "self",
+       "text": "足の内側が見えるように、力を抜く"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "tarsal-tunnelR",
+      "turn": 64,
+      "tilt": 66,
+      "distance": 1.7
+     },
+     "pose": {
+      "hipR": {
+       "rot": -34,
+       "abd": 10
+      }
+     },
+     "hands": [
+      {
+       "at": "tarsal-tunnelR",
+       "who": "op",
+       "text": "内くるぶしの後ろから下を、確かめる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "tarsal-tunnelR",
+      "turn": 64,
+      "tilt": 66,
+      "distance": 1.7
+     },
+     "pose": {
+      "hipR": {
+       "rot": -34,
+       "abd": 10
+      }
+     },
+     "hands": [
+      {
+       "at": "tarsal-tunnelR",
+       "who": "op",
+       "text": "通り道を、軽くたたく"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "tarsal-tunnelR",
+       "dir": [
+        -0.6,
+        -0.7,
+        -0.2
+       ],
+       "push": true,
+       "size": 0.45
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "ankleR",
+      "turn": 30,
+      "tilt": 60,
+      "distance": 2.2
+     },
+     "pose": {
+      "hipR": {
+       "rot": -34,
+       "abd": 10
+      }
+     },
+     "hands": [
+      {
+       "at": "soleR",
+       "who": "ask",
+       "text": "かかと・足の裏・つま先に、しびれが走るか"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "ankleL",
+      "turn": -40,
+      "tilt": 60,
+      "distance": 2.6
+     },
+     "pose": {
+      "hipL": {
+       "rot": -34,
+       "abd": 10
+      }
+     },
+     "hands": [
+      {
+       "at": "tarsal-tunnelL",
+       "who": "op",
+       "text": "反対側でも行い、比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
   }
  }
 }

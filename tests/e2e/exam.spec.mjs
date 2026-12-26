@@ -306,12 +306,12 @@ test('学習用であることを、症状を選ぶ画面と最初の手順に�
 /** 同じ検査を 2 回使う所は、最初の点だけを見る。 */
 const tests = data.flow.nodes.filter((n, i) => exam.item(n.id).type === 'test' && data.flow.nodes.findIndex(m => m.item === n.item) === i);
 const paths = new Map(tests.map(n => [n.id, pathTo(n.id)]));
-for (const half of [0, 1]) {
-  test(`どの検査にも、目的・手順・見方・注意・部位・限界・出典と、動きがある（${half + 1}/2）`, async ({ page }) => {
+for (const part of [0, 1, 2, 3]) {
+  test(`どの検査にも、目的・手順・見方・注意・部位・限界・出典と、動きがある（${part + 1}/4）`, async ({ page }) => {
     const app = new ExamApp(page);
     await app.open('#/exam/low-back-pain');
     await expect(app.$('[data-toast="load"]')).toHaveCount(0, { timeout: 20_000 });
-    for (const n of tests.filter((_, i) => i % 2 === half)) {
+    for (const n of tests.filter((_, i) => i % 4 === part)) {
       const item = exam.item(n.id);
       if (await app.$('#btn-exam-restart').isEnabled()) await app.restart();
       await app.choose(...paths.get(n.id));

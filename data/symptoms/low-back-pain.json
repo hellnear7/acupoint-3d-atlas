@@ -4069,5 +4069,9 @@
   "kemp": "back",
   "palpation": "back",
   "hip-rotation": "hip"
+ },
+ "care": {
+  "id": "low-back-pain",
+  "undetermined": "general"
  }
 }

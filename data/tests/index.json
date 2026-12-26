@@ -35,6 +35,7 @@
   }
  ],
  "files": [
-  "upper.json"
+  "upper.json",
+  "lower.json"
  ]
 }

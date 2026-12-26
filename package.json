@@ -11,7 +11,8 @@
     "check:anatomy": "node scripts/check-anatomy.mjs",
     "check:points": "node scripts/check-points.mjs",
     "check:symptoms": "node scripts/check-symptoms.mjs",
-    "check:tests": "node scripts/check-tests.mjs"
+    "check:tests": "node scripts/check-tests.mjs",
+    "check:care": "node scripts/check-care.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
