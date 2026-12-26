@@ -262,17 +262,17 @@ test('ツボのクイズは、絞り込んだ範囲から出る。1 穴に絞っ
   await app.open();
   await app.toggle('effect', '腰痛');
   await app.section('quiz');
-  await expect(app.$('#quiz-range')).toContainText('絞り込んだ 15 穴');
+  const inFilter = new Set(POINTS.filter(p => p.practical && p.effects.includes('腰痛')).map(p => p.code));
+  await expect(app.$('#quiz-range')).toContainText(`絞り込んだ ${inFilter.size} 穴`);
   await app.startQuiz();
-  const inFilter = new Set(POINTS.filter(p => p.effects.includes('腰痛')).map(p => p.code));
   for (const o of await app.$('#quiz-options button').evaluateAll(b => b.map(x => x.dataset.id))) expect(inFilter.has(o)).toBe(true);
   await app.section('points');
-  await app.search('腎兪');
+  await app.search('委中');
   await app.section('quiz');
   await app.$('#btn-quiz-end').click();
   await expect(app.$('#quiz-range')).toContainText('絞り込んだ 1 穴');
   await app.$('#btn-quiz-start').click();
-  expect((await app.quizOptions()).filter(o => o.includes('腎兪'))).toHaveLength(1);
+  expect((await app.quizOptions()).filter(o => o.includes('委中'))).toHaveLength(1);
   expect(await app.quizOptions()).toHaveLength(4);
 });
 

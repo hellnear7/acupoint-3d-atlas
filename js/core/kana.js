@@ -1,7 +1,8 @@
 // 文章の中の名前を見つけ、よみがなを付けるための切り分け。長い名前を優先する（「大腿神経」より「外側大腿皮神経」）。
 export class Kana {
   constructor(terms) {
-    this.terms = new Map(terms);
+    // 図鑑の名前は「頚」、説明の文章は「頸」。どちらの字でも同じよみがなを付ける
+    this.terms = new Map([...terms].flatMap(([name, kana]) => [...new Set([name, name.replace(/頚/g, '頸'), name.replace(/頸/g, '頚')])].map(n => [n, kana])));
     const keys = [...this.terms.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     this.pattern = keys.length ? new RegExp(`(${keys.join('|')})`) : null;
   }

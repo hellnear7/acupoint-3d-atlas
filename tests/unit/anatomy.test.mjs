@@ -67,9 +67,9 @@ test('クイズには、未確認の名前・歯・空洞・腱や筋膜を出�
   }
 });
 
-test('神経の名前のよみがなは、ひらがなで、ツボの説明に出てくる', () => {
+test('神経と筋肉の名前のよみがなは、ひらがなで、ツボの説明に出てくる', () => {
   const { terms } = load('terms.json');
-  const all = acupoints.map(p => p.nerve).join(' ');
+  const all = acupoints.map(p => p.nerve + p.muscle).join(' ');
   for (const [name, kana] of Object.entries(terms)) {
     assert.match(kana, /^[ぁ-んー]+$/, name);
     assert.ok(all.includes(name), `${name} は使われていない`);
@@ -78,6 +78,7 @@ test('神経の名前のよみがなは、ひらがなで、ツボの説明に�
   const kana = new Kana(Object.entries(terms));
   const missing = acupoints.flatMap(p => kana.split(p.nerve).filter(s => !s.kana && !(s.text in terms) && /神経(?!と|の|後|前|外|節)/.test(s.text)).map(s => `${p.code}: ${s.text}`));
   assert.deepEqual(missing, []);
+  assert.deepEqual(new Kana([['広頚筋', 'こうけいきん']]).split('広頸筋'), [{ text: '広頸筋', kana: 'こうけいきん' }]);
 });
 
 test('ツボと骨・筋肉は、どちらから見ても同じつながりになる', () => {
@@ -91,10 +92,11 @@ test('ツボと骨・筋肉は、どちらから見ても同じつながりに�
   assert.deepEqual(links.forItem(anatomy.get('muscle', 'lateral-rectus-muscle')), []);
 });
 
-test('ツボの説明にある筋肉名が、図鑑のどれかにつながっている', () => {
-  const none = acupoints.filter(p => p.muscleIds.length === 0).map(p => p.code);
-  // 筋肉ではなく、骨膜・靱帯・臍だけが書かれているツボ
-  assert.deepEqual(none, ['LU11', 'ST35', 'CV8']);
+test('筋肉につながらないツボは、すぐ下に厚い筋肉が無いツボだけ', () => {
+  const none = acupoints.filter(p => p.muscleIds.length === 0);
+  // 後耳介筋だけは、図鑑の 3D モデルに無い
+  for (const p of none) assert.match(p.muscle, /無い|なし|^浅後仙尾靱帯$|膝蓋靱帯|臍輪|後耳介筋/, `${p.code}: ${p.muscle}`);
+  assert.equal(none.length, 24);
 });
 
 test('HTML 文字列を画面に差し込む書き方と、外部への通信を使わない', () => {

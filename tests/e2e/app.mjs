@@ -6,13 +6,11 @@ const load = p => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url)
 
 // どのテストでも、コンソールのエラーと警告が 1 件も無いことを最後に確かめる。
 export const test = base.extend({
-  /** 最初の 67 穴だけで動かし、分け方は全部オンにする。作り替える前と結果を比べるテストで使う。 */
+  /** 最初の版の 67 穴のデータで動かし、分け方は全部オンにする。作り替える前と結果を比べるテストで使う。 */
   first67: [false, { option: true }],
   page: async ({ page, first67 }, use) => {
     if (first67) {
-      const keep = new Set(load('tests/fixtures/first-67.json')), points = load('data/acupoints.json');
-      points.acupoints = points.acupoints.filter(p => keep.has(p.code));
-      await page.route('**/data/acupoints.json', r => r.fulfill({ json: points }));
+      await page.route('**/data/acupoints.json', r => r.fulfill({ json: load('tests/fixtures/acupoints-67.json') }));
       await page.addInitScript(() => { localStorage.acupoint_3d_atlas_view ??= JSON.stringify({ tiers: ['practical', 'study', 'rest'] }); });
     }
     const problems = [];

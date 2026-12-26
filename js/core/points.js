@@ -6,9 +6,9 @@ import { normalize } from './text.js';
  * どれに入るかの決まりと出典は docs/points.md。試験の範囲は 361 穴すべてで、「そのほか」も出題される。
  */
 export const TIERS = [
-  { id: 'practical', name: '実務でよく使う' },
-  { id: 'study', name: '試験・教育で重視' },
-  { id: 'rest', name: 'そのほか' },
+  { id: 'practical', name: '実務でよく使う', short: '実務' },
+  { id: 'study', name: '試験・教育で重視', short: '試験・教育' },
+  { id: 'rest', name: 'そのほか', short: 'そのほか' },
 ];
 export const tiersOf = p => (p.practical || p.study ? ['practical', 'study'].filter(t => p[t]) : ['rest']);
 /** 出す設定になっているか。入っている分け方のどれか 1 つでもオンなら出す。 */
@@ -30,7 +30,7 @@ export const isNaming = f => f.search.trim() !== '' || f.groups.size > 0 || f.fa
 /** meridians が null のときは全経絡が対象。tiers は出す分け方で、渡さなければすべて。 */
 export function filterPoints(points, f, { meridianById, favorites, tiers = null }) {
   const q = normalize(f.search), narrow = tiers && !isNaming(f);
-  return points.filter(p => {
+  const found = points.filter(p => {
     if (narrow && !inTiers(p, tiers)) return false;
     if (f.meridians && !f.meridians.has(p.meridian)) return false;
     if (f.favoritesOnly && !favorites.has(p.code)) return false;
@@ -49,6 +49,10 @@ export function filterPoints(points, f, { meridianById, favorites, tiers = null 
       m.name, m.short, ...p.effects, ...p.groups,
     ].join(' ')).includes(q);
   });
+  if (!q) return found;
+  // 番号か名前が当たったツボを先に出す。説明の文章に出てくるだけのツボは、そのあと
+  const rank = p => { const own = [p.code, p.name, p.kana].map(normalize); return own.includes(q) ? 0 : own.some(x => x.includes(q)) ? 1 : 2; };
+  return found.map(p => [rank(p), p]).sort((a, b) => a[0] - b[0]).map(([, p]) => p);
 }
 
 /**

@@ -3,7 +3,7 @@
 アプリ本体のマスターデータを JSON として管理するフォルダです（`index.html` から `fetch()` で読み込みます）。
 
 - `meridians.json` — 十四経脈（じゅうしけいみゃく）の名称・よみがな・五行・流注（るちゅう）の向き・起始・停止・役割・**Acu361 準拠の複数セグメント経路座標**・神経と臓器のラベルの位置・要穴よみがな辞書
-- `acupoints.json` — WHO標準経穴（**主要67穴**）の **Acu361 準拠 3D 座標**・要穴分類・効果・近接筋/神経/血管・西洋医学的メカニズム（`western`）・エビデンス区分（`evidence`）
+- `acupoints.json` — WHO 標準経穴（**361 穴**）の **Acu361 準拠 3D 座標**・場所と取り方・要穴分類・効果・近接筋/神経/血管・西洋医学的メカニズム（`western`）・エビデンス区分（`evidence`）・出典・未確認の項目
 
 - `anatomy.json` — 骨・筋肉の図鑑。`parts` は 3D モデルの部品ごと、`families` は三角筋や脊柱起立筋のようなまとまり
 
@@ -44,11 +44,23 @@
 - `cover: true` は、下の筋肉を覆い隠す膜。「表示」で求められたときだけ出す
 - 直したら `npm run check:anatomy` で欠けが無いことを確かめる
 
-## ツボを追加するとき
-1. `acupoints.json` の `acupoints` 配列に新しいオブジェクトを追加（`kana`・`muscle`・`muscleIds`・`nerve`・`vessel`・`western`・`evidence` を必須記入）。`muscleIds` は `anatomy.json` の筋肉かまとまりの `id` で、図鑑の「近くのツボ」もここから出る。
-2. `Acu361` の座標変換式：`scene = [x * 0.002, y * 0.002 - 1.71, z * 0.002]`（`side = "L"` または `"M"`）。
-3. JSON 構文チェック（例：`python3 -m json.tool data/acupoints.json > /dev/null`）。
-4. `npm test` で確かめる。
+## ツボを直すとき
+
+361 穴はそろっているので、番号は増やさない。奇穴のように番号の無いツボは、この配列には入れない。
+
+| 項目 | 書くもの |
+|---|---|
+| `location`・`find` | WHO 標準の位置と、体の上での取り方 |
+| `muscle`・`muscleIds` | すぐ下の筋肉。`muscleIds` は `anatomy.json` の筋肉かまとまりの `id` で、図鑑の「近くのツボ」もここから出る |
+| `nerve`・`vessel` | すぐ下の神経と血管。`terms.json` に無い神経の名前を書いたら、よみがなを足す |
+| `practical`・`study` | 分け方の印。決まりは [docs/points.md](../docs/points.md) |
+| `depths` | 刺す深さ。出典があるものだけを、測り方の種類（`kind`: 試験で使った深さ・研究が示した目安・構造までの距離）ごとに書く。1 つの値にまとめない |
+| `cautions` | 出典のある注意 |
+| `sources`・`unverified` | 出典の `id` と、確かめられなかったこと |
+
+1. 座標は `Acu361` の値を `scene = [x * 0.002, y * 0.002 - 1.71, z * 0.002]` で変換する（`side = "L"` または `"M"`）。直した 2 穴は docs/points.md に書いてある
+2. `npm run check:points` で、数・要穴・必須の項目・出典・字のそろえ方を確かめる
+3. `npm test` を通す
 
 ## クレジット
 3D 座標・流注経路は Acu361 v1.0.2（CC BY-SA 4.0 / Z-Anatomy / BodyParts3D 由来）を変換して利用しています。

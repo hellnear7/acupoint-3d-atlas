@@ -66,3 +66,17 @@ test('分け方を変えても、保存してあるお気に入りとメモは�
   await expect(app.$('#memo')).toHaveValue('覚え方');
   expect(await page.evaluate(() => JSON.parse(localStorage.acupoint_3d_atlas_v2))).toEqual({ favorites: [off.code], notes: { [off.code]: '覚え方' } });
 });
+
+test('ツボの詳細に、取り方・深さの測り方ごとの値・注意・出典が出て、横にはみ出さない', async ({ page }) => {
+  const app = new TierApp(page);
+  for (const code of ['BL23', 'ST36', points.find(p => p.find && !p.depths).code]) {
+    const p = points.find(x => x.code === code);
+    await app.open(`#/points/${code}`);
+    await expect(app.field('title')).toBeVisible();
+    if (p.find) await expect(app.field('find')).toContainText(p.find.slice(0, 8));
+    if (p.depths) for (const kind of new Set(p.depths.map(d => d.kind))) await expect(app.field('depth')).toContainText(kind); else await expect(app.field('depth')).toContainText(/未確認|載せていない/);
+    await expect(app.field('caution')).toHaveCount(p.caution || p.cautions?.length ? 1 : 0);
+    const wide = await page.evaluate(() => { const right = document.querySelector('#detail').getBoundingClientRect().right; return [...document.querySelectorAll('#detail *')].filter(e => e.getBoundingClientRect().right > right + 1).length; });
+    expect(wide, code).toBe(0);
+  }
+});

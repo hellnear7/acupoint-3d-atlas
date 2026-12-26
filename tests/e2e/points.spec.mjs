@@ -2,9 +2,9 @@
 import { readFileSync } from 'node:fs';
 import { test, expect, App } from './app.mjs';
 
-const load = f => JSON.parse(readFileSync(new URL(`../../data/${f}`, import.meta.url)));
+const load = f => JSON.parse(readFileSync(new URL(`../../${f}`, import.meta.url)));
 const golden = JSON.parse(readFileSync(new URL('./golden-filters.json', import.meta.url)));
-const POINTS = load('acupoints.json').acupoints;
+const POINTS = load('tests/fixtures/acupoints-67.json').acupoints;
 const V2_KEY = 'acupoint_3d_atlas_v2';
 
 
@@ -259,7 +259,7 @@ test('高さの低いスマホでも、開いてすぐ一覧が見える', async
 test('データが届かないときは知らせ、もう一度読み込める', async ({ page }) => {
   page.allowProblems(/acupoints|503|Failed to load/);
   let fail = true;
-  await page.route('**/data/acupoints.json', r => (fail ? r.fulfill({ status: 503, body: '' }) : r.continue()));
+  await page.route('**/data/acupoints.json', r => (fail ? r.fulfill({ status: 503, body: '' }) : r.fallback()));
   await page.goto('/');
   const app = new App(page);
   await expect(app.$('#boot-title')).toHaveText('データを読み込めませんでした');

@@ -57,6 +57,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
   const data = {
     points: acupoints.acupoints, groups: acupoints.allGroups, regions: acupoints.allRegions, evidence: acupoints.allEvidence,
     effects: [...new Set(acupoints.acupoints.flatMap(p => p.effects))],
+    pointSources: new Map((acupoints.sources ?? []).map(s => [s.id, s])),
     pointByCode: new Map(acupoints.acupoints.map(p => [p.code, p])),
     meridians, meridianById: new Map(meridians.map(m => [m.id, m])), tourOrder: meridianData.tourOrder, groupKana: meridianData.groupKana,
     nerveLabels: meridianData.nerveLabels, organLabels: meridianData.organLabels,

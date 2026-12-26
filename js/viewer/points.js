@@ -1,7 +1,7 @@
 // ツボの印。近づくほど小さくし、正確な位置と周りの組織が見えるようにする。
 // 361 穴は左右で 670 個になるので、同じ色の印を 1 つにまとめて描く。押した印は、線と点の距離から計算で選ぶ。
 import { Group, SphereGeometry, Mesh, InstancedMesh, MeshStandardMaterial, MeshBasicMaterial, Matrix4, Color, Vector3 } from '../../lib/three.js';
-import { outward } from './aim.js';
+import { pointView } from './aim.js';
 
 const BALL = 0.018, HIT = 0.036;
 
@@ -70,10 +70,9 @@ export class PointMarkers {
 
   /** そのツボが見える向きから寄る。 */
   focus(code, close = false) {
-    const [x, y, z] = this.byCode.get(code).at[0];
+    const { at, point } = this.byCode.get(code), { theta, phi } = pointView(point);
     const far = close ? 0.75 : 1.5;
-    const top = y > 1.55;
-    this.stage.flyTo({ target: [x, y, z], radius: top ? far * 0.85 : far, theta: outward([x, y, z]) + 0.1, phi: top ? 0.4 : 1.42 });
+    this.stage.flyTo({ target: at[0], radius: phi < 0.5 ? far * 0.85 : far, theta: theta + 0.1, phi });
   }
 
   #frame(t, draw) {

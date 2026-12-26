@@ -228,8 +228,8 @@ export function createPoints(ctx) {
       h('div', { class: 'detail-body' },
         h('div', { class: 'chips', id: 'point-tiers' }, tiersOf(p).map(t => h('span', { class: 'tag info' }, TIERS.find(x => x.id === t).name))),
         p.groups.length > 0 && h('div', { class: 'chips' }, p.groups.map(g => h('span', { class: 'tag' }, ruby(g, data.groupKana[g])))),
-        sec('場所', h('p', { dataset: { field: 'location' } }, p.location)),
-        sec('刺す深さの目安', h('p', { dataset: { field: 'depth' } }, p.depth), p.caution && h('p', { class: 'note warn', style: { 'margin-top': '6px' } }, h('b', {}, '注意: '), p.caution)),
+        sec('場所', h('p', { dataset: { field: 'location' } }, p.location), p.find && h('p', { dataset: { field: 'find' } }, h('b', {}, '取り方: '), p.find)),
+        depth(p), caution(p),
         sec('すぐ下にあるもの',
           h('dl', { class: 'facts' }, h('dt', {}, '筋肉'), h('dd', { dataset: { field: 'muscle' } }, text(p.muscle)), h('dt', {}, '神経'), h('dd', { dataset: { field: 'nerve' } }, text(p.nerve)), h('dt', {}, '血管'), h('dd', { dataset: { field: 'vessel' } }, p.vessel)),
           h('div', { class: 'row' }, muscles.length > 0 && lookButton('muscles', '近くの筋肉を光らせる', '筋肉を光らせるのをやめる'), lookButton('nerves', '神経を透かして見る', '神経を透かすのをやめる')),
@@ -237,7 +237,23 @@ export function createPoints(ctx) {
         sec('使われる症状', h('div', { class: 'chips' }, p.effects.map(e => h('span', { class: 'tag' }, e))), h('p', { style: { 'margin-top': '6px' } }, p.desc)),
         sec('西洋医学から見た働き', h('p', { style: { 'margin-bottom': '4px' } }, h('span', { class: `tag ${EVIDENCE_TAG[p.evidence]}`, dataset: { field: 'evidence' } }, p.evidence)), h('p', { dataset: { field: 'western' } }, p.western)),
         sec('学習メモ', h('textarea', { class: 'memo', id: 'memo', 'aria-label': '学習メモ', placeholder: '覚え方や気づいたこと（この端末だけに保存）', value: String(shared.notes[p.code] ?? ''), oninput: e => { shared.notes[p.code] = e.target.value; ctx.persist(); } })),
+        p.unverified?.length > 0 && h('div', { class: 'note', dataset: { field: 'unverified' } }, h('b', {}, '未確認: '), p.unverified.join('／')),
+        p.sources?.length > 0 && h('details', {}, h('summary', {}, `出典（${p.sources.length} 件）`), sources(p.sources)),
         h('div', { class: 'row between' }, neighbor(-1, 'back'), neighbor(1, 'next'))));
+  }
+  const sources = ids => h('ul', { class: 'sources' }, ids.map(id => { const s = data.pointSources.get(id); return h('li', {}, h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title), h('span', { class: 'muted' }, `（${s.kind}・${s.read === '抄録' ? '要約だけを確認' : '本文を確認'}）`)); }));
+  /** 刺す深さ。資料ごとに測り方が違うので、1 つの値にまとめない。 */
+  function depth(p) {
+    const body = !p.depths?.length
+      ? h('p', { dataset: { field: 'depth' } }, p.depth ? `${p.depth}（出典は未確認）` : '信頼できる出典が見つからないため、載せていない。深さは、体格・姿勢・押し方で変わる。')
+      : h('div', { dataset: { field: 'depth' } }, h('p', { class: 'muted' }, '深さは、体格・姿勢・押し方で変わる。「試験で使った深さ」は、安全を確かめた値ではない。'),
+        [...new Set(p.depths.map(d => d.kind))].map(kind => h('div', {}, h('h4', {}, kind), h('ul', { class: 'dots' }, p.depths.filter(d => d.kind === kind).map(d => h('li', {}, d.value, d.note && h('span', { class: 'muted' }, `（${d.note}）`)))))),
+        p.direction && h('p', {}, h('b', {}, '向き: '), p.direction), h('details', {}, h('summary', {}, '深さの出典'), sources([...new Set(p.depths.map(d => d.source))])));
+    return sec('刺す深さ', body);
+  }
+  function caution(p) {
+    const more = p.cautions ?? [];
+    return (p.caution || more.length > 0) && h('section', { class: 'note warn', dataset: { field: 'caution' } }, h('b', {}, '注意'), p.caution && h('p', {}, p.caution), more.length > 0 && [h('ul', { class: 'dots' }, more.map(c => h('li', {}, c.text))), h('details', {}, h('summary', {}, '注意の出典'), sources([...new Set(more.flatMap(c => c.sources))]))]);
   }
 
   function showMeridian() {

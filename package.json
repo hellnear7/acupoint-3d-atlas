@@ -9,6 +9,7 @@
     "test:e2e": "node scripts/test-e2e.mjs",
     "build:lib": "node scripts/build-lib.mjs",
     "check:anatomy": "node scripts/check-anatomy.mjs",
+    "check:points": "node scripts/check-points.mjs",
     "check:symptoms": "node scripts/check-symptoms.mjs",
     "check:tests": "node scripts/check-tests.mjs"
   },

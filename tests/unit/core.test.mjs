@@ -6,7 +6,7 @@ import { loadSaved, save, STORAGE_KEY } from '../../js/core/storage.js';
 import { emptyFilter, filterPoints, isFiltering, relatedEffects } from '../../js/core/points.js';
 import { makeOptions, QuizGame } from '../../js/core/quiz.js';
 import { Kana } from '../../js/core/kana.js';
-import { outward } from '../../js/viewer/aim.js';
+import { pointView } from '../../js/viewer/aim.js';
 import { createTour } from '../../js/features/tour.js';
 
 const load = f => JSON.parse(readFileSync(new URL(`../../${f}`, import.meta.url)));
@@ -24,7 +24,7 @@ test('検索はカタカナ・全角・大文字・空白の違いを無視す�
 });
 
 test('絞り込みの結果が、作り替える前のアプリと同じ', () => {
-  const { acupoints } = load('data/acupoints.json');
+  const { acupoints } = load('tests/fixtures/acupoints-67.json');
   const meridianById = new Map(load('data/meridians.json').meridians.map(m => [m.id, m]));
   const kinds = { effect: 'effects', group: 'groups', region: 'regions', evidence: 'evidence' };
   for (const c of load('tests/e2e/golden-filters.json')) {
@@ -88,7 +88,7 @@ test('範囲が狭いときは、選択肢だけを範囲の外から足し、�
 });
 
 test('近い症状は、足すと増えるツボの数と一緒に出る', () => {
-  const { acupoints } = load('data/acupoints.json');
+  const { acupoints } = load('tests/fixtures/acupoints-67.json');
   assert.deepEqual(relatedEffects(acupoints, new Set(['しびれ'])), [{ effect: 'めまい・しびれ', count: 10 }]);
   assert.deepEqual(relatedEffects(acupoints, new Set()), []);
   assert.deepEqual(relatedEffects(acupoints, new Set(['腰痛'])), []);
@@ -158,15 +158,17 @@ test('文章の中の名前に、長いものを優先して 1 回だけよみ�
 });
 
 test('ツボは、体の外側から見る向きで寄る', () => {
-  const { acupoints } = load('data/acupoints.json');
-  const degree = code => (outward(acupoints.find(p => p.code === code).pos) * 180) / Math.PI;
-  for (const [code, want] of [['CV17', 0], ['GV4', 180], ['BL23', 160], ['PC6', 0], ['TE5', 175], ['SP6', 173]]) {
-    const gap = Math.abs(((degree(code) - want + 540) % 360) - 180);
-    assert.ok(gap <= 10, `${code}: ${degree(code).toFixed(0)} 度（期待は ${want} 度）`);
+  const byCode = new Map(load('data/acupoints.json').acupoints.map(p => [p.code, p]));
+  const degree = p => (pointView(p).theta * 180) / Math.PI;
+  for (const [code, want] of [['CV17', 0], ['GV4', 180], ['BL23', 160], ['PC6', 0], ['TE5', 175], ['SP6', 173], ['GB22', 70], ['GB26', 75]]) {
+    const gap = Math.abs(((degree(byCode.get(code)) - want + 540) % 360) - 180);
+    assert.ok(gap <= 10, `${code}: ${degree(byCode.get(code)).toFixed(0)} 度（期待は ${want} 度）`);
   }
-  for (const p of acupoints) {
-    if (p.region === '背部・腰') assert.ok(Math.abs(degree(p.code)) >= 100, p.code);
-    if (p.region === '胸部' || p.region === '腹部') assert.ok(Math.abs(degree(p.code)) <= 60, p.code);
+  // 足の裏と会陰は、下から見る。胴は、後ろのツボを後ろから、前と脇のツボを前か横から見る
+  for (const code of ['KI1', 'CV1']) assert.ok(pointView(byCode.get(code)).phi > 2.4, code);
+  for (const p of byCode.values()) {
+    if (p.region === '背部・腰' && p.code !== 'GB29') assert.ok(Math.abs(degree(p)) >= 100, `${p.code} ${degree(p)}`);
+    if (p.region === '胸部' || p.region === '腹部') assert.ok(Math.abs(degree(p)) <= 100, `${p.code} ${degree(p)}`);
   }
 });
 

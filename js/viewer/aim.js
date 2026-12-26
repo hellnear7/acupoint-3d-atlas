@@ -16,6 +16,17 @@ export function outward([x, y, z], { limb } = {}) {
   return side * theta;
 }
 
+/** 下から見ないと見えないツボ（足の裏・会陰）。 */
+const BELOW = new Set(['KI1', 'CV1']);
+/** ツボが見える向き。脇腹のツボを腕のツボと取り違えないよう、手足かどうかは部位で決める。 */
+export function pointView({ code, pos, region }) {
+  const y = pos[1];
+  const limb = region === '上肢' || (region === '手・足' && y > -0.6) ? 'arm' : region === '下肢' || region === '手・足' ? 'leg' : 'none';
+  if (BELOW.has(code)) return { theta: 0, phi: 2.7 };
+  const phi = y > 1.55 ? 0.4 : region === '手・足' && y < -1.55 ? 0.95 : 1.42;
+  return { theta: outward(pos, { limb }), phi };
+}
+
 const cache = new WeakMap();
 const ANGLES = [0, 0.5, -0.5, 1.05, -1.05, 1.6, -1.6, 2.3, -2.3, Math.PI];
 
