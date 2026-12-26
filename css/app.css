@@ -34,6 +34,9 @@ button:disabled { cursor: default; opacity: .45; }
 a { color: var(--ai); }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid #e59a2f; outline-offset: 2px; }
+#detail:focus-visible { outline: none; }
+ruby { ruby-align: center; }
+.item ruby, .detail-head ruby { ruby-align: start; }
 ruby rt { font-size: 12px; line-height: 1.1; color: var(--ink-2); font-weight: 500; letter-spacing: 0; user-select: none; }
 .icon { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -78,6 +81,8 @@ ruby rt { font-size: 12px; line-height: 1.1; color: var(--ink-2); font-weight: 5
   #sheet-handle { grid-area: handle; background: var(--paper); border-radius: 14px 14px 0 0; margin-top: -10px; height: 32px; z-index: 3; touch-action: none; display: grid; place-items: center; }
   #sheet-handle span { width: 44px; height: 5px; border-radius: 3px; background: #a9a293; }
   #app[data-sheet="high"] .stage-bar { display: none; }
+  #stage-top { z-index: 4; }
+  #display-menu { position: fixed; top: 58px; right: 10px; max-height: calc(100dvh - 136px - env(safe-area-inset-bottom)); }
 }
 
 /* ---------- 入口 ---------- */
@@ -108,12 +113,12 @@ ruby rt { font-size: 12px; line-height: 1.1; color: var(--ink-2); font-weight: 5
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .row.between { justify-content: space-between; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 4px 12px; border-radius: 18px; border: 1px solid var(--line); background: #fff; font-size: 13.5px; line-height: 1.35; color: var(--ink); text-align: left; }
-button.chip:hover { border-color: var(--ai); }
+.chip { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 4px 12px; border-radius: 18px; border: 1px solid var(--line); background: #fff; font-size: 13.5px; line-height: 1.35; color: var(--ink); text-align: left; text-decoration: none; }
+a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .chip[aria-pressed="true"] { background: var(--ai); border-color: var(--ai); color: #fff; }
 .chip[aria-pressed="true"] rt { color: #dcebf3; }
 .chip .icon { width: 14px; height: 14px; }
-.tag { display: inline-block; padding: 1px 9px; border-radius: 5px; font-size: 12.5px; font-weight: 600; background: var(--paper-3); color: var(--ink); }
+.tag { display: inline-block; text-decoration: none; padding: 1px 9px; border-radius: 5px; font-size: 12.5px; font-weight: 600; background: var(--paper-3); color: var(--ink); }
 .tag.ok { background: var(--ok-soft); color: var(--ok); }
 .tag.info { background: var(--ai-soft); color: var(--ai); }
 .tag.warn { background: var(--warn-soft); color: var(--warn); }
@@ -126,6 +131,7 @@ button.chip:hover { border-color: var(--ai); }
 .note { font-size: 13.5px; padding: 9px 12px; border-radius: 8px; background: var(--paper-2); color: var(--ink-2); }
 .note.warn { background: var(--warn-soft); color: var(--warn); }
 .note.danger { background: var(--shu-soft); color: #8d2612; }
+.note.ok { background: var(--ok-soft); color: var(--ok); }
 
 /* ---------- 一覧 ---------- */
 .panel-head { position: sticky; top: 0; z-index: 2; background: var(--paper); padding: 14px 16px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
@@ -141,7 +147,8 @@ button.chip:hover { border-color: var(--ai); }
 .filters { display: grid; gap: 16px; padding: 6px 4px 18px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
 .filters h2 { font-size: 13.5px; font-weight: 700; margin-bottom: 7px; }
 .item { display: grid; grid-template-columns: 5px 1fr auto; gap: 0 11px; width: 100%; text-align: left; padding: 9px 10px 9px 8px; border-radius: 8px; align-items: center; color: inherit; text-decoration: none; }
-.item + .item, li + li > .item { border-top: 1px solid var(--paper-3); }
+.item + .item, li + li > .item { border-top: 1px solid var(--paper-3); border-top-left-radius: 0; border-top-right-radius: 0; }
+#panel .item { scroll-margin: 190px 0 20px; }
 .item:hover { background: var(--paper-2); }
 .item[aria-current="true"] { background: var(--ai-soft); }
 .item .bar { width: 5px; align-self: stretch; border-radius: 3px; background: var(--c, var(--line)); }

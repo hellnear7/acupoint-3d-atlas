@@ -10,12 +10,16 @@ export const baseName = name => name.replace(/\.[lr]$/, '');
 export const sideOf = name => name.match(/\.([lr])$/)?.[1] ?? null;
 
 export class Layers {
-  constructor(stage, manifest, { colorOf, hiddenIn }) {
+  /** hiddenIn: 読み込まない部品。coverIn: 下にあるものを覆い隠すため、求められたときだけ出す部品。 */
+  constructor(stage, manifest, { colorOf, hiddenIn, coverIn }) {
     this.stage = stage;
     this.manifest = manifest;
     this.colorOf = colorOf;
     this.hiddenIn = hiddenIn;
+    this.coverIn = coverIn;
+    this.showCovers = false;
     this.listeners = new Set();
+    this.loadListeners = new Set();
     this.layers = new Map();
     this.highlighted = null;
     this.hidden = new Set();
@@ -27,7 +31,10 @@ export class Layers {
     }
   }
 
+  /** 見た目が変わるたびに呼ばれる。この中で highlight などを呼ぶと終わらなくなるので、呼ばないこと。 */
   onChange(f) { this.listeners.add(f); }
+  /** モデルが届いたときに 1 回だけ呼ばれる。 */
+  onLoad(f) { this.loadListeners.add(f); }
   #changed() { for (const f of this.listeners) f(); this.stage.invalidate(); }
   get(key) { return this.layers.get(key); }
 
@@ -57,6 +64,7 @@ export class Layers {
         const name = o.userData.name || o.name;
         if (this.hiddenIn(key, name, o.userData)) { drop.push(o); return; }
         o.userData.part = { layer: key, name, base: baseName(name), side: sideOf(name) };
+        o.userData.cover = this.coverIn(key, baseName(name));
         o.userData.tint = this.#tint(key, name, o.userData);
         layer.meshes.push(o);
         const list = layer.byBase.get(baseName(name)) ?? [];
@@ -69,6 +77,7 @@ export class Layers {
       layer.status = 'loaded';
       this.#paint(layer);
       this.#changed();
+      for (const f of this.loadListeners) f(key);
     }).catch(err => {
       layer.status = 'error';
       layer.promise = null;
@@ -98,6 +107,14 @@ export class Layers {
    */
   highlight(spec) {
     this.highlighted = spec && { layer: spec.layer, main: new Set(spec.main), sub: new Set(spec.sub ?? []) };
+    // 何が光っているかを、画面の読み上げやテストからも分かるようにする
+    this.stage.container.dataset.highlight = spec ? spec.main.join('|') : '';
+    for (const layer of this.layers.values()) this.#paint(layer);
+    this.#changed();
+  }
+  setCovers(on) {
+    if (this.showCovers === on) return;
+    this.showCovers = on;
     for (const layer of this.layers.values()) this.#paint(layer);
     this.#changed();
   }
@@ -119,7 +136,7 @@ export class Layers {
       if (state === 'base' && cfg.emissive) { m.emissive.set(cfg.emissive); m.emissiveIntensity = cfg.emissiveIntensity ?? 0; }
       layer.materials.set(id, m);
     }
-    const opacity = state === 'ghost' ? Math.min(0.09, layer.opacity * 0.2) : state === 'base' ? layer.opacity : 1;
+    const opacity = state === 'ghost' ? Math.min(0.06, layer.opacity * 0.2) : state === 'base' ? layer.opacity : 1;
     const solid = opacity > 0.985;
     if (m.transparent === solid) m.needsUpdate = true;
     m.transparent = !solid;
@@ -136,8 +153,9 @@ export class Layers {
       const { name, base } = mesh.userData.part;
       const has = set => set.has(name) || set.has(base);
       const state = !hl ? 'base' : has(hl.main) ? 'main' : has(hl.sub) ? 'sub' : 'ghost';
-      mesh.visible = !has(this.hidden) || state === 'main';
+      mesh.visible = state === 'main' || state === 'sub' || (!has(this.hidden) && (!mesh.userData.cover || this.showCovers));
       mesh.material = this.#material(layer, mesh.userData.tint, state);
+      mesh.userData.lit = state === 'main';
       mesh.renderOrder = state === 'main' || state === 'sub' ? 2 : 0;
     }
   }
@@ -151,11 +169,18 @@ export class Layers {
     return list.reduce((b, m) => b.expandByObject(m), new Box3());
   }
 
-  /** 指した所にある部品。ghosts を false にすると、薄くなっている部品は素通りする。 */
-  pick(ndc, keys, { ghosts = true } = {}) {
+  /** 箱の近くにある部品。 */
+  near(key, box, margin = 0.12) {
+    const area = box.clone().expandByScalar(margin);
+    return this.layers.get(key).meshes.filter(m => area.intersectsBox(this.#boxOf(m)));
+  }
+  #boxOf(m) { return (m.userData.box ??= new Box3().setFromObject(m)); }
+
+  /** 指した所にある部品。光っている部品があれば、手前に薄く見えているものより優先する。 */
+  pick(ndc, keys) {
     const meshes = keys.flatMap(k => { const l = this.layers.get(k); return l.group.visible ? l.meshes.filter(m => m.visible) : []; });
     const hits = this.stage.cast(ndc, meshes);
-    const hit = ghosts ? hits[0] : hits.find(x => x.object.material.opacity > 0.3) ?? hits[0];
+    const hit = hits.find(x => x.object.userData.lit) ?? hits[0];
     return hit ? { ...hit.object.userData.part, distance: hit.distance, point: hit.point } : null;
   }
 }

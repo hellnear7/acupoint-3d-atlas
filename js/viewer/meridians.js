@@ -7,6 +7,7 @@ export class MeridianLines {
   constructor(stage, meridians, paths) {
     this.stage = stage;
     this.group = new Group();
+    this.group.visible = false;
     stage.scene.add(this.group);
     this.byId = new Map();
     this.flow = true;

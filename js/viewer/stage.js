@@ -74,8 +74,11 @@ export class Stage {
   /** 全身がちょうど収まる距離。縦長でも横長でも切れないようにする。 */
   #homeRadius() {
     const t = Math.tan((this.camera.fov * Math.PI) / 360);
-    return clamp(Math.max(1.86 / t, 0.72 / (t * this.camera.aspect)), RADIUS.min, RADIUS.max);
+    return clamp(Math.max(1.78 / (t * this.#usable()), 0.72 / (t * this.camera.aspect)), RADIUS.min, RADIUS.max);
   }
+
+  /** 上下の操作ボタンに隠れない高さの割合。 */
+  #usable() { return clamp(1 - 112 / Math.max(1, this.container.clientHeight), 0.45, 1); }
 
   invalidate() { this.dirty = true; }
 
@@ -99,11 +102,11 @@ export class Stage {
     this.homeView = name !== 'top';
   }
   /** 箱が収まるように寄る。 */
-  frame(box, { theta, phi = 1.42, margin = 1.5, min = 0.5 } = {}) {
+  frame(box, { theta, phi = 1.42, margin = 1.3, min = 0.5 } = {}) {
     const c = box.getCenter(new Vector3());
     const size = box.getSize(new Vector3());
     const t = Math.tan((this.camera.fov * Math.PI) / 360);
-    const half = Math.max(size.y / 2, Math.hypot(size.x, size.z) / 2 / Math.min(1, this.camera.aspect));
+    const half = Math.max(size.y / 2 / this.#usable(), Math.hypot(size.x, size.z) / 2 / Math.min(1, this.camera.aspect));
     this.flyTo({ target: c.toArray(), radius: Math.max(min, (half * margin) / t), theta, phi });
   }
   zoom(factor) {

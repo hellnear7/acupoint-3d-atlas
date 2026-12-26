@@ -1,0 +1,190 @@
+// 起動と、入口の切り替え。入口をまたぐ状態（絞り込み・お気に入り・メモ）はここで持って渡す。
+import { h, icon, replace } from './ui/dom.js';
+import { DisplayControls, Status } from './ui/display.js';
+import { Stage } from './viewer/stage.js';
+import { Layers } from './viewer/layers.js';
+import { PointMarkers } from './viewer/points.js';
+import { MeridianLines } from './viewer/meridians.js';
+import { Labels } from './viewer/labels.js';
+import { Anatomy, PointLinks } from './core/anatomy.js';
+import { emptyFilter } from './core/points.js';
+import { loadSaved, save } from './core/storage.js';
+import { organColor } from './features/organs.js';
+import { createPoints } from './features/points.js';
+import { createAnatomy } from './features/anatomy.js';
+import { createQuiz } from './features/quiz.js';
+
+const $ = id => document.getElementById(id);
+const SECTIONS = [['points', 'ツボ', 'point', createPoints], ['anatomy', '骨・筋肉', 'bone', createAnatomy], ['quiz', 'クイズ', 'quiz', createQuiz]];
+
+async function getJson(url) {
+  const res = await fetch(url, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${url} (${res.status})`);
+  return res.json();
+}
+
+async function boot() {
+  $('boot').hidden = false;
+  $('boot-retry').hidden = true;
+  $('boot-title').textContent = 'データを読み込んでいます';
+  $('boot-detail').textContent = '';
+  let files;
+  try {
+    files = await Promise.all(['./data/acupoints.json', './data/meridians.json', './data/anatomy.json', './models/manifest.json'].map(getJson));
+  } catch (err) {
+    console.warn('データを読み込めませんでした', err);
+    $('boot-title').textContent = 'データを読み込めませんでした';
+    $('boot-detail').textContent = '通信の状態を確かめて、もう一度読み込んでください。';
+    $('boot-retry').hidden = false;
+    return;
+  }
+  try {
+    start(...files);
+    $('boot').hidden = true;
+  } catch (err) {
+    console.error(err);
+    $('boot-title').textContent = '3D を表示できませんでした';
+    $('boot-detail').textContent = 'お使いのブラウザで WebGL（3D 表示の機能）が使えるかを確かめてください。';
+  }
+}
+
+function start(acupoints, meridianData, anatomyData, manifest) {
+  const meridians = meridianData.meridians.map(m => ({ ...m, ...meridianData.meridianDetails[m.id] }));
+  const anatomy = new Anatomy(anatomyData);
+  const data = {
+    points: acupoints.acupoints, groups: acupoints.allGroups, regions: acupoints.allRegions, evidence: acupoints.allEvidence,
+    effects: [...new Set(acupoints.acupoints.flatMap(p => p.effects))],
+    pointByCode: new Map(acupoints.acupoints.map(p => [p.code, p])),
+    meridians, meridianById: new Map(meridians.map(m => [m.id, m])), tourOrder: meridianData.tourOrder, groupKana: meridianData.groupKana,
+    nerveLabels: meridianData.nerveLabels, organLabels: meridianData.organLabels,
+    anatomy, links: new PointLinks(acupoints.acupoints, anatomy), manifest, sources: anatomyData.sources,
+  };
+  const saved = loadSaved(localStorage);
+  const shared = { favorites: new Set(saved.favorites), notes: saved.notes, filter: emptyFilter(), lines: new Set(meridians.map(m => m.id)) };
+
+  const app = $('app');
+  const stage = new Stage($('view'));
+  const layers = new Layers(stage, manifest, {
+    colorOf: (key, name, extra) => (key === 'organ' ? organColor(name, extra.group_en) : null),
+    // 図鑑のデータに無い部品（滑液包・腱鞘など）と、五臓六腑でない臓器の部品は出さない
+    coverIn: (key, base) => key === 'muscle' && Boolean(anatomy.fromPart(key, base)?.cover),
+    hiddenIn: (key, name, extra) => (key === 'muscle' || key === 'bone' ? !anatomy.has(key, name.replace(/\.[lr]$/, '')) : key === 'organ' ? organColor(name, extra.group_en) === null : false),
+  });
+  const labels = new Labels(stage, $('labels'));
+  const markers = new PointMarkers(stage, data.points, p => data.meridianById.get(p.meridian).color);
+  const lines = new MeridianLines(stage, meridians, meridianData.meridianPaths);
+  const status = new Status($('stage-status'));
+
+  let current = null, openDetail = false;
+  const ui = {
+    panel: $('panel'), detail: $('detail'), status,
+    showDetail(key, ...content) {
+      const same = openDetail && ui.detail.dataset.key === key;
+      const top = same ? ui.detail.scrollTop : 0;
+      replace(ui.detail, content);
+      ui.detail.dataset.key = key;
+      ui.detail.scrollTop = top;
+      openDetail = true;
+      app.dataset.detail = 'open';
+      if (app.dataset.sheet === 'high') app.dataset.sheet = 'mid';
+      if (!same && getComputedStyle(ui.panel).display === 'none') ui.detail.focus({ preventScroll: true });
+    },
+    /** 一覧で選んだ行に印を付け、見えていなければそこまで動かす。 */
+    markCurrent(list, is) {
+      for (const e of list.querySelectorAll('.item')) {
+        const on = is(e);
+        e.setAttribute('aria-current', String(on));
+        if (on) e.scrollIntoView({ block: 'nearest' });
+      }
+    },
+    hideDetail() {
+      openDetail = false;
+      app.dataset.detail = 'closed';
+      replace(ui.detail);
+    },
+    tooltip(content, at) {
+      const t = $('tooltip');
+      t.hidden = !content;
+      if (!content) return;
+      replace(t, content);
+      const { innerWidth: W, innerHeight: H } = window;
+      t.style.transform = `translate(${Math.min(at.x + 14, W - t.offsetWidth - 8)}px, ${Math.min(at.y + 14, H - t.offsetHeight - 8)}px)`;
+    },
+  };
+  const ctx = {
+    data, shared, stage, layers, labels, markers, lines, ui,
+    go(path, { replace: swap = false } = {}) {
+      if (location.hash === `#/${path}`) return route();
+      if (swap) { history.replaceState(null, '', `#/${path}`); route(); } else location.hash = `#/${path}`;
+    },
+    persist() {
+      status.show('save', !save(localStorage, shared) && h('span', {}, 'この端末に保存できませんでした。ブラウザの保存容量か設定を確かめてください'), 6000);
+    },
+  };
+  ctx.display = new DisplayControls({ top: $('stage-top'), bottom: $('stage-bottom'), status, stage, layers, onChange: () => { current?.refresh3d(); updateFixedLabels(); } });
+
+  // 神経と臓器の名前は、どの入口でも同じように出す
+  for (const [kind, list] of [['nerve', data.nerveLabels], ['organ', data.organLabels]]) {
+    for (const l of list) labels.add(`${kind}:${l.name}`, h('div', { class: kind }, h('ruby', {}, l.name, h('rt', {}, l.kana))), [l.pos]);
+  }
+  function updateFixedLabels() {
+    const s = ctx.display.state;
+    for (const l of data.nerveLabels) labels.set(`nerve:${l.name}`, { show: s.nerveLabels && s.layers.nerve.visible, priority: 1 });
+    for (const l of data.organLabels) labels.set(`organ:${l.name}`, { show: s.organLabels && s.layers.organ.visible, priority: 1 });
+  }
+
+  const sections = Object.fromEntries(SECTIONS.map(([id, , , create]) => [id, create(ctx)]));
+  const links = SECTIONS.map(([id, label, ic]) => h('a', { href: `#/${id}`, dataset: { section: id }, onclick: () => { if (app.dataset.sheet === 'low') app.dataset.sheet = 'mid'; } }, icon(ic), label));
+  replace($('nav'), h('img', { class: 'brand', src: './favicon.svg', alt: '経穴・経絡 3D逆引きスタディ' }), links);
+
+  function route() {
+    const [id, ...rest] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
+    const section = sections[id] ?? sections.points;
+    if (section !== current) {
+      current?.leave();
+      ui.tooltip(null);
+      ui.hideDetail();
+      status.show('part', null);
+      current = section;
+      const name = SECTIONS.find(([k]) => sections[k] === section)[0];
+      app.dataset.section = name;
+      links.forEach(a => (a.dataset.section === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+      ui.panel.scrollTop = 0;
+      section.enter();
+    }
+    section.route(sections[id] ? rest : []);
+  }
+  addEventListener('hashchange', route);
+  stage.onTap(ndc => current.tap?.(ndc));
+  stage.onHover((ndc, at) => { if (matchMedia('(hover: hover)').matches) ui.tooltip(ndc ? current.hover?.(ndc) : null, at); });
+
+  addEventListener('keydown', e => {
+    if (e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const key = e.key.toLowerCase();
+    if (key === 'escape') { if (!$('display-menu').hidden) ctx.display.toggleMenu(false); else current.escape?.(); }
+    else if (key === 'r') stage.view('front');
+    else if (key === 'l') ctx.display.cycleLabels();
+    else { const layer = { m: 'muscle', b: 'bone', o: 'organ', s: 'skin', n: 'nerve' }[key]; if (layer) ctx.display.setLayer(layer, { visible: !ctx.display.state.layers[layer].visible }); }
+  });
+  sheet(app, $('sheet-handle'));
+  route();
+}
+
+/** スマホで、一覧と 3D の割合を変えるつまみ。引くか、押すたびに 1 段ずつ変わる。 */
+function sheet(app, handle) {
+  const steps = ['low', 'mid', 'high'];
+  const move = d => { app.dataset.sheet = steps[Math.max(0, Math.min(2, steps.indexOf(app.dataset.sheet) + d))]; };
+  let from = null, dragged = false;
+  handle.addEventListener('pointerdown', e => { from = e.clientY; dragged = false; handle.setPointerCapture(e.pointerId); });
+  handle.addEventListener('pointermove', e => {
+    if (from === null || Math.abs(e.clientY - from) < 45) return;
+    move(e.clientY < from ? 1 : -1);
+    from = e.clientY;
+    dragged = true;
+  });
+  handle.addEventListener('pointerup', () => { from = null; });
+  handle.addEventListener('click', () => { if (!dragged) app.dataset.sheet = steps[(steps.indexOf(app.dataset.sheet) + 1) % 3]; dragged = false; });
+}
+
+$('boot-retry').addEventListener('click', boot);
+boot();

@@ -1,10 +1,12 @@
 // ツボの印。近づくほど小さくし、正確な位置と周りの組織が見えるようにする。
-import { Group, SphereGeometry, Mesh, MeshStandardMaterial, MeshBasicMaterial, Color, Vector3 } from '../../lib/three.js';
+import { Group, SphereGeometry, Mesh, MeshStandardMaterial, MeshBasicMaterial, Color } from '../../lib/three.js';
+import { outward } from './aim.js';
 
 export class PointMarkers {
   constructor(stage, points, colorOf) {
     this.stage = stage;
     this.group = new Group();
+    this.group.visible = false;
     stage.scene.add(this.group);
     this.byCode = new Map();
     this.active = null;
@@ -53,9 +55,7 @@ export class PointMarkers {
     const [x, y, z] = this.byCode.get(code).at[0];
     const far = close ? 0.75 : 1.5;
     const top = y > 1.55;
-    const n = new Vector3(x * 0.8, 0, z + 0.04);
-    const theta = Math.abs(x) < 0.02 ? (z < -0.02 ? Math.PI : 0) : Math.atan2(n.x, n.z);
-    this.stage.flyTo({ target: [x, y, z], radius: top ? far * 0.85 : far, theta: theta + (z < -0.04 ? -0.12 : 0.12), phi: top ? 0.4 : 1.42 });
+    this.stage.flyTo({ target: [x, y, z], radius: top ? far * 0.85 : far, theta: outward([x, y, z]) + 0.1, phi: top ? 0.4 : 1.42 });
   }
 
   #frame(t, draw) {
