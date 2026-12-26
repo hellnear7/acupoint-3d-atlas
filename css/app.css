@@ -304,6 +304,21 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .exam h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
 .says { padding: 9px 12px; border-left: 4px solid #d9730d; background: #fff6e2; border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
 .says.minus { border-color: var(--ai); background: var(--ai-soft); }
+.aka { font-size: 13.5px; font-weight: 400; color: var(--ink-2); font-family: var(--sans); } .segment .n { display: inline-block; min-width: 1.5em; margin-left: 4px; border-radius: 999px; background: var(--ai); color: #fff; font-size: 12.5px; }
+#clue-tabs button { padding-inline: 6px; white-space: nowrap; } #clues { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+/* 列の多い表を、1 行ずつのまとまりにする。幅によらず使う */
+.grid.stack, .grid.stack tbody, .grid.stack tr, .grid.stack tbody th, .grid.stack td { display: block; } .grid.stack { background: none; } .grid.stack thead { display: none; }
+.grid.stack tr { background: #fff; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; padding: 6px 10px; } .grid.stack tbody th, .grid.stack td { border: 0; padding: 2px 0; }
+.grid.stack td::before { content: attr(data-label); display: inline-block; margin-right: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+/* 受診の急ぎ方の色は、検査の終わりの画面とそろえる */
+#btn-to-result[data-urgency="now"] { background: #a52a10; border-color: #a52a10; } #btn-to-result[data-urgency="today"] { background: #a8480f; border-color: #a8480f; } #btn-to-result[data-urgency="soon"] { background: #8a5200; border-color: #8a5200; }
+.tag.when { background: #fff; border: 1.5px solid currentColor; } .tag.when[data-urgency="now"] { background: #a52a10; color: #fff; border-color: #a52a10; }
+#factor-jumps { margin-top: -2px; } .caption .what { opacity: .85; }
+/* 背景の要因の、根拠の強さ。言葉でも分かるようにし、色は添えるだけにする */
+.strength th { width: 34%; font-weight: 700; } .strength td p { margin: 4px 0 0; }
+.strength .answer { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 13.5px; font-weight: 700; background: var(--paper-2); color: var(--ink); border: 1.5px solid var(--line); }
+.strength .answer[data-mark="yes"] { background: #d9efe2; border-color: #2f7d55; color: #14502f; } .strength .answer[data-mark="part"], .strength .answer[data-mark="mixed"] { background: #fff1cf; border-color: #b9851a; color: #6b4700; }
+.strength .answer[data-mark="no"] { background: #ece8df; border-color: #7d7667; } .strength .answer[data-mark="unknown"] { background: #fff; border-style: dashed; border-color: #7d7667; }
 .compare { display: grid; gap: 3px; } .compare dt { font-weight: 700; } .compare dd { margin: 0 0 7px; }
 .next-why { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgb(229 154 47 / .4); }
 .change .why { display: block; color: var(--ink-2); font-size: 13.5px; }
@@ -343,7 +358,7 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
   .exam #btn-to-answers { display: none; }
 }
 /* 高さの低い画面でも検査の名前を隠さないように、右下に小さく置く */
-#btn-to-answers { position: sticky; bottom: 8px; z-index: 1; justify-self: end; border-radius: 999px; padding-inline: 16px; box-shadow: 0 2px 10px rgb(31 43 50 / .3); }
+#btn-to-answers, #btn-to-result { position: sticky; bottom: 8px; z-index: 1; justify-self: end; border-radius: 999px; padding-inline: 16px; box-shadow: 0 2px 10px rgb(31 43 50 / .3); }
 .flow-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; width: 100%; }
 .flow-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 12px; border-bottom: 1px solid var(--paper-3); }
 .flow-bar .segment button { min-height: 32px; padding: 0 12px; }

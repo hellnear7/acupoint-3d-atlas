@@ -33,7 +33,8 @@ export function createCare(ctx) {
     replace(ui.panel, head(h('h1', {}, '施術')), h('div', { class: 'panel-body exam' },
       h('p', { class: 'note warn' }, '学習用で、治療の指示ではない。実際の施術は、資格を持つ人が、患者ごとに判断して行う。'),
       kit.cares.map(c => h('section', { dataset: { care: c.id } }, h('h2', {}, c.name), h('p', { class: 'muted' }, '検査で考えた原因の候補を選ぶ。'),
-        c.causes.map(x => h('a', { class: 'item test', href: `#/care/${c.id}/${x.id}`, dataset: { cause: x.id } }, h('span', {}, h('span', { class: 'name' }, name(x)), h('span', { class: 'sub' }, text(x.about))), icon('next'))))),
+        c.causes.map(x => h('a', { class: 'item test', href: `#/care/${c.id}/${x.id}`, dataset: { cause: x.id } }, h('span', {}, h('span', { class: 'name' }, name(x)), h('span', { class: 'sub' }, text(x.about))), icon('next'))),
+        kit.symptoms.find(s => s.id === c.id)?.background && h('a', { class: 'btn entry', dataset: { background: c.id }, href: `#/exam/${c.id}/background`, onclick: () => { shared.backgroundBack = { href: '#/care', label: '施術' }; } }, h('span', {}, '背景の要因ごとに見る'), icon('next')))),
       kit.lessons.length > 0 && h('section', { id: 'care-lessons' }, h('h2', {}, '運動の練習'), h('p', { class: 'muted' }, '運動療法の種類ごとに、なぜ行うか・量・効果の確かさ・動きを見る。'), kit.lessons.map(lessonLink))));
     ui.panel.scrollTop = 0;
     show3d();
@@ -41,7 +42,7 @@ export function createCare(ctx) {
 
   const lessonLink = l => h('a', { class: 'item test', href: `#/care/exercise/${l.id}`, dataset: { lesson: l.id } }, h('span', {}, h('span', { class: 'name' }, name(l)), h('span', { class: 'sub' }, text(l.purpose))), icon('next'));
   function renderLesson() {
-    replace(ui.panel, head(h('div', { class: 'row between' }, h('h1', {}, '運動の練習'), h('a', { class: 'btn quiet', id: 'btn-care-back', href: shared.lessonBack ?? '#/care' }, icon('back'), shared.lessonBack ? '施術' : '一覧'))),
+    replace(ui.panel, head(h('div', { class: 'row between' }, h('h1', {}, '運動の練習'), h('a', { class: 'btn quiet', id: 'btn-care-back', href: shared.lessonBack ?? '#/care' }, icon('back'), !shared.lessonBack ? '一覧' : shared.lessonBack.includes('/background/') ? '背景の要因に戻る' : '施術'))),
       h('div', { class: 'panel-body exam', dataset: { lesson: lesson.id } }, lessonView({ parts, lesson, move, onStep: i => player.goTo(kit.animations[move.animation].frames.findIndex(f => f.step === i)),
         onMove: m => { move = m; renderLesson(); showChosen(ui.panel); } }), h('p', { class: 'note warn' }, '学習用で、治療の指示ではない。')));
     show3d();
@@ -51,7 +52,7 @@ export function createCare(ctx) {
   function renderStop() {
     const row = s => h('li', {}, text(s.text));
     return h('div', { class: 'note outcome soon', id: 'care-stop' },
-      h('p', {}, h('b', {}, '先に確かめる: '), '脚の力や感覚が落ちている、尿や便が出にくい・漏れる、熱がある、けがのあとの痛みがあるときは、施術の前に受診をすすめる。', tab === 'exercise' && '運動の途中で痛みやしびれが強くなるときは止める。'),
+      h('p', {}, h('b', {}, '先に確かめる: '), '脚の力や感覚が落ちている、尿や便が出にくい・漏れる、赤い尿が出た、熱がある、けがのあとの痛みがあるときは、施術の前に受診をすすめる。', tab === 'exercise' && '運動の途中で痛みやしびれが強くなるときは止める。'),
       h('details', { id: 'care-flags' }, h('summary', {}, h('b', {}, '受診をすすめるサインの一覧')), care.flags.map(f => h('section', {}, h('h4', {}, f.label), f.lead && h('p', { class: 'muted' }, text(f.lead)), list(f.signs))), cite([...new Set(care.flags.flatMap(f => f.sources))])),
       tab === 'manual' && h('details', { dataset: { stop: tab } }, h('summary', {}, h('b', {}, '徒手を避ける・慎重にする状態')), h('dl', { class: 'compare' }, care.data.manualStop.map(s => [h('dt', {}, text(s.text)), h('dd', {}, text(s.action))])), cite([...new Set(care.data.manualStop.flatMap(s => s.sources))])),
       tab === 'needle' && h('details', { dataset: { stop: tab } }, h('summary', {}, h('b', {}, '鍼灸を始めない場合・やめる場合')), care.phases().map(({ phase, items }) => h('section', {}, h('h4', {}, phase), h('ul', { class: 'dots' }, items.map(row)))), cite([...new Set(care.data.stop.flatMap(s => s.sources))])));

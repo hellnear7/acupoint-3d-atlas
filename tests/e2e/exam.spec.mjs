@@ -8,6 +8,8 @@ const data = load('data/symptoms/low-back-pain.json');
 const animations = load('data/animations.json').animations;
 const exam = new Exam(data, animations);
 /** 危険なサインの確認を、すべて「無い」で通る答え。 */
+/** 危険なサインの一覧。文言を直しても、テストは中身を見る。 */
+const SIGNS = Object.fromEntries(load('data/symptoms/low-back-pain.json').items.filter(i => i.type === 'check').map(i => [i.id, i.list]));
 const START = ['no', 'no', 'no', 'no'];
 
 /** その点にたどり着く、一番短い答えの並び。 */
@@ -237,7 +239,7 @@ test('途中で危険なサインに気づいたら、どの検査からでも�
   await expect(app.$('#alert-choices summary')).toHaveCount(3);
   for (const s of await app.$('#alert-choices summary').all()) await expect(s).toBeInViewport();
   await app.$('#alert-choices summary').first().click();
-  await expect(app.$('#alert-choices [open]')).toContainText('尿や便が出にくい');
+  await expect(app.$('#alert-choices [open]')).toContainText(SIGNS.emergency[0]);
   await app.$('[data-alert="refer-now"]').click();
   expect(await app.outcome()).toBe('refer-now');
   await expect(app.$('.exam')).toContainText('気づいた危険なサイン');

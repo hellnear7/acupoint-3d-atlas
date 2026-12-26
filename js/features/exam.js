@@ -6,6 +6,7 @@ import { Exam, stepFromRatio } from '../core/exam.js';
 import { createExamMap } from './exam-map.js';
 import { createPlayer } from './exam-player.js';
 import { createTestList } from './exam-tests.js';
+import { createBackground } from './exam-background.js';
 import { articleParts, markStep } from './article.js';
 
 const TYPE = { check: '危険なサインの確認', question: '問診', test: '検査' };
@@ -16,7 +17,7 @@ export function createExam(ctx) {
   const { data, labels, ui, go, loadSymptom, loadExam, stage } = ctx;
   const display = makeDisplay([]);
   // 検査だけで使うもの。この入口を初めて開いたときに読む
-  let rig = null, animations = null, symptoms = null, body = null, player = null, tests = null;
+  let rig = null, animations = null, symptoms = null, body = null, player = null, tests = null, background = null;
   let active = false, symptom = null, exam = null, map = null, shown = null;
   let path = [], view = 0, tab = 'step', confirming = null, alerting = false, restarting = false, entering = false, current = null, message = null, before = null, shownAt = 0, turn = 0;
 
@@ -28,8 +29,9 @@ export function createExam(ctx) {
     if (!files) return false;
     if (player) return true;
     ({ rig, animations, symptoms, body } = files);
-    player = createPlayer({ stage, labels, body, rig, bar: ui.player, onFrame: i => markStep(ui.panel, i) });
+    player = createPlayer({ stage, labels, body, rig, bar: ui.player, onFrame: i => (side?.mark ? side.mark(i) : markStep(ui.panel, i)) });
     tests = createTestList({ ...ctx, rig, animations, symptoms, body, player });
+    background = createBackground({ ...ctx, rig, animations, symptoms, body, player });
     return true;
   }
   function renderFailure(retry) {
@@ -55,6 +57,7 @@ export function createExam(ctx) {
         h('h2', {}, '症状から調べる'),
         h('ul', {}, symptoms.map(s => h('li', {}, h('a', { class: 'btn primary entry symptom', href: `#/exam/${s.id}` }, h('span', {}, s.name, resume(s) && `（続きから: ${path.length} 個まで答えた）`), icon('next'))))),
         h('p', { class: 'muted' }, '患者を想定して答えを選び、原因の候補を絞っていく。別の答えも試して、道の違いを見比べる。'),
+        symptoms.filter(s => s.background).length > 0 && [h('h2', {}, '背景の要因を調べる'), h('ul', {}, symptoms.filter(s => s.background).map(s => h('li', {}, h('a', { class: 'btn entry', href: `#/exam/${s.id}/background`, dataset: { background: s.id }, onclick: () => { ctx.shared.backgroundBack = null; } }, h('span', {}, `「${s.name}」に関わるもの`), icon('next'))))), h('p', { class: 'muted' }, '姿勢・脚の硬さ・離れた筋肉・お腹・生活などが、どこまで関わると言えるかと、調べ方を見る。')],
         h('h2', {}, '検査を 1 つずつ覚える'),
         h('a', { class: 'btn entry', id: 'btn-tests', href: '#/exam/tests' }, h('span', {}, '部位から検査を選ぶ'), icon('next')),
         h('p', { class: 'muted' }, '首・肩・腰・膝などの検査の、手順と動き、なぜ分かるかを見る。')));
@@ -111,6 +114,7 @@ export function createExam(ctx) {
     ui.panel.scrollTop = 0;
   }
   function restart() {
+    background.clear();
     path = [];
     message = null;
     tab = 'step';
@@ -256,6 +260,8 @@ export function createExam(ctx) {
       s.open.length > 0 && sec('調べたが、どちらとも言えないもの', h('ul', { class: 'dots' }, s.open.map(r => h('li', { dataset: { open: r.candidate.id } }, h('b', {}, name(r.candidate)), ': ', text(r.candidate.confirm), r.candidate.unverified.length > 0 && h('span', { class: 'muted', dataset: { field: 'unverified' } }, ` 未確認: ${r.candidate.unverified.join('／')}`)))), h('p', { class: 'muted' }, '結果が可能性を動かさなかったか、支える所見と反する所見が打ち消し合った。')),
       s.untouched.length > 0 && sec('この道では手がかりが無かったもの', tags(s.untouched), h('p', { class: 'muted' }, '調べていないか、結果がはっきりしなかった。前に戻って別の答えを選ぶと、別の道で調べられる。')),
       s.undetermined && careLink(exam.data.care?.undetermined, '原因を特定できない腰痛の施術を見る'),
+      symptoms.find(x => x.id === symptom)?.background && h('section', { id: 'to-background' }, h('h3', {}, '背景の要因も調べる'), h('p', {}, 'ここまでは、痛みの元になっている組織を考えた。姿勢・離れた筋肉・お腹・生活など、痛みに関わっているかもしれないことは、別に調べる。'),
+        h('a', { class: 'btn', id: 'btn-background', href: `#/exam/${symptom}/background`, onclick: () => { ctx.shared.backgroundBack = { href: location.hash, label: 'まとめ' }; } }, '背景の要因を調べる', icon('next'))),
       sec('次にすること', list(followUp.items)),
       h('p', { class: 'note warn', id: 'disclaimer' }, exam.data.disclaimer),
       h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList([...new Set([...(s.undetermined ? undetermined.sources : []), ...s.open.flatMap(r => r.candidate.sources), ...followUp.sources, ...s.likely.flatMap(r => r.candidate.sources), ...exam.data.disclaimerSources])])),
@@ -296,9 +302,10 @@ export function createExam(ctx) {
     if (!active || !ok || ready) return;
     ready = true;
     body.show(true);
-    if (inTests) tests.refresh(); else if (current) show3d({ again: true }); else player.rest();
+    if (side) side.refresh(); else if (current) show3d({ again: true }); else player.rest();
   }
-  let ready = false, inTests = false;
+  /** side は、症状の流れの外の画面（検査の一覧・背景の要因）。流れの中では null。 */
+  let ready = false, side = null;
   ctx.layers.onLoad(() => { if (active && !ready) prepare(); });
 
   addEventListener('popstate', e => {
@@ -308,29 +315,29 @@ export function createExam(ctx) {
     open(e.state.step, { push: false });
   });
 
-  async function route([id, sub]) {
+  async function route([id, sub, item]) {
     const mine = ++turn;
     ui.hideDetail();
     const ok = await setup();
     if (!active || mine !== turn) return;
-    if (!ok) return renderFailure(() => route([id, sub]));
+    if (!ok) return renderFailure(() => route([id, sub, item]));
     if (!ready) prepare();
-    if (id === 'tests') { entering = false; current = null; shown = null; inTests = true; ui.flow.hidden = true; return tests.route(sub); }
-    if (inTests) tests.leave();
-    inTests = false;
-    const known = symptoms.find(s => s.id === id);
+    const known = symptoms.find(s => s.id === id), next = id === 'tests' ? tests : sub === 'background' && known?.background ? background : null;
+    if (side !== next) side?.leave();
+    side = next;
+    if (side) { entering = false; current = null; shown = null; ui.flow.hidden = true; return side === tests ? tests.route(sub) : background.route(known, item); }
     // ほかの入口から戻ったときは、途中の手順を開く
     const resume = entering && !known && exam && path.length > 0;
     entering = false;
     if (resume) return go(`exam/${symptom}`, { replace: true });
     if (!known) return renderChooser();
     if (symptom !== id || !exam) {
-      const next = await loadSymptom(known);
+      const found = await loadSymptom(known);
       if (!active || mine !== turn) return;
-      if (!next) { ui.status.show('symptom', h('span', {}, '検査のデータを読み込めませんでした。開き直してください'), 6000); return go('exam'); }
+      if (!found) { ui.status.show('symptom', h('span', {}, '検査のデータを読み込めませんでした。開き直してください'), 6000); return go('exam'); }
       if (symptom !== id) { path = []; view = 0; message = null; }
       symptom = id;
-      exam = new Exam(next, animations);
+      exam = new Exam(found, animations);
       map = createExamMap(exam, { onOpen: i => open(i, { step: true }) });
     }
     const past = history.state;
@@ -351,8 +358,8 @@ export function createExam(ctx) {
     },
     leave() {
       active = false;
-      if (inTests) tests.leave();
-      inTests = false;
+      side?.leave();
+      side = null;
       shown = null;
       ctx.display.watch([]);
       stageSize(false);
@@ -366,6 +373,6 @@ export function createExam(ctx) {
     refresh3d() {},
     /** キーボードの R。寝た姿勢では全身を前から見ても分からないので、この手順の向きに戻す。 */
     home() { player?.home(); },
-    escape() { if (inTests) tests.escape(); else if (exam && current && view > 0) back(); },
+    escape() { if (side) side.escape(); else if (exam && current && view > 0) back(); },
   };
 }

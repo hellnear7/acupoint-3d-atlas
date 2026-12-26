@@ -6,7 +6,7 @@ import {
 import { expandPairs, turns, weightsAt } from '../core/pose.js';
 
 const COLORS = { skin: '#c9b8a8', bone: '#e7dfd0', nerve: '#e8d36a' };
-const LIT = '#ffb52e', ARROW = '#ff6a45';
+const LIT = '#ffb52e', ARROW = '#ff6a45', PLUMB = '#7fe3c4';
 const D = Math.PI / 180;
 const UP = new Vector3(0, 1, 0), AXES = { x: new Vector3(1, 0, 0), y: UP, z: new Vector3(0, 0, 1) };
 
@@ -36,6 +36,7 @@ export class Body {
     this.#furniture();
     this.glow = Array.from({ length: 4 }, () => this.#marker(new SphereGeometry(0.026, 20, 14), new MeshBasicMaterial({ color: LIT, transparent: true, opacity: 0.95, depthTest: false })));
     this.arrows = Array.from({ length: 3 }, () => this.#arrow());
+    this.plumb = this.#marker(new CylinderGeometry(0.006, 0.006, 3.7, 8), new MeshBasicMaterial({ color: PLUMB, transparent: true, opacity: 0.9, depthTest: false }));
   }
 
   #materials() {
@@ -129,7 +130,7 @@ export class Body {
 
   show(on) {
     this.root.visible = on;
-    if (!on) { for (const m of [this.table, this.seat, ...this.glow, ...this.arrows]) m.visible = false; }
+    if (!on) { for (const m of [this.table, this.seat, this.plumb, ...this.glow, ...this.arrows]) m.visible = false; }
     this.stage.floor.visible = !on || Boolean(this.floor);
     this.stage.invalidate();
   }
@@ -200,12 +201,16 @@ export class Body {
 
   /** 矢印を出す。at は場所の名前、dir は 3D の向き。push は体を押す矢印で、動く向きの矢印より太くする。size は大きさ（指など、小さい所では縮める）、color は色。 */
   point(arrows) { this.pointing = arrows; this.#follow(); }
+  /** 立った姿勢を見るための、まっすぐ上へ伸びる線を出す。spot は線が通る場所の名前。null なら消す。 */
+  drop(spot) { this.dropped = spot; this.#follow(); }
   #follow() {
     this.glow.forEach((m, i) => {
       const spot = this.glowing?.[i];
       m.visible = this.root.visible && Boolean(spot);
       if (spot) m.position.copy(this.at(spot));
     });
+    this.plumb.visible = this.root.visible && Boolean(this.dropped);
+    if (this.dropped) { const { x, z } = this.at(this.dropped); this.plumb.position.set(x, 0.1, z); }
     this.arrows.forEach((g, i) => {
       const a = this.pointing?.[i];
       g.visible = this.root.visible && Boolean(a);

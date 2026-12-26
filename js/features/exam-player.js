@@ -10,9 +10,13 @@ const WHO = { op: '施術者', self: '本人', ask: '確かめる', spot: '' };
 /** 狭い画面では、手の札が体を隠すので 1 つにする。 */
 const narrow = matchMedia('(max-width: 719.98px)');
 
+let players = 0;
+
 export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
-  let line = null, steps = [], side = null;
-  const hands = [0, 1, 2].map(i => labels.add(`hand:${i}`, h('div', { class: 'hand' }), [[0, 0, 0]]));
+  let line = null, steps = [], side = null, title = null;
+  // 札の名前は、再生するもの（検査・施術）ごとに分ける。同じ名前だと、あとから作ったほうに置きかわり、前の札が消せずに残る
+  const own = `hand:${++players}`;
+  const hands = [0, 1, 2].map(i => labels.add(`${own}:${i}`, h('div', { class: 'hand' }), [[0, 0, 0]]));
 
   const button = (id, ic, label, act) => h('button', { type: 'button', id, 'aria-label': label, title: label, onclick: act }, icon(ic));
   const playButton = button('btn-play', 'pause', '止める', () => (line.playing ? pause() : play()));
@@ -29,13 +33,14 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
     playButton.dataset.playing = String(playing);
     count.textContent = `${index + 1} / ${frames.length}`;
     const { step } = line.frame;
-    replace(caption, h('b', {}, `${step + 1} `), steps[step], h('span', { class: 'model' }, '動きは模式'));
+    replace(caption, title && h('span', { class: 'what' }, `${title}　`), h('b', {}, `${step + 1} `), steps[step], h('span', { class: 'model' }, '動きは模式'));
     onFrame(step);
   }
   function show() {
     const { view, arrows } = line.frame, notes = handsOf(line.frame);
     body.point(arrows?.map(a => ({ ...a, color: a.who === 'self' ? SELF : undefined })));
     body.focusSide(line.frame.side ?? side);
+    body.drop(line.frame.plumb ?? null);
     hands.forEach((el, i) => { const n = notes[i]; el.dataset.who = n?.who ?? ''; el.dataset.aside = n?.aside ?? ''; replace(el, n && WHO[n.who] && h('b', {}, WHO[n.who]), n?.text); });
     sync();
     measure();
@@ -64,8 +69,8 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
     const s = line.state();
     body.set(s.from, s.to, s.t, s.pose, { table: line.frame.table });
     const notes = handsOf(line.frame);
-    notes.forEach((n, i) => labels.set(`hand:${i}`, { show: true, priority: 12 - i, below: covers(n), aside: n.aside, at: [body.at(n.at).toArray()] }));
-    for (let i = notes.length; i < hands.length; i++) labels.set(`hand:${i}`, { show: false });
+    notes.forEach((n, i) => labels.set(`${own}:${i}`, { show: true, priority: 12 - i, below: covers(n), aside: n.aside, at: [body.at(n.at).toArray()] }));
+    for (let i = notes.length; i < hands.length; i++) labels.set(`${own}:${i}`, { show: false });
   }
   /** 今のコマを、姿勢・矢印・札まで描き直す。 */
   function refresh() { if (line) { show(); animate(); } }
@@ -88,9 +93,10 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
 
   return {
     controls,
-    /** 検査の動きを始める。動きを減らす設定の人には、止めた状態で最初のコマを見せる。 */
-    start(animation, texts) {
+    /** 検査の動きを始める。name は、動きが一覧から離れた所に出る画面で、何の動きかを添えるとき。動きを減らす設定の人には、止めた状態で最初のコマを見せる。 */
+    start(animation, texts, { title: name = null } = {}) {
       steps = texts;
+      title = name;
       side = animation.side ?? null;
       line = new Timeline(animation, rig);
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,8 +109,9 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
     rest(target = null) {
       line = null;
       stage.setAnimating('exam', false);
-      hands.forEach((el, i) => labels.set(`hand:${i}`, { show: false }));
+      hands.forEach((el, i) => labels.set(`${own}:${i}`, { show: false }));
       body.point([]);
+      body.drop(null);
       body.set('stand', 'stand', 1, {});
       replace(bar);
       measure();
@@ -113,7 +120,7 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
         stage.flyTo({ target: body.at(at).toArray(), radius: distance, theta: turn * D, phi: tilt * D });
       } else { stage.home('front'); stage.rotate(0.5, 0); }
     },
-    stop() { line = null; labels.bottom = 0; stage.setAnimating('exam', false); hands.forEach((el, i) => labels.set(`hand:${i}`, { show: false })); },
+    stop() { line = null; labels.bottom = 0; stage.setAnimating('exam', false); hands.forEach((el, i) => labels.set(`${own}:${i}`, { show: false })); },
     goTo,
     home,
     refresh,

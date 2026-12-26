@@ -4,6 +4,8 @@ import { test, expect, App } from './app.mjs';
 
 const load = p => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url)));
 const care = load('data/care/low-back-pain.json'), points = new Map(load('data/acupoints.json').acupoints.map(p => [p.code, p]));
+/** 危険なサインの一覧。文言を直しても、テストは中身を見る。 */
+const SIGNS = Object.fromEntries(load('data/symptoms/low-back-pain.json').items.filter(i => i.type === 'check').map(i => [i.id, i.list]));
 const START = ['no', 'no', 'no', 'no'];
 
 class CareApp extends App {
@@ -118,7 +120,7 @@ test('3D の印を押すと、そのツボの札が開く。受診をすすめ�
   await app.tapAt(...await app.screenAt([-x, y]));
   await expect(app.$('.care-point.open')).toHaveAttribute('data-point', 'BL23');
   await app.$('#care-flags > summary').click();
-  await expect(app.$('#care-flags')).toContainText('尿や便が出にくい');
+  await expect(app.$('#care-flags')).toContainText(SIGNS.emergency[0]);
 });
 
 test('運動と助言から、その運動の練習へ移り、動きを見て戻れる', async ({ page }) => {

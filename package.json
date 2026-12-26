@@ -14,7 +14,8 @@
     "check:tests": "node scripts/check-tests.mjs",
     "check:study": "node scripts/check-study.mjs",
     "check:lessons": "node scripts/check-lessons.mjs",
-    "check:care": "node scripts/check-care.mjs"
+    "check:care": "node scripts/check-care.mjs",
+    "check:background": "node scripts/check-background.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

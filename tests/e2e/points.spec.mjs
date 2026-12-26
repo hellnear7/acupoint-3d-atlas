@@ -191,7 +191,7 @@ test('経絡の線とツボは、別々に消したり出したりできる', as
   await app.open();
   const all = await app.count();
   // 最初は、ツボだけを出す
-  expect(await app.linesOn()).toEqual([]);
+  await expect.poll(() => app.linesOn()).toEqual([]);
   await expect(app.$('#btn-lines')).toHaveAttribute('aria-pressed', 'false');
   await app.$('#btn-lines').click();
   expect((await app.linesOn()).sort()).toEqual([...ids].sort());
@@ -205,39 +205,39 @@ test('経絡の線とツボは、別々に消したり出したりできる', as
   await app.tab('meridians');
   await app.$('[data-all="ツボ"]').getByText('すべて出す').click();
   await app.$('[data-all="線"]').getByText('すべて隠す').click();
-  expect(await app.linesOn()).toEqual([]);
+  await expect.poll(() => app.linesOn()).toEqual([]);
   await expect(app.$('#btn-lines')).toHaveAttribute('aria-pressed', 'false');
   // 1 本だけ出すと、ほかの線は出ない。消して、もう一度出すと、その 1 本に戻る
   await app.$('[data-meridian="LU"] [data-toggle="線"]').click();
-  expect(await app.linesOn()).toEqual(['LU']);
+  await expect.poll(() => app.linesOn()).toEqual(['LU']);
   await app.$('#btn-lines').click();
-  expect(await app.linesOn()).toEqual([]);
+  await expect.poll(() => app.linesOn()).toEqual([]);
   await app.$('#btn-lines').click();
-  expect(await app.linesOn()).toEqual(['LU']);
+  await expect.poll(() => app.linesOn()).toEqual(['LU']);
   await app.tab('points');
   expect(await app.count()).toBe(all);
   // 設定は、開き直しても残る
   await page.reload();
   await app.open();
-  expect(await app.linesOn()).toEqual(['LU']);
+  await expect.poll(() => app.linesOn()).toEqual(['LU']);
 });
 
 test('線を消していても、選んだ経絡とツアー中の経絡だけは線が出て、終わると消える', async ({ page }) => {
   const app = new App(page);
   await app.open();
   await app.soloMeridian('膀胱経');
-  expect(await app.linesOn()).toEqual(['BL']);
+  await expect.poll(() => app.linesOn()).toEqual(['BL']);
   await app.$('#btn-solo').click();
   await app.$('#btn-close').click();
-  expect(await app.linesOn()).toEqual([]);
+  await expect.poll(() => app.linesOn()).toEqual([]);
   await app.tour();
   expect((await app.linesOn()).length).toBe(1);
   await app.tour();
-  expect(await app.linesOn()).toEqual([]);
+  await expect.poll(() => app.linesOn()).toEqual([]);
   // ほかの入口に、線とボタンは出ない
   await app.$('#btn-lines').click();
   await app.section('quiz');
-  expect(await app.linesOn()).toEqual([]);
+  await expect.poll(() => app.linesOn()).toEqual([]);
   await expect(app.$('#btn-lines')).toBeHidden();
 });
 

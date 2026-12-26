@@ -80,7 +80,15 @@
   "outer-ankle": { "joint": "ankle", "at": [0.215, -1.58, -0.09], "pair": true },
   "tarsal-tunnel": { "joint": "ankle", "at": [0.1, -1.6, -0.1], "pair": true },
   "sole": { "joint": "ankle", "at": [0.16, -1.7, 0.02], "pair": true },
-  "ischium": { "joint": "pelvis", "at": [0.09, -0.1, -0.14], "pair": true }
+  "ischium": { "joint": "pelvis", "at": [0.09, -0.1, -0.14], "pair": true },
+  "plumb": { "joint": "ankle", "at": [0.215, -1.62, -0.03], "pair": true },
+  "cluneal": { "joint": "pelvis", "at": [0.15, 0.285, -0.17], "pair": true },
+  "cluneal-mid": { "joint": "pelvis", "at": [0.1, 0.13, -0.2], "pair": true },
+  "glute": { "joint": "pelvis", "at": [0.3, 0.16, -0.07], "pair": true },
+  "flank": { "joint": "lumbar", "at": [0.2, 0.42, -0.12], "pair": true },
+  "iliac-fossa": { "joint": "pelvis", "at": [0.18, 0.24, 0.12], "pair": true },
+  "navel": { "joint": "lumbar", "at": [0, 0.36, 0.19] },
+  "belly": { "joint": "lumbar", "at": [0.09, 0.32, 0.17], "pair": true }
  },
  "targets": {
   "roots": { "name": "腰の神経の根元", "kana": "", "parts": { "nerve": ["Cauda equina"] }, "spots": ["disc45", "disc51"], "view": { "at": "disc51", "turn": 150, "tilt": 80, "distance": 2.6 } },
@@ -119,6 +127,10 @@
   "ankle-ligament": { "name": "前距腓靱帯", "kana": "ぜんきょひじんたい", "spots": ["outer-ankleL", "outer-ankleR"] },
   "achilles-tendon": { "name": "アキレス腱", "kana": "", "parts": { "muscle": ["Calcaneal tendon"] } },
   "tibial-nerve": { "name": "脛骨神経・足底の神経", "kana": "", "parts": { "nerve": ["Tibial nerve", "Medial plantar nerve", "Lateral plantar nerve"] } },
-  "hip-joint": { "name": "股関節", "kana": "こかんせつ", "spots": ["hip-jointL", "hip-jointR"], "view": { "at": "hip-jointR", "turn": -25, "tilt": 82, "distance": 3 } }
+  "hip-joint": { "name": "股関節", "kana": "こかんせつ", "spots": ["hip-jointL", "hip-jointR"], "view": { "at": "hip-jointR", "turn": -25, "tilt": 82, "distance": 3 } },
+  "quadratus-lumborum": { "name": "腰方形筋", "kana": "ようほうけいきん", "parts": { "muscle": ["Quadratus lumborum muscle"] } },
+  "hamstrings": { "name": "ハムストリングス", "kana": "", "parts": { "muscle": ["Long head of biceps femoris", "Semitendinosus muscle", "Semimembranosus muscle"] } },
+  "cluneal": { "name": "上殿皮神経と中殿皮神経の通り道", "kana": "", "spots": ["clunealL", "clunealR", "cluneal-midL", "cluneal-midR"] },
+  "belly-wall": { "name": "腹直筋", "kana": "ふくちょくきん", "parts": { "muscle": ["Rectus abdominis muscle"] } }
  }
 }

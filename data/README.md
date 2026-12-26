@@ -9,6 +9,7 @@
 
 - `symptoms/` — 検査フロー。`index.json` が症状の一覧、症状ごとに 1 ファイル
 - `tests/` — 部位ごとの検査の一覧。`index.json` が部位とファイルの一覧。`upper.json` は首・肩・肘・手、`lower.json` は股関節・膝・足。腰の検査は `symptoms/low-back-pain.json` のものを一緒に並べる
+- `background/` — 症状ごとの、背景の要因。`symptoms/index.json` の `background` で指す
 - `care/` — 原因の候補ごとの施術。`index.json` が症状とファイルの対応
 - `rig.json` — 検査と手技の動きに使う、関節・姿勢・強調する場所と、その場所を見る向き
 - `animations.json` — 検査と手技の手順の動き。手技の名前は `care-` で始まる
@@ -56,6 +57,15 @@
 - `stop`・`manualStop`・`safety`・`legal`: 始めない場合とやめる場合・徒手をしない状態・安全の決まり・資格の決まり
 
 研究で使われた量や深さは、そのまま「試験で使った値」と書き、すすめる値に言い換えない。効くと言い切る言い方は `npm run check:care` が見つける。
+
+## 背景の要因を直すとき
+
+- `factors` の 1 件: `about`・`answer`（言えること `can`・言えないこと `cannot`）・`strength`（4 つの問い）・`chain`（考えられているつながり。仮説の段は「【仮説】」で始める）・`more`（表や補足）・`checks`・`care`・`avoid`（`items` と、出典があれば `sources`）・`refer`・`unverified`
+- `strength` の `mark` は、`yes`（そろって支持される）・`part`（一部の研究か一部の項目だけ）・`mixed`（食い違う）・`no`（調べたが差が無い）・`unknown`（研究が見つからない）。`unknown` のほかは出典が要る
+- `checks` は、検査の一覧（`tests/` か症状のファイル）にある検査の `id` と、腰痛との関係での読み方 `read`。検査の手順はここに書かない
+- `clues` は手がかり。`factors` に、確かめる要因を書く。誤解しやすいものには `say`、先に受診をすすめるものには `refer` を付ける
+- 要因を足すときは、支持する研究と同じ手間で、差が無かった研究も探す
+- `npm run check:background` を通す
 
 ## 評価の基本・運動の練習を直すとき
 
