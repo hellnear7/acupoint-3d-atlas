@@ -1,7 +1,6 @@
 // ツボ・経絡の既存機能。UI を作り替える前のアプリで通ることを確かめてから、同じテストを新しい UI にも使う。
-import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { App } from './app.mjs';
+import { test, expect, App } from './app.mjs';
 
 const load = f => JSON.parse(readFileSync(new URL(`../../data/${f}`, import.meta.url)));
 const golden = JSON.parse(readFileSync(new URL('./golden-filters.json', import.meta.url)));
@@ -41,7 +40,6 @@ test('3D のツボを押すと、そのツボの詳細が開く', async ({ page 
   await app.pick('CV17');
   await app.closeDetail();
   await app.sidebar(false);
-  await page.waitForTimeout(3500); // カメラの移動を待つ
   await app.tapCenter();
   await expect.poll(() => app.detailVisible()).toBe(true);
   expect((await app.detail()).code).toContain('CV17');

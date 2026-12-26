@@ -1,84 +1,137 @@
 // 画面の操作をまとめたもの。UI を作り替えたら、テスト本体ではなくこのファイルだけを直す。
-import { expect } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 
-const byText = (page, wrap, name) => page.locator(`${wrap} button`).filter({ hasText: name });
+// どのテストでも、コンソールのエラーと警告が 1 件も無いことを最後に確かめる。
+export const test = base.extend({
+  page: async ({ page }, use) => {
+    const problems = [];
+    page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') problems.push(m.text()); });
+    page.on('pageerror', e => problems.push(String(e)));
+    page.allowProblems = re => { page.allowed = re; };
+    await use(page);
+    expect(problems.filter(p => !page.allowed?.test(p)), 'コンソールのエラー').toEqual([]);
+  },
+});
+export { expect };
 
 export class App {
   constructor(page) {
     this.page = page;
-    this.errors = [];
-    page.on('console', m => { if (m.type() === 'error') this.errors.push(m.text()); });
-    page.on('pageerror', e => this.errors.push(String(e)));
+    this.$ = s => page.locator(s);
   }
-  get isPhone() { return this.page.viewportSize().width <= 900; }
 
-  async open() {
-    await this.page.goto('/');
-    await expect(this.page.locator('#boot-overlay')).toBeHidden({ timeout: 45_000 });
+  async open(path = '') {
+    await this.page.goto(`/${path}`);
+    await expect(this.$('#boot')).toBeHidden({ timeout: 30_000 });
   }
-  async sidebar(open) {
-    if (!this.isPhone) return;
-    const isOpen = await this.page.locator('#sidebar').evaluate(e => e.classList.contains('open'));
-    if (isOpen !== open) await this.page.locator('#btn-toggle-sidebar').dispatchEvent('click');
-  }
-  async tab(name) { await this.sidebar(true); await this.page.locator(`[data-tab="${name}"]`).click(); }
+  field(name) { return this.$(`#detail [data-field="${name}"]`); }
+  async section(id) { await this.$(`#nav [data-section="${id}"]`).click(); }
+  /** 狭い画面では詳細が一覧に重なるので、先に閉じる。 */
+  async list() { if (!(await this.$('#panel').isVisible())) await this.$('#btn-close').click(); }
+  async cameraStill() { await this.page.waitForTimeout(120); await expect(this.$('#view[data-camera="still"]')).toBeAttached({ timeout: 10_000 }); }
+  async loaded() { await expect(this.$('[data-toast="load"]')).toHaveCount(0, { timeout: 20_000 }); }
 
   // --- ツボの検索・絞り込み ---
-  async search(q) { await this.sidebar(true); await this.page.locator('#search-input').fill(q); }
-  async codes() {
-    return this.page.locator('#point-list button').evaluateAll(els =>
-      els.map(e => e.textContent.match(/\b(?:LU|LI|ST|SP|HT|SI|BL|KI|PC|TE|GB|LR|CV|GV)\d+\b/)[0]));
+  async tab(name) {
+    await this.list();
+    const id = name === 'meridians' ? 'meridians' : 'points';
+    const t = this.$(`#panel [data-tab="${id}"]`);
+    if ((await t.getAttribute('aria-selected')) !== 'true') await t.click();
+    if (name === 'filter' && (await this.$('#btn-filter').getAttribute('aria-expanded')) !== 'true') await this.$('#btn-filter').click();
   }
-  async toggle(kind, name) {
-    await this.tab('filter');
-    await byText(this.page, { effect: '#effect-chips', group: '#group-chips', region: '#region-chips', evidence: '#evidence-chips' }[kind], name).first().click();
+  async search(q) { await this.tab('points'); await this.$('#search-input').fill(q); }
+  async codes() { return this.$('#point-list .item').evaluateAll(els => els.map(e => e.dataset.code)); }
+  async toggle(kind, name) { await this.tab('filter'); await this.$(`#filters [data-kind="${kind}"] [data-chip="${name}"]`).click(); }
+  async logic(mode) { await this.tab('filter'); await this.$(`[data-logic="${mode}"]`).click(); }
+  async favoritesOnly(on) {
+    await this.tab('points');
+    if (((await this.$('#btn-favorites').getAttribute('aria-pressed')) === 'true') !== on) await this.$('#btn-favorites').click();
   }
-  async logic(mode) { await this.tab('filter'); await this.page.locator(`#btn-logic-${mode.toLowerCase()}`).click(); }
-  async favoritesOnly(on) { await this.sidebar(true); await this.page.locator('#chk-favorites-only').setChecked(on); }
-  async reset() { await this.sidebar(true); await this.page.locator('#btn-reset-filters').click(); }
-  async pick(code) {
-    await this.tab('list');
-    await this.page.locator('#point-list button').filter({ hasText: new RegExp(`${code}(?!\\d)`) }).click();
-  }
+  async reset() { await this.tab('points'); if (await this.$('#btn-reset').isVisible()) await this.$('#btn-reset').click(); }
+  async pick(code) { await this.tab('points'); await this.$(`#point-list [data-code="${code}"]`).click(); await expect(this.field('code')).toHaveText(code); }
 
   // --- ツボの詳細 ---
   async detail() {
-    const t = id => this.page.locator(`#detail-${id}`).textContent();
-    return { code: await t('code'), name: await t('name'), kana: (await t('kana')).replace('よみ：', ''), muscle: await t('muscle'), nerve: await t('nerve'), vessel: await t('vessel'), western: await t('western'), evidence: await t('evidence-badge'), location: await t('location'), depth: await t('depth') };
+    const t = async n => (await this.field(n).textContent());
+    const title = this.field('title');
+    const kana = await title.locator('rt').textContent();
+    return { code: await t('code'), name: (await title.textContent()).replace(kana, ''), kana, muscle: await t('muscle'), nerve: await t('nerve'), vessel: await t('vessel'), western: await t('western'), evidence: await t('evidence'), location: await t('location'), depth: await t('depth') };
   }
-  async closeDetail() { await this.page.locator('#btn-detail-close').click(); }
-  async detailVisible() { return this.page.locator('#detail-panel').isVisible(); }
-  async favorite() { await this.page.locator('#btn-detail-fav').click(); }
-  async isFavorite() { return (await this.page.locator('#btn-detail-fav').textContent()).includes('★'); }
-  async note(text) {
-    const box = this.page.locator('#detail-note');
-    if (text === undefined) return box.inputValue();
-    await box.fill(text);
-  }
+  async closeDetail() { await this.$('#btn-close').click(); }
+  async detailVisible() { return this.$('#detail').isVisible(); }
+  async favorite() { await this.$('#btn-favorite').click(); }
+  async isFavorite() { return (await this.$('#btn-favorite').getAttribute('aria-pressed')) === 'true'; }
+  async note(text) { if (text === undefined) return this.$('#memo').inputValue(); await this.$('#memo').fill(text); }
+  async sidebar() {}
   async tapCenter() {
-    const box = await this.page.locator('#canvas-container canvas').boundingBox();
-    await this.page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await this.cameraStill();
+    const box = await this.$('#view canvas').boundingBox();
+    await this.tapAt(box.x + box.width / 2, box.y + box.height / 2);
   }
+  async tapAt(x, y) { if (test.info().project.use.hasTouch) await this.page.touchscreen.tap(x, y); else await this.page.mouse.click(x, y); }
+  /** 3D の中を順に押し、until が true を返したら止まる。 */
+  async tapUntil(until, { step = 0.09 } = {}) {
+    await this.cameraStill();
+    const b = await this.$('#view canvas').boundingBox();
+    const spots = [];
+    for (let v = 0.2; v < 0.84; v += step) for (let u = 0.2; u < 0.84; u += step) spots.push([u, v]);
+    spots.sort((p, q) => Math.hypot(p[0] - 0.5, p[1] - 0.5) - Math.hypot(q[0] - 0.5, q[1] - 0.5));
+    for (const [u, v] of spots) {
+      await this.tapAt(b.x + b.width * u, b.y + b.height * v);
+      if (await until()) return true;
+    }
+    return false;
+  }
+  /** 画面の中央に、光っている色がどれくらいの割合であるか。 */
+  async litShare() {
+    const png = (await this.$('#view canvas').screenshot()).toString('base64');
+    return this.page.evaluate(async data => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${data}`;
+      await img.decode();
+      const c = document.createElement('canvas');
+      const w = (c.width = img.width), h = (c.height = img.height), g = c.getContext('2d');
+      g.drawImage(img, 0, 0);
+      const d = g.getImageData(w / 4, h / 4, w / 2, h / 2).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i] > 170 && d[i] - d[i + 2] > 90 && d[i + 1] > 90) n += 1;
+      return n / (d.length / 4);
+    }, png);
+  }
+  highlight() { return this.$('#view').getAttribute('data-highlight'); }
 
   // --- 経絡 ---
   async meridianInfo(shortName) {
     await this.tab('meridians');
-    await this.page.locator('#meridian-list > div').filter({ hasText: shortName }).locator('.info-btn').click();
-    const t = id => this.page.locator(`#mi-${id}`).textContent();
-    return { name: await t('name'), origin: await t('origin'), termination: await t('term'), role: await t('role'), next: await t('next') };
+    await this.$('#meridian-list .meridian').filter({ hasText: shortName }).locator('.item').click();
+    const t = n => this.field(n).textContent();
+    return { name: await t('meridian'), origin: await t('origin'), termination: await t('termination'), role: await t('role'), next: await t('next') };
   }
-  async soloMeridian(shortName) {
-    await this.tab('meridians');
-    await this.page.locator('#meridian-list > div').filter({ hasText: shortName }).locator('.solo-btn').click();
-  }
-  async tour() { await this.tab('meridians'); await this.page.locator('#btn-flow-tour').click(); }
-  async tourStatus() { const s = this.page.locator('#flow-tour-status'); return (await s.isVisible()) ? s.textContent() : null; }
+  async soloMeridian(shortName) { await this.meridianInfo(shortName); await this.$('#btn-solo').click(); }
+  async tour() { await this.tab('meridians'); await this.$('#btn-tour').click(); }
+  async tourStatus() { const s = this.$('#tour-status'); return (await s.isVisible()) ? s.textContent() : null; }
 
-  // --- ツボのクイズ ---
-  async startQuiz() { await this.sidebar(false); await this.page.locator('#btn-mode-quiz').click(); }
-  async quizOptions() { return this.page.locator('#quiz-options button').allTextContents(); }
-  async answer(i) { await this.page.locator('#quiz-options button').nth(i).click(); }
-  async quizFeedback() { return this.page.locator('#quiz-feedback').textContent(); }
-  async quizScore() { return { score: Number(await this.page.locator('#quiz-score').textContent()), total: Number(await this.page.locator('#quiz-total').textContent()) }; }
-  async nextQuiz() { await this.page.locator('#btn-quiz-next').click(); }
+  // --- 骨・筋肉の図鑑 ---
+  async anatomy(kind, q) {
+    await this.section('anatomy');
+    await this.list();
+    await this.$(`#panel [data-kind="${kind}"]`).click();
+    if (q !== undefined) await this.$('#anatomy-search').fill(q);
+  }
+  async anatomyRows() { return this.$('#anatomy-list .item').evaluateAll(els => els.map(e => e.dataset.key)); }
+  async pickPart(key) { await this.list(); await this.$(`#anatomy-list [data-key="${key}"]`).click(); await expect(this.$(`#detail[data-key="anatomy:${key}"]`)).toBeVisible(); }
+
+  // --- クイズ ---
+  async startQuiz({ subject = 'points', way = 'name', region } = {}) {
+    await this.section('quiz');
+    await this.$(`[data-subject="${subject}"]`).click();
+    await this.$(`[data-way="${way}"]`).click();
+    if (region) await this.$(`#panel [data-region="${region}"]`).click();
+    await this.$('#btn-quiz-start').click();
+  }
+  async quizOptions() { return this.$('#quiz-options button').allTextContents(); }
+  async answer(i) { await this.$('#quiz-options button').nth(i).click(); }
+  async quizFeedback() { return this.$('#quiz-feedback').textContent(); }
+  async quizScore() { const [score, total] = (await this.$('#quiz-score').textContent()).split('/').map(Number); return { score, total }; }
+  async nextQuiz() { await this.$('#btn-quiz-next').click(); }
 }
