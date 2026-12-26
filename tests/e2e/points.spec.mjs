@@ -267,6 +267,19 @@ test('データが届かないときは知らせ、もう一度読み込める',
   await expect(app.$('#view canvas')).toHaveCount(1);
 });
 
+test('アプリの部品を読み損ねたときも知らせ、もう一度読み込める', async ({ page }) => {
+  page.allowProblems(/Failed to load/);
+  let fail = true;
+  await page.route('**/js/core/kana.js', r => (fail ? r.abort('connectionreset') : r.continue()));
+  await page.goto('/');
+  const app = new App(page);
+  await expect(app.$('#boot-title')).toHaveText('アプリを読み込めませんでした');
+  fail = false;
+  await app.$('#boot-retry').click();
+  await expect(app.$('#boot')).toBeHidden();
+  expect(await app.codes()).toHaveLength(67);
+});
+
 test('壊れた URL で開いても、最初の画面が出る', async ({ page }) => {
   const app = new App(page);
   await app.open('#/points/%E0');
