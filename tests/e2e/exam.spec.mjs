@@ -431,3 +431,41 @@ test('検査の画面でも、横にはみ出さず、文字が 12px 以上あ�
   expect(await measure()).toEqual({ small: [], wide: [] });
   for (const p of ['likelihood', 'map', 'step']) { await app.part(p); expect(await measure(), p).toEqual({ small: [], wide: [] }); }
 });
+
+test('検査を部位から選び、手順・動き・なぜ分かるかを見て、次の検査へ進める', async ({ page }) => {
+  const app = new ExamApp(page);
+  await app.open('#/exam');
+  await app.$('#btn-tests').click();
+  await expect(app.$('.item.test')).not.toHaveCount(0);
+  await app.$('[data-region="shoulder"]').click();
+  await expect(app.$('[data-group]')).toHaveCount(1);
+  await app.$('[data-test="hawkins"]').click();
+  await expect(app.$('.exam[data-test="hawkins"] [data-field="title"]')).toContainText('ホーキンス');
+  await expect(app.$('#test-flags')).toBeVisible();
+  await expect(app.$('#explain .chain li')).not.toHaveCount(0);
+  await app.loaded();
+  await app.$('[data-step="2"]').click();
+  await expect(app.$('#frame-count')).toHaveText('3 / 5');
+  await app.settled();
+  expect(await app.litShare({ whole: true })).toBeGreaterThan(0);
+  await app.$('#btn-test-after').click();
+  await expect(app.$('.exam[data-test="hawkins"]')).toHaveCount(0);
+  await page.goBack();
+  await expect(app.$('.exam[data-test="hawkins"]')).toBeVisible();
+  // 症状の流れにある検査からは、その流れへ移れる
+  await app.open('#/exam/tests/slr');
+  await app.$('a[href="#/exam/low-back-pain"]').click();
+  await expect(app.$('.exam[data-node="emergency"]')).toBeVisible();
+});
+
+test('検査の一覧が読めないときは知らせ、もう一度読み込める', async ({ page }) => {
+  page.allowProblems(/検査の一覧|503|Failed to load/);
+  let broken = true;
+  await page.route('**/data/tests/index.json', r => (broken ? r.fulfill({ status: 503, body: '' }) : r.continue()));
+  const app = new ExamApp(page);
+  await app.open('#/exam/tests');
+  await expect(app.$('#tests-failed')).toBeVisible();
+  broken = false;
+  await app.$('#btn-tests-reload').click();
+  await expect(app.$('.item.test')).not.toHaveCount(0);
+});

@@ -5,6 +5,8 @@ import { makeDisplay } from '../ui/display.js';
 import { Exam, stepFromRatio } from '../core/exam.js';
 import { createExamMap } from './exam-map.js';
 import { createPlayer } from './exam-player.js';
+import { createTestList } from './exam-tests.js';
+import { articleParts, markStep } from './article.js';
 
 const TYPE = { check: '危険なサインの確認', question: '問診', test: '検査' };
 const BODY_LAYERS = ['skin', 'bone', 'nerve'];
@@ -14,7 +16,7 @@ export function createExam(ctx) {
   const { data, labels, ui, go, loadSymptom, loadExam, stage } = ctx;
   const display = makeDisplay([]);
   // 検査だけで使うもの。この入口を初めて開いたときに読む
-  let rig = null, animations = null, symptoms = null, body = null, player = null;
+  let rig = null, animations = null, symptoms = null, body = null, player = null, tests = null;
   let active = false, symptom = null, exam = null, map = null, shown = null;
   let path = [], view = 0, tab = 'step', confirming = null, alerting = false, restarting = false, entering = false, current = null, message = null, before = null, shownAt = 0, turn = 0;
 
@@ -26,7 +28,8 @@ export function createExam(ctx) {
     if (!files) return false;
     if (player) return true;
     ({ rig, animations, symptoms, body } = files);
-    player = createPlayer({ stage, labels, body, rig, bar: ui.player, onFrame: markStep });
+    player = createPlayer({ stage, labels, body, rig, bar: ui.player, onFrame: i => markStep(ui.panel, i) });
+    tests = createTestList({ ...ctx, rig, animations, symptoms, body, player });
     return true;
   }
   function renderFailure(retry) {
@@ -35,8 +38,7 @@ export function createExam(ctx) {
       h('p', { class: 'note warn', role: 'alert', id: 'exam-failed' }, '検査のデータを読み込めなかった。通信の状態を確かめて、もう一度読み込む。ツボ・骨と筋肉・クイズは、このまま使える。'),
       h('button', { type: 'button', class: 'btn primary', id: 'btn-exam-reload', onclick: retry }, icon('reset'), 'もう一度読み込む')));
   }
-  const text = t => data.kana.split(t).map(s => (s.kana ? ruby(s.text, s.kana) : s.text));
-  const name = x => (x.kana ? ruby(x.name, x.kana) : text(x.name));
+  const { text, name, list, sec, unsure, sources: sourceList, steps: stepList, explain: renderExplain } = articleParts({ kana: data.kana, source: id => exam.sources.get(id) });
 
   // ---------- 症状を選ぶ ----------
   function renderChooser() {
@@ -47,13 +49,15 @@ export function createExam(ctx) {
     player.rest();
     body.highlight([]);
     const resume = s => exam && s.id === symptom && path.length > 0;
-    replace(ui.panel, h('div', { class: 'panel-head' }, h('h1', {}, '症状から調べる')),
+    replace(ui.panel, h('div', { class: 'panel-head' }, h('h1', {}, '検査')),
       h('div', { class: 'panel-body exam' },
-        h('p', {}, '問診と検査で、痛みの原因の候補を絞っていく考え方を練習する。'),
-        h('p', {}, '患者を想定して答えを選ぶ。別の答えも試して、道の違いを見比べる。'),
         h('p', { class: 'note warn' }, '学習用で、診断の代わりにはならない。'),
-        h('h2', {}, '症状を選ぶ'),
-        h('ul', {}, symptoms.map(s => h('li', {}, h('a', { class: 'btn primary symptom', href: `#/exam/${s.id}` }, h('span', {}, s.name, resume(s) && `（続きから: ${path.length} 個まで答えた）`), icon('next')))))));
+        h('h2', {}, '症状から調べる'),
+        h('ul', {}, symptoms.map(s => h('li', {}, h('a', { class: 'btn primary entry symptom', href: `#/exam/${s.id}` }, h('span', {}, s.name, resume(s) && `（続きから: ${path.length} 個まで答えた）`), icon('next'))))),
+        h('p', { class: 'muted' }, '患者を想定して答えを選び、原因の候補を絞っていく。別の答えも試して、道の違いを見比べる。'),
+        h('h2', {}, '検査を 1 つずつ覚える'),
+        h('a', { class: 'btn entry', id: 'btn-tests', href: '#/exam/tests' }, h('span', {}, '部位から検査を選ぶ'), icon('next')),
+        h('p', { class: 'muted' }, '首・肩・腰・膝などの検査の、手順と動き、なぜ分かるかを見る。')));
   }
 
   // ---------- 進む・戻る ----------
@@ -150,11 +154,6 @@ export function createExam(ctx) {
     if (map.el.parentElement !== slot) slot.append(map.el);
   }
 
-  const sec = (title, ...content) => h('section', {}, h('h3', {}, title), content);
-  const list = items => h('ul', { class: 'dots' }, items.map(t => h('li', {}, text(t))));
-  const unsure = list => list?.length > 0 && h('div', { class: 'note', dataset: { field: 'unverified' } }, h('b', {}, '未確認: '), list.join('／'));
-  const sourceList = ids => h('ul', { class: 'sources' }, ids.map(id => { const s = exam.sources.get(id); return h('li', {}, h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title), h('span', { class: 'muted' }, `（${s.kind}・${s.read === '抄録' ? '要約だけを確認' : '本文を確認'}）`)); }));
-
   function renderItem(item) {
     const answered = path[view]?.answer;
     return [
@@ -166,30 +165,16 @@ export function createExam(ctx) {
       item.list && list(item.list),
       item.purpose && sec('目的', h('p', { dataset: { field: 'purpose' } }, text(item.purpose))),
       item.type === 'test' && renderExplain(item),
-      item.steps && sec('手順', h('ol', { class: 'steps', dataset: { field: 'steps' } }, item.steps.map((t, i) => h('li', {}, h('button', { type: 'button', dataset: { step: i }, onclick: () => player.goTo(exam.animation(item).frames.findIndex(f => f.step === i)) }, h('span', { class: 'n' }, String(i + 1)), h('span', {}, text(t))))))),
+      item.steps && sec('手順', stepList(item.steps, i => player.goTo(exam.animation(item).frames.findIndex(f => f.step === i)))),
       item.targets && sec('調べている所', h('p', { dataset: { field: 'targets' } }, item.targets.map((id, i) => [i > 0 && '・', name(rig.targets[id])]))),
       item.positive && sec('陽性の見方', h('p', { dataset: { field: 'positive' } }, text(item.positive))),
       item.cautions && sec('注意すること', h('div', { dataset: { field: 'cautions' } }, list(item.cautions))),
       renderAnswers(item, answered),
       item.type === 'test' && h('button', { type: 'button', class: 'btn primary', id: 'btn-to-answers', onclick: () => document.getElementById('answers').scrollIntoView({ block: 'start' }) }, '結果の欄へ', icon('next')),
       item.falsePositive && h('details', {}, h('summary', {}, h('b', {}, '間違えやすいもの')), h('p', { dataset: { field: 'falsePositive' } }, text(item.falsePositive))),
-      item.type !== 'test' && renderExplain(item),
+      item.type !== 'test' && renderExplain(item, { test: false }),
       renderEvidence(item),
     ];
-  }
-  /** 体の仕組みから見た、この検査・質問で分かることと、分からないこと。 */
-  function renderExplain(item) {
-    const e = item.explain;
-    if (!e) return item.why && h('details', {}, h('summary', {}, h('b', {}, 'なぜ聞くか')), h('p', {}, text(item.why)));
-    const test = item.type === 'test';
-    const both = (title, { shows, limits }, cls) => h('section', { class: `says ${cls}` }, h('h4', {}, title), h('p', {}, h('b', {}, '言えること: '), text(shows)), h('p', {}, h('b', {}, '言えないこと: '), text(limits)));
-    return h('details', { id: 'explain', dataset: { field: 'explain' } }, h('summary', {}, h('b', {}, test ? 'なぜ、この検査で分かるか' : 'なぜ、これを聞くか')),
-      item.why && h('p', {}, text(item.why)),
-      h('ol', { class: 'chain' }, e.mechanism.map(t => { const guess = t.startsWith('【仮説】'); return h('li', { class: guess ? 'guess' : '' }, guess && h('span', { class: 'tag' }, '仮説'), text(t.replace('【仮説】', ''))); })),
-      both(test ? '陽性のとき' : '当てはまるとき', e.positive, 'plus'), both(test ? '陰性のとき' : '当てはまらないとき', e.negative, 'minus'),
-      e.compare.length > 0 && h('section', {}, h('h4', {}, 'まぎらわしいもの'), h('dl', { class: 'compare' }, e.compare.map(c => [h('dt', {}, text(c.with)), h('dd', {}, text(c.difference))]))),
-      e.hypotheses.length > 0 && h('section', {}, h('h4', {}, 'まだ仮説の部分'), list(e.hypotheses)),
-      unsure(e.unverified), h('details', {}, h('summary', {}, `出典（${e.sources.length} 件）`), sourceList(e.sources)));
   }
   function renderAnswers(item, answered) {
     const later = path.length - view - 1;
@@ -276,7 +261,6 @@ export function createExam(ctx) {
   }
 
   // ---------- 3D ----------
-  function markStep(i) { for (const b of ui.panel.querySelectorAll('[data-step]')) b.setAttribute('aria-current', String(Number(b.dataset.step) === i)); }
   /** again は、体が後から届いたときの描き直し。動きは最初からにせず、いまのコマのまま出す。 */
   function show3d({ again = false } = {}) {
     const item = exam.item(current);
@@ -309,9 +293,9 @@ export function createExam(ctx) {
     if (!active || !ok || ready) return;
     ready = true;
     body.show(true);
-    if (current) show3d({ again: true }); else player.rest();
+    if (inTests) tests.refresh(); else if (current) show3d({ again: true }); else player.rest();
   }
-  let ready = false;
+  let ready = false, inTests = false;
   ctx.layers.onLoad(() => { if (active && !ready) prepare(); });
 
   addEventListener('popstate', e => {
@@ -321,13 +305,16 @@ export function createExam(ctx) {
     open(e.state.step, { push: false });
   });
 
-  async function route([id]) {
+  async function route([id, sub]) {
     const mine = ++turn;
     ui.hideDetail();
     const ok = await setup();
     if (!active || mine !== turn) return;
-    if (!ok) return renderFailure(() => route([id]));
+    if (!ok) return renderFailure(() => route([id, sub]));
     if (!ready) prepare();
+    if (id === 'tests') { entering = false; current = null; shown = null; inTests = true; ui.flow.hidden = true; return tests.route(sub); }
+    if (inTests) tests.leave();
+    inTests = false;
     const known = symptoms.find(s => s.id === id);
     // ほかの入口から戻ったときは、途中の手順を開く
     const resume = entering && !known && exam && path.length > 0;
@@ -361,6 +348,8 @@ export function createExam(ctx) {
     },
     leave() {
       active = false;
+      if (inTests) tests.leave();
+      inTests = false;
       shown = null;
       ctx.display.watch([]);
       stageSize(false);
@@ -374,6 +363,6 @@ export function createExam(ctx) {
     refresh3d() {},
     /** キーボードの R。寝た姿勢では全身を前から見ても分からないので、この手順の向きに戻す。 */
     home() { player?.home(); },
-    escape() { if (exam && current && view > 0) back(); },
+    escape() { if (inTests) tests.escape(); else if (exam && current && view > 0) back(); },
   };
 }

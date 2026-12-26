@@ -4056,5 +4056,18 @@
    "kind": "系統的レビュー",
    "read": "抄録"
   }
- ]
+ ],
+ "testRegions": {
+  "slr": "back",
+  "slump": "back",
+  "neuro": "back",
+  "fnst": "back",
+  "romberg": "back",
+  "piriformis-stretch": "back",
+  "sij-cluster": "back",
+  "centralization": "back",
+  "kemp": "back",
+  "palpation": "back",
+  "hip-rotation": "hip"
+ }
 }

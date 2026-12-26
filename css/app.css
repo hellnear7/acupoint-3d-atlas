@@ -262,7 +262,7 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .exam h2 { font: 600 21px/1.5 var(--serif); }
 .exam h3 { font-size: 13.5px; font-weight: 700; color: var(--ai); margin-bottom: 4px; }
 .exam .en { color: var(--ink-2); font-size: 13.5px; }
-.symptom { width: 100%; min-height: 56px; justify-content: space-between; font-size: 17px; }
+.entry { width: 100%; min-height: 56px; justify-content: space-between; font-size: 17px; }
 .step-head { display: grid; gap: 4px; justify-items: start; }
 .ask { font-weight: 700; font-size: 16px; }
 .dots { display: grid; gap: 5px; }
@@ -398,3 +398,7 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
   #app[data-stage="small"][data-sheet="mid"] #stage-status { bottom: 14px; }
   .caption { font-size: 13px; }
 }
+/* ---------- 検査の一覧 ---------- */
+.item.test { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 4px; } .item.test svg { width: 18px; color: var(--ink-3); align-self: center; }
+.steps .step { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 6px 8px; }
+#test-flags dd .dots { margin: 2px 0 6px; }

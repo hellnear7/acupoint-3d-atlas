@@ -126,6 +126,10 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
     loadExam: () => (examFiles ??= Promise.all(['./data/rig.json', './data/animations.json', './data/symptoms/index.json'].map(getJson))
       .then(([rig, { animations }, { symptoms }]) => ({ rig, animations, symptoms, body: new Body(stage, layers, rig) }))
       .catch(err => { console.warn('検査のデータを読み込めませんでした', err); examFiles = null; return null; })),
+    /** 部位ごとの検査の一覧。症状の流れにある検査も一緒に並べるので、症状のデータも読む。 */
+    loadTests: symptoms => getJson('./data/tests/index.json')
+      .then(async index => [index, await Promise.all(index.files.map(f => getJson(`./data/tests/${f}`))), await Promise.all(symptoms.map(s => getJson(`./data/symptoms/${s.file}`)))])
+      .catch(err => { console.warn('検査の一覧を読み込めませんでした', err); return null; }),
     /** 症状のデータは大きいので、開いたときに読む。読めなければ null。 */
     loadSymptom: ({ file }) => getJson(`./data/symptoms/${file}`).catch(err => { console.warn('症状のデータを読み込めませんでした', err); return null; }),
     go(path, { replace: swap = false } = {}) {

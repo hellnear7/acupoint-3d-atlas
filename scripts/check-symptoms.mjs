@@ -8,7 +8,7 @@ const at = p => new URL(`../${p}`, import.meta.url);
 const load = p => JSON.parse(readFileSync(at(p), 'utf8'));
 const TEST_FIELDS = ['purpose', 'steps', 'positive', 'cautions', 'targets', 'limits', 'sources', 'animation'];
 /** 1 つの検査で原因を決めつける言い方。否定（「決まったわけではない」など）は許す。 */
-const DECIDE = /確定(?!申告)|除外|断定|間違いない|原因は.{0,12}(です|だ)(?![^。]{0,14}(告げ|ない))/;
+export const DECIDE = /確定(?!申告|診断)|除外|断定|間違いない|原因は.{0,12}(です|だ)(?![^。]{0,14}(告げ|ない))/;
 
 /** 始まりから先の、すべての道をたどり、[{ node, answer }] の列と終わりを visit に渡す。 */
 export function everyPath(exam, visit, node = exam.data.flow.start, path = []) {
@@ -152,6 +152,7 @@ export function checkSymptom(data, { rig, animations }) {
     bad(x.sources?.every(s => sources.has(s)) && x.sources.length + (x.unverified?.length ?? 0) > 0, `${x.id}: 出典も、未確認の説明も無い`);
     bad(Array.isArray(x.unverified), `${x.id}: 未確認の欄が無い`);
   }
+  if (data.testRegions) for (const i of data.items) if (i.type === 'test') bad(data.testRegions[i.id], `${i.id}: 検査の一覧に出す部位（testRegions）が無い`);
   for (const id of [...data.candidates.flatMap(c => c.targets), ...data.items.flatMap(i => i.targets ?? [])]) bad(rig.targets[id], `強調する場所 ${id} が無い`);
   const text = JSON.stringify({ c: data.candidates, i: data.items, o: data.outcomes, u: data.undetermined, f: data.followUp });
   for (const s of text.match(/[^"。]+/g)) bad(!DECIDE.test(s), `決めつける言い方: ${s}`);

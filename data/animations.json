@@ -1927,6 +1927,4004 @@
      ]
     }
    ]
+  },
+  "spurling": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -20,
+      "tilt": 82,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "ask",
+       "text": "歩きにくさ・手の不器用さは無いか"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -20,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "side": 22
+      },
+      "head": {
+       "side": 10
+      }
+     },
+     "hands": [
+      {
+       "at": "templeL",
+       "who": "self",
+       "text": "症状のある側へ倒す",
+       "aside": "right"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "head-top",
+       "dir": [
+        -1,
+        -0.35,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -20,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "side": 22,
+       "flex": -16
+      },
+      "head": {
+       "side": 10,
+       "flex": -10
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "self",
+       "text": "そのまま少し反らせる",
+       "aside": "right"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "head-top",
+       "dir": [
+        -0.3,
+        -0.1,
+        -1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -20,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "side": 22,
+       "flex": -16
+      },
+      "head": {
+       "side": 10,
+       "flex": -10
+      }
+     },
+     "hands": [
+      {
+       "at": "head-top",
+       "who": "op",
+       "text": "頭の上から軽く押す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "head-top",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "shoulder-topR",
+      "turn": -25,
+      "tilt": 80,
+      "distance": 3.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "side": 22,
+       "flex": -16
+      },
+      "head": {
+       "side": 10,
+       "flex": -10
+      }
+     },
+     "hands": [
+      {
+       "at": "upper-armR",
+       "who": "ask",
+       "text": "いつもの痛みが腕に出たら止める",
+       "aside": "left"
+      }
+     ]
+    }
+   ]
+  },
+  "shoulder-abduction": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": -20,
+      "tilt": 82,
+      "distance": 4.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "upper-armR",
+       "who": "ask",
+       "text": "いまの痛み・しびれの強さ",
+       "aside": "left"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": -20,
+      "tilt": 82,
+      "distance": 4.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 142,
+       "abd": 9,
+       "rot": 39
+      },
+      "elbowR": {
+       "flex": 89,
+       "rot": -98
+      },
+      "wristR": {
+       "flex": 34
+      }
+     },
+     "hands": [
+      {
+       "at": "head-top",
+       "who": "self",
+       "text": "手のひらを頭にのせる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": -20,
+      "tilt": 82,
+      "distance": 4.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 142,
+       "abd": 9,
+       "rot": 39
+      },
+      "elbowR": {
+       "flex": 89,
+       "rot": -98
+      },
+      "wristR": {
+       "flex": 34
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "op",
+       "text": "上げにくければ、手を支える",
+       "aside": "left"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": -20,
+      "tilt": 82,
+      "distance": 4.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 142,
+       "abd": 9,
+       "rot": 39
+      },
+      "elbowR": {
+       "flex": 89,
+       "rot": -98
+      },
+      "wristR": {
+       "flex": 34
+      }
+     },
+     "hands": [
+      {
+       "at": "upper-armR",
+       "who": "ask",
+       "text": "5 秒保ち、軽くなるか",
+       "aside": "left"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": -20,
+      "tilt": 82,
+      "distance": 4.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "upper-armR",
+       "who": "ask",
+       "text": "下ろすと元に戻るか",
+       "aside": "left"
+      }
+     ]
+    }
+   ]
+  },
+  "ulnt1": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "thorax",
+      "turn": -40,
+      "tilt": 50,
+      "distance": 4.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 25,
+       "abd": 18,
+       "rot": 92
+      },
+      "elbowL": {
+       "flex": 67,
+       "rot": -100
+      },
+      "wristL": {
+       "flex": -18
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "ask",
+       "text": "張りを感じたら、すぐ言ってもらう"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "shoulderR",
+      "turn": -48,
+      "tilt": 48,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 25,
+       "abd": 18,
+       "rot": 92
+      },
+      "elbowL": {
+       "flex": 67,
+       "rot": -100
+      },
+      "wristL": {
+       "flex": -18
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 85,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "shoulder-topR",
+       "who": "op",
+       "text": "肩が上がらないように押さえる"
+      },
+      {
+       "at": "elbowR",
+       "who": "op",
+       "text": "腕を外へ開く"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "shoulderR",
+      "turn": -48,
+      "tilt": 48,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 25,
+       "abd": 18,
+       "rot": 92
+      },
+      "elbowL": {
+       "flex": 67,
+       "rot": -100
+      },
+      "wristL": {
+       "flex": -18
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 88,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 80,
+       "rot": -90
+      },
+      "wristR": {
+       "flex": -55
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "op",
+       "text": "手首を反らせ、手のひらを上へ"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "shoulderR",
+      "turn": -48,
+      "tilt": 48,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 25,
+       "abd": 18,
+       "rot": 92
+      },
+      "elbowL": {
+       "flex": 67,
+       "rot": -100
+      },
+      "wristL": {
+       "flex": -18
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 90,
+       "rot": -80
+      },
+      "elbowR": {
+       "flex": 8,
+       "rot": -90
+      },
+      "wristR": {
+       "flex": -55
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "op",
+       "text": "外へひねり、肘をゆっくり伸ばす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "wristR",
+       "dir": [
+        -1,
+        0.1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "supine",
+     "view": {
+      "at": "shoulderR",
+      "turn": -48,
+      "tilt": 48,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 25,
+       "abd": 18,
+       "rot": 92
+      },
+      "elbowL": {
+       "flex": 67,
+       "rot": -100
+      },
+      "wristL": {
+       "flex": -18
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 90,
+       "rot": -80
+      },
+      "elbowR": {
+       "flex": 24,
+       "rot": -90
+      },
+      "wristR": {
+       "flex": -55
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "ask",
+       "text": "症状が出た所で止める"
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "posture": "supine",
+     "view": {
+      "at": "neck",
+      "turn": -30,
+      "tilt": 46,
+      "distance": 3.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 25,
+       "abd": 18,
+       "rot": 92
+      },
+      "elbowL": {
+       "flex": 67,
+       "rot": -100
+      },
+      "wristL": {
+       "flex": -18
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 90,
+       "rot": -80
+      },
+      "elbowR": {
+       "flex": 24,
+       "rot": -90
+      },
+      "wristR": {
+       "flex": -55
+      },
+      "neck": {
+       "side": -24
+      },
+      "head": {
+       "side": -8
+      }
+     },
+     "hands": [
+      {
+       "at": "templeR",
+       "who": "ask",
+       "text": "首を反対へ倒すと変わるか"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "templeR",
+       "dir": [
+        1,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "morley": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "clavicleR",
+      "turn": -14,
+      "tilt": 72,
+      "distance": 1.9
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "clavicleR",
+       "who": "op",
+       "text": "鎖骨のすぐ上のくぼみに指を当てる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "clavicleL",
+      "turn": 14,
+      "tilt": 72,
+      "distance": 1.9
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "clavicleL",
+       "who": "op",
+       "text": "症状の無い側から、ゆっくり押す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "clavicleL",
+       "dir": [
+        0,
+        -0.7,
+        -0.7
+       ],
+       "push": true,
+       "size": 0.5
+      }
+     ],
+     "side": "L"
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "clavicleR",
+      "turn": -16,
+      "tilt": 78,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "ask",
+       "text": "30 秒以内に、腕へ響くか"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "clavicleR",
+       "dir": [
+        0,
+        -0.7,
+        -0.7
+       ],
+       "push": true,
+       "size": 0.5
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "clavicleR",
+      "turn": -14,
+      "tilt": 72,
+      "distance": 1.9
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "clavicleR",
+       "who": "op",
+       "text": "同じ強さで押し、左右を比べる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "clavicleR",
+       "dir": [
+        0,
+        -0.7,
+        -0.7
+       ],
+       "push": true,
+       "size": 0.5
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "clavicleR",
+      "turn": -16,
+      "tilt": 78,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "upper-armR",
+       "who": "ask",
+       "text": "いつもの症状と同じか",
+       "aside": "left"
+      }
+     ]
+    }
+   ]
+  },
+  "wright": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "wrist-thumbR",
+      "turn": -35,
+      "tilt": 64,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-thumbR",
+       "who": "op",
+       "text": "親指側の脈を確かめる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 0,
+       "abd": 88,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 90,
+       "rot": 0
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 88,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "op",
+       "text": "肩を 90 度上げ、肘を 90 度曲げる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowL": {
+       "flex": 90,
+       "rot": -40
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": -40
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "op",
+       "text": "腕を外へひねり、手のひらを前へ"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowL": {
+       "flex": 90,
+       "rot": -40
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": -40
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-thumbR",
+       "who": "ask",
+       "text": "脈・手の色・いつもの症状"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "op",
+       "text": "左右を比べて、下ろす"
+      }
+     ]
+    }
+   ]
+  },
+  "roos": {
+   "side": null,
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowL": {
+       "flex": 90,
+       "rot": -40
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": -40
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "self",
+       "text": "両腕を上げて、肘を 90 度に"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowL": {
+       "flex": 90,
+       "rot": -40
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": -40
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "self",
+       "text": "指をゆっくり曲げ伸ばし"
+      }
+     ],
+     "swing": {
+      "wristL": {
+       "flex": 14
+      },
+      "wristR": {
+       "flex": 14
+      }
+     }
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowL": {
+       "flex": 90,
+       "rot": -40
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": -40
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "self",
+       "text": "3 分を目標に続ける"
+      }
+     ],
+     "swing": {
+      "wristL": {
+       "flex": 14
+      },
+      "wristR": {
+       "flex": 14
+      }
+     }
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowL": {
+       "flex": 90,
+       "rot": -40
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 88,
+       "rot": -90
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": -40
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "upper-armR",
+       "who": "ask",
+       "text": "しびれ・だるさが出た時間と場所"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "self",
+       "text": "続けられなければ、下ろして終える"
+      }
+     ]
+    }
+   ]
+  },
+  "neer": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -55,
+      "tilt": 76,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "acromionR",
+       "who": "op",
+       "text": "肩甲骨を上から押さえる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "acromionR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -70,
+      "tilt": 82,
+      "distance": 4.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 80
+      },
+      "elbowR": {
+       "flex": 6,
+       "rot": 50
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "op",
+       "text": "親指が下を向くように、内へひねる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -70,
+      "tilt": 82,
+      "distance": 4.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 150,
+       "abd": 0,
+       "rot": 80
+      },
+      "elbowR": {
+       "flex": 6,
+       "rot": 50
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "op",
+       "text": "前から上へ、ゆっくり上げる",
+       "aside": "left"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "wristR",
+       "dir": [
+        0,
+        0.5,
+        -1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -70,
+      "tilt": 82,
+      "distance": 4.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 128,
+       "abd": 0,
+       "rot": 80
+      },
+      "elbowR": {
+       "flex": 6,
+       "rot": 50
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "acromionR",
+       "who": "ask",
+       "text": "痛みが出た所で止め、場所を聞く",
+       "aside": "left"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": 70,
+      "tilt": 82,
+      "distance": 4.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 150,
+       "abd": 0,
+       "rot": 80
+      },
+      "elbowL": {
+       "flex": 6,
+       "rot": 50
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wristL",
+       "who": "op",
+       "text": "反対側と比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "hawkins": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -38,
+      "tilt": 72,
+      "distance": 3.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 82,
+       "abd": 0,
+       "rot": 88
+      },
+      "elbowR": {
+       "flex": 88,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "op",
+       "text": "腕を前へ 90 度、肘も 90 度"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -38,
+      "tilt": 72,
+      "distance": 3.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 82,
+       "abd": 0,
+       "rot": 88
+      },
+      "elbowR": {
+       "flex": 88,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "acromionR",
+       "who": "op",
+       "text": "肩甲骨を押さえ、前腕を支える"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -38,
+      "tilt": 72,
+      "distance": 3.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 82,
+       "abd": 0,
+       "rot": 138
+      },
+      "elbowR": {
+       "flex": 88,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "op",
+       "text": "手が下がる向きに、内へひねる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "wristR",
+       "dir": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -38,
+      "tilt": 72,
+      "distance": 3.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 82,
+       "abd": 0,
+       "rot": 128
+      },
+      "elbowR": {
+       "flex": 88,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "acromionR",
+       "who": "ask",
+       "text": "痛みが出た所で止め、場所を聞く",
+       "aside": "left"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderL",
+      "turn": 38,
+      "tilt": 72,
+      "distance": 3.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 82,
+       "abd": 0,
+       "rot": 138
+      },
+      "elbowL": {
+       "flex": 88,
+       "rot": 0
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowL",
+       "who": "op",
+       "text": "反対側と比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "painful-arc": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "thorax",
+      "turn": -12,
+      "tilt": 84,
+      "distance": 5.8
+     },
+     "hands": [
+      {
+       "at": "shoulder-topR",
+       "who": "ask",
+       "text": "痛みが出た角度を教えてもらう"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "thorax",
+      "turn": -12,
+      "tilt": 84,
+      "distance": 5.8
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 168,
+       "rot": -40
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "self",
+       "text": "横から、自分でゆっくり上げる",
+       "aside": "left"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "elbowR",
+       "dir": [
+        -0.6,
+        1,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "stand",
+     "view": {
+      "at": "thorax",
+      "turn": -12,
+      "tilt": 84,
+      "distance": 5.8
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 8,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "self",
+       "text": "ゆっくり下ろす",
+       "aside": "left"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "elbowR",
+       "dir": [
+        -0.6,
+        -1,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "stand",
+     "view": {
+      "at": "thorax",
+      "turn": -12,
+      "tilt": 84,
+      "distance": 5.8
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 90,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "ask",
+       "text": "痛みが出た角度と、消えた角度"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "stand",
+     "view": {
+      "at": "thorax",
+      "turn": 12,
+      "tilt": 84,
+      "distance": 5.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 0,
+       "abd": 168,
+       "rot": -40
+      },
+      "elbowL": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowL",
+       "who": "op",
+       "text": "反対側と比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "jobe": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -150,
+      "tilt": 70,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 84,
+       "rot": 0,
+       "front": 32
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "self",
+       "text": "横より 30 度前へ、肩の高さまで"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -150,
+      "tilt": 70,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 84,
+       "rot": 70,
+       "front": 32
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 40
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbR",
+       "who": "self",
+       "text": "肘を伸ばし、親指を下へ"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -150,
+      "tilt": 70,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 84,
+       "rot": 70,
+       "front": 32
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 40
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "op",
+       "text": "手首の上から、下へ押す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "wristR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -150,
+      "tilt": 70,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 84,
+       "rot": 70,
+       "front": 32
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 40
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "self",
+       "text": "押し下げられないように耐える"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "wristR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderL",
+      "turn": 150,
+      "tilt": 70,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 0,
+       "abd": 84,
+       "rot": 70,
+       "front": 32
+      },
+      "elbowL": {
+       "flex": 0,
+       "rot": 40
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowL",
+       "who": "ask",
+       "text": "力の弱さと痛みを分け、反対側と比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "drop-arm": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "thorax",
+      "turn": -12,
+      "tilt": 84,
+      "distance": 5.8
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 110,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "op",
+       "text": "横から 90 度より上へ上げる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "thorax",
+      "turn": -12,
+      "tilt": 84,
+      "distance": 5.8
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 110,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "op",
+       "text": "すぐ支えられるように、手を添える"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "stand",
+     "view": {
+      "at": "thorax",
+      "turn": -12,
+      "tilt": 84,
+      "distance": 5.8
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 60,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "self",
+       "text": "ゆっくり下ろす",
+       "aside": "left"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "elbowR",
+       "dir": [
+        -0.4,
+        -1,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "stand",
+     "view": {
+      "at": "thorax",
+      "turn": -12,
+      "tilt": 84,
+      "distance": 5.8
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 30,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "ask",
+       "text": "途中で落ちないか",
+       "aside": "left"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "stand",
+     "view": {
+      "at": "thorax",
+      "turn": -12,
+      "tilt": 84,
+      "distance": 5.8
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 84,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "op",
+       "text": "保てたら、手首を指 1 本で軽く押す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "wristR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  "speed": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -62,
+      "tilt": 76,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 20,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 4,
+       "rot": -85
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-palmR",
+       "who": "self",
+       "text": "手のひらを上に、肘を伸ばす"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -62,
+      "tilt": 76,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 58,
+       "abd": 0,
+       "rot": -10
+      },
+      "elbowR": {
+       "flex": 4,
+       "rot": -85
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "self",
+       "text": "腕を前へ 60 度ほど上げる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "wristR",
+       "dir": [
+        0,
+        1,
+        -0.2
+       ]
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -62,
+      "tilt": 76,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 58,
+       "abd": 0,
+       "rot": -10
+      },
+      "elbowR": {
+       "flex": 4,
+       "rot": -85
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "forearmR",
+       "who": "op",
+       "text": "前腕を下へ押す"
+      },
+      {
+       "at": "elbowR",
+       "who": "self",
+       "text": "上げる力で耐える",
+       "aside": "left"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "forearmR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -40,
+      "tilt": 76,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 58,
+       "abd": 0,
+       "rot": -10
+      },
+      "elbowR": {
+       "flex": 4,
+       "rot": -85
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "grooveR",
+       "who": "ask",
+       "text": "痛む場所を指でさしてもらう"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "shoulderR",
+      "turn": -30,
+      "tilt": 76,
+      "distance": 2.2
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "grooveR",
+       "who": "op",
+       "text": "結節間溝を押し、反対側と比べる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "grooveR",
+       "dir": [
+        0.1,
+        0,
+        -1
+       ],
+       "push": true,
+       "size": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  "thomsen": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": -48,
+      "tilt": 66,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 62,
+       "abd": -2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 6,
+       "rot": 88
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "hand-backR",
+       "who": "self",
+       "text": "肘を伸ばし、手を軽く握る"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": -48,
+      "tilt": 66,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 62,
+       "abd": -2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 6,
+       "rot": 88
+      },
+      "wristR": {
+       "flex": -45
+      }
+     },
+     "hands": [
+      {
+       "at": "hand-backR",
+       "who": "self",
+       "text": "手の甲の側へ反らす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "hand-backR",
+       "dir": [
+        0,
+        1,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": -48,
+      "tilt": 66,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 62,
+       "abd": -2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 6,
+       "rot": 88
+      },
+      "wristR": {
+       "flex": -45
+      }
+     },
+     "hands": [
+      {
+       "at": "hand-backR",
+       "who": "op",
+       "text": "手の甲を、曲げる向きに押す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "hand-backR",
+       "dir": [
+        0,
+        -1,
+        0.5
+       ],
+       "push": true
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": -48,
+      "tilt": 66,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 62,
+       "abd": -2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 6,
+       "rot": 88
+      },
+      "wristR": {
+       "flex": -40
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "ask",
+       "text": "肘の外側が痛むか",
+       "aside": "left"
+      },
+      {
+       "at": "hand-backR",
+       "who": "self",
+       "text": "反らしたまま耐える"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "hand-backR",
+       "dir": [
+        0,
+        -1,
+        0.5
+       ],
+       "push": true,
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": -48,
+      "tilt": 66,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 62,
+       "abd": -2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 6,
+       "rot": 88
+      },
+      "wristR": {
+       "flex": -10
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "op",
+       "text": "中指を上から押しても痛むか"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "middle-fingerR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "posture": "sit",
+     "view": {
+      "at": "elbowL",
+      "turn": 48,
+      "tilt": 66,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 62,
+       "abd": -2,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 6,
+       "rot": 88
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "wristL": {
+       "flex": -45
+      }
+     },
+     "hands": [
+      {
+       "at": "hand-backL",
+       "who": "op",
+       "text": "反対側と比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "cubital-tinel": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "elbow-inR",
+      "turn": 35,
+      "tilt": 72,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 30,
+       "abd": 22,
+       "rot": -20
+      },
+      "elbowR": {
+       "flex": 62,
+       "rot": -60
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-inR",
+       "who": "op",
+       "text": "内側の骨と肘の頭の間の溝を探す"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "elbow-inL",
+      "turn": -35,
+      "tilt": 72,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 30,
+       "abd": 22,
+       "rot": -20
+      },
+      "elbowL": {
+       "flex": 62,
+       "rot": -60
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-inL",
+       "who": "op",
+       "text": "症状の無い側から、軽くたたく"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "elbow-inL",
+       "dir": [
+        1,
+        0.2,
+        0.3
+       ],
+       "push": true,
+       "size": 0.45
+      }
+     ],
+     "side": "L"
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "elbow-inR",
+      "turn": 35,
+      "tilt": 72,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 30,
+       "abd": 22,
+       "rot": -20
+      },
+      "elbowR": {
+       "flex": 62,
+       "rot": -60
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-inR",
+       "who": "op",
+       "text": "溝の少し上と下も、軽くたたく"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "elbow-inR",
+       "dir": [
+        -1,
+        0.2,
+        0.3
+       ],
+       "push": true,
+       "size": 0.45
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": 20,
+      "tilt": 70,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 30,
+       "abd": 22,
+       "rot": -20
+      },
+      "elbowR": {
+       "flex": 62,
+       "rot": -60
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "hand-backR",
+       "who": "ask",
+       "text": "しびれが走るのはどこか"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": -20,
+      "tilt": 74,
+      "distance": 2.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 46,
+       "abd": -5,
+       "rot": -6
+      },
+      "elbowR": {
+       "flex": 128,
+       "rot": -59
+      },
+      "wristR": {
+       "flex": -45
+      }
+     },
+     "hands": [
+      {
+       "at": "elbowR",
+       "who": "self",
+       "text": "深く曲げて、1 分保つ"
+      }
+     ]
+    }
+   ]
+  },
+  "phalen": {
+   "side": null,
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 78,
+      "distance": 4.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "hand-backR",
+       "who": "ask",
+       "text": "いまのしびれの場所と強さ"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "wristR",
+      "turn": 0,
+      "tilt": 78,
+      "distance": 2.3
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 67,
+       "abd": 20,
+       "rot": 85
+      },
+      "elbowL": {
+       "flex": 106,
+       "rot": -98
+      },
+      "shoulderR": {
+       "flex": 67,
+       "abd": 20,
+       "rot": 85
+      },
+      "elbowR": {
+       "flex": 106,
+       "rot": -98
+      },
+      "wristR": {
+       "flex": 63
+      },
+      "wristL": {
+       "flex": 63
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "self",
+       "text": "手の甲を合わせ、直角に曲げる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "wristR",
+      "turn": 0,
+      "tilt": 78,
+      "distance": 2.3
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 67,
+       "abd": 20,
+       "rot": 85
+      },
+      "elbowL": {
+       "flex": 106,
+       "rot": -98
+      },
+      "shoulderR": {
+       "flex": 67,
+       "abd": 20,
+       "rot": 85
+      },
+      "elbowR": {
+       "flex": 106,
+       "rot": -98
+      },
+      "wristR": {
+       "flex": 63
+      },
+      "wristL": {
+       "flex": 63
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "self",
+       "text": "力を入れずに 1 分保つ"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "wristR",
+      "turn": 0,
+      "tilt": 78,
+      "distance": 2.3
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 67,
+       "abd": 20,
+       "rot": 85
+      },
+      "elbowL": {
+       "flex": 106,
+       "rot": -98
+      },
+      "shoulderR": {
+       "flex": 67,
+       "abd": 20,
+       "rot": 85
+      },
+      "elbowR": {
+       "flex": 106,
+       "rot": -98
+      },
+      "wristR": {
+       "flex": 63
+      },
+      "wristL": {
+       "flex": 63
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "ask",
+       "text": "しびれた時間と、どの指か"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "thorax",
+      "turn": 0,
+      "tilt": 78,
+      "distance": 4.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "wristR",
+       "who": "op",
+       "text": "しびれが出たら、そこで終える"
+      }
+     ]
+    }
+   ]
+  },
+  "wrist-tinel": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "wrist-palmR",
+      "turn": -20,
+      "tilt": 42,
+      "distance": 1.7
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 23,
+       "abd": -7,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 47,
+       "rot": -83
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-palmR",
+       "who": "op",
+       "text": "手首の手のひら側の中央を探す"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "wrist-palmL",
+      "turn": 20,
+      "tilt": 42,
+      "distance": 1.7
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 23,
+       "abd": -7,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 47,
+       "rot": -83
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-palmL",
+       "who": "op",
+       "text": "症状の無い手から、軽くたたく"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "wrist-palmL",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.45
+      }
+     ],
+     "side": "L"
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "wrist-palmR",
+      "turn": -20,
+      "tilt": 42,
+      "distance": 1.7
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 23,
+       "abd": -7,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 47,
+       "rot": -83
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-palmR",
+       "who": "op",
+       "text": "同じ強さで、軽くたたく"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "wrist-palmR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.45
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "wrist-palmR",
+      "turn": -20,
+      "tilt": 42,
+      "distance": 1.7
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 23,
+       "abd": -7,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 47,
+       "rot": -83
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "ask",
+       "text": "しびれが走ったのは、どの指か"
+      }
+     ]
+    }
+   ]
+  },
+  "finkelstein": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "wrist-thumbR",
+      "turn": -50,
+      "tilt": 52,
+      "distance": 1.7
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 26,
+       "abd": 2,
+       "rot": 18
+      },
+      "elbowR": {
+       "flex": 47,
+       "rot": -40
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-thumbR",
+       "who": "op",
+       "text": "親指側の出っ張りを押し、痛むか"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "wrist-thumbR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.45
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "wrist-thumbR",
+      "turn": -50,
+      "tilt": 52,
+      "distance": 1.7
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 26,
+       "abd": 2,
+       "rot": 18
+      },
+      "elbowR": {
+       "flex": 47,
+       "rot": -40
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbR",
+       "who": "op",
+       "text": "親指をつまむ"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "wrist-thumbR",
+      "turn": -50,
+      "tilt": 52,
+      "distance": 1.7
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 26,
+       "abd": 2,
+       "rot": 18
+      },
+      "elbowR": {
+       "flex": 47,
+       "rot": -40
+      },
+      "wristR": {
+       "flex": 0,
+       "dev": 30
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbR",
+       "who": "op",
+       "text": "手首と一緒に、小指側へ引く"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "thumbR",
+       "dir": [
+        0,
+        -1,
+        0.2
+       ],
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "wrist-thumbR",
+      "turn": -50,
+      "tilt": 52,
+      "distance": 1.7
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 26,
+       "abd": 2,
+       "rot": 18
+      },
+      "elbowR": {
+       "flex": 47,
+       "rot": -40
+      },
+      "wristR": {
+       "flex": 0,
+       "dev": 24
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-thumbR",
+       "who": "ask",
+       "text": "痛みが出た所で止め、場所を聞く"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "wrist-thumbL",
+      "turn": 50,
+      "tilt": 52,
+      "distance": 1.7
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 26,
+       "abd": 2,
+       "rot": 18
+      },
+      "elbowL": {
+       "flex": 47,
+       "rot": -40
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "wristL": {
+       "flex": 0,
+       "dev": 30
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbL",
+       "who": "op",
+       "text": "反対側と比べる"
+      }
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  "froment": {
+   "side": null,
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "wristR",
+      "turn": 0,
+      "tilt": 58,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 24,
+       "abd": 22,
+       "rot": 47
+      },
+      "elbowL": {
+       "flex": 85,
+       "rot": -91
+      },
+      "shoulderR": {
+       "flex": 24,
+       "abd": 22,
+       "rot": 47
+      },
+      "elbowR": {
+       "flex": 85,
+       "rot": -91
+      },
+      "wristR": {
+       "flex": -17
+      },
+      "wristL": {
+       "flex": -17
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbR",
+       "who": "self",
+       "text": "親指と示指の横で、紙をはさむ"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "wristR",
+      "turn": 0,
+      "tilt": 58,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 24,
+       "abd": 22,
+       "rot": 47
+      },
+      "elbowL": {
+       "flex": 85,
+       "rot": -91
+      },
+      "shoulderR": {
+       "flex": 24,
+       "abd": 22,
+       "rot": 47
+      },
+      "elbowR": {
+       "flex": 85,
+       "rot": -91
+      },
+      "wristR": {
+       "flex": -17
+      },
+      "wristL": {
+       "flex": -17
+      }
+     },
+     "hands": [
+      {
+       "at": "hand-backR",
+       "who": "self",
+       "text": "左右の反対の向きへ引っ張る"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "hand-backR",
+       "dir": [
+        -1,
+        0,
+        0
+       ],
+       "who": "self"
+      },
+      {
+       "at": "hand-backL",
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "wristR",
+      "turn": 0,
+      "tilt": 58,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 24,
+       "abd": 22,
+       "rot": 47
+      },
+      "elbowL": {
+       "flex": 85,
+       "rot": -91
+      },
+      "shoulderR": {
+       "flex": 24,
+       "abd": 22,
+       "rot": 47
+      },
+      "elbowR": {
+       "flex": 85,
+       "rot": -91
+      },
+      "wristR": {
+       "flex": -17
+      },
+      "wristL": {
+       "flex": -17
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbR",
+       "who": "ask",
+       "text": "親指の先の関節が曲がるか"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "wristR",
+      "turn": 0,
+      "tilt": 58,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 24,
+       "abd": 22,
+       "rot": 47
+      },
+      "elbowL": {
+       "flex": 85,
+       "rot": -91
+      },
+      "shoulderR": {
+       "flex": 24,
+       "abd": 22,
+       "rot": 47
+      },
+      "elbowR": {
+       "flex": 85,
+       "rot": -91
+      },
+      "wristR": {
+       "flex": -17
+      },
+      "wristL": {
+       "flex": -17
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbR",
+       "who": "ask",
+       "text": "左右の親指の形を比べる"
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "sit",
+     "view": {
+      "at": "wristR",
+      "turn": -30,
+      "tilt": 50,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 24,
+       "abd": 22,
+       "rot": 47
+      },
+      "elbowL": {
+       "flex": 85,
+       "rot": -91
+      },
+      "shoulderR": {
+       "flex": 24,
+       "abd": 22,
+       "rot": 47
+      },
+      "elbowR": {
+       "flex": 85,
+       "rot": -91
+      },
+      "wristR": {
+       "flex": -17
+      },
+      "wristL": {
+       "flex": -17
+      }
+     },
+     "hands": [
+      {
+       "at": "hand-backR",
+       "who": "ask",
+       "text": "小指側のしびれと、骨の間のやせ"
+      }
+     ]
+    }
+   ]
   }
  }
 }

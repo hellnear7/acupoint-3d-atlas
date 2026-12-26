@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "regions": [
+  {
+   "id": "neck",
+   "name": "首・腕の神経"
+  },
+  {
+   "id": "shoulder",
+   "name": "肩"
+  },
+  {
+   "id": "elbow",
+   "name": "肘"
+  },
+  {
+   "id": "hand",
+   "name": "手首・手"
+  },
+  {
+   "id": "back",
+   "name": "腰・骨盤"
+  },
+  {
+   "id": "hip",
+   "name": "股関節"
+  },
+  {
+   "id": "knee",
+   "name": "膝"
+  },
+  {
+   "id": "foot",
+   "name": "足"
+  }
+ ],
+ "files": [
+  "upper.json"
+ ]
+}
