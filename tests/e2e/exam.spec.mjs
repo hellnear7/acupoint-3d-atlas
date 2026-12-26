@@ -45,6 +45,7 @@ test('最初に危険なサインを確認し、当てはまれば検査を進�
   await app.choose('yes');
   await expect(app.$('#outcome')).toHaveAttribute('data-outcome', 'refer-now');
   await expect(app.$('#outcome')).toContainText('119 番');
+  await expect(app.$('.exam')).toContainText('診断の代わりにはならない');
   await expect(app.$('[data-answer]')).toHaveCount(0);
   // 1 つ前に戻って答え直せる。どの段階でも、あるときと分からないときは検査に進まない
   await app.$('#btn-exam-back').click();

@@ -231,7 +231,8 @@ export function createExam(ctx) {
     if (o.kind === 'refer') return [
       h('div', { class: `note outcome ${o.urgency}`, id: 'outcome', dataset: { outcome: o.id } }, h('h2', {}, o.title), h('p', {}, o.text)),
       h('p', { class: 'muted' }, last.alert ? `「${exam.item(last.node)?.name ?? exam.label(last.node)}」で気づいた危険なサインによる。` : `「${exam.item(last.node).name}」で「${exam.answer(last.node, last.answer).label}」を選んだため。`),
-      sec('すること', list(o.do)), unsure(o.unverified), o.sources.length > 0 && h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList(o.sources)), again];
+      sec('すること', list(o.do)), unsure(o.unverified), h('p', { class: 'note warn' }, '学習用で、診断の代わりにはならない。本当に困っている人がいるときは、このアプリで判断せず、医療機関に相談する。'),
+      o.sources.length > 0 && h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList(o.sources)), again];
     const s = exam.summary(path);
     const reasons = r => [r.supports.length > 0 && h('p', {}, '支える所見: ', r.supports.map(x => `${x.item}（${x.answer}）`).join('、')), r.opposes.length > 0 && h('p', {}, '反する所見: ', r.opposes.map(x => `${x.item}（${x.answer}）`).join('、'))];
     const { undetermined, followUp } = exam.data;
