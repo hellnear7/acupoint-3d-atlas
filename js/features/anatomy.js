@@ -3,6 +3,7 @@ import { h, icon, ruby, replace } from '../ui/dom.js';
 import { makeDisplay } from '../ui/display.js';
 import { focusItem, defaultSide } from '../ui/focus.js';
 import { inTiers } from '../core/points.js';
+import { articleParts } from './article.js';
 
 const KINDS = { muscle: '筋肉', bone: '骨' };
 const CATEGORY = { connective: '腱・筋膜', tooth: '歯', cavity: '空洞' };
@@ -25,6 +26,10 @@ export function createAnatomy(ctx) {
   /** side は詳細で選んだ側、tapped は 3D で押した側。 */
   let side = null, tapped = null, focused = null;
   const viewSide = () => (layers.hasSides(selected.kind, selected.parts) ? side ?? tapped ?? defaultSide(layers, selected) : null);
+
+  /** 起始・停止などの表。初めて図鑑を開いたときに読む。読めなくても、名前と場所は見られる。 */
+  let muscles = null;
+  const parts = articleParts({ kana: data.kana, source: id => muscles.sources.get(id) });
 
   labels.add('anatomy', h('div', { class: 'active' }), [[0, 0, 0]]);
 
@@ -83,7 +88,7 @@ export function createAnatomy(ctx) {
             h('button', { type: 'button', dataset: { side: v ?? 'both' }, 'aria-pressed': String(side === v), onclick: () => { side = v; showItem(); refresh3d(); focusItem(ctx, i, viewSide()); } }, l))),
           h('button', { type: 'button', class: 'btn', id: 'btn-hide', onclick: () => hide(i) }, icon('hide'), side ? `${side === 'l' ? '左' : '右'}だけ隠す` : 'この部位を隠す')),
         i.type === 'family' && section('含まれる部位', i.members.map(id => chip(anatomy.get(i.kind, id)))),
-        related(i), nearPoints(i), source(i)));
+        attachments(i), related(i), nearPoints(i), source(i)));
   }
   function hide(i) {
     hidden[i.kind].set(`${side ? (side === 'l' ? '左の' : '右の') : ''}${i.ja}`, side ? i.parts.map(p => `${p}.${side}`) : i.parts);
@@ -91,6 +96,18 @@ export function createAnatomy(ctx) {
   }
   const section = (title, chips) => h('section', {}, h('h3', {}, title), h('div', { class: 'chips' }, chips));
   const chip = i => h('a', { class: 'chip', href: `#/anatomy/${i.key}`, onclick: () => { crossing = i.kind !== kind; } }, ruby(i.ja, i.kana));
+  /** 起始・停止・支配神経・作用。部品だけの項目では、その部品を含むまとまりの表を出す。 */
+  function attachments(i) {
+    if (i.kind !== 'muscle' || !muscles) return null;
+    // 部品を含むまとまりがいくつもあるときは、一番小さいもの（脊柱起立筋より、腸肋筋）の表を出す
+    const own = muscles.byId.get(i.id), parent = own ? null : anatomy.items.filter(f => f.type === 'family' && f.kind === 'muscle' && muscles.byId.has(f.id) && i.parts.every(p => f.parts.includes(p))).sort((a, b) => a.parts.length - b.parts.length)[0];
+    const m = own ?? (parent && muscles.byId.get(parent.id));
+    if (!m) return null;
+    const row = (name, value) => value && [h('dt', {}, name), h('dd', {}, parts.text(value))];
+    return h('section', { dataset: { field: 'attachments' } }, h('h3', {}, parent ? `${parent.ja}の起始・停止・神経・作用` : '起始・停止・神経・作用', h('span', { class: `tag ${m.level === '必修' ? 'info' : ''}`, style: { 'margin-left': '8px' } }, m.level)),
+      h('dl', { class: 'facts' }, row('起始', m.origin), row('停止', m.insertion), row('神経', m.roots ? `${m.nerve}（${m.roots}）` : m.nerve), row('作用', m.action), row('確かめ方', m.test), row('覚書', m.note)),
+      parts.unsure(m.unverified), h('details', { class: 'cite' }, h('summary', {}, `出典（${m.sources.length}）`), parts.sources(m.sources)));
+  }
   function related(i) {
     const parents = anatomy.items.filter(f => f.type === 'family' && f.kind === i.kind && f !== i && i.members.every(m => f.members.includes(m)));
     return parents.length > 0 && section('まとまり', parents.map(chip));
@@ -134,6 +151,7 @@ export function createAnatomy(ctx) {
       active = true;
       if (shared.anatomySearch) { query.muscle = query.bone = shared.anatomySearch; region.muscle = region.bone = null; shared.anatomySearch = null; }
       entering = true;
+      muscles || ctx.loadMuscles().then(d => { if (!d) return; muscles = { byId: new Map(d.muscles.map(m => [m.id, m])), sources: new Map(d.sources.map(s => [s.id, s])) }; if (active && selected) showItem(); });
     },
     leave() {
       active = false;

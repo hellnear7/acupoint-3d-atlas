@@ -1,0 +1,3546 @@
+{
+ "version": 1,
+ "muscles": [
+  {
+   "id": "trapezius",
+   "origin": "上項線の内側部、外後頭隆起、項靱帯、第7頸椎〜第12胸椎の棘突起",
+   "insertion": "下行部: 鎖骨の外側 1/3。水平部: 肩峰と肩甲棘。上行部: 肩甲棘の内側部",
+   "nerve": "副神経（第11脳神経）、頸神経叢の枝",
+   "roots": "C3・C4",
+   "action": "下行部は肩甲骨を上げる。水平部は肩甲骨を内側へ引く。上行部は肩甲骨を下げる。上部と下部が一緒に働くと上方回旋",
+   "test": "肩をすくめる動きに抵抗をかけると、上部の筋腹を触れる。",
+   "note": "肩背部と胸部への刺鍼では、気胸を防ぐため、下にある肺までの深さを考えて刺す",
+   "level": "必修",
+   "sources": [
+    "funato-back",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo",
+    "jsam2025"
+   ],
+   "unverified": [
+    "頸神経叢の枝の働き: 支配神経に数える資料と、感覚（固有感覚）だけとする資料がある"
+   ]
+  },
+  {
+   "id": "latissimus-dorsi-muscle",
+   "origin": "第7胸椎〜第5腰椎の棘突起、仙骨、胸腰筋膜、腸骨稜、下位 3〜4 本の肋骨、肩甲骨の下角",
+   "insertion": "上腕骨の小結節稜",
+   "nerve": "胸背神経",
+   "roots": "C6〜C8",
+   "action": "肩の伸展・内転・内旋",
+   "test": "水平に上げた上腕を下ろす動きに抵抗をかけて、筋腹を触れる。せきをしたときの収縮も触れる。",
+   "note": "",
+   "level": "必修",
+   "sources": [
+    "funato-back",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C6〜C8 とする資料が多いが、C7・C8 とする資料もある",
+    "停止: 小結節稜とする資料と、結節間溝の底とする資料がある"
+   ]
+  },
+  {
+   "id": "levator-scapulae",
+   "origin": "第1〜第4頸椎の横突起",
+   "insertion": "肩甲骨の上角と、内側縁の上部",
+   "nerve": "肩甲背神経、頸神経叢の枝",
+   "roots": "C3〜C5",
+   "action": "肩甲骨を上げ、関節窩を下に向ける（下方回旋）",
+   "test": "",
+   "note": "肩背部と胸部への刺鍼では、気胸を防ぐため、下にある肺までの深さを考えて刺す",
+   "level": "必修",
+   "sources": [
+    "funato-back",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "dokkyo",
+    "jsam2025"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "rhomboid-major-muscle",
+   "origin": "第2〜第5胸椎の棘突起",
+   "insertion": "肩甲骨の内側縁（肩甲棘の高さより下）",
+   "nerve": "肩甲背神経",
+   "roots": "C4・C5",
+   "action": "肩甲骨を内側へ引き、下方回旋させる",
+   "test": "手のひらを後ろへ押す動きに抵抗をかけて、筋腹を触れる。",
+   "note": "肩背部と胸部への刺鍼では、気胸を防ぐため、下にある肺までの深さを考えて刺す",
+   "level": "必修",
+   "sources": [
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo",
+    "jsam2025"
+   ],
+   "unverified": [
+    "神経根: C4・C5 とする資料と、C5 だけとする資料がある"
+   ]
+  },
+  {
+   "id": "rhomboid-minor-muscle",
+   "origin": "項靱帯の下部、第7頸椎と第1胸椎の棘突起",
+   "insertion": "肩甲骨の内側縁（肩甲棘の根もとの高さ）",
+   "nerve": "肩甲背神経",
+   "roots": "C4・C5",
+   "action": "肩甲骨を内側へ引き、下方回旋させる",
+   "test": "大菱形筋と一緒に、手のひらを後ろへ押す動きで確かめる。",
+   "note": "肩背部と胸部への刺鍼では、気胸を防ぐため、下にある肺までの深さを考えて刺す",
+   "level": "必修",
+   "sources": [
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo",
+    "jsam2025"
+   ],
+   "unverified": [
+    "神経根: C4・C5 とする資料と、C5 だけとする資料がある"
+   ]
+  },
+  {
+   "id": "serratus-posterior-superior-muscle",
+   "origin": "項靱帯、第7頸椎〜第3胸椎の棘突起",
+   "insertion": "第2〜第5肋骨（肋骨角の外側）",
+   "nerve": "肋間神経",
+   "roots": "T1〜T5",
+   "action": "上位の肋骨を上げ、吸息を助ける",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-back",
+    "tt-upper",
+    "loyola-back",
+    "els-sps",
+    "wiki-list"
+   ],
+   "unverified": [
+    "停止: 第2〜第5肋骨、第1〜第4肋骨、第2〜第4肋骨とする資料がある",
+    "神経根: T1〜T4 とする資料と、T2〜T5 とする資料がある"
+   ]
+  },
+  {
+   "id": "serratus-posterior-inferior-muscle",
+   "origin": "第11胸椎〜第2腰椎の棘突起（胸腰筋膜を介する）",
+   "insertion": "第9〜第12肋骨（肋骨角の外側）",
+   "nerve": "肋間神経、肋下神経",
+   "roots": "T9〜T12",
+   "action": "下位の肋骨を引き下げる",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-back",
+    "tt-upper",
+    "loyola-back",
+    "wiki-list"
+   ],
+   "unverified": [
+    "呼吸での役割: 肋骨を下げて呼息を助けるとする資料と、吸息に協力するとする資料がある"
+   ]
+  },
+  {
+   "id": "splenius",
+   "origin": "頭板状筋: 項靱帯の下部、第7頸椎〜第3胸椎の棘突起。頸板状筋: 第3〜第6胸椎の棘突起",
+   "insertion": "頭板状筋: 側頭骨の乳様突起、上項線の外側部。頸板状筋: 第1〜第3頸椎の横突起",
+   "nerve": "頸神経の後枝",
+   "roots": "C2〜C6",
+   "action": "両側で頭と頸の伸展。片側で同じ側への側屈と回旋",
+   "test": "",
+   "note": "板状筋は同じ側へ、半棘筋は反対側へ回す",
+   "level": "発展",
+   "sources": [
+    "funato-back",
+    "tt-back",
+    "loyola-back",
+    "wiki-list"
+   ],
+   "unverified": [
+    "神経根: C2〜C6 とする資料のほか、頭板状筋は C3・C4、頸板状筋は C5・C6 とする資料がある"
+   ]
+  },
+  {
+   "id": "erector-spinae",
+   "origin": "仙骨の後面、腸骨稜、腰椎と下位胸椎の棘突起、肋骨、椎骨の横突起",
+   "insertion": "肋骨（肋骨角）、椎骨の横突起と棘突起、側頭骨の乳様突起",
+   "nerve": "脊髄神経の後枝（髄節ごと）",
+   "roots": "",
+   "action": "両側で脊柱の伸展。片側で同じ側への側屈",
+   "test": "",
+   "note": "腸肋筋・最長筋・棘筋をまとめた名前で、外側からこの順に並ぶ",
+   "level": "必修",
+   "sources": [
+    "funato-back",
+    "tt-back",
+    "loyola-back",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "iliocostalis",
+   "origin": "腰腸肋筋: 仙骨、腸骨稜、胸腰筋膜。胸腸肋筋: 下位 6 本の肋骨角。頸腸肋筋: 第3〜第6肋骨の肋骨角",
+   "insertion": "腰腸肋筋: 下位 6〜7 本の肋骨角。胸腸肋筋: 上位 6 本の肋骨角。頸腸肋筋: 第4〜第6頸椎の横突起",
+   "nerve": "脊髄神経の後枝（髄節ごと）",
+   "roots": "",
+   "action": "両側で脊柱の伸展。片側で同じ側への側屈",
+   "test": "",
+   "note": "脊柱起立筋のうち、いちばん外側にある",
+   "level": "発展",
+   "sources": [
+    "funato-back",
+    "tt-back",
+    "wiki-list",
+    "els-iliocostalis-colli",
+    "els-iliocostalis-thoracis"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "longissimus",
+   "origin": "胸最長筋: 仙骨、腸骨稜、腰椎の棘突起。頸最長筋: 上位胸椎の横突起。頭最長筋: 下位頸椎と上位胸椎の横突起",
+   "insertion": "胸最長筋: 胸椎と腰椎の横突起、第2〜第12肋骨。頸最長筋: 第2〜第6頸椎の横突起。頭最長筋: 側頭骨の乳様突起",
+   "nerve": "脊髄神経の後枝（髄節ごと）",
+   "roots": "",
+   "action": "両側で脊柱と頭の伸展。片側で同じ側への側屈。頭最長筋は頭を同じ側へ回す",
+   "test": "",
+   "note": "脊柱起立筋のうち、腸肋筋の内側にある",
+   "level": "発展",
+   "sources": [
+    "funato-back",
+    "tt-back",
+    "els-longissimus",
+    "els-longissimus-thoracis",
+    "els-longissimus-capitis"
+   ],
+   "unverified": [
+    "頭最長筋の起始: 第3頸椎〜第3胸椎とする資料と、第4頸椎〜第4胸椎とする資料がある",
+    "頸最長筋の停止の下の端: 第5頸椎とする資料と、第6頸椎とする資料がある"
+   ]
+  },
+  {
+   "id": "spinalis",
+   "origin": "胸棘筋: 第11胸椎〜第2腰椎の棘突起。頸棘筋: 項靱帯の下部、第7頸椎〜第2胸椎の棘突起",
+   "insertion": "胸棘筋: 上位胸椎の棘突起。頸棘筋: 第2〜第4頸椎の棘突起",
+   "nerve": "脊髄神経の後枝（髄節ごと）",
+   "roots": "",
+   "action": "脊柱の伸展。側屈を助ける",
+   "test": "",
+   "note": "脊柱起立筋のうち、いちばん内側にある",
+   "level": "発展",
+   "sources": [
+    "funato-back",
+    "tt-back",
+    "els-spinalis"
+   ],
+   "unverified": [
+    "胸棘筋の起始の下の端: 第2腰椎とする資料と、第3腰椎とする資料がある"
+   ]
+  },
+  {
+   "id": "semispinalis",
+   "origin": "胸半棘筋: 下位胸椎の横突起。頸半棘筋: 上位胸椎の横突起、下位頸椎の関節突起",
+   "insertion": "胸半棘筋: 第6頸椎〜第4胸椎の棘突起。頸半棘筋: 第2〜第5頸椎の棘突起",
+   "nerve": "脊髄神経の後枝（髄節ごと）",
+   "roots": "",
+   "action": "両側で脊柱の伸展。片側で反対側への回旋",
+   "test": "",
+   "note": "同じ仲間の頭半棘筋は、後頭骨の上項線と下項線の間につき、頭を伸展する",
+   "level": "発展",
+   "sources": [
+    "funato-back",
+    "tt-back",
+    "loyola-back",
+    "wiki-list"
+   ],
+   "unverified": [
+    "胸半棘筋の起始: 第7〜第12胸椎とする資料と、第6〜第10胸椎とする資料がある"
+   ]
+  },
+  {
+   "id": "multifidus",
+   "origin": "仙骨の後面、後仙腸靱帯、腰椎の乳頭突起、胸椎の横突起、第4〜第7頸椎の関節突起",
+   "insertion": "起始から 2〜4 個上の椎骨の棘突起",
+   "nerve": "脊髄神経の後枝（髄節ごと）",
+   "roots": "",
+   "action": "脊柱を安定させる。両側で伸展。片側で同じ側への側屈と反対側への回旋",
+   "test": "",
+   "note": "半棘筋より深く、回旋筋より浅い所にあり、腰部でよく発達する",
+   "level": "発展",
+   "sources": [
+    "funato-back",
+    "tt-back",
+    "loyola-back"
+   ],
+   "unverified": [
+    "停止までの椎骨の数: 2〜4 個とする資料と、浅い線維は 3〜5 個とする資料がある"
+   ]
+  },
+  {
+   "id": "rotatores",
+   "origin": "椎骨の横突起",
+   "insertion": "1〜2 個上の椎骨の椎弓と棘突起の根もと",
+   "nerve": "脊髄神経の後枝（髄節ごと）",
+   "roots": "",
+   "action": "脊柱を反対側へ回す。伸展を助け、脊柱を安定させる",
+   "test": "",
+   "note": "横突棘筋のうち、いちばん深い",
+   "level": "発展",
+   "sources": [
+    "funato-back",
+    "tt-back",
+    "loyola-back"
+   ],
+   "unverified": [
+    "停止: 椎弓とする資料と、棘突起とする資料がある"
+   ]
+  },
+  {
+   "id": "interspinales",
+   "origin": "椎骨の棘突起の上縁",
+   "insertion": "1 つ上の椎骨の棘突起の下縁",
+   "nerve": "脊髄神経の後枝（髄節ごと）",
+   "roots": "",
+   "action": "脊柱の伸展を助ける",
+   "test": "",
+   "note": "頸部と腰部にあり、胸部では無いか、発達が弱い",
+   "level": "発展",
+   "sources": [
+    "funato-back",
+    "tt-back",
+    "loyola-back"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "sternocleidomastoid-muscle",
+   "origin": "胸骨頭: 胸骨柄の前面。鎖骨頭: 鎖骨の内側 1/3",
+   "insertion": "側頭骨の乳様突起、後頭骨の上項線の外側部",
+   "nerve": "副神経（第11脳神経）、頸神経叢の枝",
+   "roots": "C2・C3",
+   "action": "片側で頭を同じ側へ傾け、顔を反対側へ回す。両側で頸を前へ曲げ、オトガイを上げる。吸息も助ける",
+   "test": "",
+   "note": "右が縮むと、頭は右へ傾き、顔は左を向く",
+   "level": "必修",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "両側の作用: 頸の屈曲とする資料と、頸の後屈とする資料がある"
+   ]
+  },
+  {
+   "id": "platysma",
+   "origin": "胸の上部と肩の前面をおおう筋膜",
+   "insertion": "下顎骨の下縁、口角、顔の下部の皮膚",
+   "nerve": "顔面神経（第7脳神経）の頸枝",
+   "roots": "",
+   "action": "頸の皮膚を張る。口角を下へ引く",
+   "test": "",
+   "note": "頸にあるが表情筋の仲間で、頸神経ではなく顔面神経が支配する",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "digastric",
+   "origin": "前腹: 下顎骨の二腹筋窩。後腹: 側頭骨の乳突切痕",
+   "insertion": "中間腱で舌骨につく",
+   "nerve": "前腹: 顎舌骨筋神経（下顎神経の枝）。後腹: 顔面神経（第7脳神経）",
+   "roots": "",
+   "action": "舌骨を上げる。舌骨が固定されているときは、下顎を下げて口を開ける",
+   "test": "",
+   "note": "前腹と後腹で支配神経が違う",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "mylohyoid-muscle",
+   "origin": "下顎骨の顎舌骨筋線",
+   "insertion": "正中の縫線、舌骨体",
+   "nerve": "顎舌骨筋神経（下顎神経の枝）",
+   "roots": "",
+   "action": "舌骨と口の底を上げる。下顎を下げる",
+   "test": "",
+   "note": "左右が合わさって、口の底を作る",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "stylohyoid-muscle",
+   "origin": "側頭骨の茎状突起",
+   "insertion": "舌骨（体と大角）",
+   "nerve": "顔面神経（第7脳神経）",
+   "roots": "",
+   "action": "舌骨を後ろ上へ引く",
+   "test": "",
+   "note": "停止の近くで 2 つに分かれ、顎二腹筋の中間腱をはさむ",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "geniohyoid-muscle",
+   "origin": "下顎骨のオトガイ棘",
+   "insertion": "舌骨体",
+   "nerve": "舌下神経に伴って走る頸神経の枝",
+   "roots": "C1・C2",
+   "action": "舌骨を上げる。下顎を下げる",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "神経根: C1 とする資料と、C1・C2 とする資料がある"
+   ]
+  },
+  {
+   "id": "omohyoid-muscle",
+   "origin": "下腹: 肩甲骨の上縁（肩甲切痕の内側）。上腹: 中間腱",
+   "insertion": "下腹: 中間腱。上腹: 舌骨体",
+   "nerve": "頸神経ワナ",
+   "roots": "C1〜C4",
+   "action": "舌骨を下げて固定する",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "tt-n-head",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C1〜C3 とする資料と、C1〜C4 とする資料がある"
+   ]
+  },
+  {
+   "id": "sternohyoid-muscle",
+   "origin": "胸骨柄の後面、鎖骨の胸骨端",
+   "insertion": "舌骨体",
+   "nerve": "頸神経ワナ",
+   "roots": "C1〜C4",
+   "action": "舌骨を下げて固定する",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "tt-n-head",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C1〜C3 とする資料と、C1〜C4 とする資料がある"
+   ]
+  },
+  {
+   "id": "sternothyroid-muscle",
+   "origin": "胸骨柄の後面",
+   "insertion": "甲状軟骨の斜線",
+   "nerve": "頸神経ワナ",
+   "roots": "C1〜C4",
+   "action": "喉頭（甲状軟骨）を下げる",
+   "test": "",
+   "note": "胸骨舌骨筋より深い所にある",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "tt-n-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "神経根: C1〜C3 とする資料と、C1〜C4 とする資料がある"
+   ]
+  },
+  {
+   "id": "thyrohyoid-muscle",
+   "origin": "甲状軟骨の斜線",
+   "insertion": "舌骨体、舌骨の大角",
+   "nerve": "舌下神経に伴って走る頸神経の枝",
+   "roots": "C1・C2",
+   "action": "舌骨を下げる。舌骨が固定されているときは、喉頭を上げる",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "神経根: C1 とする資料と、C1・C2 とする資料がある"
+   ]
+  },
+  {
+   "id": "scalenus-anterior-muscle",
+   "origin": "第3〜第6頸椎の横突起（前結節）",
+   "insertion": "第1肋骨の前斜角筋結節",
+   "nerve": "頸神経の前枝",
+   "roots": "C5〜C7",
+   "action": "第1肋骨を上げて吸息を助ける。頸の屈曲と、同じ側への側屈",
+   "test": "",
+   "note": "中斜角筋との間（斜角筋隙）を、腕神経叢と鎖骨下動脈が通る",
+   "level": "必修",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "神経根: C5・C6 とする資料と、C5〜C7 とする資料がある"
+   ]
+  },
+  {
+   "id": "scalenus-medius-muscle",
+   "origin": "第2〜第7頸椎の横突起",
+   "insertion": "第1肋骨（鎖骨下動脈の溝の後ろ）",
+   "nerve": "頸神経の前枝",
+   "roots": "C3〜C8",
+   "action": "第1肋骨を上げて吸息を助ける。頸の同じ側への側屈",
+   "test": "",
+   "note": "前斜角筋との間（斜角筋隙）を、腕神経叢と鎖骨下動脈が通る",
+   "level": "必修",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "起始: 第2〜第7頸椎、第3〜第7頸椎、第2〜第6頸椎とする資料がある"
+   ]
+  },
+  {
+   "id": "scalenus-posterior-muscle",
+   "origin": "第5〜第7頸椎の横突起（後結節）",
+   "insertion": "第2肋骨の外側面",
+   "nerve": "頸神経の前枝",
+   "roots": "C6〜C8",
+   "action": "第2肋骨を上げて吸息を助ける。頸の同じ側への側屈",
+   "test": "",
+   "note": "斜角筋のうち、この筋だけが第2肋骨につく",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "起始: 第5〜第7頸椎、第5・第6頸椎、第4〜第6頸椎とする資料がある",
+    "神経根: C7・C8 とする資料と、C6〜C8 とする資料がある"
+   ]
+  },
+  {
+   "id": "longus-capitis-muscle",
+   "origin": "第3〜第6頸椎の横突起（前結節）",
+   "insertion": "後頭骨の底部",
+   "nerve": "頸神経の前枝",
+   "roots": "C1〜C4",
+   "action": "頭と頸の屈曲",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "longus-colli-muscle",
+   "origin": "第3頸椎〜第3胸椎の椎体の前面と、頸椎の横突起（前結節）",
+   "insertion": "環椎の前結節、第2〜第4頸椎の椎体、第5・第6頸椎の横突起（前結節）",
+   "nerve": "頸神経の前枝",
+   "roots": "C2〜C8",
+   "action": "頸の屈曲。側屈と回旋を助ける",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "神経根: C2〜C8、C2〜C7、C2〜C6 とする資料がある"
+   ]
+  },
+  {
+   "id": "rectus-anterior-capitis-muscle",
+   "origin": "環椎の外側塊と横突起",
+   "insertion": "後頭骨の底部",
+   "nerve": "頸神経の前枝",
+   "roots": "C1",
+   "action": "頭の屈曲",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "rectus-lateralis-capitis-muscle",
+   "origin": "環椎の横突起",
+   "insertion": "後頭骨の頸静脈突起",
+   "nerve": "頸神経の前枝",
+   "roots": "C1",
+   "action": "頭を同じ側へ傾ける",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-head",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "rectus-posterior-major-capitis-muscle",
+   "origin": "軸椎の棘突起",
+   "insertion": "後頭骨の下項線の外側部",
+   "nerve": "後頭下神経",
+   "roots": "C1",
+   "action": "頭の伸展。同じ側への回旋",
+   "test": "",
+   "note": "上頭斜筋・下頭斜筋とともに後頭下三角を囲み、三角の中を椎骨動脈が通る",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-back",
+    "loyola-back",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "rectus-posterior-minor-capitis-muscle",
+   "origin": "環椎の後結節",
+   "insertion": "後頭骨の下項線の内側部",
+   "nerve": "後頭下神経",
+   "roots": "C1",
+   "action": "頭の伸展",
+   "test": "",
+   "note": "後頭下筋の 1 つで、支配する後頭下神経は第1頸神経の後枝にあたる",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-back",
+    "loyola-back",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "obliquus-superior-capitis-muscle",
+   "origin": "環椎の横突起",
+   "insertion": "後頭骨（下項線の外側部の上）",
+   "nerve": "後頭下神経",
+   "roots": "C1",
+   "action": "頭の伸展と、同じ側への側屈",
+   "test": "",
+   "note": "後頭下三角の外側の縁を作る",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-back",
+    "loyola-back",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "回旋: 頭を同じ側へ回すとする資料もある"
+   ]
+  },
+  {
+   "id": "obliquus-inferior-capitis-muscle",
+   "origin": "軸椎の棘突起",
+   "insertion": "環椎の横突起",
+   "nerve": "後頭下神経",
+   "roots": "C1",
+   "action": "環椎を回し、顔を同じ側へ向ける",
+   "test": "",
+   "note": "名前に頭とあるが、頭蓋にはつかない",
+   "level": "発展",
+   "sources": [
+    "funato-neck",
+    "tt-back",
+    "loyola-back",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "masseter",
+   "origin": "浅部: 頬骨弓の前 2/3 の下縁。深部: 頬骨弓の後部の下縁",
+   "insertion": "下顎枝と下顎角の外面（咬筋粗面）",
+   "nerve": "咬筋神経（下顎神経の枝）",
+   "roots": "",
+   "action": "下顎を上げて口を閉じる",
+   "test": "歯をかみ合わせると、収縮した筋腹を見て触れる。",
+   "note": "咀嚼筋は、顔面神経ではなく下顎神経（三叉神経の枝）が支配する",
+   "level": "必修",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "temporalis-muscle",
+   "origin": "側頭窩、側頭筋膜",
+   "insertion": "下顎骨の筋突起",
+   "nerve": "深側頭神経（下顎神経の枝）",
+   "roots": "",
+   "action": "下顎を上げて口を閉じる。後部は下顎を後ろへ引く",
+   "test": "歯をかみ合わせると、耳の上で硬くなるのを触れる。",
+   "note": "",
+   "level": "必修",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "medial-pterygoid-muscle",
+   "origin": "蝶形骨の翼状突起外側板の内面（翼突窩）、上顎結節",
+   "insertion": "下顎角と下顎枝の内面",
+   "nerve": "内側翼突筋神経（下顎神経の枝）",
+   "roots": "",
+   "action": "下顎を上げて口を閉じる。下顎を前へ出す動きも助ける",
+   "test": "",
+   "note": "下顎枝を、外から咬筋、内から内側翼突筋がはさむ",
+   "level": "必修",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "lateral-pterygoid",
+   "origin": "上頭: 蝶形骨の大翼。下頭: 翼状突起外側板の外面",
+   "insertion": "上頭: 顎関節の関節包と関節円板。下頭: 下顎骨の関節突起（翼突筋窩）",
+   "nerve": "外側翼突筋神経（下顎神経の枝）",
+   "roots": "",
+   "action": "両側で下顎を前へ引き、口を開ける動きを助ける。片側で下顎を反対側へ動かす",
+   "test": "",
+   "note": "咀嚼筋のうち、口を開ける動きに働くのはこの筋だけ",
+   "level": "必修",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "frontalis-muscle",
+   "origin": "帽状腱膜",
+   "insertion": "眉と、眉間の皮膚",
+   "nerve": "顔面神経（第7脳神経）の側頭枝",
+   "roots": "",
+   "action": "眉を上げ、額に横のしわを作る",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "起始と停止: 帽状腱膜から眉とする資料と、眉の皮膚から帽状腱膜とする資料がある"
+   ]
+  },
+  {
+   "id": "occipitalis-muscle",
+   "origin": "後頭骨の上項線（最上項線）",
+   "insertion": "帽状腱膜",
+   "nerve": "顔面神経（第7脳神経）の後耳介神経",
+   "roots": "",
+   "action": "頭皮を後ろへ引く",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "orbicularis-oculi",
+   "origin": "眼窩部: 眼窩の内側縁と内側眼瞼靱帯。眼瞼部: 内側眼瞼靱帯",
+   "insertion": "眼窩部: 眼窩のまわりの皮膚。眼瞼部: 外側眼瞼縫線",
+   "nerve": "顔面神経（第7脳神経）の側頭枝と頬骨枝",
+   "roots": "",
+   "action": "まぶたを閉じる",
+   "test": "",
+   "note": "まぶたを上げる上眼瞼挙筋は、動眼神経が支配する",
+   "level": "必修",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "orbicularis-oris-muscle",
+   "origin": "口のまわりの表情筋の線維、口角の結合組織",
+   "insertion": "唇の皮膚と粘膜",
+   "nerve": "顔面神経（第7脳神経）の頬筋枝",
+   "roots": "",
+   "action": "口を閉じ、唇をすぼめて突き出す",
+   "test": "",
+   "note": "頬筋など、まわりの表情筋の線維が続いてくる",
+   "level": "発展",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "bucinator",
+   "origin": "上顎骨と下顎骨の歯槽突起（臼歯部）、翼突下顎縫線",
+   "insertion": "口角、口輪筋",
+   "nerve": "顔面神経（第7脳神経）の頬筋枝",
+   "roots": "",
+   "action": "頬を歯列に押し当てる。口の中の空気を吹き出す",
+   "test": "",
+   "note": "かむ動きを助けるが、咀嚼筋ではなく表情筋に入る",
+   "level": "発展",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "zygomaticus-major-muscle",
+   "origin": "頬骨",
+   "insertion": "口角",
+   "nerve": "顔面神経（第7脳神経）の頬骨枝と頬筋枝",
+   "roots": "",
+   "action": "口角を外上へ引く（笑いの表情）",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "corrugator-supercilii",
+   "origin": "前頭骨の内側部（眉弓の内側端）",
+   "insertion": "眉の皮膚",
+   "nerve": "顔面神経（第7脳神経）",
+   "roots": "",
+   "action": "眉を内側へ寄せ、眉間に縦のしわを作る",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "wiki-list"
+   ],
+   "unverified": [
+    "支配する枝: 側頭枝とする資料と、頬骨枝とする資料がある"
+   ]
+  },
+  {
+   "id": "depressor-anguli-oris",
+   "origin": "下顎骨の下縁（斜線）",
+   "insertion": "口角",
+   "nerve": "顔面神経（第7脳神経）の下顎縁枝",
+   "roots": "",
+   "action": "口角を下へ引く",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-head",
+    "tt-head",
+    "wiki-list"
+   ],
+   "unverified": [
+    "支配する枝: 頬筋枝も加える資料がある"
+   ]
+  },
+  {
+   "id": "pectoralis-major",
+   "origin": "鎖骨部: 鎖骨の内側 1/2。胸肋部: 胸骨の前面と上位の肋軟骨。腹部: 腹直筋鞘の前葉",
+   "insertion": "上腕骨の大結節稜",
+   "nerve": "内側胸筋神経、外側胸筋神経",
+   "roots": "C5〜T1",
+   "action": "肩の内転と内旋。鎖骨部は屈曲",
+   "test": "上腕を内転する動きに抵抗をかけると胸肋部を、水平より上に上げた上腕を前へ押す動きで鎖骨部を触れる。",
+   "note": "肩背部と胸部への刺鍼では、気胸を防ぐため、下にある肺までの深さを考えて刺す",
+   "level": "必修",
+   "sources": [
+    "funato-thorax",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo",
+    "jsam2025"
+   ],
+   "unverified": [
+    "神経根: C5〜C8 とする資料と、C5〜T1 とする資料がある",
+    "胸肋部がつく肋軟骨: 第6、第7までなど、資料で違う"
+   ]
+  },
+  {
+   "id": "pectoralis-minor-muscle",
+   "origin": "第3〜第5肋骨の前面",
+   "insertion": "肩甲骨の烏口突起",
+   "nerve": "内側胸筋神経",
+   "roots": "C7〜T1",
+   "action": "肩甲骨を前下へ引く。肩甲骨が固定されているときは、肋骨を上げて吸息を助ける",
+   "test": "",
+   "note": "肩背部と胸部への刺鍼では、気胸を防ぐため、下にある肺までの深さを考えて刺す",
+   "level": "必修",
+   "sources": [
+    "funato-thorax",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "wustl-arm",
+    "dokkyo",
+    "jsam2025"
+   ],
+   "unverified": [
+    "神経根: C8・T1 とする資料と、C7・C8 とする資料がある",
+    "起始: 第2〜第4肋骨とする資料もある"
+   ]
+  },
+  {
+   "id": "subclavius-muscle",
+   "origin": "第1肋骨と、その肋軟骨",
+   "insertion": "鎖骨の下面",
+   "nerve": "鎖骨下筋神経",
+   "roots": "C5・C6",
+   "action": "鎖骨を前下へ引いて固定する",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-thorax",
+    "tt-upper",
+    "loyola-upper",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C5 とする資料と、C5・C6 とする資料がある"
+   ]
+  },
+  {
+   "id": "serratus-anterior-muscle",
+   "origin": "第1〜第9肋骨の外側面",
+   "insertion": "肩甲骨の内側縁（肋骨面）",
+   "nerve": "長胸神経",
+   "roots": "C5〜C7",
+   "action": "肩甲骨を前へ引き出し、胸郭に押しつける。下部は肩甲骨を上方回旋させる",
+   "test": "壁を両手で押してもらい、肩甲骨の内側縁が浮き上がらないかを見る。",
+   "note": "長胸神経が麻痺すると、肩甲骨の内側縁が浮く翼状肩甲になる",
+   "level": "必修",
+   "sources": [
+    "funato-thorax",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": [
+    "起始の下の端: 第8肋骨とする資料と、第9肋骨とする資料がある"
+   ]
+  },
+  {
+   "id": "external-intercostal-muscles",
+   "origin": "上の肋骨の下縁",
+   "insertion": "下の肋骨の上縁",
+   "nerve": "肋間神経",
+   "roots": "T1〜T11",
+   "action": "肋骨を上げ、吸息に働く",
+   "test": "",
+   "note": "肋間への刺鍼では、下にある肺を傷つけて気胸を起こさないよう、深さに注意する",
+   "level": "必修",
+   "sources": [
+    "funato-thorax",
+    "tt-thorax",
+    "tt-n-thorax",
+    "loyola-thorax",
+    "dokkyo",
+    "jsam2025"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "internal-intercostal-muscles",
+   "origin": "下の肋骨の上縁",
+   "insertion": "上の肋骨の下縁",
+   "nerve": "肋間神経",
+   "roots": "T1〜T11",
+   "action": "肋骨を下げ、呼息に働く",
+   "test": "",
+   "note": "線維は後ろ下から前上へ走り、外肋間筋と交わる向きになる",
+   "level": "必修",
+   "sources": [
+    "funato-thorax",
+    "tt-thorax",
+    "tt-n-thorax",
+    "loyola-thorax",
+    "dokkyo"
+   ],
+   "unverified": [
+    "起始と停止: 上の肋骨の下縁から下の肋骨へ向かうと、逆に書く資料がある"
+   ]
+  },
+  {
+   "id": "innermost-intercostal-muscles",
+   "origin": "下の肋骨の上縁の内面",
+   "insertion": "上の肋骨の下縁の内面",
+   "nerve": "肋間神経",
+   "roots": "T1〜T11",
+   "action": "肋骨を下げ、呼息を助ける",
+   "test": "",
+   "note": "線維の向きは内肋間筋と同じで、内肋間筋との間を肋間神経と肋間動静脈が走る",
+   "level": "発展",
+   "sources": [
+    "funato-thorax",
+    "tt-thorax",
+    "tt-n-thorax",
+    "loyola-thorax",
+    "dokkyo"
+   ],
+   "unverified": [
+    "起始と停止: 上の肋骨から下の肋骨へ向かうと、逆に書く資料がある",
+    "作用: 肋骨を上げるとする資料もある"
+   ]
+  },
+  {
+   "id": "transversus-thoracis-muscle",
+   "origin": "胸骨体の下部と剣状突起の後面",
+   "insertion": "第2〜第6肋軟骨の内面",
+   "nerve": "肋間神経",
+   "roots": "T2〜T6",
+   "action": "肋軟骨を下げ、呼息に働く",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-thorax",
+    "tt-thorax",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "神経根: 第2〜第6肋間神経とする資料と、上部 6 本の肋間神経とする資料がある"
+   ]
+  },
+  {
+   "id": "levatores-costarum",
+   "origin": "第7頸椎〜第11胸椎の横突起",
+   "insertion": "短肋骨挙筋: すぐ下の肋骨。長肋骨挙筋: 2 つ下の肋骨",
+   "nerve": "脊髄神経の後枝",
+   "roots": "C7〜T11",
+   "action": "肋骨を上げ、吸息を助ける",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-thorax",
+    "tt-thorax",
+    "dokkyo",
+    "els-levatores-costarum",
+    "wiki-list"
+   ],
+   "unverified": [
+    "支配神経: 後枝とする資料が多いが、胸神経の前枝とする資料もある",
+    "神経根: C8〜T11 とする資料と、C7〜T11 とする資料がある"
+   ]
+  },
+  {
+   "id": "diaphragm",
+   "origin": "胸骨部: 剣状突起の後面。肋骨部: 下位 6 本の肋骨と肋軟骨の内面。腰椎部: 第1〜第3腰椎の椎体、内側弓状靱帯、外側弓状靱帯",
+   "insertion": "腱中心",
+   "nerve": "横隔神経",
+   "roots": "C3〜C5",
+   "action": "収縮すると下がって胸腔を広げる。吸息の主な筋",
+   "test": "",
+   "note": "大静脈孔・食道裂孔・大動脈裂孔の 3 つの孔がある",
+   "level": "必修",
+   "sources": [
+    "funato-thorax",
+    "tt-thorax",
+    "tt-n-thorax",
+    "loyola-thorax",
+    "dokkyo"
+   ],
+   "unverified": [
+    "腰椎部の右脚: 第4腰椎まで含む資料がある"
+   ]
+  },
+  {
+   "id": "rectus-abdominis-muscle",
+   "origin": "恥骨結合、恥骨稜",
+   "insertion": "第5〜第7肋軟骨、胸骨の剣状突起",
+   "nerve": "肋間神経、肋下神経",
+   "roots": "T7〜T12",
+   "action": "体幹の屈曲。腹圧を上げる",
+   "test": "あおむけで頭と肩を持ち上げてもらうと、筋腹と外側縁が浮き出る。",
+   "note": "3〜4 本の腱画で、筋腹がいくつかに分かれる",
+   "level": "必修",
+   "sources": [
+    "funato-abdomen",
+    "tt-abdomen",
+    "tt-n-abdomen",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "支配神経: 腸骨下腹神経と腸骨鼡径神経も加える資料がある"
+   ]
+  },
+  {
+   "id": "pyramidalis-muscle",
+   "origin": "恥骨（腹直筋の起始の前）",
+   "insertion": "白線の下部",
+   "nerve": "肋下神経",
+   "roots": "T12",
+   "action": "白線を張る",
+   "test": "",
+   "note": "小さな筋で、約 20% の人には無い",
+   "level": "発展",
+   "sources": [
+    "funato-abdomen",
+    "tt-abdomen",
+    "tt-n-abdomen",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "external-abdominal-oblique-muscle",
+   "origin": "第5〜第12肋骨の外面",
+   "insertion": "腸骨稜の前半、鼡径靱帯、恥骨結節、白線（腹直筋鞘を介する）",
+   "nerve": "肋間神経、肋下神経、腸骨下腹神経、腸骨鼡径神経",
+   "roots": "T7〜L2",
+   "action": "両側で体幹の屈曲と腹圧の上昇。片側で同じ側への側屈と、反対側への回旋",
+   "test": "",
+   "note": "右へ回るときは、左の外腹斜筋と右の内腹斜筋が一緒に働く",
+   "level": "必修",
+   "sources": [
+    "funato-abdomen",
+    "tt-abdomen",
+    "tt-n-abdomen",
+    "dokkyo",
+    "wiki-list",
+    "els-external-oblique"
+   ],
+   "unverified": [
+    "神経根: 腰神経を L1 までとする資料と、L2 までとする資料がある",
+    "支配神経: 腰神経の枝を入れず、第7〜第12胸神経だけとする資料がある"
+   ]
+  },
+  {
+   "id": "internal-abdominal-oblique-muscle",
+   "origin": "胸腰筋膜、腸骨稜の前 2/3、鼡径靱帯の外側部",
+   "insertion": "第10〜第12肋骨の下縁、白線（腹直筋鞘を介する）、恥骨稜",
+   "nerve": "肋間神経、肋下神経、腸骨下腹神経、腸骨鼡径神経",
+   "roots": "T7〜L2",
+   "action": "両側で体幹の屈曲と腹圧の上昇。片側で同じ側への側屈と、同じ側への回旋",
+   "test": "",
+   "note": "外腹斜筋とは、回旋の向きが逆になる",
+   "level": "必修",
+   "sources": [
+    "funato-abdomen",
+    "tt-abdomen",
+    "tt-n-abdomen",
+    "dokkyo",
+    "els-internal-oblique"
+   ],
+   "unverified": [
+    "神経根: 腰神経を L1 までとする資料と、L2 までとする資料がある",
+    "回旋の向き: 同じ側とする資料を採った。反対側と書く一覧もある"
+   ]
+  },
+  {
+   "id": "transversus-abdominis-muscle",
+   "origin": "第7〜第12肋軟骨の内面、胸腰筋膜、腸骨稜の前 2/3、鼡径靱帯の外側 1/3",
+   "insertion": "白線（腹直筋鞘を介する）、恥骨稜",
+   "nerve": "肋間神経、肋下神経、腸骨下腹神経、腸骨鼡径神経",
+   "roots": "T7〜L1",
+   "action": "腹部を締めて腹圧を上げる。強い呼息を助ける",
+   "test": "",
+   "note": "側腹部の 3 つの筋のうち、いちばん深い",
+   "level": "必修",
+   "sources": [
+    "funato-abdomen",
+    "tt-abdomen",
+    "tt-n-abdomen",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "腸骨稜からの起始: 前 2/3 とする資料と、前 3/4 とする資料がある"
+   ]
+  },
+  {
+   "id": "quadratus-lumborum-muscle",
+   "origin": "腸骨稜の後部、腸腰靱帯",
+   "insertion": "第12肋骨の下縁、第1〜第4腰椎の肋骨突起（横突起）",
+   "nerve": "肋下神経、腰神経の前枝",
+   "roots": "T12〜L4",
+   "action": "腰椎を同じ側へ側屈する。第12肋骨を下げて固定する",
+   "test": "",
+   "note": "腰の深い所で、脊柱起立筋より前にある",
+   "level": "必修",
+   "sources": [
+    "funato-abdomen",
+    "funato-back",
+    "tt-abdomen",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "神経根: T12〜L3 とする資料と、T12〜L4 とする資料がある"
+   ]
+  },
+  {
+   "id": "levator-ani",
+   "origin": "恥骨尾骨筋: 恥骨の後面。腸骨尾骨筋: 肛門挙筋腱弓と坐骨棘",
+   "insertion": "尾骨、肛門尾骨靱帯",
+   "nerve": "仙骨神経の前枝、陰部神経",
+   "roots": "S3・S4",
+   "action": "骨盤底を上げて、骨盤の臓器を支える",
+   "test": "",
+   "note": "尾骨筋とともに骨盤隔膜を作る",
+   "level": "発展",
+   "sources": [
+    "funato-abdomen",
+    "tt-pelvis",
+    "tt-n-pelvis",
+    "dokkyo",
+    "wiki-list"
+   ],
+   "unverified": [
+    "支配神経: 仙骨神経の枝とする資料と、陰部神経とする資料がある"
+   ]
+  },
+  {
+   "id": "coccygeus-muscle",
+   "origin": "坐骨棘",
+   "insertion": "仙骨下部と尾骨の外側縁",
+   "nerve": "仙骨神経の前枝",
+   "roots": "S3〜S5",
+   "action": "骨盤底を支える",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "tt-pelvis",
+    "tt-n-pelvis",
+    "els-coccygeus",
+    "wiki-list"
+   ],
+   "unverified": [
+    "神経根: S3・S4 とする資料と、S4・S5 とする資料がある"
+   ]
+  },
+  {
+   "id": "external-anal-sphincter",
+   "origin": "会陰腱中心",
+   "insertion": "肛門を囲み、肛門尾骨靱帯で尾骨につく",
+   "nerve": "陰部神経の枝（下直腸神経）",
+   "roots": "S2〜S4",
+   "action": "肛門を閉じる",
+   "test": "",
+   "note": "外肛門括約筋は横紋筋、内肛門括約筋は平滑筋",
+   "level": "発展",
+   "sources": [
+    "funato-abdomen",
+    "tt-pelvis",
+    "tt-n-pelvis",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "deltoid",
+   "origin": "鎖骨部: 鎖骨の外側 1/3。肩峰部: 肩峰。肩甲棘部: 肩甲棘",
+   "insertion": "上腕骨の三角筋粗面",
+   "nerve": "腋窩神経",
+   "roots": "C5・C6",
+   "action": "肩の外転。鎖骨部は屈曲と内旋、肩甲棘部は伸展と外旋",
+   "test": "上腕を外転する動きに抵抗をかけて、前部と中部を触れる。後部は、外転した上腕を後ろへ引く動きで触れる。",
+   "note": "外転の始まりは棘上筋が担う",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "supraspinatus-muscle",
+   "origin": "肩甲骨の棘上窩",
+   "insertion": "上腕骨の大結節の上部",
+   "nerve": "肩甲上神経",
+   "roots": "C4〜C6",
+   "action": "肩の外転（始まりを担う）。上腕骨頭を関節窩に引きつける",
+   "test": "上腕を外転する動きに抵抗をかけて、棘上窩で筋腹を触れる。",
+   "note": "回旋筋腱板の 1 つで、刺鍼では、気胸を防ぐため、下にある肺までの深さを考えて刺す",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo",
+    "jsam2025"
+   ],
+   "unverified": [
+    "神経根: C5・C6 とする資料が多いが、C4〜C6 とする資料もある"
+   ]
+  },
+  {
+   "id": "infraspinatus-muscle",
+   "origin": "肩甲骨の棘下窩",
+   "insertion": "上腕骨の大結節の中部",
+   "nerve": "肩甲上神経",
+   "roots": "C5・C6",
+   "action": "肩の外旋。上腕骨頭を関節窩に引きつける",
+   "test": "肘を直角に曲げ、上腕を外旋する動きに抵抗をかけて、筋腹を触れる。",
+   "note": "回旋筋腱板の 1 つ",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "teres-minor-muscle",
+   "origin": "肩甲骨の外側縁の上部",
+   "insertion": "上腕骨の大結節の下部",
+   "nerve": "腋窩神経",
+   "roots": "C5・C6",
+   "action": "肩の外旋。上腕骨頭を関節窩に引きつける",
+   "test": "",
+   "note": "回旋筋腱板の 1 つで、隣の棘下筋とは支配神経が違う",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "teres-major-muscle",
+   "origin": "肩甲骨の下角の後面",
+   "insertion": "上腕骨の小結節稜",
+   "nerve": "肩甲下神経",
+   "roots": "C5〜C7",
+   "action": "肩の内旋と内転。伸展を助ける",
+   "test": "上げた上腕を内転する動きに抵抗をかけて、筋腹を触れる。",
+   "note": "名前は似ているが、回旋筋腱板には入らず、小円筋とは回旋の向きも逆",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C5・C6、C6・C7、C5〜C7 とする資料がある"
+   ]
+  },
+  {
+   "id": "subscapularis-muscle",
+   "origin": "肩甲骨の肩甲下窩",
+   "insertion": "上腕骨の小結節",
+   "nerve": "肩甲下神経",
+   "roots": "C5〜C7",
+   "action": "肩の内旋。上腕骨頭を関節窩に引きつける",
+   "test": "",
+   "note": "回旋筋腱板のうち、この筋だけが小結節につき、内旋に働く",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C5・C6 とする資料と、C5〜C7 とする資料がある"
+   ]
+  },
+  {
+   "id": "biceps-brachii",
+   "origin": "長頭: 肩甲骨の関節上結節。短頭: 肩甲骨の烏口突起",
+   "insertion": "橈骨粗面、上腕二頭筋腱膜を介して前腕筋膜",
+   "nerve": "筋皮神経",
+   "roots": "C5・C6",
+   "action": "肘の屈曲、前腕の回外。肩の屈曲を助ける",
+   "test": "前腕を回外したまま肘を曲げる動きに抵抗をかけて、筋腹を触れる。",
+   "note": "長頭の腱は、上腕骨の結節間溝を通る",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "coracobrachialis-muscle",
+   "origin": "肩甲骨の烏口突起",
+   "insertion": "上腕骨の内側面の中央",
+   "nerve": "筋皮神経",
+   "roots": "C5〜C7",
+   "action": "肩の屈曲と内転",
+   "test": "",
+   "note": "筋皮神経が支配する 3 つの筋のうち、この筋だけは肘に働かない",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C5・C6 とする資料と、C5〜C7 とする資料がある"
+   ]
+  },
+  {
+   "id": "brachialis-muscle",
+   "origin": "上腕骨の前面の下半分",
+   "insertion": "尺骨の鈎状突起と尺骨粗面",
+   "nerve": "筋皮神経。外側の一部は橈骨神経",
+   "roots": "C5・C6",
+   "action": "肘の屈曲",
+   "test": "",
+   "note": "尺骨につくため、前腕の回内・回外にかかわらず肘を曲げる",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": [
+    "橈骨神経から入る枝: 書いていない資料と、C7 からとする資料がある"
+   ]
+  },
+  {
+   "id": "triceps-brachii",
+   "origin": "長頭: 肩甲骨の関節下結節。外側頭: 上腕骨の後面（橈骨神経溝の上）。内側頭: 上腕骨の後面（橈骨神経溝の下）",
+   "insertion": "尺骨の肘頭",
+   "nerve": "橈骨神経",
+   "roots": "C6〜C8",
+   "action": "肘の伸展。長頭は肩の伸展と内転も助ける",
+   "test": "肘を伸ばす動きに抵抗をかけて、長頭と外側頭を触れる。",
+   "note": "",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C6〜C8 とする資料が多いが、C5・C7・C8 と書く資料もある"
+   ]
+  },
+  {
+   "id": "anconeus-muscle",
+   "origin": "上腕骨の外側上顆",
+   "insertion": "肘頭の外側面、尺骨の後面の上部",
+   "nerve": "橈骨神経",
+   "roots": "C6〜T1",
+   "action": "肘の伸展を助ける",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "wustl-arm",
+    "wiki-list",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C6〜C8 とする資料と、C7〜T1 とする資料がある"
+   ]
+  },
+  {
+   "id": "pronator-teres",
+   "origin": "上腕頭: 上腕骨の内側上顆。尺骨頭: 尺骨の鈎状突起",
+   "insertion": "橈骨の外側面の中央",
+   "nerve": "正中神経",
+   "roots": "C6・C7",
+   "action": "前腕の回内。肘の屈曲を助ける",
+   "test": "前腕を回内する動きに抵抗をかけて、筋腹を触れる。",
+   "note": "正中神経が、上腕頭と尺骨頭の間を通る",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "flexor-carpi-radialis",
+   "origin": "上腕骨の内側上顆",
+   "insertion": "第2中手骨底（第3中手骨底にもつく）",
+   "nerve": "正中神経",
+   "roots": "C6・C7",
+   "action": "手関節の屈曲（掌屈）と外転（橈屈）",
+   "test": "手首を曲げながら橈側へ倒す動きに抵抗をかけて、腱を触れる。",
+   "note": "腱の橈側に沿って橈骨動脈が通り、脈を触れる",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "palmaris-longus-muscle",
+   "origin": "上腕骨の内側上顆",
+   "insertion": "手掌腱膜、屈筋支帯",
+   "nerve": "正中神経",
+   "roots": "C7・C8",
+   "action": "手関節の屈曲（掌屈）。手掌腱膜を張る",
+   "test": "手首を曲げると、手首の中央の皮膚の下に腱が浮き出る。",
+   "note": "約 20% の人には無く、ある人では、腱が橈側手根屈筋の腱の尺側に並ぶ",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "els-palmaris-longus",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "flexor-carpi-ulnaris",
+   "origin": "上腕頭: 上腕骨の内側上顆。尺骨頭: 尺骨の肘頭と後縁の上部",
+   "insertion": "豆状骨、有鈎骨鈎、第5中手骨底",
+   "nerve": "尺骨神経",
+   "roots": "C7〜T1",
+   "action": "手関節の屈曲（掌屈）と内転（尺屈）",
+   "test": "手首を曲げながら尺側へ倒す動きに抵抗をかけて、腱を触れる。",
+   "note": "尺骨神経が、上腕頭と尺骨頭の間を通って前腕に入る",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C7〜T1 とする資料と、C7・C8 とする資料がある"
+   ]
+  },
+  {
+   "id": "flexor-digitorum-superficialis",
+   "origin": "上腕尺骨頭: 上腕骨の内側上顆と尺骨の鈎状突起。橈骨頭: 橈骨の前面の上部",
+   "insertion": "第2〜第5指の中節骨",
+   "nerve": "正中神経",
+   "roots": "C7〜T1",
+   "action": "第2〜第5指の近位指節間関節（PIP）の屈曲。中手指節関節（MP）と手関節の屈曲も助ける",
+   "test": "基節骨を押さえ、近位指節間関節を曲げる動きに抵抗をかける。",
+   "note": "停止の手前で腱が 2 つに分かれ、その間を深指屈筋の腱が通る",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "flexor-digitorum-profundus",
+   "origin": "尺骨の前面と内側面の上部、前腕骨間膜",
+   "insertion": "第2〜第5指の末節骨底",
+   "nerve": "橈側の半分: 正中神経（前骨間神経）。尺側の半分: 尺骨神経",
+   "roots": "C7〜T1",
+   "action": "第2〜第5指の遠位指節間関節（DIP）の屈曲。手関節の屈曲を助ける",
+   "test": "中節骨を押さえ、遠位指節間関節を曲げる動きに抵抗をかける。",
+   "note": "1 つの筋を、正中神経と尺骨神経の 2 つが支配する",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C7・C8 とする資料と、C8・T1 とする資料がある"
+   ]
+  },
+  {
+   "id": "flexor-pollicis-longus",
+   "origin": "橈骨の前面、前腕骨間膜",
+   "insertion": "母指の末節骨底",
+   "nerve": "正中神経の枝（前骨間神経）",
+   "roots": "C7〜T1",
+   "action": "母指の指節間関節（IP）の屈曲。中手指節関節（MP）の屈曲も助ける",
+   "test": "母指の基節骨を押さえ、末節骨を曲げる動きに抵抗をかける。",
+   "note": "",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wiki-list",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C7・C8 とする資料と、C8・T1 とする資料がある"
+   ]
+  },
+  {
+   "id": "pronator-quadratus",
+   "origin": "尺骨の前面の下 1/4",
+   "insertion": "橈骨の前面の下 1/4",
+   "nerve": "正中神経の枝（前骨間神経）",
+   "roots": "C8・T1",
+   "action": "前腕の回内",
+   "test": "",
+   "note": "前腕の屈筋群のうち、いちばん深い所にある",
+   "level": "発展",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "brachioradialis-muscle",
+   "origin": "上腕骨の外側顆上稜の上 2/3",
+   "insertion": "橈骨の茎状突起の根もと",
+   "nerve": "橈骨神経",
+   "roots": "C5〜C7",
+   "action": "肘の屈曲。回内した前腕と回外した前腕を、中間位へ戻す",
+   "test": "前腕を回内と回外の中間位にして、肘を曲げる動きに抵抗をかけ、筋腹を触れる。",
+   "note": "橈骨神経が支配する筋だが、肘を伸ばすのではなく曲げる",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "wiki-list",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C5・C6 とする資料が多いが、C5〜C7 とする資料もある"
+   ]
+  },
+  {
+   "id": "extensor-carpi-radialis-longus",
+   "origin": "上腕骨の外側顆上稜の下 1/3",
+   "insertion": "第2中手骨底の背側",
+   "nerve": "橈骨神経",
+   "roots": "C5〜C7",
+   "action": "手関節の伸展（背屈）と外転（橈屈）",
+   "test": "手首を反らしながら橈側へ倒す動きに抵抗をかけて、筋腹と腱を触れる。",
+   "note": "",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C5・C6 とする資料と、C6・C7 とする資料がある"
+   ]
+  },
+  {
+   "id": "extensor-carpi-radialis-brevis",
+   "origin": "上腕骨の外側上顆",
+   "insertion": "第3中手骨底の背側",
+   "nerve": "橈骨神経の深枝",
+   "roots": "C7・C8",
+   "action": "手関節の伸展（背屈）と外転（橈屈）",
+   "test": "",
+   "note": "長橈側手根伸筋は第2中手骨、この筋は第3中手骨につく",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "els-ecrb",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "extensor-digitorum",
+   "origin": "上腕骨の外側上顆",
+   "insertion": "第2〜第5指の指背腱膜（中節骨と末節骨の底につく）",
+   "nerve": "橈骨神経の枝（深枝、後骨間神経）",
+   "roots": "C6〜C8",
+   "action": "第2〜第5指の伸展。手関節の伸展（背屈）を助ける",
+   "test": "手を支え、中手指節関節を伸ばした位置を保ってもらい、抵抗をかけて筋腹を触れる。",
+   "note": "手の背で、腱どうしが腱間結合でつながる",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C7・C8 とする資料が多いが、C6〜C8 とする資料もある"
+   ]
+  },
+  {
+   "id": "extensor-digiti-minimi",
+   "origin": "上腕骨の外側上顆（総指伸筋と共通の腱）",
+   "insertion": "小指の指背腱膜",
+   "nerve": "橈骨神経の枝（深枝、後骨間神経）",
+   "roots": "C7・C8",
+   "action": "小指の伸展",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "wiki-list",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "extensor-carpi-ulnaris",
+   "origin": "上腕頭: 上腕骨の外側上顆。尺骨頭: 尺骨の後縁",
+   "insertion": "第5中手骨底の背側",
+   "nerve": "橈骨神経の枝（深枝、後骨間神経）",
+   "roots": "C7・C8",
+   "action": "手関節の伸展（背屈）と内転（尺屈）",
+   "test": "手首を反らしながら尺側へ倒す動きに抵抗をかけて、筋腹と腱を触れる。",
+   "note": "",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "supinator",
+   "origin": "上腕骨の外側上顆、尺骨の回外筋稜、橈骨輪状靱帯",
+   "insertion": "橈骨の上部 1/3 の外側面",
+   "nerve": "橈骨神経の深枝",
+   "roots": "C5〜C7",
+   "action": "前腕の回外",
+   "test": "肘を伸ばしたまま、前腕を回外する動きに抵抗をかける。",
+   "note": "橈骨神経の深枝が、この筋を貫いて前腕の後ろへ出る",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C5・C6、C6、C6・C7 とする資料がある"
+   ]
+  },
+  {
+   "id": "abductor-pollicis-longus",
+   "origin": "尺骨と橈骨の後面、前腕骨間膜",
+   "insertion": "第1中手骨底",
+   "nerve": "橈骨神経の枝（深枝、後骨間神経）",
+   "roots": "C7・C8",
+   "action": "母指の外転。手根中手関節（CM）の伸展",
+   "test": "母指を、手のひらと直角の向きに開く動きに抵抗をかけて、腱を触れる。",
+   "note": "短母指伸筋の腱と並んで、手首の橈側を通る",
+   "level": "発展",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "extensor-pollicis-brevis",
+   "origin": "橈骨の後面、前腕骨間膜",
+   "insertion": "母指の基節骨底",
+   "nerve": "橈骨神経の枝（深枝、後骨間神経）",
+   "roots": "C7・C8",
+   "action": "母指の中手指節関節（MP）の伸展",
+   "test": "母指の中手指節関節を伸ばす動きに抵抗をかけて、腱を触れる。",
+   "note": "長母指外転筋の腱とともに、手首にできるくぼみ（嗅ぎタバコ入れ）の橈側の縁を作る",
+   "level": "発展",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "extensor-pollicis-longus",
+   "origin": "尺骨の後面の中央 1/3、前腕骨間膜",
+   "insertion": "母指の末節骨底",
+   "nerve": "橈骨神経の枝（深枝、後骨間神経）",
+   "roots": "C7・C8",
+   "action": "母指の指節間関節（IP）の伸展",
+   "test": "母指の指節間関節を伸ばす動きに抵抗をかけて、腱を触れる。",
+   "note": "手首にできるくぼみ（嗅ぎタバコ入れ）の尺側の縁を作る",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "extensor-indicis",
+   "origin": "尺骨の後面の下部、前腕骨間膜",
+   "insertion": "示指の指背腱膜",
+   "nerve": "橈骨神経の枝（深枝、後骨間神経）",
+   "roots": "C7・C8",
+   "action": "示指の伸展。手関節の伸展（背屈）を助ける",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": [
+    "起始: 尺骨と骨間膜とする資料と、尺骨だけとする資料がある"
+   ]
+  },
+  {
+   "id": "abductor-pollicis-brevis",
+   "origin": "屈筋支帯、舟状骨結節、大菱形骨",
+   "insertion": "母指の基節骨底の橈側",
+   "nerve": "正中神経",
+   "roots": "C8・T1",
+   "action": "母指の外転",
+   "test": "母指を、手のひらと直角の向きに開く動きに抵抗をかける。",
+   "note": "母指球のいちばん浅い所にある",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "flexor-pollicis-brevis",
+   "origin": "浅頭: 屈筋支帯、大菱形骨。深頭: 遠位手根骨",
+   "insertion": "母指の基節骨底の橈側",
+   "nerve": "浅頭: 正中神経。深頭: 尺骨神経",
+   "roots": "C8・T1",
+   "action": "母指の中手指節関節（MP）の屈曲",
+   "test": "",
+   "note": "浅頭と深頭の間を、長母指屈筋の腱が通る",
+   "level": "発展",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "支配神経: 正中神経だけを書く資料と、尺骨神経も加える資料がある"
+   ]
+  },
+  {
+   "id": "opponens-pollicis-muscle",
+   "origin": "屈筋支帯、大菱形骨",
+   "insertion": "第1中手骨の橈側縁",
+   "nerve": "正中神経",
+   "roots": "C8・T1",
+   "action": "母指の対立",
+   "test": "母指で小指のつけ根に触れる動きに抵抗をかける。",
+   "note": "母指球の筋では、この筋だけが中手骨につく",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: C8・T1 とする資料が多いが、C6・C7 と書く資料もある"
+   ]
+  },
+  {
+   "id": "adductor-pollicis",
+   "origin": "斜頭: 有頭骨、第2・第3中手骨底。横頭: 第3中手骨の掌側面",
+   "insertion": "母指の基節骨底の尺側",
+   "nerve": "尺骨神経の深枝",
+   "roots": "C8・T1",
+   "action": "母指の内転",
+   "test": "母指を手のひらに近づける動きに抵抗をかける。",
+   "note": "母指を動かす筋だが、正中神経ではなく尺骨神経が支配する",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "abductor-digiti-minimi-of-hand",
+   "origin": "豆状骨",
+   "insertion": "小指の基節骨底の尺側",
+   "nerve": "尺骨神経の深枝",
+   "roots": "C8・T1",
+   "action": "小指の外転",
+   "test": "手の背と指を机につけ、小指を外へ開く動きに抵抗をかけて、筋腹を触れる。",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "flexor-digiti-minimi-of-hand",
+   "origin": "有鈎骨鈎、屈筋支帯",
+   "insertion": "小指の基節骨底",
+   "nerve": "尺骨神経の深枝",
+   "roots": "C8・T1",
+   "action": "小指の中手指節関節（MP）の屈曲",
+   "test": "指節間関節を伸ばしたまま、小指をつけ根から曲げる動きに抵抗をかける。",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "opponens-digiti-minimi-muscle-of-hand",
+   "origin": "有鈎骨鈎、屈筋支帯",
+   "insertion": "第5中手骨の尺側縁",
+   "nerve": "尺骨神経の深枝",
+   "roots": "C8・T1",
+   "action": "小指の対立",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "lumbrical-muscles-of-hand",
+   "origin": "深指屈筋の腱",
+   "insertion": "第2〜第5指の指背腱膜（橈側）",
+   "nerve": "第1・第2: 正中神経。第3・第4: 尺骨神経の深枝",
+   "roots": "C8・T1",
+   "action": "第2〜第5指の中手指節関節（MP）の屈曲と、指節間関節（IP）の伸展",
+   "test": "",
+   "note": "骨ではなく腱から始まる",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "dorsal-interossei-muscles-of-hand",
+   "origin": "隣り合う中手骨の向かい合う面",
+   "insertion": "第2〜第4指の基節骨底と指背腱膜",
+   "nerve": "尺骨神経の深枝",
+   "roots": "C8・T1",
+   "action": "中指を中心に、指を開く（外転）。中手指節関節（MP）の屈曲と、指節間関節（IP）の伸展",
+   "test": "手のひらを机につけ、示指を母指の側へ開く動きに抵抗をかけて、第1背側骨間筋を触れる。",
+   "note": "背側は外転、掌側は内転と覚える",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "wustl-arm",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "palmar-interossei-muscles",
+   "origin": "第2・第4・第5中手骨の掌側面",
+   "insertion": "第2・第4・第5指の基節骨底と指背腱膜",
+   "nerve": "尺骨神経の深枝",
+   "roots": "C8・T1",
+   "action": "中指に向けて、指を閉じる（内転）。中手指節関節（MP）の屈曲と、指節間関節（IP）の伸展",
+   "test": "手のひらを机につけ、示指を中指の側へ閉じる動きに抵抗をかける。",
+   "note": "中指には、掌側骨間筋がつかない",
+   "level": "必修",
+   "sources": [
+    "funato-upper",
+    "tt-upper",
+    "uw",
+    "loyola-upper",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "数: 3 つとする資料が多いが、母指の分も数えて 4 つとする資料もある"
+   ]
+  },
+  {
+   "id": "iliopsoas",
+   "origin": "大腰筋: 第12胸椎〜第5腰椎の椎体と椎間円板、腰椎の肋骨突起（横突起）。腸骨筋: 腸骨窩",
+   "insertion": "大腿骨の小転子",
+   "nerve": "大腰筋: 腰神経叢の枝。腸骨筋: 大腿神経",
+   "roots": "L1〜L4",
+   "action": "股関節の屈曲。大腿が固定されているときは、体幹を前へ曲げる",
+   "test": "股関節と膝を曲げた位置で、大腿をさらに上げる動きに抵抗をかける。",
+   "note": "鼡径靱帯の下をくぐって大腿に出る",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L1〜L3 とする資料が多いが、L2〜L4 とする資料もある",
+    "大腰筋の起始の下の端: 第4腰椎とする資料と、第5腰椎とする資料がある"
+   ]
+  },
+  {
+   "id": "gluteus-maximus-muscle",
+   "origin": "腸骨の外面（後殿筋線の後ろ）、仙骨と尾骨の後面、仙結節靱帯",
+   "insertion": "腸脛靱帯、大腿骨の殿筋粗面",
+   "nerve": "下殿神経",
+   "roots": "L5〜S2",
+   "action": "股関節の伸展と外旋",
+   "test": "うつ伏せで脚を持ち上げる動きに抵抗をかけて、筋腹を触れる。",
+   "note": "線維の多くは、骨ではなく腸脛靱帯につく",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "gluteus-medius-muscle",
+   "origin": "腸骨の外面（前殿筋線と後殿筋線の間）",
+   "insertion": "大腿骨の大転子の外側面",
+   "nerve": "上殿神経",
+   "roots": "L4〜S1",
+   "action": "股関節の外転。前部は内旋、後部は外旋",
+   "test": "あおむけで膝を伸ばし、脚を外へ開く動きに抵抗をかけて、筋腹を触れる。",
+   "note": "片足で立つとき、骨盤が反対側へ傾くのを防ぐ",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "gluteus-minimus-muscle",
+   "origin": "腸骨の外面（前殿筋線と下殿筋線の間）",
+   "insertion": "大腿骨の大転子の前面",
+   "nerve": "上殿神経",
+   "roots": "L4〜S1",
+   "action": "股関節の外転と内旋",
+   "test": "股関節と膝を曲げた位置で、大腿を内旋する動きに抵抗をかける。",
+   "note": "中殿筋にほぼおおわれ、同じ神経が支配する",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "tensor-fasciae-latae",
+   "origin": "上前腸骨棘、腸骨稜の前部",
+   "insertion": "腸脛靱帯（脛骨の外側顆に続く）",
+   "nerve": "上殿神経",
+   "roots": "L4〜S1",
+   "action": "股関節の屈曲・外転・内旋。腸脛靱帯を張り、膝を伸ばした位置を保つ",
+   "test": "あおむけで膝を伸ばし、脚を外へ開く動きに抵抗をかける。",
+   "note": "大腿の外側にあるが、大腿神経ではなく上殿神経が支配する",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "piriformis-muscle",
+   "origin": "仙骨の前面",
+   "insertion": "大腿骨の大転子の上縁",
+   "nerve": "仙骨神経叢の枝（梨状筋神経）",
+   "roots": "L5〜S2",
+   "action": "股関節の外旋。股関節を曲げた位置では外転",
+   "test": "",
+   "note": "大坐骨孔を通り、孔を梨状筋上孔と梨状筋下孔に分ける",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: S1・S2 とする資料と、L5〜S2 とする資料がある"
+   ]
+  },
+  {
+   "id": "obturator-internus",
+   "origin": "閉鎖膜の内面と、閉鎖孔のまわりの骨",
+   "insertion": "大腿骨の大転子の内側面（転子窩）",
+   "nerve": "仙骨神経叢の枝（内閉鎖筋神経）",
+   "roots": "L5〜S2",
+   "action": "股関節の外旋。股関節を曲げた位置では外転",
+   "test": "",
+   "note": "骨盤の内側から始まり、小坐骨孔で向きを変えて外へ出る",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "tt-n-lower",
+    "uw",
+    "loyola-lower",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L5・S1 とする資料と、L5〜S2 とする資料がある"
+   ]
+  },
+  {
+   "id": "superior-gemellus-muscle",
+   "origin": "坐骨棘",
+   "insertion": "内閉鎖筋の腱（大転子の内側面）",
+   "nerve": "仙骨神経叢の枝（内閉鎖筋神経）",
+   "roots": "L4〜S2",
+   "action": "股関節の外旋",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "tt-n-lower",
+    "uw",
+    "loyola-lower",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L4〜S1 とする資料と、L5〜S2 とする資料がある"
+   ]
+  },
+  {
+   "id": "inferior-gemellus-muscle",
+   "origin": "坐骨結節",
+   "insertion": "内閉鎖筋の腱（大転子の内側面）",
+   "nerve": "仙骨神経叢の枝（大腿方形筋神経）",
+   "roots": "L4〜S1",
+   "action": "股関節の外旋",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "tt-n-lower",
+    "uw",
+    "loyola-lower",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "quadratus-femoris-muscle",
+   "origin": "坐骨結節の外側縁",
+   "insertion": "大腿骨の転子間稜",
+   "nerve": "仙骨神経叢の枝（大腿方形筋神経）",
+   "roots": "L4〜S1",
+   "action": "股関節の外旋",
+   "test": "",
+   "note": "名前は似ているが、大腿四頭筋とは別の筋",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "tt-n-lower",
+    "uw",
+    "loyola-lower",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L4〜S1 とする資料と、L5・S1 とする資料がある"
+   ]
+  },
+  {
+   "id": "obturator-externus",
+   "origin": "閉鎖膜の外面と、閉鎖孔のまわりの骨",
+   "insertion": "大腿骨の転子窩",
+   "nerve": "閉鎖神経",
+   "roots": "L2〜L4",
+   "action": "股関節の外旋",
+   "test": "",
+   "note": "外旋に働くが、仙骨神経叢ではなく閉鎖神経が支配する",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "tt-n-lower",
+    "uw",
+    "loyola-lower",
+    "wiki-list",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L3・L4 とする資料と、閉鎖神経全体の L2〜L4 を書く資料がある"
+   ]
+  },
+  {
+   "id": "sartorius-muscle",
+   "origin": "上前腸骨棘",
+   "insertion": "脛骨の内側面の上部（鵞足）",
+   "nerve": "大腿神経",
+   "roots": "L2〜L4",
+   "action": "股関節の屈曲・外転・外旋、膝の屈曲。あぐらをかく動きに働く",
+   "test": "",
+   "note": "薄筋・半腱様筋とともに鵞足を作る",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "tt-n-lower",
+    "uw",
+    "loyola-lower",
+    "wustl-leg",
+    "els-sartorius",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L2・L3 とする資料と、大腿神経全体の L2〜L4 を書く資料がある"
+   ]
+  },
+  {
+   "id": "quadriceps-femoris",
+   "origin": "大腿直筋: 下前腸骨棘、寛骨臼の上縁。外側広筋: 大転子、粗線の外側唇。中間広筋: 大腿骨の前面と外側面。内側広筋: 転子間線、粗線の内側唇",
+   "insertion": "膝蓋骨から膝蓋靱帯を介して脛骨粗面",
+   "nerve": "大腿神経",
+   "roots": "L2〜L4",
+   "action": "膝の伸展。大腿直筋は股関節の屈曲にも働く",
+   "test": "股関節と膝を曲げた位置から、膝を伸ばす動きに抵抗をかけて、大腿直筋を触れる。",
+   "note": "4 つの頭のうち、股関節と膝の両方をまたぐのは大腿直筋だけ",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "pectineus-muscle",
+   "origin": "恥骨上枝（恥骨櫛）",
+   "insertion": "大腿骨の恥骨筋線",
+   "nerve": "大腿神経。閉鎖神経の枝が入ることもある",
+   "roots": "L2〜L4",
+   "action": "股関節の内転と屈曲",
+   "test": "",
+   "note": "内転筋の仲間だが、主に大腿神経が支配する",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "tt-n-lower",
+    "uw",
+    "loyola-lower",
+    "els-pectineus",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L2・L3 とする資料と、大腿神経全体の L2〜L4 を書く資料がある"
+   ]
+  },
+  {
+   "id": "adductor-longus",
+   "origin": "恥骨体（恥骨結合と恥骨稜の下）",
+   "insertion": "大腿骨の粗線の内側唇の中央 1/3",
+   "nerve": "閉鎖神経の前枝",
+   "roots": "L2〜L4",
+   "action": "股関節の内転と屈曲",
+   "test": "あおむけで膝を伸ばし、脚を閉じる動きに抵抗をかけて、筋腹を触れる。",
+   "note": "",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "回旋: 内旋を助けるとする資料と、外旋を助けるとする資料があるため、書いていない"
+   ]
+  },
+  {
+   "id": "adductor-brevis",
+   "origin": "恥骨下枝",
+   "insertion": "大腿骨の恥骨筋線と、粗線の内側唇の上部",
+   "nerve": "閉鎖神経",
+   "roots": "L2〜L4",
+   "action": "股関節の内転と屈曲",
+   "test": "",
+   "note": "恥骨筋と長内転筋の後ろに隠れている",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "tt-n-lower",
+    "uw",
+    "loyola-lower",
+    "els-adductor-brevis",
+    "dokkyo"
+   ],
+   "unverified": [
+    "回旋: 内旋を助けるとする資料と、外旋を助けるとする資料があるため、書いていない",
+    "神経根: L2・L3 とする資料と、閉鎖神経全体の L2〜L4 を書く資料がある"
+   ]
+  },
+  {
+   "id": "adductor-magnus",
+   "origin": "内転筋部: 恥骨下枝、坐骨枝。ハムストリング部: 坐骨結節",
+   "insertion": "内転筋部: 大腿骨の粗線の内側唇。ハムストリング部: 内転筋結節",
+   "nerve": "内転筋部: 閉鎖神経。ハムストリング部: 坐骨神経の脛骨神経部",
+   "roots": "L2〜S1",
+   "action": "股関節の内転。内転筋部は屈曲、ハムストリング部は伸展も助ける",
+   "test": "あおむけで膝を伸ばし、脚を閉じる動きに抵抗をかけて、内転筋群の筋腹を触れる。",
+   "note": "2 つの神経が支配する",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: 閉鎖神経の分の L2〜L4 だけを書く資料と、坐骨神経の分を足して S1 までとする資料がある"
+   ]
+  },
+  {
+   "id": "gracilis-muscle",
+   "origin": "恥骨下枝（恥骨結合の下）",
+   "insertion": "脛骨の内側面の上部（鵞足）",
+   "nerve": "閉鎖神経の前枝",
+   "roots": "L2〜L4",
+   "action": "股関節の内転。膝の屈曲と内旋",
+   "test": "",
+   "note": "内転筋群のうち、この筋だけが膝をまたぐ",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "biceps-femoris",
+   "origin": "長頭: 坐骨結節。短頭: 大腿骨の粗線の外側唇",
+   "insertion": "腓骨頭",
+   "nerve": "長頭: 坐骨神経の脛骨神経部。短頭: 坐骨神経の総腓骨神経部",
+   "roots": "L5〜S2",
+   "action": "膝の屈曲と外旋。長頭は股関節の伸展",
+   "test": "うつ伏せで膝を曲げる動きに抵抗をかけて、膝の後ろの外側で腱を触れる。",
+   "note": "長頭と短頭で支配神経が違う",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "長頭の神経根: S3 も少し加わるとする資料がある"
+   ]
+  },
+  {
+   "id": "semitendinosus-muscle",
+   "origin": "坐骨結節",
+   "insertion": "脛骨の内側面の上部（鵞足）",
+   "nerve": "坐骨神経の脛骨神経部",
+   "roots": "L4〜S2",
+   "action": "膝の屈曲と内旋。股関節の伸展",
+   "test": "うつ伏せで膝を曲げる動きに抵抗をかけて、膝の後ろの内側で腱を触れる。",
+   "note": "長い停止腱が、大腿の中ですでに始まる",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L5〜S2 とする資料と、L4〜S2 とする資料がある"
+   ]
+  },
+  {
+   "id": "semimembranosus-muscle",
+   "origin": "坐骨結節",
+   "insertion": "脛骨の内側顆の後面",
+   "nerve": "坐骨神経の脛骨神経部",
+   "roots": "L4〜S2",
+   "action": "膝の屈曲と内旋。股関節の伸展",
+   "test": "うつ伏せで膝を曲げる動きに抵抗をかける。",
+   "note": "半腱様筋の深い側にあり、鵞足には入らない",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L5〜S2 とする資料と、L4〜S1 とする資料がある"
+   ]
+  },
+  {
+   "id": "tibialis-anterior-muscle",
+   "origin": "脛骨の外側顆、脛骨の外側面の上部、下腿骨間膜",
+   "insertion": "内側楔状骨と第1中足骨底の足底面",
+   "nerve": "深腓骨神経",
+   "roots": "L4〜S1",
+   "action": "足の背屈と内反",
+   "test": "足を背屈する動きに抵抗をかけて、筋腹と腱を触れる。",
+   "note": "深腓骨神経が麻痺すると、足先が垂れる（下垂足）",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "tt-n-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L4・L5 とする資料が多いが、L4〜S1 とする資料もある"
+   ]
+  },
+  {
+   "id": "extensor-hallucis-longus",
+   "origin": "腓骨の前面の中央部、下腿骨間膜",
+   "insertion": "母趾の末節骨底",
+   "nerve": "深腓骨神経",
+   "roots": "L4〜S1",
+   "action": "母趾の伸展。足の背屈を助ける",
+   "test": "母趾の末節を反らす動きに抵抗をかけて、腱を触れる。",
+   "note": "",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L5・S1 とする資料が多いが、L4〜S1 とする資料もある"
+   ]
+  },
+  {
+   "id": "extensor-digitorum-longus",
+   "origin": "脛骨の外側顆、腓骨の前面、下腿骨間膜の上部",
+   "insertion": "第2〜第5趾の趾背腱膜（中節骨と末節骨につく）",
+   "nerve": "深腓骨神経",
+   "roots": "L4〜S1",
+   "action": "第2〜第5趾の伸展。足の背屈を助ける",
+   "test": "趾を反らす動きに抵抗をかけて、第2〜第5趾へ向かう腱を触れる。",
+   "note": "",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L5・S1 とする資料と、L4〜S1 とする資料がある"
+   ]
+  },
+  {
+   "id": "fibularis-tertius-muscle",
+   "origin": "腓骨の前面の下部",
+   "insertion": "第5中足骨底の背側",
+   "nerve": "深腓骨神経",
+   "roots": "L5・S1",
+   "action": "足の背屈と外反を助ける",
+   "test": "",
+   "note": "長・短腓骨筋とは区画も神経も違い、長趾伸筋から分かれた筋",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "els-fibularis-tertius",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根は、1 つの資料だけで確かめた"
+   ]
+  },
+  {
+   "id": "fibularis-longus-muscle",
+   "origin": "腓骨頭、腓骨の外側面の上部 2/3",
+   "insertion": "内側楔状骨と第1中足骨底の足底面",
+   "nerve": "浅腓骨神経",
+   "roots": "L5〜S2",
+   "action": "足の外反と底屈",
+   "test": "足を外反する動きに抵抗をかけて、外果の近くで腱を触れる。",
+   "note": "外果の後ろから足底を横切り、足の横アーチを支える",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L5・S1 とする資料が多いが、L5〜S2 とする資料もある"
+   ]
+  },
+  {
+   "id": "fibularis-brevis-muscle",
+   "origin": "腓骨の外側面の下部",
+   "insertion": "第5中足骨粗面",
+   "nerve": "浅腓骨神経",
+   "roots": "L5〜S2",
+   "action": "足の外反と底屈",
+   "test": "足を外反する動きに抵抗をかけて、外果の近くで腱を触れる。",
+   "note": "長腓骨筋とともに、外果の後ろを通る",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L5・S1 とする資料が多いが、L5〜S2 とする資料もある",
+    "起始の範囲: 腓骨の下 1/3、下 1/2、下 2/3 とする資料がある"
+   ]
+  },
+  {
+   "id": "gastrocnemius",
+   "origin": "内側頭: 大腿骨の内側顆の上。外側頭: 大腿骨の外側顆の上",
+   "insertion": "踵骨腱（アキレス腱）を介して踵骨隆起",
+   "nerve": "脛骨神経",
+   "roots": "S1・S2",
+   "action": "足の底屈。膝の屈曲を助ける",
+   "test": "膝を伸ばしたまま底屈する動きに抵抗をかけて、筋腹を触れる。軽い筋力低下は、片足のつま先立ちで調べる。",
+   "note": "膝と足首の 2 つの関節をまたぐ",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "soleus-muscle",
+   "origin": "腓骨頭と腓骨の後面の上部、脛骨のヒラメ筋線",
+   "insertion": "踵骨腱（アキレス腱）を介して踵骨隆起",
+   "nerve": "脛骨神経",
+   "roots": "S1・S2",
+   "action": "足の底屈",
+   "test": "股関節と膝を曲げた位置で、底屈する動きに抵抗をかけて、筋腹を触れる。",
+   "note": "腓腹筋の深い側にあり、膝の動きには働かない",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "plantaris-muscle",
+   "origin": "大腿骨の外側顆上線の下部",
+   "insertion": "踵骨隆起（踵骨腱の内側）",
+   "nerve": "脛骨神経",
+   "roots": "L5〜S2",
+   "action": "足の底屈と膝の屈曲を、弱く助ける",
+   "test": "",
+   "note": "細く長い腱を持ち、人によっては無い",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "els-plantaris",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: S1・S2 とする資料と、L5〜S2 とする資料がある"
+   ]
+  },
+  {
+   "id": "popliteus-muscle",
+   "origin": "大腿骨の外側顆の外側面",
+   "insertion": "脛骨の後面（ヒラメ筋線の上）",
+   "nerve": "脛骨神経",
+   "roots": "L4〜S1",
+   "action": "膝の屈曲と、下腿の内旋",
+   "test": "",
+   "note": "伸びきった膝を曲げ始めるときに、膝の固定を外す",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "tibialis-posterior-muscle",
+   "origin": "下腿骨間膜、脛骨の後面、腓骨の後面",
+   "insertion": "舟状骨粗面、楔状骨、第2〜第4中足骨底",
+   "nerve": "脛骨神経",
+   "roots": "L4〜S1",
+   "action": "足の内反と底屈",
+   "test": "足を内反する動きに抵抗をかけて、腱を触れる。",
+   "note": "内果の後ろを通り、足の内側縦アーチを支える",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L4・L5 とする資料と、L5・S1 とする資料がある"
+   ]
+  },
+  {
+   "id": "flexor-digitorum-longus",
+   "origin": "脛骨の後面（ヒラメ筋線の下）",
+   "insertion": "第2〜第5趾の末節骨底",
+   "nerve": "脛骨神経",
+   "roots": "L5〜S3",
+   "action": "第2〜第5趾の屈曲。足の底屈を助ける",
+   "test": "趾を曲げる動きに抵抗をかける。",
+   "note": "内果の後ろを通る",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L5〜S2 とする資料と、S2・S3 とする資料がある"
+   ]
+  },
+  {
+   "id": "flexor-hallucis-longus",
+   "origin": "腓骨の後面の下部 2/3、下腿骨間膜",
+   "insertion": "母趾の末節骨底",
+   "nerve": "脛骨神経",
+   "roots": "L5〜S3",
+   "action": "母趾の屈曲。足の底屈を助ける",
+   "test": "母趾を曲げる動きに抵抗をかける。",
+   "note": "母趾に働く筋だが、下腿の外側の腓骨から始まる",
+   "level": "必修",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "uw",
+    "loyola-lower",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L5〜S2 とする資料と、S2・S3 とする資料がある"
+   ]
+  },
+  {
+   "id": "extensor-digitorum-brevis",
+   "origin": "踵骨の背側面（上外側）",
+   "insertion": "第2〜第4趾の趾背腱膜（長趾伸筋の腱）",
+   "nerve": "深腓骨神経",
+   "roots": "L5・S1",
+   "action": "第2〜第4趾の伸展",
+   "test": "趾をつけ根から反らす動きに抵抗をかけて、足の甲で筋腹を触れる。",
+   "note": "足の甲にある筋で、手の甲には、これにあたる筋が無い",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "extensor-hallucis-brevis",
+   "origin": "踵骨の背側面（上外側）",
+   "insertion": "母趾の基節骨底の背側",
+   "nerve": "深腓骨神経",
+   "roots": "L5・S1",
+   "action": "母趾の伸展",
+   "test": "",
+   "note": "短趾伸筋の、いちばん内側の部分が分かれた筋",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: 短趾伸筋と合わせて書かれた値を使った"
+   ]
+  },
+  {
+   "id": "abductor-hallucis",
+   "origin": "踵骨隆起の内側突起、屈筋支帯、足底腱膜",
+   "insertion": "母趾の基節骨底の内側",
+   "nerve": "内側足底神経",
+   "roots": "S1・S2",
+   "action": "母趾の外転と屈曲",
+   "test": "足の裏をくぼませてもらい、足底の筋の収縮を触れる。",
+   "note": "足底の内側の縁を作り、内側縦アーチを支える",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "flexor-digitorum-brevis",
+   "origin": "踵骨隆起、足底腱膜",
+   "insertion": "第2〜第5趾の中節骨",
+   "nerve": "内側足底神経",
+   "roots": "L5〜S2",
+   "action": "第2〜第5趾の屈曲",
+   "test": "足の裏をくぼませてもらい、足底の筋の収縮を触れる。",
+   "note": "停止の手前で腱が 2 つに分かれ、その間を長趾屈筋の腱が通る",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: L5・S1 とする資料と、S1・S2 とする資料がある"
+   ]
+  },
+  {
+   "id": "abductor-digiti-minimi-of-foot",
+   "origin": "踵骨隆起、足底腱膜",
+   "insertion": "小趾の基節骨底の外側",
+   "nerve": "外側足底神経",
+   "roots": "S1・S2",
+   "action": "小趾の外転と屈曲",
+   "test": "足の裏をくぼませてもらい、足底の筋の収縮を触れる。",
+   "note": "足底の外側の縁を作る",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "wiki-list",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "quadratus-plantae-muscle",
+   "origin": "踵骨の足底面",
+   "insertion": "長趾屈筋の腱",
+   "nerve": "外側足底神経",
+   "roots": "S1・S2",
+   "action": "長趾屈筋を助けて、第2〜第5趾を曲げる",
+   "test": "",
+   "note": "斜めに走る長趾屈筋の腱を後ろへ引き、趾をまっすぐ曲げさせる",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "wiki-list",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "lumbrical-muscles-of-foot",
+   "origin": "長趾屈筋の腱",
+   "insertion": "第2〜第5趾の基節骨と趾背腱膜（内側）",
+   "nerve": "第1: 内側足底神経。第2〜第4: 外側足底神経",
+   "roots": "S1・S2",
+   "action": "第2〜第5趾の中足趾節関節（MTP）の屈曲と、趾節間関節（IP）の伸展",
+   "test": "",
+   "note": "手の虫様筋は橈側の 2 つが正中神経、足は内側の 1 つだけが内側足底神経",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: 足底の小さな筋をまとめて書いた値を使った"
+   ]
+  },
+  {
+   "id": "flexor-hallucis-brevis",
+   "origin": "立方骨、外側楔状骨",
+   "insertion": "内側頭: 母趾の基節骨底の内側。外側頭: 母趾の基節骨底の外側",
+   "nerve": "内側足底神経",
+   "roots": "S1・S2",
+   "action": "母趾の中足趾節関節（MTP）の屈曲",
+   "test": "",
+   "note": "内側頭と外側頭の腱に、種子骨が 1 つずつある",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: 足底の小さな筋をまとめて書いた値を使った",
+    "支配神経: 外側頭には外側足底神経も入ることがあるとする資料がある"
+   ]
+  },
+  {
+   "id": "adductor-hallucis",
+   "origin": "斜頭: 第2〜第4中足骨底。横頭: 第3〜第5趾の中足趾節関節の靱帯と関節包",
+   "insertion": "母趾の基節骨底の外側",
+   "nerve": "外側足底神経の深枝",
+   "roots": "S1・S2",
+   "action": "母趾の内転。横アーチを支える",
+   "test": "",
+   "note": "母趾を動かす筋だが、内側ではなく外側足底神経が支配する",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: 足底の小さな筋をまとめて書いた値を使った"
+   ]
+  },
+  {
+   "id": "flexor-digiti-minimi-of-foot",
+   "origin": "第5中足骨底",
+   "insertion": "小趾の基節骨底の外側",
+   "nerve": "外側足底神経の浅枝",
+   "roots": "S1・S2",
+   "action": "小趾の中足趾節関節（MTP）の屈曲",
+   "test": "",
+   "note": "",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "dokkyo"
+   ],
+   "unverified": [
+    "神経根: 足底の小さな筋をまとめて書いた値を使った"
+   ]
+  },
+  {
+   "id": "dorsal-interossei-muscles-of-foot",
+   "origin": "隣り合う中足骨の向かい合う面",
+   "insertion": "第2〜第4趾の基節骨底",
+   "nerve": "外側足底神経",
+   "roots": "S1・S2",
+   "action": "第2趾を中心に、趾を開く（外転）。中足趾節関節（MTP）の屈曲",
+   "test": "",
+   "note": "開閉の中心は、手では中指、足では第2趾",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "plantar-interossei-muscles",
+   "origin": "第3〜第5中足骨の内側面",
+   "insertion": "第3〜第5趾の基節骨底の内側",
+   "nerve": "外側足底神経",
+   "roots": "S1・S2",
+   "action": "第2趾に向けて、趾を閉じる（内転）。中足趾節関節（MTP）の屈曲",
+   "test": "",
+   "note": "3 つあり、第2趾にはつかない",
+   "level": "発展",
+   "sources": [
+    "funato-lower",
+    "tt-lower",
+    "loyola-lower",
+    "mrc",
+    "wustl-leg",
+    "dokkyo"
+   ],
+   "unverified": []
+  }
+ ],
+ "sources": [
+  {
+   "id": "funato-head",
+   "title": "船戸和弥「TA に基づく解剖学」頭部の筋",
+   "url": "https://funatoya.com/funatoka/anatomy/A04/A04_1.html",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "funato-neck",
+   "title": "船戸和弥「TA に基づく解剖学」頸部の筋",
+   "url": "https://funatoya.com/funatoka/anatomy/A04/A04_2.html",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "funato-back",
+   "title": "船戸和弥「TA に基づく解剖学」背部の筋",
+   "url": "https://funatoya.com/funatoka/anatomy/A04/A04_3.html",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "funato-thorax",
+   "title": "船戸和弥「TA に基づく解剖学」胸部の筋",
+   "url": "https://funatoya.com/funatoka/anatomy/A04/A04_4.html",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "funato-abdomen",
+   "title": "船戸和弥「TA に基づく解剖学」腹部の筋",
+   "url": "https://funatoya.com/funatoka/anatomy/A04/A04_5.html",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "funato-upper",
+   "title": "船戸和弥「TA に基づく解剖学」上肢の筋",
+   "url": "https://funatoya.com/funatoka/anatomy/A04/A04_6.html",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "funato-lower",
+   "title": "船戸和弥「TA に基づく解剖学」下肢の筋",
+   "url": "https://funatoya.com/funatoka/anatomy/A04/A04_7.html",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "tt-upper",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 上肢の筋（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_upperlimb.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-lower",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 下肢の筋（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_lowerlimb.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-head",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 頭頸部の筋（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_head_neck.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-back",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 背部の筋（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_back.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-thorax",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 胸部の筋（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_thorax.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-abdomen",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 腹部の筋（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_abdomen.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-pelvis",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 骨盤と会陰の筋（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_pelvis_perineum.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-n-lower",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 下肢の神経（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/nerves_lowerlimb.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-n-head",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 頭頸部の神経（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/nerves_head_neck.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-n-thorax",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 胸部の神経（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/nerves_thorax.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-n-abdomen",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 腹部の神経（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/nerves_abdomen.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "tt-n-pelvis",
+   "title": "テキサス工科大学エルパソ校 医学部の解剖学の表: 骨盤と会陰の神経（英語）",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/nerves_pelvis_perineum.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "loyola-upper",
+   "title": "ロヨラ大学シカゴ校 医学部の筋の表: 上肢の筋（英語）",
+   "url": "https://www.stritch.luc.edu/lumen/meded/grossanatomy/homepage/muscletables/upperextremitymuscletable.pdf",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "loyola-lower",
+   "title": "ロヨラ大学シカゴ校 医学部の筋の表: 下肢の筋（英語）",
+   "url": "https://www.stritch.luc.edu/lumen/meded/grossanatomy/homepage/muscletables/lowerextremitymuscletable.pdf",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "loyola-back",
+   "title": "ロヨラ大学シカゴ校 医学部の筋の表: 背部の筋（英語）",
+   "url": "https://www.stritch.luc.edu/lumen/meded/grossanatomy/homepage/muscletables/backmuscletable.pdf",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "loyola-thorax",
+   "title": "ロヨラ大学シカゴ校 医学部の筋の表: 胸部の筋（英語）",
+   "url": "https://www.stritch.luc.edu/lumen/meded/grossanatomy/homepage/muscletables/thoraxmuscletable.pdf",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "uw",
+   "title": "ワシントン大学 放射線科 Muscle Atlas（筋ごとのページ、英語）",
+   "url": "https://rad.uw.edu/muscle-atlas",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "mrc",
+   "title": "英国医学研究会議（MRC）末梢神経系の診察の手引き（1976、英語）",
+   "url": "https://www.ukri.org/wp-content/uploads/2021/12/MRC-011221-AidsToTheExaminationOfThePeripheralNervousSystem.pdf",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "wustl-arm",
+   "title": "ワシントン大学セントルイス校 神経筋疾患センター: 上肢の筋と神経根（英語）",
+   "url": "https://neuromuscular.wustl.edu/nanatomy/cervanat.htm",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "wustl-leg",
+   "title": "ワシントン大学セントルイス校 神経筋疾患センター: 下肢の筋と神経根（英語）",
+   "url": "https://neuromuscular.wustl.edu/nanatomy/leg.htm",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "dokkyo",
+   "title": "獨協医科大学 解剖学（マクロ）骨学・筋学の講義資料（2019）",
+   "url": "https://dept.dokkyomed.ac.jp/dep-m/macro/etc/locomo/19bm_all.pdf",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "wiki-list",
+   "title": "Wikipedia 英語版: ヒトの骨格筋の一覧",
+   "url": "https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "jsam2025",
+   "title": "鍼灸安全対策ガイドライン 2025 年版（全日本鍼灸学会）",
+   "url": "https://safety.jsam.jp/img/file1.txt",
+   "kind": "ガイドライン",
+   "read": "全文"
+  },
+  {
+   "id": "els-sps",
+   "title": "Elsevier 解剖学の事典: 上後鋸筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/serratus-posterior-superior-muscle/18672",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-iliocostalis-colli",
+   "title": "Elsevier 解剖学の事典: 頸腸肋筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/iliocostalis-colli-muscle/22796",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-iliocostalis-thoracis",
+   "title": "Elsevier 解剖学の事典: 胸腸肋筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/iliocostalis-thoracis-muscle/23569",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-longissimus",
+   "title": "Elsevier 解剖学の事典: 最長筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/longissimus-muscles-left/18743",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-longissimus-thoracis",
+   "title": "Elsevier 解剖学の事典: 胸最長筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/longissimus-thoracis-muscle/21643",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-longissimus-capitis",
+   "title": "Elsevier 解剖学の事典: 頭最長筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/longissimus-capitis-muscle/16765",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-spinalis",
+   "title": "Elsevier 解剖学の事典: 棘筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/spinalis-muscles-left/18930",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-levatores-costarum",
+   "title": "Elsevier 解剖学の事典: 肋骨挙筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-thorax/levatores-costarum-left/22376",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-external-oblique",
+   "title": "Elsevier 解剖学の事典: 外腹斜筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-abdomen/external-abdominal-oblique-muscle/21869",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-internal-oblique",
+   "title": "Elsevier 解剖学の事典: 内腹斜筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-abdomen/internal-abdominal-oblique-muscle/18607",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-coccygeus",
+   "title": "Elsevier 解剖学の事典: 尾骨筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/pelvic-diaphragm/coccygeus-muscle/24562",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-palmaris-longus",
+   "title": "Elsevier 解剖学の事典: 長掌筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/palmaris-longus-muscle/20264",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-ecrb",
+   "title": "Elsevier 解剖学の事典: 短橈側手根伸筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/extensor-carpi-radialis-brevis/21097",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-sartorius",
+   "title": "Elsevier 解剖学の事典: 縫工筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/sartorius-muscle/20891",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-pectineus",
+   "title": "Elsevier 解剖学の事典: 恥骨筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/pectineus-muscle/17513",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-adductor-brevis",
+   "title": "Elsevier 解剖学の事典: 短内転筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/adductor-brevis/23550",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-fibularis-tertius",
+   "title": "Elsevier 解剖学の事典: 第三腓骨筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/fibularis-tertius-muscle/24675",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "els-plantaris",
+   "title": "Elsevier 解剖学の事典: 足底筋（英語）",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/plantaris-muscle/21115",
+   "kind": "二次資料",
+   "read": "全文"
+  }
+ ]
+}

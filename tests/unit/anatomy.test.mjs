@@ -16,11 +16,18 @@ test('画面に出る骨・筋肉の全部位に、日本語名・よみがな�
 
 test('検査のスクリプトは、欠けがあれば見つける', () => {
   const part = { id: 'a', kind: 'bone', part: 'A', ja: '骨', kana: 'ほね', en: 'A', region: 'head', category: 'bone', how: 'none' };
-  const run = (change, models = { bone: new Set(['A']), muscle: new Set() }) => checkAnatomy({ data: { regions: [{ id: 'head' }], parts: [{ ...part, ...change }], families: [] }, acupoints: [], models }).problems;
+  const run = (change, models = { bone: new Set(['A']), muscle: new Set() }) => checkAnatomy({ data: { regions: [{ id: 'head' }], parts: [{ ...part, ...change }], families: [] }, acupoints: [], muscles: { muscles: [], sources: [] }, models }).problems;
   assert.deepEqual(run({}), []);
   for (const bad of [{ ja: '' }, { kana: ' ' }, { kana: '骨' }, { en: '' }, { how: 'x' }, { how: 'direct' }, { region: 'x' }]) assert.equal(run(bad).length, 1, JSON.stringify(bad));
   assert.equal(run({}, { bone: new Set(['A', 'B']), muscle: new Set() }).length, 1, 'モデルにあってデータに無い');
   assert.equal(run({}, { bone: new Set(), muscle: new Set() }).length, 1, 'データにあってモデルに無い');
+});
+
+test('検査のスクリプトは、筋肉の表の欠けも見つける', () => {
+  const run = change => { const muscles = structuredClone(load('muscles.json')); change(muscles.muscles[0], muscles); return checkAnatomy({ muscles }).problems.join('\n'); };
+  assert.match(run(m => { m.nerve = ''; }), /どれかが無い/);
+  assert.match(run(m => { m.sources = ['x']; }), /出典が無い/);
+  assert.match(run(m => { m.id = 'x'; }), /x が図鑑に無い/);
 });
 
 test('漢字・よみがな・カタカナ・英語・別の字体で探せる', () => {

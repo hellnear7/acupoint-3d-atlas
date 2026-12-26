@@ -1,6 +1,7 @@
 // 図鑑のデータを確かめる。画面に出る骨・筋肉の全部位に、日本語名・よみがな・英語名があるか。
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { checkSources } from './check-common.mjs';
 import { glbParts } from './glb-parts.mjs';
 
 const at = p => new URL(`../${p}`, import.meta.url);
@@ -9,7 +10,7 @@ const load = p => JSON.parse(readFileSync(at(p), 'utf8'));
 const modelParts = kind => new Set(glbParts(at(`models/${kind}.glb`)).map(n => n.replace(/\.[lr]$/, '')));
 
 /** 引数を省くと、実際のデータとモデルを調べる。 */
-export function checkAnatomy({ data = load('data/anatomy.json'), acupoints = load('data/acupoints.json').acupoints, models = { bone: modelParts('bone'), muscle: modelParts('muscle') } } = {}) {
+export function checkAnatomy({ data = load('data/anatomy.json'), acupoints = load('data/acupoints.json').acupoints, muscles = load('data/muscles.json'), models = { bone: modelParts('bone'), muscle: modelParts('muscle') } } = {}) {
   const problems = [];
   const all = [...data.parts, ...data.families];
   const seen = new Set();
@@ -44,13 +45,24 @@ export function checkAnatomy({ data = load('data/anatomy.json'), acupoints = loa
     if (!Array.isArray(p.muscleIds)) problems.push(`${p.code}: muscleIds が無い`);
     if (p.nearestBone && !data.parts.some(x => x.kind === 'bone' && x.part === p.nearestBone.replace(/\.[lr]$/, ''))) problems.push(`${p.code}: 骨 ${p.nearestBone} が無い`);
   }
+  // 起始・停止・支配神経・作用の表
+  const bad = (ok, text) => { if (!ok) problems.push(text); };
+  checkSources(muscles.sources, bad);
+  const cited = new Set(muscles.sources.map(s => s.id));
+  bad(new Set(muscles.muscles.map(m => m.id)).size === muscles.muscles.length, '筋肉の表に、同じ筋肉が 2 回ある');
+  for (const m of muscles.muscles) {
+    bad(seen.has(`muscle/${m.id}`), `筋肉の表: ${m.id} が図鑑に無い`);
+    bad(m.origin && m.insertion && m.nerve && m.action && ['必修', '発展'].includes(m.level) && Array.isArray(m.unverified), `筋肉の表: ${m.id} の、起始・停止・神経・作用・段階・未確認のどれかが無い`);
+    bad(m.sources.length > 0 && m.sources.every(s => cited.has(s)), `筋肉の表: ${m.id} の出典が無い`);
+  }
   const count = how => all.filter(i => i.how === how).length;
-  return { problems, shown, families: data.families.length, direct: count('direct'), composed: count('composed'), unverified: all.filter(i => i.how === 'none') };
+  return { problems, shown, families: data.families.length, muscles: muscles.muscles.length, direct: count('direct'), composed: count('composed'), unverified: all.filter(i => i.how === 'none') };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const r = checkAnatomy();
   console.log(`画面に出る部位: 骨 ${r.shown.bone} 件・筋肉 ${r.shown.muscle} 件、まとまり ${r.families} 件`);
+  console.log(`起始・停止・支配神経・作用の表: ${r.muscles} 件`);
   console.log(`日本語名・よみがな・英語名の欠けなど: ${r.problems.length} 件`);
   r.problems.forEach(p => console.log(`  - ${p}`));
   console.log(`名前の照合: 出典に同じ項目がある ${r.direct} 件 / 組み合わせ ${r.composed} 件 / 未確認 ${r.unverified.length} 件`);

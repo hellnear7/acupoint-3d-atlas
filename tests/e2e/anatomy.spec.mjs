@@ -369,3 +369,21 @@ test('横にはみ出さず、文字が 12px 以上ある', async ({ page }) => 
     expect(r, hash).toEqual({ small: [], wide: [] });
   }
 });
+
+test('筋肉の詳細に、起始・停止・神経・作用が出る。部品だけの項目では、それを含む一番小さいまとまりの表を出す', async ({ page }) => {
+  const app = new App(page), table = JSON.parse(readFileSync(new URL('../../data/muscles.json', import.meta.url))).muscles, deltoid = table.find(m => m.id === 'deltoid');
+  await app.open('#/anatomy/muscle/deltoid');
+  const facts = app.$('#detail [data-field="attachments"]');
+  await expect(facts).toContainText('起始');
+  for (const v of [deltoid.level, deltoid.roots]) await expect(facts).toContainText(v);
+  await app.open('#/anatomy/muscle/clavicular-part-of-deltoid-muscle');
+  await expect(facts.locator('h3')).toContainText('三角筋の起始');
+  await app.open('#/anatomy/muscle/iliocostalis-lumborum-muscle');
+  await expect(facts.locator('h3')).not.toContainText('脊柱起立筋');
+  // 表が読めなくても、名前と場所は見られる
+  page.allowProblems(/筋肉の表|503|Failed to load/);
+  await page.route('**/data/muscles.json', r => r.fulfill({ status: 503, body: '' }));
+  await page.reload();
+  await expect(app.$('#detail [data-field="title"]')).toBeVisible();
+  await expect(facts).toHaveCount(0);
+});

@@ -134,6 +134,8 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
     loadCare: () => getJson('./data/care/index.json')
       .then(({ care }) => Promise.all(care.map(c => Promise.all([getJson(`./data/symptoms/${c.symptom}.json`), getJson(`./data/care/${c.file}`)]))))
       .catch(err => { console.warn('施術のデータを読み込めませんでした', err); return null; }),
+    /** 筋肉の起始・停止・支配神経・作用の表。読めなければ null。 */
+    loadMuscles: () => getJson('./data/muscles.json').catch(err => { console.warn('筋肉の表を読み込めませんでした', err); return null; }),
     /** 部位ごとの検査の一覧。症状の流れにある検査も一緒に並べるので、症状のデータも読む。 */
     loadTests: symptoms => getJson('./data/tests/index.json')
       .then(async index => [index, await Promise.all(index.files.map(f => getJson(`./data/tests/${f}`))), await Promise.all(symptoms.map(s => getJson(`./data/symptoms/${s.file}`)))])
