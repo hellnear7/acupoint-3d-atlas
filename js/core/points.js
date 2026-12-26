@@ -24,6 +24,13 @@ export function isFiltering(f) {
     f.evidence.size > 0 || f.favoritesOnly || f.meridians !== null;
 }
 
+const FORBID = /行わない|刺さない|禁じ|禁止|禁忌|厳禁/;
+/** 注意の並び。「行わない」と書くものを先に置く。畳んだ中に入ると、残りの文だけで判断されてしまうため。must は、必ず見せる数。 */
+export function cautionsOf(p) {
+  const all = [p.caution, ...(p.cautions ?? []).map(c => c.text)].filter(Boolean), first = all.filter(t => FORBID.test(t));
+  return { list: [...first, ...all.filter(t => !first.includes(t))], must: first.length };
+}
+
 /** なぜその分け方に入るか。 */
 export function tierReason(p) {
   const why = [];

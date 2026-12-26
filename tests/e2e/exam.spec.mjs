@@ -532,3 +532,37 @@ test('引き出しテストのすねと、足首の引き出しのかかとは�
   expect(off.length).toBeGreaterThanOrEqual(4);
   expect(off.filter(([, angle]) => angle > 30)).toEqual([]);
 });
+
+test('可動域の見本で、手のひらと手の向きが、動きの名前と合っている', async ({ page }) => {
+  const app = new ExamApp(page);
+  await app.open();
+  const seen = await page.evaluate(async () => {
+    const { Body } = await import('/js/viewer/body.js'), { Stage } = await import('/js/viewer/stage.js'), { Layers } = await import('/js/viewer/layers.js');
+    const get = async u => (await fetch(u)).json(), rig = await get('/data/rig.json'), { animations } = await get('/data/animations.json');
+    const stage = new Stage(document.createElement('div')), body = new Body(stage, new Layers(stage, await get('/models/manifest.json'), { colorOf: () => null, hiddenIn: () => false, coverIn: () => false }), rig);
+    const big = v => { const [, word] = [[v.x, '左', '右'], [v.y, '上', '下'], [v.z, '前', '後']].map(([n, a, b]) => [Math.abs(n), n > 0 ? a : b]).sort((a, b) => b[0] - a[0])[0]; return word; };
+    return Object.fromEntries(['rom-forearm-pro', 'rom-forearm-sup', 'rom-wrist-flex', 'rom-wrist-ext', 'rom-wrist-rad', 'rom-wrist-uln'].map(id => [id, animations[id].frames.map(f => {
+      body.set(f.posture, f.posture, 1, f.pose);
+      const at = n => body.at(`${n}R`).clone(), fingers = at('middle-finger').sub(at('wrist')).normalize(), flat = v => v.addScaledVector(fingers, -v.dot(fingers));
+      return { palm: big(flat(at('wrist-palm').sub(at('hand-back')))), thumb: big(flat(at('thumb').sub(at('wrist')))), side: fingers.x };
+    })]));
+  });
+  // 右手で見る。体の内側は左
+  expect(seen['rom-forearm-pro'].map(f => [f.palm, f.thumb])).toEqual([['左', '上'], ['下', '左']]);
+  expect(seen['rom-forearm-sup'].map(f => [f.palm, f.thumb])).toEqual([['左', '上'], ['上', '右']]);
+  const shift = id => seen[id][1].side - seen[id][0].side;
+  expect(shift('rom-wrist-flex'), '手のひらの側（内）へ').toBeGreaterThan(0.5);
+  expect(shift('rom-wrist-ext'), '手の甲の側（外）へ').toBeLessThan(-0.5);
+  // 手のひらを下へ向けているので、親指の側が内、小指の側が外
+  expect(shift('rom-wrist-rad'), '親指の側へ').toBeGreaterThan(0.2);
+  expect(shift('rom-wrist-uln'), '小指の側へ').toBeLessThan(-0.5);
+});
+
+test('可能性の段階が、棒でも見える', async ({ page }) => {
+  const app = new ExamApp(page);
+  await app.start(...START, 'below-knee');
+  await app.part('likelihood');
+  const bar = app.$('[data-candidate="root"]:visible .bars i').first();
+  await expect(bar).toBeVisible();
+  expect((await bar.boundingBox()).height).toBeGreaterThan(4);
+});

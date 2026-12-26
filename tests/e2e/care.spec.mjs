@@ -49,6 +49,8 @@ test('使うツボが 3D に出て、押すと位置と注意が読め、ツボ�
   // 注意は、ツボの画面と同じだけ出す
   const cautions = [points.get('BL23').caution, ...points.get('BL23').cautions.map(c => c.text)].filter(Boolean);
   await expect(app.$('[data-point="BL23"] [data-field="caution"] li')).toHaveCount(cautions.length);
+  // 「行わない」と書く注意は、畳まずに先頭に出す
+  await expect(app.$('[data-point="BL23"] [data-field="caution"] > ul > li').first()).toContainText('妊婦の腰仙部への刺鍼は行わない');
   await app.$('[data-point="BL23"] a.btn').click();
   await expect(app.$('#detail [data-field="title"]')).toContainText('腎兪');
   await app.$('#btn-return').click();
@@ -123,8 +125,8 @@ test('運動と助言から、その運動の練習へ移り、動きを見て�
   const app = new CareApp(page);
   await app.cause('sij');
   await app.tab('exercise').click();
-  await app.$('a[href="#/care/exercise/trunk-stability"]').click();
-  await app.$('[data-move="bridge"]').first().click();
+  await app.$('a[href="#/care/exercise/trunk-stability/bridge"]').click();
+  await expect(app.$('.chip[data-move="bridge"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(app.$('#frame-count')).toHaveText(/\/ 4$/);
   await expect(app.$('#lesson-move')).toContainText('量');
   await app.$('#btn-care-back').click();

@@ -2,7 +2,7 @@
 import { h, icon, replace } from '../ui/dom.js';
 import { TestLibrary } from '../core/tests.js';
 import { articleParts } from './article.js';
-import { firstMove, lessonView } from './lesson.js';
+import { firstMove, lessonView, showChosen } from './lesson.js';
 
 export function createTestList({ data, ui, labels, player, body, animations, symptoms, rig, loadTests, loadLessons, stage }) {
   let library = null, region = null, current = null, active = false, turn = 0, listTop = 0, lessons = [], lesson = null, move = null;
@@ -62,7 +62,7 @@ export function createTestList({ data, ui, labels, player, body, animations, sym
   function renderLesson() {
     replace(ui.panel, head(h('div', { class: 'row between' }, h('h1', {}, '評価の基本'), h('a', { class: 'btn quiet', id: 'btn-tests-back', href: '#/exam/tests' }, icon('back'), '一覧'))),
       h('div', { class: 'panel-body exam', dataset: { lesson: lesson.id } }, lessonView({ parts, lesson, move, onStep: i => player.goTo(animations[move.animation].frames.findIndex(f => f.step === i)),
-        onMove: m => { const at = ui.panel.scrollTop; move = m; renderLesson(); ui.panel.scrollTop = at; showMove(); } }), h('p', { class: 'note warn' }, '学習用で、診断の代わりにはならない。')));
+        onMove: m => { move = m; renderLesson(); showChosen(ui.panel); showMove(); } }), h('p', { class: 'note warn' }, '学習用で、診断の代わりにはならない。')));
   }
   function showMove({ again = false } = {}) {
     body.highlight([]);

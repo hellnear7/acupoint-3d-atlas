@@ -3,13 +3,14 @@ import { h, icon, ruby, replace } from '../ui/dom.js';
 import { makeDisplay } from '../ui/display.js';
 import { Care } from '../core/care.js';
 import { articleParts, markStep } from './article.js';
-import { firstMove, lessonView } from './lesson.js';
+import { firstMove, lessonView, showChosen } from './lesson.js';
 import { createPlayer } from './exam-player.js';
+import { cautionsOf } from '../core/points.js';
 
 const TABS = [['needle', '鍼灸'], ['manual', '徒手'], ['exercise', '運動・助言']];
 /** 根拠の区分の色。ツボの画面とそろえる。 */
 const LEVEL = { 臨床研究多: 'ok', '基礎・一部臨床': 'info', '伝統・経験中心': '' };
-/** ツボの札に最初から出す注意の数。残りは畳む。 */
+/** ツボの札に最初から出す注意の数。「行わない」と書く注意は、これより多くても全部出す。残りは畳む。 */
 const CAUTIONS = 2;
 const BODY_LAYERS = ['skin', 'bone', 'nerve'];
 
@@ -42,7 +43,7 @@ export function createCare(ctx) {
   function renderLesson() {
     replace(ui.panel, head(h('div', { class: 'row between' }, h('h1', {}, '運動の練習'), h('a', { class: 'btn quiet', id: 'btn-care-back', href: shared.lessonBack ?? '#/care' }, icon('back'), shared.lessonBack ? '施術' : '一覧'))),
       h('div', { class: 'panel-body exam', dataset: { lesson: lesson.id } }, lessonView({ parts, lesson, move, onStep: i => player.goTo(kit.animations[move.animation].frames.findIndex(f => f.step === i)),
-        onMove: m => { const at = ui.panel.scrollTop; move = m; renderLesson(); ui.panel.scrollTop = at; } }), h('p', { class: 'note warn' }, '学習用で、治療の指示ではない。')));
+        onMove: m => { move = m; renderLesson(); showChosen(ui.panel); } }), h('p', { class: 'note warn' }, '学習用で、治療の指示ではない。')));
     show3d();
   }
 
@@ -61,8 +62,8 @@ export function createCare(ctx) {
   // ---------- 鍼灸 ----------
   /** 注意は、ツボの画面と同じものを出す。片方にだけ出すと、注意の要らないツボに見える。 */
   function cautions(p) {
-    const all = [p.caution, ...(p.cautions ?? []).map(c => c.text)].filter(Boolean), rest = all.slice(CAUTIONS);
-    return all.length > 0 && h('div', { class: 'note warn', dataset: { field: 'caution' } }, h('b', {}, '注意'), list(all.slice(0, CAUTIONS)), rest.length > 0 && h('details', {}, h('summary', {}, `ほかの注意 ${rest.length} 件`), list(rest)));
+    const { list: all, must } = cautionsOf(p), shown = Math.max(CAUTIONS, must), rest = all.slice(shown);
+    return all.length > 0 && h('div', { class: 'note warn', dataset: { field: 'caution' } }, h('b', {}, '注意'), list(all.slice(0, shown)), rest.length > 0 && h('details', {}, h('summary', {}, `ほかの注意 ${rest.length} 件`), list(rest)));
   }
   function renderPoint(p) {
     const known = data.pointByCode.get(p.code), open = point === p.code, deep = known.depths?.length > 0 || known.depth;
@@ -109,8 +110,10 @@ export function createCare(ctx) {
       sec('しないこと・慎重にすること', h('ul', { class: 'dots', dataset: { field: 'avoid' } }, m.avoid.map(a => h('li', {}, text(a.text)))), cite([...new Set(m.avoid.flatMap(a => a.sources))])),
       evidence(m.evidence), unsure(m.unverified)];
   }
-  const renderExercise = () => [h('p', { class: 'muted' }, '患者に伝える運動と助言。痛みが強くなるときは止める。'), h('ul', { class: 'care-points' }, cause.exercise.map(x => h('li', { class: 'care-point plain' }, h('p', {}, text(x.text)), x.lessons && h('div', { class: 'chips' }, x.lessons.map(id => kit.lessons.find(l => l.id === id)).filter(Boolean).map(l => h('a', { class: 'chip', href: `#/care/exercise/${l.id}`, onclick: () => { shared.lessonBack = `#/care/${care.id}/${cause.id}`; } }, `動きを見る: ${l.name}`))), cite(x.sources)))),
-    unsure(cause.manual.unverified)];
+  /** 「運動の種類/動き」の形の指定から、項目と動きを引く。 */
+  function movePath(path) { const [id, moveId] = path.split('/'), l = kit.lessons.find(x => x.id === id); return { lesson: l, move: l?.moves.find(m => m.id === moveId) }; }
+  const renderExercise = () => [h('p', { class: 'muted' }, '患者に伝える運動と助言。痛みが強くなるときは止める。'), h('ul', { class: 'care-points' }, cause.exercise.map(x => h('li', { class: 'care-point plain' }, h('p', {}, text(x.text)), x.lessons && h('div', { class: 'chips' }, x.lessons.map(movePath).filter(m => m.move).map(({ lesson: l, move: m }) => h('a', { class: 'chip', href: `#/care/exercise/${l.id}/${m.id}`, onclick: () => { shared.lessonBack = `#/care/${care.id}/${cause.id}`; } }, icon('play'), `動きを見る: ${m.name}`))), x.noMove && h('p', { class: 'muted' }, 'この運動の、動きの見本は無い。'), cite(x.sources)))),
+    h('p', { class: 'muted' }, '原因ごとの運動の効果は、まとめていない。運動の種類ごとの効果の確かさは、「動きを見る」の先にある。'), unsure(cause.exerciseUnverified)];
 
   function render() {
     const body = { needle: renderNeedle, manual: renderManual, exercise: renderExercise }[tab]();
@@ -181,14 +184,14 @@ export function createCare(ctx) {
       markers.group.visible = false;
       for (const p of data.points) labels.set(`point:${p.code}`, { show: false });
     },
-    async route([id, causeId]) {
+    async route([id, causeId, moveId]) {
       const mine = ++turn;
       ui.hideDetail();
       const ok = await setup();
       if (!active || mine !== turn) return;
-      if (!ok) return renderFailure(() => this.route([id, causeId]));
+      if (!ok) return renderFailure(() => this.route([id, causeId, moveId]));
       lesson = id === 'exercise' ? kit.lessons.find(l => l.id === causeId) ?? null : null;
-      if (lesson) { cause = null; move = firstMove(lesson); renderLesson(); ui.panel.scrollTop = 0; return; }
+      if (lesson) { cause = null; move = lesson.moves.find(m => m.id === moveId) ?? firstMove(lesson); renderLesson(); ui.panel.scrollTop = 0; return; }
       shared.lessonBack = null;
       care = kit.cares.find(c => c.id === id) ?? null;
       const next = care?.byId.get(causeId) ?? null;

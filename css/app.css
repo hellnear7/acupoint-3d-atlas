@@ -313,7 +313,7 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .candidates .muted { grid-column: 1 / -1; font-size: 12px; }
 .meter { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .meter.none { color: var(--ink-3); font-weight: 400; }
-.meter .gauges { display: inline-flex; gap: 2px; align-items: flex-end; }
+.meter .bars { display: inline-flex; gap: 2px; align-items: flex-end; }
 .meter i { width: 7px; background: var(--paper-3); border-radius: 2px; height: 8px; }
 .meter i:nth-child(2) { height: 10px; } .meter i:nth-child(3) { height: 12px; } .meter i:nth-child(4) { height: 15px; } .meter i:nth-child(5) { height: 18px; }
 .meter i.on { background: var(--ai); }
@@ -428,9 +428,9 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 #app[data-section="care"]:has(#stage-player:not(:empty)) :is(#stage-bottom, #stage-top) { display: none; }
 /* ---------- 科目 ---------- */
 .refs { font-size: 12px; color: var(--ink-3); white-space: nowrap; margin-left: 2px; } #unit-sources .sources { list-style: decimal; padding-left: 1.7em; } #study-show { display: grid; gap: 8px; }
-.meter { display: flex !important; align-items: center; gap: 8px; font-size: 13px; margin-top: 4px; } .meter > * { margin: 0; line-height: 1.3; }
-.meter .gauge { flex: 1 1 60px; max-width: 220px; height: 6px; border-radius: 3px; background: var(--paper-3); display: flex; overflow: hidden; } .meter .gauge span { background: var(--ok); } .meter .gauge .miss { background: #d99a86; }
-.keypoints { margin: 0; padding-left: 1.7em; list-style: decimal; display: grid; gap: 10px; } .keypoints li::marker { color: var(--ai); font-weight: 700; }
+.progress { display: flex !important; align-items: center; gap: 8px; font-size: 13px; margin-top: 4px; } .progress > * { margin: 0; line-height: 1.3; }
+.progress .gauge { flex: 1 1 60px; max-width: 220px; height: 6px; border-radius: 3px; background: var(--paper-3); display: flex; overflow: hidden; } .progress .gauge span { background: var(--ok); } .progress .gauge .miss { background: #d99a86; }
+.keypoints { margin: 0; padding-left: 2em; list-style: decimal; display: grid; gap: 10px; } .keypoints li::marker { color: var(--ai); font-weight: 700; }
 .grid { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; background: #fff; } .grid th, .grid td { border: 1px solid var(--line); padding: 5px 7px; text-align: left; vertical-align: top; overflow-wrap: anywhere; } .grid thead th { background: var(--paper-2); } .grid tbody th { font-weight: 700; }
 .question.small { font-size: 17px; } .exam.bare { padding: 0; } .quiz .sticky-actions, .study .sticky-actions { margin-inline: -16px; }
 @media (min-width: 720px) { #app[data-section="study"] { grid-template: "nav panel stage" 100dvh / 84px minmax(360px, 44%) 1fr; } }

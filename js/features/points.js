@@ -2,7 +2,7 @@
 import { h, icon, ruby, replace } from '../ui/dom.js';
 import { tierSwitch } from '../ui/tiers.js';
 import { makeDisplay } from '../ui/display.js';
-import { emptyFilter, filterPoints, isFiltering, isNaming, relatedEffects, TIERS, tierReason, tiersOf, inTiers } from '../core/points.js';
+import { cautionsOf, emptyFilter, filterPoints, isFiltering, isNaming, relatedEffects, TIERS, tierReason, tiersOf, inTiers } from '../core/points.js';
 import { createTour } from './tour.js';
 
 const EVIDENCE_TAG = { 臨床研究多: 'ok', '基礎・一部臨床': 'info', '伝統・経験中心': '' };
@@ -130,7 +130,7 @@ export function createPoints(ctx) {
     if (filter.meridians?.size === 0) return say('経絡をすべて隠しているため、ツボが出ていません', '経絡をすべて出す', showAllMeridians);
     if (filter.favoritesOnly && shared.favorites.size === 0) return say('お気に入りはまだありません。ツボの詳細にある星の印で追加できます', 'すべてのツボを出す', reset);
     const off = hiddenByTier().length;
-    if (off) return say(`条件に合うツボは、オフの分け方に ${off} 穴ある`, `${off} 穴を出す`, showHidden);
+    if (off) return say(`条件に合うツボは、オフの分け方に ${off} 穴ある`, `分け方をオンにして ${off} 穴を出す`, showHidden);
     if (!isFiltering(filter)) return say('出すツボの分け方が、すべてオフになっている', '「実務でよく使う」をオンにする', () => { ctx.toggleTier('practical'); renderTiers(); update(); });
     return say('条件に合うツボがありません', '条件をすべて外す', reset);
   }
@@ -138,9 +138,9 @@ export function createPoints(ctx) {
     if (refs.list) {
       const points = result(), off = points.filter(p => !isOn(p)).length, more = points.length ? hiddenByTier().length : 0;
       replace(refs.count, h('b', {}, String(points.length)), ` / ${data.points.length} 穴`, off > 0 && h('span', { class: 'muted', id: 'off-count' }, `（オフの分け方から ${off} 穴）`));
-      replace(refs.more, more > 0 && h('button', { type: 'button', class: 'btn', id: 'btn-show-off', onclick: showHidden }, `オフの分け方に、あと ${more} 穴。出す`));
+      replace(refs.more, more > 0 && h('button', { type: 'button', class: 'btn', id: 'btn-show-off', onclick: showHidden }, `オフの分け方に、あと ${more} 穴。分け方をオンにして出す`));
       refs.clear.hidden = !filter.search;
-      refs.done.textContent = `${points.length} 穴を見る`;
+      refs.done.textContent = points.length || !hiddenByTier().length ? `${points.length} 穴を見る` : `0 穴（オフの分け方に ${hiddenByTier().length} 穴）を見る`;
       const hits = filter.search.trim() ? ['muscle', 'bone'].map(k => [k, data.anatomy.search(k, filter.search).length]).filter(([, n]) => n) : [];
       replace(refs.cross, hits.map(([k, n]) => h('a', { class: 'cross', href: `#/anatomy/${k}`, onclick: () => { shared.anatomySearch = filter.search; } }, `${k === 'muscle' ? '筋肉' : '骨'}にも ${n} 件あります`, icon('next'))));
       replace(refs.list, points.length ? points.map(row) : emptyList());
@@ -148,13 +148,13 @@ export function createPoints(ctx) {
     }
     refresh3d();
   }
-  const row = p => h('a', { class: 'item', href: `#/points/${p.code}`, dataset: { code: p.code }, 'aria-current': String(p.code === selected), style: { '--c': data.meridianById.get(p.meridian).color } },
+  const row = p => h('a', { class: 'item', href: `#/points/${p.code}`, onclick: () => { shared.back = null; }, dataset: { code: p.code }, 'aria-current': String(p.code === selected), style: { '--c': data.meridianById.get(p.meridian).color } },
     h('span', { class: 'bar' }), h('span', {}, h('span', { class: 'name' }, ruby(p.name, p.kana)), h('span', { class: 'sub' }, !isOn(p) && h('span', { class: 'tag' }, 'オフ'), p.effects.join('／'))),
     h('span', { class: 'code' }, shared.favorites.has(p.code) && '★ ', p.code));
 
   // ---------- 経絡 ----------
   /** 数と、分け方のオンオフで 3D に出ていない数。 */
-  const meridianCount = id => { const all = pointsOf(id), on = all.filter(isOn).length; return `${all.length} 穴${on < all.length ? `（いま出ているのは ${on} 穴）` : ''}`; };
+  const meridianCount = id => { const all = pointsOf(id), on = all.filter(isOn).length; return `${all.length} 穴${on < all.length && meridianOn(id) ? `（いま出ているのは ${on} 穴）` : ''}`; };
   function renderMeridians() {
     const setAll = on => { filter.meridians = on ? null : new Set(); shared.lines = on ? everyMeridian() : new Set(); renderPanel(); };
     const toggle = (m, label, on, act) => h('button', { type: 'button', class: 'chip', dataset: { toggle: label }, 'aria-pressed': String(on), 'aria-label': `${m.short}の${label}`, onclick: () => { tour.stop(); act(); renderPanel(); } }, label);
@@ -263,8 +263,8 @@ export function createPoints(ctx) {
     return sec('刺す深さ', body);
   }
   function caution(p) {
-    const more = p.cautions ?? [];
-    return (p.caution || more.length > 0) && h('section', { class: 'note warn', dataset: { field: 'caution' } }, h('b', {}, '注意'), p.caution && h('p', {}, p.caution), more.length > 0 && [h('ul', { class: 'dots' }, more.map(c => h('li', {}, c.text))), h('details', {}, h('summary', {}, '注意の出典'), sources([...new Set(more.flatMap(c => c.sources))]))]);
+    const { list } = cautionsOf(p), cited = p.cautions ?? [];
+    return list.length > 0 && h('section', { class: 'note warn', dataset: { field: 'caution' } }, h('b', {}, '注意'), h('ul', { class: 'dots' }, list.map(t => h('li', {}, t))), cited.length > 0 && h('details', {}, h('summary', {}, '注意の出典'), sources([...new Set(cited.flatMap(c => c.sources))])));
   }
 
   function showMeridian() {

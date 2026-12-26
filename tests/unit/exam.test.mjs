@@ -274,7 +274,7 @@ test('関節の曲がる向き: 股関節は前へ、膝は後ろへ、開く向
   assert.deepEqual(turns('shoulderL', { abd: 90, rot: -90 }).map(([a]) => a), ['y', 'x', 'z', 'y']);
   assert.ok(turns('shoulderL', { rot: 30 }).at(-1)[1] < 0);
   // 横へ上げた腕を前へ寄せる・手のひらを下へ向ける・手首を小指の側へ曲げる向き。左右で反対になる
-  for (const [joint, pose, axis, left] of [['shoulder', { front: 30 }, 'y', -1], ['elbow', { rot: 90 }, 'y', 1], ['wrist', { dev: 20 }, 'z', 1], ['knee', { abd: 5 }, 'z', 1], ['knee', { rot: 20 }, 'y', -1]]) {
+  for (const [joint, pose, axis, left] of [['shoulder', { front: 30 }, 'y', -1], ['elbow', { rot: 90 }, 'y', -1], ['wrist', { dev: 20 }, 'z', -1], ['knee', { abd: 5 }, 'z', 1], ['knee', { rot: 20 }, 'y', -1]]) {
     assert.equal(Math.sign(angle(`${joint}L`, pose, axis)), left, joint);
     assert.equal(Math.sign(angle(`${joint}R`, pose, axis)), -left, joint);
   }

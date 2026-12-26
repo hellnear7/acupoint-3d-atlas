@@ -27,7 +27,7 @@ export function checkLessons({ lessons, sources }, { rig, animations }, cares = 
     }
   }
   bad(!PROMISE.test(JSON.stringify(lessons)), '言い切る言い方がある');
-  for (const [, c] of cares) for (const [id, x] of Object.entries(c.causes)) for (const e of x.exercise) for (const l of e.lessons ?? []) bad(ids.has(l), `施術 ${id}: 運動の練習 ${l} が無い`);
+  for (const [, c] of cares) for (const [id, x] of Object.entries(c.causes)) for (const e of x.exercise) for (const path of e.lessons ?? []) { const [l, m] = path.split('/'); bad(lessons.find(x => x.id === l)?.moves.some(x => x.id === m && x.animation), `施術 ${id}: 運動の練習 ${path} が無い`); }
   return problems;
 }
 

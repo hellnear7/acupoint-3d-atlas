@@ -51,5 +51,5 @@ test('評価の基本と運動の練習のデータに、項目・動き・出�
   assert.match(broken(l => { l[0].moves.find(m => m.animation).animation = 'x'; }), /動きが無い/);
   assert.match(broken(l => { l[0].sources = ['x']; }), /出典 x が無い/);
   assert.match(broken(l => { l[1].sections.find(s => s.kind === 'table').rows[0].pop(); }), /中身が正しくない/);
-  assert.match(broken((l, d) => { d.lessons = l.filter(x => x.id !== 'trunk-stability'); }), /運動の練習 trunk-stability が無い/);
+  assert.match(broken((l, d) => { d.lessons = l.filter(x => x.id !== 'trunk-stability'); }), /運動の練習 trunk-stability\/bridge が無い/);
 });

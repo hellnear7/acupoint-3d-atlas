@@ -29,7 +29,10 @@ export function createQuiz(ctx) {
       : filtered ? filterPoints(data.points, shared.filter, { meridianById: data.meridianById, favorites: shared.favorites, tiers: shared.tiers }).map(asPoint) : all;
     const unit = UNIT[subject];
     if (!all.length) return { items: [], others: [], text: '出すツボがすべてオフになっています。どれかをオンにしてください' };
-    if (!items.length) return { items: all, others: [], text: `絞り込んだツボが無いため、全 ${all.length} ${unit}から出します` };
+    if (!items.length) {
+      const off = filterPoints(data.points, shared.filter, { meridianById: data.meridianById, favorites: shared.favorites }).length;
+      return { items: all, others: [], text: `${off ? `絞り込んだツボは、オフの分け方に ${off} 穴あります。ここでは、` : '絞り込んだツボが無いため、'}全 ${all.length} ${unit}から出します` };
+    }
     const from = filtered ? 'ツボの画面で絞り込んだ' : region ? '選んだ範囲の' : '全';
     // 名指しの絞り込みでは、分け方がオフのツボも出る。スイッチが効いていないように見えないよう、数を添える
     const off = filtered ? items.filter(i => !inTiers(i.point, shared.tiers)).length : 0;
