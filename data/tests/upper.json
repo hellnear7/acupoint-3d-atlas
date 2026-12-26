@@ -1142,7 +1142,7 @@
   {
    "id": "infection",
    "label": "背骨・関節の感染、髄膜炎",
-   "urgency": "当日に受診。熱・強い頭痛・首の固さがそろう、意識がぼんやりする、手足が動きにくいなら救急",
+   "urgency": "今すぐ受診（夜間・休日も待たない）。熱・強い頭痛・首の固さがそろう、意識がぼんやりする、手足が動きにくいなら救急",
    "signs": [
     "首の痛みに、発熱・悪寒がある",
     "熱と強い頭痛があり、首が固くて曲げられない",
@@ -1160,7 +1160,8 @@
    "sources": [
     "msd-neck",
     "msd-mono-joint",
-    "nhs-shoulder"
+    "nhs-shoulder",
+    "fdma2014"
    ],
    "unverified": [
     "背骨の感染が脊髄を圧迫することの出典。一般的な知識。",
@@ -1921,6 +1922,13 @@
    "title": "MSD マニュアル プロフェッショナル版: 巨細胞性動脈炎",
    "url": "https://www.msdmanuals.com/ja-jp/professional/06-筋骨格系疾患と結合組織疾患/血管炎/巨細胞性動脈炎",
    "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "fdma2014",
+   "title": "救急受診ガイド 2014 年版（消防庁）。山口県が載せているもの",
+   "url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/23719.pdf",
+   "kind": "公的",
    "read": "全文"
   }
  ]
