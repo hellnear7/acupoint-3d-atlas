@@ -1,59 +1,66 @@
 # 経穴・経絡 3D逆引きスタディ
 
-鍼灸師の学習用 3D 経穴・経絡逆引き Web アプリです。  
+ツボ・経絡・骨・筋肉を 3D の人体で学ぶ、鍼灸師と学生のための Web アプリです。  
 ビルド不要の静的構成なので、**GitHub Pages** でも **Cloudflare Pages** でもそのまま公開できます。
 
 - リポジトリ: https://github.com/hellnear7/acupoint-3d-atlas
 - GitHub Pages: https://hellnear7.github.io/acupoint-3d-atlas/
 
 ## 主な機能
-- **高精度 3D 解剖レイヤー（Acu361 / Z-Anatomy 由来・Draco 圧縮済み）**
-  - 外皮（`skin.glb` / 100 KB）: 初期 ON（半透明）
-  - 神経（`nerve.glb` / 1.6 MB）: 初期 ON
-  - 筋肉（`muscle.glb` / 2.5 MB）: 初期 OFF（**ON にした時だけ遅延読み込み**）
-  - 骨格（`bone.glb` / 1.6 MB）: 初期 OFF（**ON にした時だけ遅延読み込み**）
-  - 臓器（`organ.glb` / 約 906 KB）: 初期 OFF（**ON にした時だけ遅延読み込み**・五臓六腑を色分け＋クリック可能な経脈対応ラベル付き）
-  - 読込失敗時は内蔵の簡易 3D モデルへ自動フォールバック
-- **接写ズーム & 距離連動の精密ピン**
-  - ツボの◯・ハロー・気の流れ粒子が拡大に応じて自動縮小し、正確な取穴位置や周辺の筋・骨・神経を確認可能
-  - ホイール／ピンチは対数ズームで最小距離 `0.22` まで接写可能（ダブルクリック／「拡大」ボタンでも即フォーカス）
-  - ラベルは `自動` / `全表示` / `OFF` の3段階切替（`自動` は選択中・ホバー・絞り込み時・接写時のみ表示して重なりを軽減）
-  - キーボード操作：`R` 視点リセット / `M` 筋肉 / `B` 骨格 / `O` 臓器 / `L` ラベル切替 / `Esc` 閉じる
-- **主要 67 穴（WHO 標準経穴・十四経脈）**
-  - すべて Acu361 の実座標（Z-Anatomy 皮膚表面）に整列済み
-  - 全項目によみがな・近接筋/神経/血管・西洋医学的メカニズム・エビデンス区分を併記
-- **流注（るちゅう）アニメーション & 循環ツアー**
-  - 十四経脈の実皮膚表面ルートに沿って光の粒子＋矢印が移動
-- **クイズモード・逆引きフィルタ（効果 OR/AND・要穴・部位・エビデンス・お気に入り）**
+
+- **ツボと経絡**: 主要 67 穴を、名前・よみがな・番号・症状・神経・経絡から探す。症状・要穴・部位・根拠の多さで絞り込める。流注（るちゅう）の向きを粒と矢印で示し、12 本を続けて見る循環ツアーがある
+- **骨・筋肉の図鑑**: 骨・歯など 142 件、筋肉・腱・筋膜 273 件に、日本語名・よみがな・英語名が付いている。漢字・ひらがな・英語で探すか、3D を押して名前を知る。選ぶとその部位が光り、カメラが寄る。三角筋や脊柱起立筋のような「まとまり」でも選べる
+- **行き来**: ツボから近くの筋肉・骨へ、骨・筋肉から近くのツボへ移れる
+- **クイズ**: ツボ・筋肉・骨の「光った所の名前」と「名前の場所を押す」。まちがえた問題だけをもう一度できる
+- **お気に入りとメモ**: ツボごとに付けられる。記録はその端末のブラウザの中だけに残る
+
+外部のサイトには通信しない。一度読み込めば、分析や広告のための送信も無い。
+
+### 操作
+
+| すること | マウス | タッチ | キー |
+|---|---|---|---|
+| 回す | 左ドラッグ | 1 本指 | 3D を選んで矢印 |
+| 動かす | 右ドラッグ（Shift+左、中ボタンでも） | 2 本指 | |
+| 拡大・縮小 | ホイール | ピンチ | `+` `-` |
+| 層を出す・隠す | 下のボタン | 下のボタン | `S` 皮膚 `M` 筋肉 `B` 骨 `N` 神経 `O` 臓器 |
+| 正面に戻す・名前の出し方・閉じる | | | `R`・`L`・`Esc` |
 
 ## ローカルで動作確認する方法
 
 ```bash
-cd acupoint-3d-atlas
 python3 -m http.server 8000
 ```
 
-ブラウザで `http://127.0.0.1:8000` を開いてください（終了は `Ctrl + C`）。  
-※`data/*.json` と `models/*.glb` を `fetch()` で読み込むため、`file://` で直接開くのではなくローカルサーバー経由で開く必要があります。
+ブラウザで `http://127.0.0.1:8000` を開く。データと 3D モデルを読み込むため、`index.html` を直接開いても動かない。アプリを見るだけなら、Node.js もビルドも要らない。
 
-## フォルダ構成
+## 開発
+
+```bash
+npm install
+```
+
+| コマンド | すること |
+|---|---|
+| `npm start` | 開発用のサーバー |
+| `npm test` | 単体テストと、PC 幅・スマホ幅のブラウザでのテスト（Google Chrome が要る） |
+| `npm run check:anatomy` | 骨・筋肉の名前の欠けと、未確認の一覧を出す |
+| `npm run build:lib` | `lib/three.js` を作り直す（three を更新したとき） |
+
+作りと、そうした理由は [docs/design.md](docs/design.md)、レビューの記録は [docs/reviews.md](docs/reviews.md) にある。
 
 ```text
-acupoint-3d-atlas/
-├── index.html              # アプリ本体（Three.js + GLTFLoader / DRACOLoader）
-├── data/
-│   ├── meridians.json      # 十四経脈・要穴よみがな・Acu361準拠の流注経路
-│   ├── acupoints.json      # 主要67穴・解剖情報・西洋医学的根拠・エビデンス区分
-│   └── README.md
-├── models/
-│   ├── manifest.json       # GLB レイヤー定義・マテリアル・クレジット
-│   ├── skin.glb            # Draco 圧縮済み外皮モデル (約100KB)
-│   ├── muscle.glb          # Draco 圧縮済み筋モデル (約2.5MB・遅延読込)
-│   ├── bone.glb            # Draco 圧縮済み骨格モデル (約1.6MB・遅延読込)
-│   ├── nerve.glb           # Draco 圧縮済み神経モデル (約1.6MB)
-│   └── README.md
-├── _headers                # Cloudflare Pages 用キャッシュ設定（GLB / JSON）
-└── README.md
+index.html, css/     画面の骨組みと見た目
+js/main.js           起動と、入口（ツボ・骨・筋肉・クイズ）の切り替え
+js/features/         入口ごとの画面
+js/viewer/           3D の表示と操作
+js/ui/               画面の部品
+js/core/             検索・絞り込み・出題・保存（画面も 3D も使わない）
+data/                ツボ・経絡・骨・筋肉のデータ
+models/              3D モデル
+lib/                 Three.js（使う部分だけ）
+tests/, scripts/     テストと確認用のスクリプト
+_headers             Cloudflare Pages 用のキャッシュ設定
 ```
 
 ## クレジット・ライセンス表記（必須）
@@ -65,6 +72,9 @@ acupoint-3d-atlas/
   - Code: MIT
 - **"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"**: Gauthier Kervyn, Marcin Zielinski and contributors — <https://github.com/Z-Anatomy/Models-of-human-anatomy>
 - **"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan"**: Kousaku Okubo et al. — <https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html>
+
+- **船戸和弥「解剖学用語（TA98）」**: <https://funatoya.com/funatoka/anatomy/TA/TA-contents.html> — 骨・筋肉の日本語名とよみがなの照合に使用（表の転載はしていない）
+- **three.js**（MIT）、**Draco**（Apache-2.0）: `lib/` に同梱
 
 ### 実施した改変内容
 1. `Acu361` の `skin.glb` / `muscle.glb` / `bone.glb` / `nerve.glb` を `gltf-transform draco`（edgebreaker、position 12bit / normal 8bit）で圧縮して `models/` に配置（計 45.9 MB → 約 5.8 MB）。

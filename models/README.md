@@ -17,4 +17,5 @@
 ## 再圧縮・差し替え時のメモ
 - `gltf-transform draco input.glb output.glb --method edgebreaker --quantize-position 12 --quantize-normal 8`
 - 座標系は `scale: [0.002, 0.002, 0.002]`, `position: [0, -1.71, 0]` で `data/acupoints.json`・`data/meridians.json` と一致します。
-- ファイル未配置・読込失敗時は内蔵の簡易 3D モデルへ自動フォールバックします。
+- 部品の名前を変えたり部品を減らしたりしたら、`data/anatomy.json` の `part` も合わせる（`npm run check:anatomy` で食い違いが出る）。
+- 読み込みに失敗すると、画面に「もう一度読み込む」が出る。
