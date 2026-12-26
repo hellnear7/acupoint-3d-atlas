@@ -51,4 +51,4 @@
 4. `npm test` で確かめる。
 
 ## クレジット
-3D 座標・流注経路は Acu361 v1.0.1（CC BY-SA 4.0 / Z-Anatomy / BodyParts3D 由来）を変換して利用しています。
+3D 座標・流注経路は Acu361 v1.0.2（CC BY-SA 4.0 / Z-Anatomy / BodyParts3D 由来）を変換して利用しています。
