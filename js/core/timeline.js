@@ -2,8 +2,8 @@
 import { mixPose, addPose, ease } from './pose.js';
 
 export const MOVE = 1.3, HOLD = 2.6;
-/** 繰り返す動きの速さ。HOLD の間に 2 往復して、もとの形で終わる。 */
-const PACE = (2 * Math.PI) / HOLD;
+/** 繰り返す動きは、HOLD の間に times 往復（書かなければ 2）して、もとの形で終わる。 */
+const PACE = Math.PI / HOLD;
 
 export class Timeline {
   constructor(animation, rig) {
@@ -38,7 +38,7 @@ export class Timeline {
     const now = this.frame, before = this.frames[this.index - 1] ?? now, t = ease(Math.min(1, this.time / MOVE));
     const pose = mixPose(before.full, now.full, t), after = this.time - MOVE;
     // swing は繰り返す動き。{ 関節: 角度 } の幅で、行って戻る
-    const swung = now.swing && after > 0 ? addPose(pose, now.swing, Math.sin(Math.min(after, HOLD) * PACE) ** 2) : pose;
+    const swung = now.swing && after > 0 ? addPose(pose, now.swing, Math.sin(Math.min(after, HOLD) * PACE * (now.times ?? 2)) ** 2) : pose;
     return { from: before.posture, to: now.posture, t, pose: swung };
   }
   /** 動きが残っているか。止まっていれば描き直さなくてよい。 */

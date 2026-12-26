@@ -4,6 +4,8 @@ import { svg, h, replace } from '../ui/dom.js';
 import { layoutFlow } from '../core/flow-layout.js';
 
 const PAD = 14, TITLE = 30, ROW = 21, LINE = 16;
+/** 急ぐ順。 */
+const URGENT = ['now', 'today', 'soon', 'plan', 'check'];
 const WORDS = { now: 'いま見ている', next: 'まだ答えていない', done: '通った', ahead: 'これから', off: '通らない' };
 /** 文字の幅の見積もり。全角と半角を分けて数える。 */
 const textWidth = (t, size = 12.5) => [...t].reduce((w, c) => w + (/[ -~｡-ﾟ]/.test(c) ? 0.58 : 1), 0) * size;
@@ -16,7 +18,7 @@ export function detailLinks(exam) {
     const inside = routes.filter(r => !refer(r.to));
     for (const r of routes) {
       const key = [id, r.to, r.when ? `${r.when.node}=${r.when.answer}` : r.rest].join('>');
-      if (!links.has(key)) links.set(key, { key, from: id, to: r.to, answers: [], when: r.when, rest: r.rest, any: routes.every(x => x.to === r.to), sole: !refer(r.to) && inside.every(x => x.to === r.to), end: exam.outcomes.has(r.to) });
+      if (!links.has(key)) links.set(key, { key, from: id, to: r.to, answers: [], when: r.when, rest: r.rest, sole: !refer(r.to) && inside.every(x => x.to === r.to), end: exam.outcomes.has(r.to) });
       links.get(key).answers.push(r.answer);
     }
   }
@@ -24,7 +26,7 @@ export function detailLinks(exam) {
   for (const l of all) {
     const others = all.filter(x => x.from === l.from && x !== l && !refersOnly(exam, x));
     const words = l.answers.map(a => exam.answer(l.from, a).short);
-    l.text = l.any ? 'どの結果でも' : words.length > 2 && others.length ? 'それ以外' : words.join('／');
+    l.text = l.answers.length === exam.item(l.from).answers.length ? 'どの結果でも' : words.length > 2 && others.length ? 'それ以外' : words.join('／');
     l.note = l.when ? `（${exam.answer(l.when.node, l.when.answer).short}のとき）` : l.rest ? '（ほかのとき）' : '';
     // 終わりへの道は箱の中の行にする。ほかに進む先が無い手順だけは、線でつなぐ
     l.row = l.end && (refersOnly(exam, l) || !l.sole);
@@ -45,7 +47,7 @@ export function createExamMap(exam, { onOpen }) {
   const scroller = h('div', { class: 'flow-scroll', tabindex: '0', role: 'group', 'aria-label': 'フローチャート' });
   const tab = (id, label) => h('button', { type: 'button', dataset: { flow: id }, onclick: () => { chosen = id; focus = null; render(...last); } }, label);
   const tabs = overview ? [tab('rough', 'おおまか'), tab('full', '詳しく')] : [];
-  const legend = h('p', { class: 'flow-legend' }, [['now', 'いま見ている'], ['done', '通った'], ['off', '通らない'], ['end', 'まとめ']].map(([c, t]) => h('span', {}, h('i', { class: c, 'aria-hidden': 'true' }), t)));
+  const legend = h('p', { class: 'flow-legend' }, [['now', 'いま見ている'], ['done', '通った'], ['ahead', 'これから'], ['off', '通らない'], ['ask', '問診'], ['end', 'まとめ']].map(([c, t]) => h('span', {}, h('i', { class: c, 'aria-hidden': 'true' }), t)));
   const el = h('div', { class: 'flow-wrap' }, h('div', { class: 'flow-bar' }, tabs.length > 0 && h('div', { class: 'segment', role: 'group', 'aria-label': '図の細かさ' }, tabs), legend), scroller);
 
   /** boxes: [{ id, title, rows: [{ text, on, urgency }], state, type, end, open }]、lines: [{ from, to, text, note, state }] */
@@ -90,7 +92,6 @@ export function createExamMap(exam, { onOpen }) {
     const mode = !overview ? 'full' : chosen ?? (exam.item(looking)?.type === 'check' ? 'rough' : 'full');
     tabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.flow === mode)));
     el.dataset.flow = mode;
-    const lineState = (taken, from, to) => (taken ? 'done' : ['now', 'next', 'ahead', 'done'].includes(from) && ['now', 'next', 'ahead'].includes(to) ? 'ahead' : 'off');
 
     if (mode === 'full') {
       const taken = l => steps.some(s => s.from === l.from && s.to === l.to && l.answers.includes(s.answer));
@@ -113,14 +114,18 @@ export function createExamMap(exam, { onOpen }) {
     const rank = ['now', 'next', 'done', 'ahead', 'off'];
     const here = groupOf.get(looking) ?? groupOf.get(path.at(-1)?.node);
     const state = new Map(overview.groups.map(g => [g.id, g === here ? 'now' : g.nodes.map(stateOf).sort((a, b) => rank.indexOf(a) - rank.indexOf(b))[0]]));
+    // これから通ることがある線。箱の状態ではなく、実際に通れる道で決める
+    const can = l => [...ahead].some(n => groupOf.get(n)?.id === l.from && exam.routes(n, path).some(r => groupOf.get(r.to)?.id === l.to));
     const crossed = l => steps.some(s => groupOf.get(s.from)?.id === l.from && groupOf.get(s.to)?.id === l.to);
     const isEnd = id => overview.groups.find(g => g.id === id).nodes.every(n => exam.outcomes.has(n));
     const asRow = l => isEnd(l.to) && overview.links.some(x => x.from === l.from && x !== l);
     const refers = g => {
       const found = links.filter(l => g.nodes.includes(l.from) && refersOnly(exam, l));
+      // 言葉を 1 つだけ出すときは、一番急ぐものを選ぶ
+      found.sort((a, b) => URGENT.indexOf(exam.outcomes.get(a.to).urgency) - URGENT.indexOf(exam.outcomes.get(b.to).urgency));
       const words = [...new Set(found.flatMap(l => l.answers.map(a => exam.answer(l.from, a).short)))];
       const on = steps.some(s => g.nodes.includes(s.from) && exam.outcomes.get(s.to)?.kind === 'refer');
-      return found.length || on ? [{ text: `${words.length ? (words.length > 2 ? `${words[0]} など` : words.join('／')) : '途中で気づいた'} → 受診・紹介`, on, urgency: 'soon' }] : [];
+      return found.length || on ? [{ text: `${words.length ? (words.length > 2 ? `${words[0]} など` : words.join('／')) : '途中で気づいた'} → 受診・紹介`, on, urgency: found.length ? exam.outcomes.get(found[0].to).urgency : 'now' }] : [];
     };
     const boxes = overview.groups.map(g => ({
       id: g.id, title: g.label, state: state.get(g.id), type: isEnd(g.id) ? 'end' : 'group',
@@ -128,7 +133,7 @@ export function createExamMap(exam, { onOpen }) {
       // 押すと、詳しい図のその場所を開く
       open: () => { chosen = 'full'; focus = g.nodes.find(n => stateOf(n) === 'now') ?? g.nodes[0]; render(...last); focus = null; },
     }));
-    const lines = overview.links.filter(l => !asRow(l) || crossed(l)).map(l => ({ from: l.from, to: l.to, text: l.label, state: lineState(crossed(l), state.get(l.from), state.get(l.to)) }));
+    const lines = overview.links.filter(l => !asRow(l) || crossed(l)).map(l => ({ from: l.from, to: l.to, text: l.label, state: crossed(l) ? 'done' : can(l) ? 'ahead' : 'off' }));
     draw(boxes, lines, here?.id ?? overview.groups[0].id);
   }
   return { el, render };

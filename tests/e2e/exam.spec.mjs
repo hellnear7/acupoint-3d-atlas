@@ -64,6 +64,11 @@ test('答えると道が進み、可能性が上がり、まとめに支える�
   await app.start(...START, 'below-knee');
   await expect(app.$('#last-change')).toContainText('手がかりなし → やや高い');
   expect(await app.state('nerve', 'rough')).toBe('now');
+  // 選ばなかった道は、おおまかな図でも「これから」に見せない
+  await app.part('map');
+  await app.$('button[data-flow="rough"]').click();
+  await expect(app.$('.flow g.edge.off').filter({ hasText: 'お尻・腰だけ' })).toHaveCount(1);
+  await app.part('step');
   expect(await app.level('root')).toBe('1');
   await app.choose('no', 'pos');
   await expect(app.$('#last-change')).toContainText('やや高い → 高い');
@@ -94,6 +99,23 @@ test('陰性が続くと次の検査に進み、最後は「特定できない�
   // 問診だけの手がかりは、検査で支えられた候補とは分けて出す
   await expect(app.$('[data-likely]')).toHaveCount(0);
   await expect(app.$('#hints [data-hint="sij"]')).toBeVisible();
+});
+
+test('神経のはたらきで、感覚が無い・両脚とも弱いと分かったら、救急へ進む', async ({ page }) => {
+  const app = new ExamApp(page);
+  await app.start(...START, 'below-knee', 'no', 'pos');
+  await expect(app.$('[data-answer="worse"]')).toContainText('感覚が無い');
+  await expect(app.$('[data-answer="worse"]')).toContainText('両脚とも弱い');
+  await app.choose('worse');
+  expect(await app.outcome()).toBe('refer-now');
+});
+
+test('陽性でも可能性が動かない検査では、その理由と、確かめる方法を示す', async ({ page }) => {
+  const app = new ExamApp(page);
+  await app.start(...START, 'back', 'side', 'same', 'pos');
+  await expect(app.$('#last-change')).toContainText('この検査では見分けられない');
+  await app.choose('neg');
+  await expect(app.$('[data-open="facet"]')).toContainText('局所麻酔の注射');
 });
 
 test('お尻の痛みでは、腰の検査のあとに、お尻の奥と股関節まで調べる', async ({ page }) => {
@@ -143,7 +165,9 @@ test('画面の「戻る」とブラウザの「戻る」を混ぜても 1 つ�
 test('「最初から」は確かめてから消す。そのあとブラウザの「戻る」を押しても、消した答えは戻らない', async ({ page }) => {
   const app = new ExamApp(page);
   await app.start(...START, 'below-knee');
-  await app.$('#btn-exam-restart').click();
+  // 「全体の流れ」を見ているときや、続けて押したときも、確かめる枠が出るだけで消えない
+  await app.part('map');
+  await app.$('#btn-exam-restart').dblclick();
   await expect(app.$('#confirm-restart')).toBeInViewport();
   await app.$('#confirm-restart').getByText('やめる').click();
   expect(await app.node()).toBe('walking');
@@ -160,6 +184,7 @@ test('続けて 2 回押しても、次の手順の答えまでは選ばない',
   await app.$('[data-answer="no"]').dblclick();
   await expect(app.$('.exam[data-node="today"]')).toBeVisible();
   if (isMobile) {
+    await app.$('[data-answer="no"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
     const box = await app.$('[data-answer="no"]').boundingBox();
     const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
     await page.waitForTimeout(400);
@@ -180,7 +205,11 @@ test('途中で危険なサインに気づいたら、どの検査からでも�
   await expect(app.$('.exam[data-node="centralization"]')).toBeVisible();
   await app.$('#btn-alert').click();
   if (!isMobile) await expect(app.$('.flow [data-node="centralization"]'), '図の見ている位置が変わらない').toBeInViewport();
-  await expect(app.$('#alert-choices')).toContainText('尿や便が出にくい');
+  // 見出しは全部見えていて、開いた 1 つだけ中身が出る
+  await expect(app.$('#alert-choices summary')).toHaveCount(3);
+  for (const s of await app.$('#alert-choices summary').all()) await expect(s).toBeInViewport();
+  await app.$('#alert-choices summary').first().click();
+  await expect(app.$('#alert-choices [open]')).toContainText('尿や便が出にくい');
   await app.$('[data-alert="refer-now"]').click();
   expect(await app.outcome()).toBe('refer-now');
   await expect(app.$('.exam')).toContainText('気づいた危険なサイン');
@@ -192,6 +221,7 @@ test('途中で危険なサインに気づいたら、どの検査からでも�
   // まとめまで進んだあとに気づいた場合
   await app.choose('neg', 'neg');
   await app.$('#btn-alert').click();
+  await app.$('#alert-choices summary').nth(1).click();
   await app.$('[data-alert="refer-today"]').click();
   expect(await app.outcome()).toBe('refer-today');
   await app.$('#btn-exam-back').click();

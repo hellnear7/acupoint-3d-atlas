@@ -6,7 +6,7 @@ import {
 import { expandPairs, toEuler, weightsAt } from '../core/pose.js';
 
 const COLORS = { skin: '#c9b8a8', bone: '#e7dfd0', nerve: '#e8d36a' };
-const LIT = '#ffb52e';
+const LIT = '#ffb52e', ARROW = '#ff6a45';
 const D = Math.PI / 180;
 const UP = new Vector3(0, 1, 0);
 
@@ -54,7 +54,7 @@ export class Body {
     return m;
   }
   #arrow() {
-    const mat = new MeshBasicMaterial({ color: '#ff6a45', depthTest: false, transparent: true, opacity: 0.95 });
+    const mat = new MeshBasicMaterial({ color: ARROW, depthTest: false, transparent: true, opacity: 0.95 });
     const g = new Group();
     const shaft = new Mesh(new CylinderGeometry(0.011, 0.011, 0.2, 12), mat), tip = new Mesh(new ConeGeometry(0.034, 0.08, 16), mat);
     shaft.position.y = 0.1;
@@ -188,7 +188,7 @@ export class Body {
     this.stage.invalidate();
   }
 
-  /** 矢印を出す。at は場所の名前、dir は 3D の向き。push は体を押す矢印で、動く向きの矢印より太くする。size は大きさ（指など、小さい所では縮める）。 */
+  /** 矢印を出す。at は場所の名前、dir は 3D の向き。push は体を押す矢印で、動く向きの矢印より太くする。size は大きさ（指など、小さい所では縮める）、color は色。 */
   point(arrows) { this.pointing = arrows; this.#follow(); }
   #follow() {
     this.glow.forEach((m, i) => {
@@ -203,6 +203,7 @@ export class Body {
       const dir = new Vector3(...a.dir).normalize();
       const size = a.size ?? 1, thick = size * (a.push ? 1.9 : 1);
       g.scale.set(thick, size, thick);
+      g.children[0].material.color.set(a.color ?? ARROW);
       // 押す矢印は、先が体に触れる所で終わる
       g.quaternion.setFromUnitVectors(UP, dir);
       g.position.copy(this.at(a.at)).addScaledVector(dir, a.push ? -0.28 * size - 0.01 : 0.03);

@@ -4,6 +4,7 @@ import { Timeline } from '../core/timeline.js';
 
 const D = Math.PI / 180;
 /** 3D の上の札の種類。だれの動きか、何を確かめるのか。 */
+const SELF = '#7fd0f7';
 const WHO = { op: '施術者', self: '本人', ask: '確かめる', spot: '' };
 
 /** 狭い画面では、手の札が体を隠すので 1 つにする。 */
@@ -33,7 +34,7 @@ export function createPlayer({ stage, labels, body, rig, bar, onFrame }) {
   }
   function show() {
     const { view, arrows } = line.frame, notes = handsOf(line.frame);
-    body.point(arrows);
+    body.point(arrows?.map(a => ({ ...a, color: a.who === 'self' ? SELF : undefined })));
     body.focusSide(line.frame.side ?? side);
     hands.forEach((el, i) => { const n = notes[i]; el.dataset.who = n?.who ?? ''; el.dataset.aside = n?.aside ?? ''; replace(el, n && WHO[n.who] && h('b', {}, WHO[n.who]), n?.text); });
     sync();

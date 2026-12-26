@@ -92,9 +92,15 @@ export function createExam(ctx) {
     open(path.length);
   }
   function alertTo(outcome) { before = path; path = exam.alertAt(path, view, outcome); message = null; open(path.length); }
-  /** 答えが 2 つ以上あるときは、消してよいかを確かめる。 */
+  /** 答えが 2 つ以上あるときは、消してよいかを確かめる。「最初から」を続けて押しても消えないように、消すのは枠の中のボタンだけにする。 */
+  function askRestart() {
+    if (path.length < 2) return restart();
+    restarting = true;
+    tab = 'step';
+    renderStep();
+    ui.panel.scrollTop = 0;
+  }
   function restart() {
-    if (path.length >= 2 && !restarting) { restarting = true; renderStep(); ui.panel.scrollTop = 0; return; }
     path = [];
     message = null;
     tab = 'step';
@@ -109,7 +115,7 @@ export function createExam(ctx) {
     renderStep();
     map.render(path, view);
     renderLikelihood(ui.likelihood);
-    stageSize(!exam.item(current)?.animation);
+    stageSize(!exam.item(current)?.animation && !(exam.outcomes.get(current)?.kind === 'summary' && !exam.summary(path).undetermined));
     show3d();
     ui.panel.scrollTop = 0;
     shownAt = performance.now();
@@ -121,7 +127,7 @@ export function createExam(ctx) {
     const head = h('div', { class: 'panel-head' },
       h('div', { class: 'row between' }, h('h1', {}, exam.data.name), h('span', { class: 'row', style: { gap: '2px' } },
         h('button', { type: 'button', class: 'btn quiet', id: 'btn-exam-back', disabled: view === 0, onclick: back }, icon('back'), '戻る'),
-        h('button', { type: 'button', class: 'btn quiet', id: 'btn-exam-restart', disabled: path.length === 0, onclick: restart }, icon('reset'), '最初から'))), tabs);
+        h('button', { type: 'button', class: 'btn quiet', id: 'btn-exam-restart', disabled: path.length === 0, onclick: askRestart }, icon('reset'), '最初から'))), tabs);
     const main = tab === 'step' ? (outcome ? renderOutcome(outcome) : renderItem(item)) : tab === 'likelihood' ? h('div', {}) : h('div', { class: 'map-slot' });
     const later = view < path.length;
     const notices = [
@@ -177,9 +183,10 @@ export function createExam(ctx) {
     const passed = exam.data.alerts.filter(a => path.slice(0, view).some(s => exam.node(s.node)?.item === a.item));
     if (!passed.length) return null;
     if (!alerting) return h('button', { type: 'button', class: 'btn alert', id: 'btn-alert', onclick: () => { alerting = true; renderStep(); document.getElementById('alert-choices').scrollIntoView({ block: 'nearest' }); } }, '途中で危険なサインに気づいた');
-    return h('div', { class: 'alert-choices', id: 'alert-choices' }, h('p', {}, h('b', {}, 'どれに当てはまるか')),
-      passed.map(a => { const item = exam.items.get(a.item), o = exam.outcomes.get(a.outcome); return h('section', { class: `note outcome ${o.urgency}` }, h('h3', {}, item.name), list(item.list), h('button', { type: 'button', class: 'btn', dataset: { alert: a.outcome }, onclick: () => alertTo(a.outcome) }, `この中にある → ${o.name}`)); }),
-      h('button', { type: 'button', class: 'btn quiet', onclick: () => { alerting = false; renderStep(); } }, '閉じる'));
+    // 見出しを先に全部見せ、開いた 1 つだけ中身を出す。全部開くと、2 つ目から下が欄の外に隠れる
+    return h('div', { class: 'alert-choices', id: 'alert-choices' },
+      h('div', { class: 'row between' }, h('b', {}, 'どれに当てはまるか'), h('button', { type: 'button', class: 'btn quiet', onclick: () => { alerting = false; renderStep(); } }, '閉じる')),
+      passed.map(a => { const item = exam.items.get(a.item), o = exam.outcomes.get(a.outcome); return h('details', { class: `note outcome ${o.urgency}`, name: 'alert', open: passed.length === 1 }, h('summary', {}, h('b', {}, item.name)), list(item.list), h('button', { type: 'button', class: 'btn', dataset: { alert: a.outcome }, onclick: () => alertTo(a.outcome) }, `この中にある → ${o.name}`)); }));
   }
 
   /** 動くはずの答えなのに、段階が変わらなかったとき。 */
@@ -190,14 +197,14 @@ export function createExam(ctx) {
   }
   /** 直前の答えで、可能性がどう動いたか。 */
   function renderChange({ item, answer, changes }) {
-    const line = c => h('li', {}, h('b', {}, name(c.candidate)), ': ', c.move === 0 ? `動かない（${c.to}）` : c.from === c.to ? stay(c) : [c.from, ' → ', h('b', {}, c.to)]);
+    const line = c => h('li', {}, h('b', {}, name(c.candidate)), ': ', c.move === 0 ? [`動かない（${c.to}）`, c.effect.why && h('span', { class: 'why' }, c.effect.why)] : c.from === c.to ? stay(c) : [c.from, ' → ', h('b', {}, c.to)]);
     return h('div', { class: 'note change', id: 'last-change', role: 'status' }, h('p', {}, h('b', {}, text(item.name)), `「${answer.label}」`),
       changes.length ? h('ul', {}, changes.map(line)) : h('p', {}, answer.note ?? (item.type === 'check' ? '次へ進む。無いことは、病気を否定する決め手にはならない。' : 'この結果だけでは、可能性は変わらない。')));
   }
 
   function renderEvidence(item) {
     const effects = item.answers.flatMap(a => a.effects.map(e => ({ a, e })));
-    const reason = e => (e.lr !== undefined ? [`尤度比 ${e.lr}`, e.weak ? `（${e.weak}のため、1 段階まで）` : '', ` → ${MOVES[Math.sign(stepFromRatio(e.lr)) * (e.weak ? 1 : Math.abs(stepFromRatio(e.lr)))]}`, e.note && h('span', { class: 'muted' }, ` ${e.note}`)] : [h('b', {}, '精度の数値: 未確認。'), ` ${e.why}`]);
+    const reason = e => (e.lr !== undefined ? [`尤度比 ${e.lr}`, e.weak ? `（${e.weak}のため、1 段階まで）` : '', ` → ${MOVES[Math.sign(stepFromRatio(e.lr)) * (e.weak ? 1 : Math.abs(stepFromRatio(e.lr)))]}`, e.note && h('span', { class: 'muted' }, ` ${e.note}`)] : [e.dir !== 'none' && h('b', {}, '精度の数値: 未確認。 '), e.why]);
     return h('details', { id: 'evidence' }, h('summary', {}, h('b', {}, '確かさと出典')),
       item.limits && h('p', { dataset: { field: 'limits' } }, item.limits),
       effects.length > 0 && [h('p', { class: 'muted' }, '尤度比は、その結果で可能性がどれだけ動くかの数値。1 から離れるほど大きく動く。'), h('ul', { class: 'dots' }, effects.map(({ a, e }) => h('li', {}, `「${a.label}」 `, name(exam.candidates.get(e.candidate)), ': ', reason(e))))],
@@ -219,12 +226,12 @@ export function createExam(ctx) {
   // ---------- 終わり ----------
   const tags = list => h('div', { class: 'chips' }, list.map(({ candidate: c }) => h('span', { class: 'tag', title: c.name }, ruby(c.short, c.shortKana))));
   function renderOutcome(o) {
-    const again = h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: back }, icon('back'), '1 つ前に戻って、別の答えを試す'), h('button', { type: 'button', class: 'btn', onclick: restart }, icon('reset'), '最初から'));
+    const again = h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: back }, icon('back'), '1 つ前に戻って、別の答えを試す'), h('button', { type: 'button', class: 'btn', onclick: askRestart }, icon('reset'), '最初から'));
     const last = path.at(-1);
     if (o.kind === 'refer') return [
       h('div', { class: `note outcome ${o.urgency}`, id: 'outcome', dataset: { outcome: o.id } }, h('h2', {}, o.title), h('p', {}, o.text)),
       h('p', { class: 'muted' }, last.alert ? `「${exam.item(last.node)?.name ?? exam.label(last.node)}」で気づいた危険なサインによる。` : `「${exam.item(last.node).name}」で「${exam.answer(last.node, last.answer).label}」を選んだため。`),
-      sec('すること', list(o.do)), unsure(o.unverified), h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList(o.sources)), again];
+      sec('すること', list(o.do)), unsure(o.unverified), o.sources.length > 0 && h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList(o.sources)), again];
     const s = exam.summary(path);
     const reasons = r => [r.supports.length > 0 && h('p', {}, '支える所見: ', r.supports.map(x => `${x.item}（${x.answer}）`).join('、')), r.opposes.length > 0 && h('p', {}, '反する所見: ', r.opposes.map(x => `${x.item}（${x.answer}）`).join('、'))];
     const { undetermined, followUp } = exam.data;
@@ -235,11 +242,11 @@ export function createExam(ctx) {
         s.likely.map(r => h('section', { class: 'card', dataset: { likely: r.candidate.id } }, h('div', { class: 'row between' }, h('h3', {}, name(r.candidate)), meter(r)), h('p', {}, text(r.candidate.about)), reasons(r), h('p', {}, h('b', {}, '確かめるには: '), text(r.candidate.confirm)), unsure(r.candidate.unverified)))],
       s.hints.length > 0 && h('section', { id: 'hints' }, h('h3', {}, '問診では手がかりがあったもの'), h('ul', { class: 'dots' }, s.hints.map(r => h('li', { dataset: { hint: r.candidate.id } }, h('b', {}, name(r.candidate)), `: ${r.supports.map(x => `${x.item}「${x.answer}」`).join('、')}`))), h('p', { class: 'muted' }, '問診の答えだけで上がった可能性で、検査の支えは無い。')),
       s.unlikely.length > 0 && sec('可能性が下がったもの', h('ul', { class: 'dots' }, s.unlikely.map(r => h('li', {}, r.candidate.name, `（${r.label}）`))), h('p', { class: 'muted' }, '下がっただけで、無いと決まったわけではない。')),
-      s.open.length > 0 && sec('調べたが、どちらとも言えないもの', tags(s.open), h('p', { class: 'muted' }, '結果が可能性を動かさなかったか、支える所見と反する所見が打ち消し合った。')),
+      s.open.length > 0 && sec('調べたが、どちらとも言えないもの', h('ul', { class: 'dots' }, s.open.map(r => h('li', { dataset: { open: r.candidate.id } }, h('b', {}, name(r.candidate)), ': ', text(r.candidate.confirm)))), h('p', { class: 'muted' }, '結果が可能性を動かさなかったか、支える所見と反する所見が打ち消し合った。')),
       s.untouched.length > 0 && sec('この道では手がかりが無かったもの', tags(s.untouched), h('p', { class: 'muted' }, '調べていないか、結果がはっきりしなかった。前に戻って別の答えを選ぶと、別の道で調べられる。')),
       sec('次にすること', list(followUp.items)),
       h('p', { class: 'note warn', id: 'disclaimer' }, exam.data.disclaimer),
-      h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList([...new Set([...(s.undetermined ? undetermined.sources : []), ...followUp.sources, ...s.likely.flatMap(r => r.candidate.sources), ...exam.data.disclaimerSources])])),
+      h('details', {}, h('summary', {}, h('b', {}, '出典')), sourceList([...new Set([...(s.undetermined ? undetermined.sources : []), ...s.open.flatMap(r => r.candidate.sources), ...followUp.sources, ...s.likely.flatMap(r => r.candidate.sources), ...exam.data.disclaimerSources])])),
       renderAlert(),
       again];
   }

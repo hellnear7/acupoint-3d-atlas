@@ -1,6 +1,6 @@
 {
  "version": 1,
- "description": "検査の手順の動き。frames の step は、症状のファイルの検査の steps の何番目か（0 から）。角度は度。hands の who は、op が施術者の手、self が本人の動き、ask が確かめること、spot が触れる場所。aside は札を場所の左右どちらに置くか。swing は繰り返す動き。手順を伝えるための模式で、実際の可動域ではない。",
+ "description": "検査の手順の動き。frames の step は、症状のファイルの検査の steps の何番目か（0 から）。角度は度。hands の who は、op が施術者の手、self が本人の動き、ask が確かめること、spot が触れる場所。aside は札を場所の左右どちらに置くか。swing は繰り返す動きで、times 回（書かなければ 2 回）往復する。手順を伝えるための模式で、実際の可動域ではない。",
  "animations": {
   "slr": {
    "side": "R",
@@ -33,7 +33,8 @@
       {
        "at": "knee-frontR",
        "who": "op",
-       "text": "膝が曲がらないように支える"
+       "text": "膝が曲がらないように支える",
+       "aside": "left"
       },
       {
        "at": "heelR",
@@ -270,12 +271,14 @@
       {
        "at": "chin",
        "who": "self",
-       "text": "あごを胸へ"
+       "text": "あごを胸へ",
+       "aside": "right"
       },
       {
        "at": "shoulder-topR",
        "who": "op",
-       "text": "肩に手を添える"
+       "text": "肩に手を添える",
+       "aside": "left"
       }
      ],
      "arrows": [
@@ -285,7 +288,8 @@
         0,
         -1,
         -0.2
-       ]
+       ],
+       "who": "self"
       }
      ]
     },
@@ -345,7 +349,8 @@
         0,
         1,
         0.5
-       ]
+       ],
+       "who": "self"
       }
      ]
     },
@@ -461,7 +466,8 @@
       {
        "at": "chin",
        "who": "ask",
-       "text": "首を起こして、軽くなるか"
+       "text": "首を起こして、軽くなるか",
+       "aside": "left"
       }
      ],
      "arrows": [
@@ -471,7 +477,8 @@
         0,
         1,
         0.1
-       ]
+       ],
+       "who": "self"
       }
      ]
     }
@@ -536,12 +543,14 @@
       {
        "at": "achillesR",
        "who": "op",
-       "text": "アキレス腱をたたく"
+       "text": "アキレス腱をたたく",
+       "aside": "left"
       },
       {
        "at": "forefootR",
        "who": "op",
-       "text": "足首を支える"
+       "text": "足首を支える",
+       "aside": "right"
       }
      ],
      "arrows": [
@@ -641,7 +650,8 @@
         0,
         1,
         0
-       ]
+       ],
+       "who": "self"
       }
      ],
      "swing": {
@@ -995,12 +1005,14 @@
       {
        "at": "knee-frontR",
        "who": "op",
-       "text": "内側へ寄せて、内向きに回す"
+       "text": "内側へ寄せて、内向きに回す",
+       "aside": "right"
       },
       {
        "at": "buttockR",
        "who": "op",
-       "text": "指は当てたまま"
+       "text": "指は当てたまま",
+       "aside": "left"
       }
      ],
      "arrows": [
@@ -1218,7 +1230,8 @@
         0,
         -0.3,
         -1
-       ]
+       ],
+       "who": "self"
       }
      ],
      "table": 0.48
@@ -1314,7 +1327,8 @@
       "shoulderR": {
        "flex": 70
       }
-     }
+     },
+     "times": 1
     },
     {
      "step": 2,
@@ -1348,7 +1362,8 @@
       "thorax": {
        "flex": -12
       }
-     }
+     },
+     "times": 1
     },
     {
      "step": 3,
@@ -1410,7 +1425,8 @@
       "elbowR": {
        "flex": -60
       }
-     }
+     },
+     "times": 1
     },
     {
      "step": 4,
@@ -1775,7 +1791,7 @@
      "view": {
       "at": "kneeR",
       "turn": 14,
-      "tilt": 58,
+      "tilt": 78,
       "distance": 4.6
      },
      "pose": {
@@ -1790,12 +1806,14 @@
       {
        "at": "heelR",
        "who": "op",
-       "text": "すねを外側へ倒す"
+       "text": "すねを外側へ倒す",
+       "aside": "right"
       },
       {
        "at": "sacrum",
        "who": "op",
-       "text": "骨盤を押さえる"
+       "text": "骨盤を押さえる",
+       "aside": "left"
       }
      ],
      "arrows": [
@@ -1815,7 +1833,7 @@
      "view": {
       "at": "kneeR",
       "turn": 14,
-      "tilt": 58,
+      "tilt": 78,
       "distance": 4.6
      },
      "pose": {
@@ -1830,7 +1848,8 @@
       {
        "at": "heelR",
        "who": "ask",
-       "text": "止まる所で、左右の角度を比べる"
+       "text": "止まる所で、左右の角度を比べる",
+       "aside": "right"
       }
      ]
     },

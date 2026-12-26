@@ -20,6 +20,7 @@ const levels = path => Object.fromEntries([...exam.likelihood(path)].filter(([, 
 
 test('すべての症状のデータに、行き止まり・輪・危険なサインの抜け・欠けが無い', () => {
   for (const data of loadSymptoms()) assert.deepEqual(checkSymptom(data, context).problems, []);
+  assert.ok(checkSymptom(lowBack, context).fewest >= 3, '検査を 3 つ以上してから「特定できない」になる');
   assert.deepEqual(checkRig(context), []);
 });
 
@@ -37,6 +38,7 @@ test('検査のスクリプトは、データの間違いを見つける', () =>
   assert.match(broken(d => { node(d, 'walking').next.yes = 'today'; node(d, 'today').next.no = 'romberg'; node(d, 'emergency').next.no = 'soon'; }), /危険なサインの確認を通らず/);
   assert.match(broken(d => { node(d, 'emergency').next.yes = 'today'; }), /受診・紹介に進まない/);
   assert.match(broken(d => { node(d, 'inflammatory').next.unclear = 'spread'; }), /分からないまま/);
+  assert.match(broken(d => { node(d, 'fnst').next.neg = [{ when: { node: 'spread', answer: 'back' }, to: 'place' }, { to: 'place' }]; node(d, 'piriformis-late').next = { pos: 'summary', neg: 'summary', unclear: [{ when: { node: 'spread', answer: 'groin' }, to: 'hip-late' }, { to: 'summary' }] }; }), /hip-late: どの答えを選んでも、たどり着けない/);
   assert.match(broken(d => { delete node(d, 'slr-late').note; }), /短い名前（label）と理由（note）が要る/);
   assert.match(broken(d => { d.flow.overview.links.pop(); }), /おおまかな図: buttock>end の線が無い/);
   assert.match(broken(d => { d.flow.overview.groups[1].nodes = []; }), /おおまかな図: spread が、どの箱にも入っていない/);
@@ -80,6 +82,11 @@ test('同じ答えでも、それまでの答えによって次の手順が変�
   assert.equal(exam.walk(after('back', ...back)).at, 'summary');
   assert.equal(exam.walk(after('buttock', ...back)).at, 'piriformis-late');
   assert.equal(exam.walk(after('buttock', ...back, 'neg')).at, 'hip-late');
+  assert.equal(exam.walk(after('buttock', 'wide', 'same', 'neg', 'pos')).at, 'piriformis-late', '触診が陽性でも、お尻の奥まで調べる');
+  // 繰り返す動きで脚へ広がったら、神経の根元を確かめる。陰性なら、残りの検査に戻る
+  assert.equal(exam.walk(after('back', 'center', 'spread')).at, 'slr-late');
+  assert.equal(exam.walk(after('back', 'center', 'spread', 'neg')).at, 'kemp');
+  assert.equal(exam.walk(after('below-knee', 'no', 'neg', 'neg', 'neg', 'center', 'spread')).at, 'neuro-late');
   // これから通れる道の一覧は、もう答えた条件で絞られる。まだ答えていなければ両方残る
   const to = path => exam.routes('palpation', path).filter(r => r.answer === 'neg').map(r => r.to);
   assert.deepEqual([to([]), to(after('buttock')), to(after('back'))], [['piriformis-late', 'summary'], ['piriformis-late'], ['summary']]);
@@ -180,7 +187,7 @@ test('フローチャートの言葉: 受診とまとめへの道は箱の中の
   assert.deepEqual(of('emergency'), ['行 ある → refer-now', '行 分からない → refer-check-today', '線 ない → today']);
   assert.deepEqual(of('kemp'), ['線 どの結果でも → palpation']);
   assert.deepEqual(of('place'), ['線 骨の出っ張り → sij-cluster', '線 それ以外 → centralization']);
-  assert.deepEqual(of('palpation'), ['行 陽性 → summary', '線 陰性／不明（お尻のとき） → piriformis-late', '行 陰性／不明（ほかのとき） → summary']);
+  assert.deepEqual(of('palpation'), ['線 どの結果でも（お尻のとき） → piriformis-late', '行 どの結果でも（ほかのとき） → summary']);
   assert.deepEqual(of('hip-late'), ['線 どの結果でも → summary']);
 });
 

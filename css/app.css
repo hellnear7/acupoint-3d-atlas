@@ -284,12 +284,14 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .btn.alert { border-color: var(--shu); color: var(--shu); }
 .change { background: #fff6e2; color: var(--ink); border-left: 4px solid #e59a2f; }
 .outcome { padding: 14px 16px; }
-.outcome.now { background: var(--shu-soft); color: #8d2612; }
-.outcome.today { background: #ffdccb; color: #8a3208; }
+.outcome.now { background: #f7c4b8; color: #7a1a08; }
+.outcome.today { background: #ffe0cf; color: #8a3208; }
 .outcome.soon { background: #fde7cc; color: #7a3e00; }
 .outcome.plan, .outcome.check { background: var(--ai-soft); color: var(--ink); }
 .alert-choices { display: grid; gap: 10px; margin-top: 4px; }
-.alert-choices h3 { color: inherit; font-size: 15px; }
+.exam .alert-choices details { border: 0; padding: 10px 14px; }
+.exam .alert-choices summary { text-decoration: none; }
+.change .why { display: block; color: var(--ink-2); font-size: 13.5px; }
 .alert-choices .btn { margin-top: 8px; }
 @media (min-width: 720px) { .alert-choices { max-height: 50vh; overflow-y: auto; } }
 .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 7px; margin-top: 10px; background: #fff; }
@@ -325,7 +327,8 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
   .answers { position: sticky; bottom: 0; z-index: 1; margin: 0 -16px; padding: 10px 16px 12px; background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -8px 14px rgb(31 43 50 / .06); }
   .exam #btn-to-answers { display: none; }
 }
-#btn-to-answers { position: sticky; bottom: 8px; z-index: 1; }
+/* 高さの低い画面でも検査の名前を隠さないように、右下に小さく置く */
+#btn-to-answers { position: sticky; bottom: 8px; z-index: 1; justify-self: end; border-radius: 999px; padding-inline: 16px; box-shadow: 0 2px 10px rgb(31 43 50 / .3); }
 .flow-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; width: 100%; }
 .flow-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 12px; border-bottom: 1px solid var(--paper-3); }
 .flow-bar .segment button { min-height: 32px; padding: 0 12px; }
@@ -333,7 +336,7 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .flow-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .flow-legend i { width: 20px; height: 13px; border-radius: 3px; border: 1.5px solid #a79d88; background: #fff; }
 .flow-legend .now { background: #ffb52e; border-color: #8f4700; } .flow-legend .done { background: var(--ai-soft); border-color: var(--ai); }
-.flow-legend .off { border-style: dashed; background: transparent; } .flow-legend .end { border: 4px double #a79d88; }
+.flow-legend .off { border-style: dashed; background: transparent; } .flow-legend .ask { border-radius: 7px; } .flow-legend .end { border: 4px double #a79d88; }
 .flow-scroll { overflow: auto; min-height: 0; scrollbar-width: thin; }
 .flow { display: block; margin: 0 auto; font-family: var(--sans); }
 .flow .edge path { fill: none; stroke: #a59b86; stroke-width: 1.5; }
@@ -356,8 +359,8 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .flow [role="button"] { cursor: pointer; }
 .flow .row rect { fill: var(--paper-2); } .flow .row text { font-size: 12.5px; fill: var(--ink); }
 .flow .row.plain rect { fill: none; } .flow .now .row.plain text { fill: #3d1d00; }
-.flow .row.now rect { fill: var(--shu-soft); } .flow .row.now text { fill: #8d2612; }
-.flow .row.today rect { fill: #ffdccb; } .flow .row.today text { fill: #8a3208; }
+.flow .row.now rect { fill: #f5b5a6; } .flow .row.now text { fill: #7a1a08; font-weight: 700; }
+.flow .row.today rect { fill: #ffe0cf; } .flow .row.today text { fill: #8a3208; }
 .flow .row.soon rect { fill: #fde7cc; } .flow .row.soon text { fill: #7a3e00; }
 .flow .row.plan rect, .flow .row.check rect { fill: #e3edf2; } .flow .row.plan text, .flow .row.check text { fill: var(--ai); }
 .flow .off .row rect { opacity: .55; } .flow .off .row text { opacity: .75; }

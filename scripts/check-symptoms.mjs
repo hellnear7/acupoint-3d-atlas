@@ -68,7 +68,9 @@ export function checkSymptom(data, { rig, animations }) {
   const ends = new Map();
   // 問診の答えごとに、検査で調べることがある候補
   const looked = new Map();
+  const passed = new Set();
   everyPath(exam, (path, outcome) => {
+    for (const s of path) passed.add(s.node);
     paths += 1;
     longest = Math.max(longest, path.length);
     ends.set(outcome.id, (ends.get(outcome.id) ?? 0) + 1);
@@ -93,6 +95,8 @@ export function checkSymptom(data, { rig, animations }) {
       bad(r.label !== '低い' || r.opposes.length >= 2, `${id}: 所見 1 つで「低い」になる道がある`);
     }
   });
+  // 条件の付いた道は、その条件が成り立つことが無ければ通れない
+  for (const n of nodes) bad(passed.has(n.id), `${n.id}: どの答えを選んでも、たどり着けない`);
   bad(data.alerts.length > 0, '途中で危険なサインに気づいたときの行き先が無い');
   for (const a of data.alerts) bad(exam.outcomes.get(a.outcome)?.kind === 'refer' && checks.has(a.item), `alerts: ${a.outcome} / ${a.item} が正しくない`);
   for (const n of nodes) if (checks.has(n.item)) for (const [answer, why] of [['yes', '危険なサインがあっても受診・紹介に進まない'], ['unclear', '分からないまま検査へ進める']]) bad(exam.routes(n.id).filter(r => r.answer === answer).every(r => exam.outcomes.get(r.to)?.kind === 'refer'), `${n.id}: ${why}`);
@@ -136,7 +140,7 @@ export function checkSymptom(data, { rig, animations }) {
     }
   }
   for (const x of [...data.candidates, ...data.outcomes.filter(o => o.kind === 'refer')]) {
-    bad(x.sources?.length > 0 && x.sources.every(s => sources.has(s)), `${x.id}: 出典が無いか、出典の一覧に無い`);
+    bad(x.sources?.every(s => sources.has(s)) && x.sources.length + (x.unverified?.length ?? 0) > 0, `${x.id}: 出典も、未確認の説明も無い`);
     bad(Array.isArray(x.unverified), `${x.id}: 未確認の欄が無い`);
   }
   for (const id of [...data.candidates.flatMap(c => c.targets), ...data.items.flatMap(i => i.targets ?? [])]) bad(rig.targets[id], `強調する場所 ${id} が無い`);
