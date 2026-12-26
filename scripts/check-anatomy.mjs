@@ -6,9 +6,10 @@ import { glbParts } from './glb-parts.mjs';
 const at = p => new URL(`../${p}`, import.meta.url);
 const load = p => JSON.parse(readFileSync(at(p), 'utf8'));
 
-export function checkAnatomy() {
-  const data = load('data/anatomy.json');
-  const { acupoints } = load('data/acupoints.json');
+const modelParts = kind => new Set(glbParts(at(`models/${kind}.glb`)).map(n => n.replace(/\.[lr]$/, '')));
+
+/** 引数を省くと、実際のデータとモデルを調べる。 */
+export function checkAnatomy({ data = load('data/anatomy.json'), acupoints = load('data/acupoints.json').acupoints, models = { bone: modelParts('bone'), muscle: modelParts('muscle') } } = {}) {
   const problems = [];
   const all = [...data.parts, ...data.families];
   const seen = new Set();
@@ -19,10 +20,10 @@ export function checkAnatomy() {
     seen.add(key);
     if (!/^[a-z0-9-]+$/.test(i.id)) problems.push(`${key}: ID に使えない文字がある`);
     if (!i.ja?.trim()) problems.push(`${key}: 日本語名が無い`);
-    if (!/^[ぁ-んー ]+$/.test(i.kana ?? '')) problems.push(`${key}: よみがなが無いか、ひらがなでない`);
+    if (!/^[ぁ-んー]+( [ぁ-んー]+)*$/.test(i.kana ?? '')) problems.push(`${key}: よみがなが無いか、ひらがなでない`);
     if (!/^[A-Za-z]/.test(i.en ?? '')) problems.push(`${key}: 英語名が無い`);
     if (!['direct', 'composed', 'none'].includes(i.how)) problems.push(`${key}: 照合の結果が無い`);
-    if (i.how !== 'none' && !i.url) problems.push(`${key}: 出典の URL が無い`);
+    if (['direct', 'composed'].includes(i.how) && !i.url) problems.push(`${key}: 出典の URL が無い`);
     if (i.region && !regions.has(i.region)) problems.push(`${key}: 部位が無い`);
   }
   const ids = new Set(data.parts.map(p => `${p.kind}/${p.id}`));
@@ -32,7 +33,7 @@ export function checkAnatomy() {
   const OMIT = /bursa|sheath|retinaculum/i;
   const shown = {};
   for (const kind of ['bone', 'muscle']) {
-    const model = new Set(glbParts(at(`models/${kind}.glb`)).map(n => n.replace(/\.[lr]$/, '')));
+    const model = models[kind];
     const named = new Set(data.parts.filter(p => p.kind === kind).map(p => p.part));
     for (const n of model) if (!named.has(n) && !OMIT.test(n)) problems.push(`${kind}: モデルの部品 ${n} に名前が無い`);
     for (const n of named) if (!model.has(n)) problems.push(`${kind}: ${n} という部品はモデルに無い`);

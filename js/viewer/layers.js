@@ -27,7 +27,7 @@ export class Layers {
       const group = new Group();
       group.visible = false;
       stage.scene.add(group);
-      this.layers.set(key, { key, group, status: 'idle', visible: false, opacity: 1, meshes: [], byBase: new Map(), materials: new Map(), promise: null });
+      this.layers.set(key, { key, group, status: 'idle', progress: 0, visible: false, opacity: 1, meshes: [], byBase: new Map(), materials: new Map(), promise: null });
     }
   }
 
@@ -52,7 +52,12 @@ export class Layers {
     if (layer.promise) return layer.promise;
     layer.status = 'loading';
     this.#changed();
-    layer.promise = this.#loader().loadAsync(this.manifest.layers[key].url).then(gltf => {
+    layer.promise = this.#loader().loadAsync(this.manifest.layers[key].url, e => {
+      const percent = e.total ? Math.min(99, Math.round((e.loaded / e.total) * 100)) : 0;
+      if (percent < layer.progress + 10) return;
+      layer.progress = percent;
+      this.#changed();
+    }).then(gltf => {
       const cfg = this.manifest.layers[key];
       const root = gltf.scene;
       root.position.set(...cfg.position);
@@ -107,7 +112,7 @@ export class Layers {
    */
   highlight(spec) {
     this.highlighted = spec && { layer: spec.layer, main: new Set(spec.main), sub: new Set(spec.sub ?? []) };
-    // 何が光っているかを、画面の読み上げやテストからも分かるようにする
+    // 何が光っているかを、テストから分かるようにする
     this.stage.container.dataset.highlight = spec ? spec.main.join('|') : '';
     for (const layer of this.layers.values()) this.#paint(layer);
     this.#changed();
@@ -163,11 +168,11 @@ export class Layers {
   meshes(key, base, side = null) {
     return (this.layers.get(key).byBase.get(base) ?? []).filter(m => !side || m.userData.part.side === side);
   }
-  box(key, base, side = null) {
-    const list = this.meshes(key, base, side);
-    if (!list.length) return null;
-    return list.reduce((b, m) => b.expandByObject(m), new Box3());
+  box(key, bases, side = null) {
+    const list = bases.flatMap(b => this.meshes(key, b, side));
+    return list.length ? list.reduce((b, m) => b.union(this.#boxOf(m)), new Box3()) : null;
   }
+  hasSides(key, bases) { return bases.some(b => this.meshes(key, b, 'l').length > 0 && this.meshes(key, b, 'r').length > 0); }
 
   /** 箱の近くにある部品。 */
   near(key, box, margin = 0.12) {

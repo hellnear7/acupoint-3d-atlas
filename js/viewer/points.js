@@ -41,7 +41,6 @@ export class PointMarkers {
   }
   setActive(code) { this.active = code; this.stage.setAnimating('point', Boolean(code)); }
   setHovered(code) { if (this.hovered !== code) { this.hovered = code; this.stage.invalidate(); } }
-  visibleCodes() { return [...this.byCode].filter(([, e]) => e.visible).map(([c]) => c); }
   distance(code) { return Math.min(...this.byCode.get(code).meshes.map(m => m.position.distanceTo(this.stage.camera.position))); }
 
   pick(ndc) {

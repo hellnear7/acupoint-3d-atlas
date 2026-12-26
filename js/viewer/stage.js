@@ -6,6 +6,8 @@ import {
 
 const RADIUS = { min: 0.22, max: 9 };
 const PHI = { min: 0.12, max: Math.PI - 0.12 };
+/** 左・右は体の左側・右側。 */
+const VIEWS = { front: 0, back: Math.PI, left: Math.PI / 2, right: -Math.PI / 2, top: 0 };
 const HOME = { target: [0, 0.02, 0], phi: 1.46 };
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
@@ -96,10 +98,17 @@ export class Stage {
     const turn = Math.PI * 2;
     return theta + Math.round((this.goal.theta - theta) / turn) * turn;
   }
+  /** 全身を見る。 */
+  home(name = 'front') {
+    this.flyTo({ target: HOME.target, radius: this.#homeRadius(), theta: VIEWS[name], phi: HOME.phi });
+    this.homeView = true;
+  }
+  /** 見ている所と距離はそのままで、向きだけを変える。 */
   view(name) {
-    const theta = { front: 0, back: Math.PI, left: Math.PI / 2, right: -Math.PI / 2, top: 0 }[name];
-    this.flyTo({ target: name === 'top' ? [0, 0.7, 0] : HOME.target, radius: name === 'top' ? 3.6 : this.#homeRadius(), theta, phi: name === 'top' ? 0.2 : HOME.phi });
-    this.homeView = name !== 'top';
+    if (this.homeView && name !== 'top') return this.home(name);
+    const { homeView } = this;
+    this.flyTo({ theta: VIEWS[name], phi: name === 'top' ? 0.2 : HOME.phi });
+    this.homeView = homeView;
   }
   /** 箱が収まるように寄る。 */
   frame(box, { theta, phi = 1.42, margin = 1.3, min = 0.5 } = {}) {

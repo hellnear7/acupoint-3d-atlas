@@ -7,6 +7,7 @@ import { PointMarkers } from './viewer/points.js';
 import { MeridianLines } from './viewer/meridians.js';
 import { Labels } from './viewer/labels.js';
 import { Anatomy, PointLinks } from './core/anatomy.js';
+import { Kana } from './core/kana.js';
 import { emptyFilter } from './core/points.js';
 import { loadSaved, save } from './core/storage.js';
 import { organColor } from './features/organs.js';
@@ -30,7 +31,7 @@ async function boot() {
   $('boot-detail').textContent = '';
   let files;
   try {
-    files = await Promise.all(['./data/acupoints.json', './data/meridians.json', './data/anatomy.json', './models/manifest.json'].map(getJson));
+    files = await Promise.all(['./data/acupoints.json', './data/meridians.json', './data/anatomy.json', './models/manifest.json', './data/terms.json'].map(getJson));
   } catch (err) {
     console.warn('データを読み込めませんでした', err);
     $('boot-title').textContent = 'データを読み込めませんでした';
@@ -48,7 +49,7 @@ async function boot() {
   }
 }
 
-function start(acupoints, meridianData, anatomyData, manifest) {
+function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
   const meridians = meridianData.meridians.map(m => ({ ...m, ...meridianData.meridianDetails[m.id] }));
   const anatomy = new Anatomy(anatomyData);
   const data = {
@@ -57,6 +58,7 @@ function start(acupoints, meridianData, anatomyData, manifest) {
     pointByCode: new Map(acupoints.acupoints.map(p => [p.code, p])),
     meridians, meridianById: new Map(meridians.map(m => [m.id, m])), tourOrder: meridianData.tourOrder, groupKana: meridianData.groupKana,
     nerveLabels: meridianData.nerveLabels, organLabels: meridianData.organLabels,
+    kana: new Kana([...Object.entries(terms), ...anatomyData.parts.concat(anatomyData.families).filter(i => i.ja.length > 1).map(i => [i.ja.replace(/ /g, ''), i.kana.replace(/ /g, '')])]),
     anatomy, links: new PointLinks(acupoints.acupoints, anatomy), manifest, sources: anatomyData.sources,
   };
   const saved = loadSaved(localStorage);
@@ -75,7 +77,7 @@ function start(acupoints, meridianData, anatomyData, manifest) {
   const lines = new MeridianLines(stage, meridians, meridianData.meridianPaths);
   const status = new Status($('stage-status'));
 
-  let current = null, openDetail = false;
+  let current = null, openDetail = false, sheetBefore = null;
   const ui = {
     panel: $('panel'), detail: $('detail'), status,
     showDetail(key, ...content) {
@@ -86,9 +88,11 @@ function start(acupoints, meridianData, anatomyData, manifest) {
       ui.detail.scrollTop = top;
       openDetail = true;
       app.dataset.detail = 'open';
-      if (app.dataset.sheet === 'high') app.dataset.sheet = 'mid';
+      if (app.dataset.sheet === 'high') { sheetBefore = 'high'; app.dataset.sheet = 'mid'; }
       if (!same && getComputedStyle(ui.panel).display === 'none') ui.detail.focus({ preventScroll: true });
     },
+    /** スマホで、一覧を一番高くする。 */
+    expand() { app.dataset.sheet = 'high'; },
     /** 一覧で選んだ行に印を付け、見えていなければそこまで動かす。 */
     markCurrent(list, is) {
       for (const e of list.querySelectorAll('.item')) {
@@ -100,6 +104,7 @@ function start(acupoints, meridianData, anatomyData, manifest) {
     hideDetail() {
       openDetail = false;
       app.dataset.detail = 'closed';
+      if (sheetBefore) { app.dataset.sheet = sheetBefore; sheetBefore = null; }
       replace(ui.detail);
     },
     tooltip(content, at) {
@@ -138,13 +143,13 @@ function start(acupoints, meridianData, anatomyData, manifest) {
   replace($('nav'), h('img', { class: 'brand', src: './favicon.svg', alt: '経穴・経絡 3D逆引きスタディ' }), links);
 
   function route() {
-    const [id, ...rest] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
+    const [id, ...rest] = readHash();
     const section = sections[id] ?? sections.points;
     if (section !== current) {
       current?.leave();
       ui.tooltip(null);
       ui.hideDetail();
-      status.show('part', null);
+      for (const key of ['part', 'hint', 'tour']) status.show(key, null);
       current = section;
       const name = SECTIONS.find(([k]) => sections[k] === section)[0];
       app.dataset.section = name;
@@ -155,6 +160,9 @@ function start(acupoints, meridianData, anatomyData, manifest) {
     section.route(sections[id] ? rest : []);
   }
   addEventListener('hashchange', route);
+  // 選んであるものをもう一度押したら、もう一度そこへ寄る
+  addEventListener('click', e => { if (e.target.closest?.('a[href^="#/"]')?.hash === location.hash) current.refocus?.(); });
+  stage.canvas.addEventListener('pointerdown', () => current.touched?.());
   stage.onTap(ndc => current.tap?.(ndc));
   stage.onHover((ndc, at) => { if (matchMedia('(hover: hover)').matches) ui.tooltip(ndc ? current.hover?.(ndc) : null, at); });
 
@@ -162,12 +170,17 @@ function start(acupoints, meridianData, anatomyData, manifest) {
     if (e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key.toLowerCase();
     if (key === 'escape') { if (!$('display-menu').hidden) ctx.display.toggleMenu(false); else current.escape?.(); }
-    else if (key === 'r') stage.view('front');
+    else if (key === 'r') stage.home();
     else if (key === 'l') ctx.display.cycleLabels();
     else { const layer = { m: 'muscle', b: 'bone', o: 'organ', s: 'skin', n: 'nerve' }[key]; if (layer) ctx.display.setLayer(layer, { visible: !ctx.display.state.layers[layer].visible }); }
   });
   sheet(app, $('sheet-handle'));
   route();
+}
+
+/** URL の # より後ろ。壊れた書き方なら、最初の画面として扱う。 */
+function readHash() {
+  try { return decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'); } catch { return []; }
 }
 
 /** スマホで、一覧と 3D の割合を変えるつまみ。引くか、押すたびに 1 段ずつ変わる。 */

@@ -25,9 +25,17 @@ export class App {
     await expect(this.$('#boot')).toBeHidden({ timeout: 30_000 });
   }
   field(name) { return this.$(`#detail [data-field="${name}"]`); }
-  async section(id) { await this.$(`#nav [data-section="${id}"]`).click(); }
+  /** 入口を移り、切り替わり終わるまで待つ。待たないと、前の画面を読んでしまう。 */
+  async section(id) {
+    await this.$(`#nav [data-section="${id}"]`).click();
+    await expect(this.$(`#app[data-section="${id}"]`)).toBeAttached();
+  }
   /** 狭い画面では詳細が一覧に重なるので、先に閉じる。 */
-  async list() { if (!(await this.$('#panel').isVisible())) await this.$('#btn-close').click(); }
+  async list() {
+    if (await this.$('#panel').isVisible()) return;
+    await this.$('#btn-close').click();
+    await expect(this.$('#panel')).toBeVisible();
+  }
   async cameraStill() { await this.page.waitForTimeout(120); await expect(this.$('#view[data-camera="still"]')).toBeAttached({ timeout: 10_000 }); }
   async loaded() { await expect(this.$('[data-toast="load"]')).toHaveCount(0, { timeout: 20_000 }); }
 
@@ -48,27 +56,37 @@ export class App {
     if (((await this.$('#btn-favorites').getAttribute('aria-pressed')) === 'true') !== on) await this.$('#btn-favorites').click();
   }
   async reset() { await this.tab('points'); if (await this.$('#btn-reset').isVisible()) await this.$('#btn-reset').click(); }
+  async count() { return (await this.$('#panel .count').textContent()).replace(/\s/g, ''); }
   async pick(code) { await this.tab('points'); await this.$(`#point-list [data-code="${code}"]`).click(); await expect(this.field('code')).toHaveText(code); }
 
   // --- ツボの詳細 ---
   async detail() {
-    const t = async n => (await this.field(n).textContent());
-    const title = this.field('title');
-    const kana = await title.locator('rt').textContent();
-    return { code: await t('code'), name: (await title.textContent()).replace(kana, ''), kana, muscle: await t('muscle'), nerve: await t('nerve'), vessel: await t('vessel'), western: await t('western'), evidence: await t('evidence'), location: await t('location'), depth: await t('depth') };
+    // よみがな（rt）を除いた文字
+    const t = n => this.field(n).evaluate(e => { const c = e.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent; });
+    const kana = await this.field('title').locator('rt').textContent();
+    return { code: await t('code'), name: await t('title'), kana, muscle: await t('muscle'), nerve: await t('nerve'), vessel: await t('vessel'), western: await t('western'), evidence: await t('evidence'), location: await t('location'), depth: await t('depth') };
   }
   async closeDetail() { await this.$('#btn-close').click(); }
   async detailVisible() { return this.$('#detail').isVisible(); }
   async favorite() { await this.$('#btn-favorite').click(); }
   async isFavorite() { return (await this.$('#btn-favorite').getAttribute('aria-pressed')) === 'true'; }
   async note(text) { if (text === undefined) return this.$('#memo').inputValue(); await this.$('#memo').fill(text); }
-  async sidebar() {}
+  layersOn() { return this.$('[data-layer][aria-pressed="true"]').evaluateAll(b => b.map(x => x.dataset.layer)); }
   async tapCenter() {
     await this.cameraStill();
     const box = await this.$('#view canvas').boundingBox();
     await this.tapAt(box.x + box.width / 2, box.y + box.height / 2);
   }
   async tapAt(x, y) { if (test.info().project.use.hasTouch) await this.page.touchscreen.tap(x, y); else await this.page.mouse.click(x, y); }
+  /** 全身を前から見ているときに、体の [x, y] が画面のどこにあるか。体の右側は x がマイナス。 */
+  async screenAt([x, y]) {
+    const b = await this.$('#view canvas').boundingBox();
+    const t = Math.tan((17 * Math.PI) / 180), aspect = b.width / b.height;
+    const r = Math.max(1.78 / (t * Math.max(0.45, 1 - 112 / b.height)), 0.72 / (t * aspect));
+    return [b.x + (b.width / 2) * (1 + x / (r * t * aspect)), b.y + (b.height / 2) * (1 - (y - 0.02) / (r * t))];
+  }
+  /** 体に当たらない、3D の左下の隅。 */
+  async corner() { const b = await this.$('#view canvas').boundingBox(); return [b.x + 12, b.y + b.height * 0.6]; }
   /** 3D の中を順に押し、until が true を返したら止まる。 */
   async tapUntil(until, { step = 0.09 } = {}) {
     await this.cameraStill();
@@ -79,6 +97,17 @@ export class App {
     for (const [u, v] of spots) {
       await this.tapAt(b.x + b.width * u, b.y + b.height * v);
       if (await until()) return true;
+    }
+    return false;
+  }
+  /** カーソルを中央の近くで動かし、その名前が吹き出しに出たら true。 */
+  async hoverUntil(name) {
+    await this.cameraStill();
+    const b = await this.$('#view canvas').boundingBox();
+    for (const [u, v] of [[0.5, 0.5], [0.46, 0.5], [0.54, 0.5], [0.5, 0.46], [0.5, 0.54], [0.4, 0.55], [0.6, 0.45], [0.6, 0.55], [0.4, 0.45]]) {
+      await this.page.mouse.move(b.x + b.width * u, b.y + b.height * v);
+      await this.page.waitForTimeout(60);
+      if ((await this.$('#tooltip').isVisible()) && (await this.$('#tooltip').textContent()).includes(name)) return true;
     }
     return false;
   }

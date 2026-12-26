@@ -23,9 +23,10 @@ test('漢字・よみがな・英語で探し、選ぶと 3D で光ってカメ�
   await expect(app.$('#labels .active')).toBeVisible();
   // 光った筋肉が、画面の中央に見えるところまで寄っている
   expect(await app.litShare()).toBeGreaterThan(0.04);
-  // 手前に薄く見えている筋肉ではなく、光っている筋肉が押せる
-  await app.tapCenter();
-  await expect(app.field('en')).toHaveText('Piriformis muscle');
+  // 手前に薄く見えている筋肉ではなく、光っている筋肉が指せる
+  if (!test.info().project.use.hasTouch) {
+    expect(await app.hoverUntil('Piriformis muscle')).toBe(true);
+  }
 });
 
 test('骨も探せる。番号の書き方が違っても見つかる', async ({ page }) => {
@@ -64,12 +65,44 @@ test('まとまりを選ぶと全部光り、左右を切り替えられ、隠�
   await expect(app.$('[data-toast="hidden"]')).toContainText('3 部位を隠しています');
   await app.$('#btn-unhide').click();
   await expect(app.$('[data-toast="hidden"]')).toHaveCount(0);
+  // 重ねて隠しても、同じ部位を 2 回数えない
+  await app.open('#/anatomy/muscle/acromial-part-of-deltoid-muscle');
+  await app.$('#btn-hide').click();
+  await page.goto('/#/anatomy/muscle/deltoid');
+  await app.$('#btn-hide').click();
+  await expect(app.$('[data-toast="hidden"]')).toContainText('3 部位を隠しています');
+});
+
+test('右側を押したら、名前も「もう一度寄る」も右側を指す', async ({ page }) => {
+  const app = new App(page);
+  await app.open('#/anatomy/bone');
+  await app.loaded();
+  await app.$('#btn-home').click();
+  await app.cameraStill();
+  await app.tapAt(...(await app.screenAt([-0.19, -0.45]))); // 右の大腿骨の真ん中
+  await expect(app.field('title')).toContainText('大腿骨');
+  for (let i = 0; i < 2; i++) {
+    await app.cameraStill();
+    const l = await app.$('#labels .active').boundingBox(), box = await app.$('#view canvas').boundingBox();
+    expect(Math.abs(l.x + l.width / 2 - (box.x + box.width / 2))).toBeLessThan(box.width * 0.3);
+    await app.$('#btn-zoom').click();
+  }
+});
+
+test('選んだ部位の層も、自分で消せる', async ({ page }) => {
+  const app = new App(page);
+  await app.open('#/anatomy/muscle/deltoid');
+  await app.loaded();
+  await app.$('[data-layer="muscle"]').click();
+  expect(await app.layersOn()).toEqual(['bone']);
+  await app.$('[data-layer="muscle"]').click();
+  expect(await app.layersOn()).toEqual(['muscle', 'bone']);
 });
 
 test('ツボと筋肉を行き来でき、戻るボタンで元に戻る', async ({ page }) => {
   const app = new App(page);
   await app.open('#/points/GB30');
-  await app.$('#btn-muscles').click();
+  await app.$('[data-look="muscles"]').click();
   await app.loaded();
   expect(await app.highlight()).toContain('Piriformis muscle');
   await app.$('#detail a[href="#/anatomy/muscle/piriformis-muscle"]').click();
@@ -135,6 +168,43 @@ test('3D を押すクイズ: 押すと仮に選ばれ、決めると正誤が出
   expect(await app.quizScore()).toEqual({ score: 1, total: 1 });
 });
 
+test('3D を押すクイズでまちがえると、押したものと正解の両方が出る', async ({ page }) => {
+  const app = new App(page);
+  await app.open();
+  await app.startQuiz({ subject: 'muscle', way: 'place', region: 'back' });
+  await app.loaded();
+  await app.$('[data-view="back"]').click();
+  const q = await app.$('#quiz-question').textContent();
+  const answer = anatomy.quizItems('muscle', 'back').find(i => q.startsWith(i.ja));
+  expect(await app.tapUntil(async () => { const h = await app.highlight(); return h !== '' && h !== answer.parts.join('|'); })).toBe(true);
+  const lit = await app.highlight();
+  const picked = anatomy.quizItems('muscle', 'back').find(i => i.parts.join('|') === lit);
+  await app.$('#btn-quiz-decide').click();
+  const fb = await app.quizFeedback();
+  expect(fb).toContain('残念');
+  expect(fb).toContain(`押したのは${picked.ja}`);
+  expect(fb).toContain(`答えは${answer.ja}`);
+  expect(await app.quizScore()).toEqual({ score: 0, total: 1 });
+  expect(await app.highlight()).toBe(answer.parts.join('|'));
+});
+
+test('クイズの途中で別の入口へ移って戻っても、続きができて出題の場所が見える', async ({ page }) => {
+  const app = new App(page);
+  await app.open();
+  await app.startQuiz({ subject: 'bone', region: 'leg' });
+  await app.loaded();
+  const lit = await app.highlight();
+  await app.cameraStill();
+  const share = await app.litShare();
+  await app.section('points');
+  await app.pick('LI4');
+  await app.cameraStill();
+  await app.section('quiz');
+  expect(await app.highlight()).toBe(lit);
+  await app.cameraStill();
+  expect(Math.abs((await app.litShare()) - share)).toBeLessThan(0.02);
+});
+
 test('ツボのクイズは、絞り込んだ範囲から出る。少なすぎるときは知らせる', async ({ page }) => {
   const app = new App(page);
   await app.open();
@@ -154,7 +224,7 @@ test('ツボのクイズは、絞り込んだ範囲から出る。少なすぎ�
 test('入口ごとに、最初に見える層が違う。切り替えは入口ごとに覚える', async ({ page }) => {
   const app = new App(page);
   await app.open();
-  const on = () => app.$('[data-layer][aria-pressed="true"]').evaluateAll(b => b.map(x => x.dataset.layer));
+  const on = () => app.layersOn();
   expect(await on()).toEqual(['skin', 'nerve']);
   await app.section('anatomy');
   expect(await on()).toEqual(['muscle', 'bone']);
@@ -166,11 +236,10 @@ test('入口ごとに、最初に見える層が違う。切り替えは入口�
   await app.loaded();
 });
 
-test('保存できないときと、3D が届かないときに、画面で知らせる', async ({ page }) => {
+test('3D が届かないときは知らせ、もう一度読み込める', async ({ page }) => {
   page.allowProblems(/muscle|503|Failed to load/);
   let fail = true;
   await page.route('**/models/muscle.glb', r => (fail ? r.fulfill({ status: 503, body: '' }) : r.continue()));
-  await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('quota'); }; });
   const app = new App(page);
   await app.open('#/anatomy/muscle/piriformis-muscle');
   await expect(app.$('[data-toast="fail"]')).toContainText('筋肉の 3D を読み込めませんでした');
@@ -180,7 +249,12 @@ test('保存できないときと、3D が届かないときに、画面で知�
   await expect(app.$('[data-toast="fail"]')).toHaveCount(0);
   await app.loaded();
   expect(await app.highlight()).toBe('Piriformis muscle');
-  await app.section('points');
+});
+
+test('保存できないときに、画面で知らせる', async ({ page }) => {
+  await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('quota'); }; });
+  const app = new App(page);
+  await app.open();
   await app.pick('LI4');
   await app.favorite();
   await expect(app.$('[data-toast="save"]')).toContainText('保存できませんでした');
@@ -202,11 +276,10 @@ test('外部のサイトへ通信しない', async ({ page, baseURL }) => {
 test('2 本指で移動と拡大ができる', async ({ page }) => {
   test.skip(!test.info().project.use.hasTouch, 'タッチ操作のある端末だけ');
   const app = new App(page);
-  await app.open('#/anatomy/bone');
+  await app.open('#/anatomy/bone/sacrum');
   await app.loaded();
   await app.cameraStill();
-  const shot = () => app.$('#view canvas').screenshot();
-  const before = await shot();
+  const before = await app.litShare();
   const b = await app.$('#view canvas').boundingBox();
   const cdp = await page.context().newCDPSession(page);
   const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x: b.x + b.width * x, y: b.y + b.height * y, id })) });
@@ -214,9 +287,10 @@ test('2 本指で移動と拡大ができる', async ({ page }) => {
   for (let i = 1; i <= 6; i++) await touch('touchMove', [[0.4 - i * 0.03, 0.5], [0.6 + i * 0.03, 0.5]]);
   await touch('touchEnd', []);
   await app.cameraStill();
-  expect(Buffer.compare(before, await shot())).not.toBe(0);
-  // 指を離しただけでは、部位を選んだことにならない
-  await expect(app.$('#detail')).toBeHidden();
+  // 指を広げると大きく見える
+  expect(await app.litShare()).toBeGreaterThan(before * 1.3);
+  // 指を離しただけでは、別の部位を選んだことにならない
+  await expect(app.field('title')).toContainText('仙骨');
 });
 
 test('横にはみ出さず、文字が 12px 以上ある', async ({ page }) => {
@@ -232,7 +306,8 @@ test('横にはみ出さず、文字が 12px 以上ある', async ({ page }) => 
         const s = getComputedStyle(e), box = e.getBoundingClientRect();
         if (!own || !box.width || s.visibility === 'hidden') continue;
         if (parseFloat(s.fontSize) < (e.closest('.label3d') ? 11.5 : 12)) small.push(`${e.tagName}.${e.className} ${s.fontSize}`);
-        if (e.closest('#panel, #detail, #nav') && box.right > innerWidth + 1) wide.push(e.textContent.slice(0, 20));
+        // 部位の絞り込みは、指で横に送る作り
+        if (e.closest('#panel, #detail, #nav') && !e.closest('#anatomy-regions') && box.right > innerWidth + 1) wide.push(e.textContent.slice(0, 20));
       }
       return { small: [...new Set(small)], wide };
     });

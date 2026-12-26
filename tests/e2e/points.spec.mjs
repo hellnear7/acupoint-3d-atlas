@@ -39,7 +39,6 @@ test('3D のツボを押すと、そのツボの詳細が開く', async ({ page 
   await app.open();
   await app.pick('CV17');
   await app.closeDetail();
-  await app.sidebar(false);
   await app.tapCenter();
   await expect.poll(() => app.detailVisible()).toBe(true);
   expect((await app.detail()).code).toContain('CV17');
@@ -131,4 +130,145 @@ test('ツボのクイズで、4択・正誤・点数・次の問題が動く', a
     expect(options.some(o => fb.includes(o.match(/[A-Z]{2}\d+/)[0]))).toBe(true);
     await app.nextQuiz();
   }
+});
+
+test('循環ツアーは、利用者の絞り込みを変えない', async ({ page }) => {
+  const app = new App(page);
+  await app.open();
+  await app.soloMeridian('肝経');
+  await app.tab('points');
+  expect(await app.count()).toBe('3/67穴');
+  await app.tour();
+  expect(await app.tourStatus()).toContain('肺経');
+  await app.tour();
+  await app.tab('points');
+  expect(await app.count()).toBe('3/67穴');
+  await app.reset();
+  await app.tour();
+  await app.section('anatomy');
+  await app.section('points');
+  await app.tab('points');
+  expect(await app.count()).toBe('67/67穴');
+  await expect(app.$('[data-toast="tour"]')).toHaveCount(0);
+});
+
+test('ツアー中にツボを選ぶか、3D に触ると止まる', async ({ page }) => {
+  const app = new App(page);
+  await app.open();
+  await app.tour();
+  await expect(app.$('[data-toast="tour"]')).toContainText('1/12');
+  await app.tapAt(...(await app.corner()));
+  await expect(app.$('[data-toast="tour"]')).toHaveCount(0);
+  await app.tour();
+  await app.$('#btn-tour-stop').click();
+  expect(await app.tourStatus()).toBeNull();
+});
+
+test('経絡ごとに線とツボを切り替えられ、一覧の条件に名前で出る', async ({ page }) => {
+  const app = new App(page);
+  await app.open();
+  await app.tab('meridians');
+  const toggle = app.$('[data-meridian="LU"] [data-toggle="ツボ"]');
+  await toggle.click();
+  await app.tab('points');
+  expect(await app.count()).toBe('61/67穴');
+  await app.tab('meridians');
+  await toggle.click();
+  await app.tab('points');
+  expect(await app.count()).toBe('67/67穴');
+  await expect(app.$('#btn-reset')).toHaveCount(0);
+  await app.soloMeridian('膀胱経');
+  await app.tab('points');
+  await app.$('#active-filters').getByText('膀胱経だけ').click();
+  expect(await app.count()).toBe('67/67穴');
+  await app.tab('meridians');
+  await expect(app.$('[data-meridian="LU"] [data-toggle="線"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('光らせた筋肉と透かした神経は、もう一度押すと元の見え方に戻る', async ({ page }) => {
+  const app = new App(page);
+  await app.open('#/points/GB30');
+  const before = await app.layersOn();
+  for (const look of ['muscles', 'nerves']) {
+    await app.$(`[data-look="${look}"]`).click();
+    expect(await app.layersOn(), look).not.toEqual(before);
+    await app.$(`[data-look="${look}"]`).click();
+    expect(await app.layersOn(), look).toEqual(before);
+  }
+  // 押したまま別のツボに移っても、見え方は引き継がない
+  await app.$('[data-look="muscles"]').click();
+  await app.pick('LI4');
+  expect(await app.layersOn()).toEqual(before);
+});
+
+test('近い症状があることを知らせ、足すと広く探せる', async ({ page }) => {
+  const app = new App(page);
+  await app.open();
+  await app.toggle('effect', 'しびれ');
+  expect(await app.count()).toBe('3/67穴');
+  await app.$('#related-effects').getByText('めまい・しびれ').click();
+  expect(await app.count()).toBe('13/67穴');
+});
+
+test('キーで層と閉じる操作ができる', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.hasTouch), 'キーボードのある端末だけ');
+  const app = new App(page);
+  await app.open('#/points/LI4');
+  await app.$('#view canvas').focus();
+  for (const k of ['m', 'b', 's', 'n']) await page.keyboard.press(k);
+  expect(await app.layersOn()).toEqual(['muscle', 'bone']);
+  await app.$('#btn-display').click();
+  await page.keyboard.press('Escape');
+  await expect(app.$('#display-menu')).toBeHidden();
+  expect(await app.detailVisible()).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(app.$('#detail')).toBeHidden();
+});
+
+test('つまみで一覧の高さを変えられ、閉じると元の高さに戻る', async ({ page }) => {
+  test.skip(!test.info().project.use.hasTouch, 'スマホ幅だけ');
+  const app = new App(page);
+  await app.open();
+  const sheet = () => app.$('#app').getAttribute('data-sheet');
+  for (const want of ['high', 'low', 'mid']) { await app.$('#sheet-handle').click(); expect(await sheet()).toBe(want); }
+  const b = await app.$('#sheet-handle').boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + 16);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width / 2, b.y - 50, { steps: 5 });
+  await page.mouse.up();
+  expect(await sheet()).toBe('high');
+  await app.pick('LI4');
+  await expect(app.$('#app')).toHaveAttribute('data-sheet', 'mid');
+  await app.closeDetail();
+  await expect(app.$('#app')).toHaveAttribute('data-sheet', 'high');
+});
+
+test('高さの低いスマホでも、開いてすぐ一覧が見える', async ({ page }) => {
+  test.skip(!test.info().project.use.hasTouch, 'スマホ幅だけ');
+  await page.setViewportSize({ width: 390, height: 664 });
+  const app = new App(page);
+  await app.open();
+  const nav = await app.$('#nav').boundingBox();
+  const second = await app.$('#point-list .item').nth(1).boundingBox();
+  expect(second.y).toBeLessThan(nav.y - 20);
+});
+
+test('データが届かないときは知らせ、もう一度読み込める', async ({ page }) => {
+  page.allowProblems(/acupoints|503|Failed to load/);
+  let fail = true;
+  await page.route('**/data/acupoints.json', r => (fail ? r.fulfill({ status: 503, body: '' }) : r.continue()));
+  await page.goto('/');
+  const app = new App(page);
+  await expect(app.$('#boot-title')).toHaveText('データを読み込めませんでした');
+  fail = false;
+  await app.$('#boot-retry').click();
+  await expect(app.$('#boot')).toBeHidden();
+  expect(await app.codes()).toHaveLength(67);
+  await expect(app.$('#view canvas')).toHaveCount(1);
+});
+
+test('壊れた URL で開いても、最初の画面が出る', async ({ page }) => {
+  const app = new App(page);
+  await app.open('#/points/%E0');
+  expect(await app.codes()).toHaveLength(67);
 });

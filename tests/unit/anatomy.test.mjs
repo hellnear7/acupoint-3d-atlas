@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { Anatomy, PointLinks } from '../../js/core/anatomy.js';
+import { Kana } from '../../js/core/kana.js';
 import { checkAnatomy } from '../../scripts/check-anatomy.mjs';
 
 const load = f => JSON.parse(readFileSync(new URL(`../../data/${f}`, import.meta.url)));
@@ -11,6 +12,15 @@ const names = list => list.map(i => i.ja);
 
 test('画面に出る骨・筋肉の全部位に、日本語名・よみがな・英語名がある', () => {
   assert.deepEqual(checkAnatomy().problems, []);
+});
+
+test('検査のスクリプトは、欠けがあれば見つける', () => {
+  const part = { id: 'a', kind: 'bone', part: 'A', ja: '骨', kana: 'ほね', en: 'A', region: 'head', category: 'bone', how: 'none' };
+  const run = (change, models = { bone: new Set(['A']), muscle: new Set() }) => checkAnatomy({ data: { regions: [{ id: 'head' }], parts: [{ ...part, ...change }], families: [] }, acupoints: [], models }).problems;
+  assert.deepEqual(run({}), []);
+  for (const bad of [{ ja: '' }, { kana: ' ' }, { kana: '骨' }, { en: '' }, { how: 'x' }, { how: 'direct' }, { region: 'x' }]) assert.equal(run(bad).length, 1, JSON.stringify(bad));
+  assert.equal(run({}, { bone: new Set(['A', 'B']), muscle: new Set() }).length, 1, 'モデルにあってデータに無い');
+  assert.equal(run({}, { bone: new Set(), muscle: new Set() }).length, 1, 'データにあってモデルに無い');
 });
 
 test('漢字・よみがな・カタカナ・英語・別の字体で探せる', () => {
@@ -45,6 +55,19 @@ test('クイズには、未確認の名前・歯・空洞・腱や筋膜を出�
     const repeated = parts.filter((p, n) => parts.indexOf(p) !== n);
     assert.deepEqual(repeated.filter(p => !['Atlas (C1)', 'Axis (C2)'].includes(p)), []);
   }
+});
+
+test('神経の名前のよみがなは、ひらがなで、ツボの説明に出てくる', () => {
+  const { terms } = load('terms.json');
+  const all = acupoints.map(p => p.nerve).join(' ');
+  for (const [name, kana] of Object.entries(terms)) {
+    assert.match(kana, /^[ぁ-んー]+$/, name);
+    assert.ok(all.includes(name), `${name} は使われていない`);
+  }
+  // 「○○神経」と書かれた言葉には、全部よみがながある
+  const kana = new Kana(Object.entries(terms));
+  const missing = acupoints.flatMap(p => kana.split(p.nerve).filter(s => !s.kana && !(s.text in terms) && /神経(?!と|の|後|前|外|節)/.test(s.text)).map(s => `${p.code}: ${s.text}`));
+  assert.deepEqual(missing, []);
 });
 
 test('ツボと骨・筋肉は、どちらから見ても同じつながりになる', () => {

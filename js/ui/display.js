@@ -25,7 +25,8 @@ export class DisplayControls {
 
     const views = h('div', { class: 'tools', role: 'group', 'aria-label': '見る向き' },
       ...[['front', '前'], ['back', '後'], ['left', '左', '体の左側から見る'], ['right', '右', '体の右側から見る'], ['top', '上']].map(([id, label, title]) =>
-        h('button', { type: 'button', dataset: { view: id }, title: title ?? `${label}から見る`, 'aria-label': title ?? `${label}から見る`, onclick: () => stage.view(id) }, label)));
+        h('button', { type: 'button', dataset: { view: id }, title: title ?? `${label}から見る`, 'aria-label': title ?? `${label}から見る`, onclick: () => stage.view(id) }, label)),
+      h('button', { type: 'button', id: 'btn-home', title: '全身を前から見る', onclick: () => stage.home() }, '全身'));
     this.menu = h('div', { class: 'popover', hidden: true, id: 'display-menu' });
     this.menuButton = h('button', { type: 'button', id: 'btn-display', 'aria-expanded': 'false', 'aria-controls': 'display-menu', onclick: () => this.toggleMenu() }, icon('layers'), '表示');
     replace(top, views, h('div', { class: 'tools', style: { position: 'relative' } }, this.menuButton, this.menu));
@@ -58,7 +59,6 @@ export class DisplayControls {
   }
   setLayer(key, change) {
     Object.assign(this.state.layers[key], change);
-    if (change.visible && this.state.layers[key].opacity < 0.05) this.state.layers[key].opacity = key === 'skin' ? 0.3 : 1;
     this.apply();
     if (!this.menu.hidden) this.#renderMenu();
   }
@@ -76,13 +76,15 @@ export class DisplayControls {
     replace(this.menu,
       h('h2', {}, '濃さ'),
       ...LAYERS.map(([key, label]) => {
-        const out = h('span', { class: 'muted' }, `${Math.round(s.layers[key].opacity * 100)}%`);
-        return h('label', {}, label, out, h('input', {
+        const { visible, opacity } = s.layers[key];
+        const out = h('span', { class: 'muted' }, visible ? `${Math.round(opacity * 100)}%` : '非表示');
+        return h('label', { class: visible ? '' : 'off' }, label, out, h('input', {
           type: 'range', min: '5', max: '100', value: String(Math.round(s.layers[key].opacity * 100)), 'aria-label': `${label}の濃さ`,
           oninput: e => {
             const opacity = Number(e.target.value) / 100;
             out.textContent = `${e.target.value}%`;
             Object.assign(s.layers[key], { opacity, visible: true });
+            e.target.parentElement.classList.remove('off');
             this.apply();
           },
         }));
@@ -99,10 +101,8 @@ export class DisplayControls {
 
   #progress() {
     const jp = Object.fromEntries(LAYERS.map(([k, l]) => [k, l]));
-    const of = st => LAYERS.map(([k]) => this.layers.get(k)).filter(l => l.status === st && l.visible).map(l => jp[l.key]);
-    const loading = of('loading'), failed = LAYERS.map(([k]) => this.layers.get(k)).filter(l => l.status === 'error' && l.visible);
-    this.loadingText = loading.length ? `${loading.join('・')}の 3D を読み込んでいます` : null;
-    this.status.show('load', this.loadingText && h('span', {}, this.loadingText));
+    const loading = LAYERS.map(([k]) => this.layers.get(k)).filter(l => l.status === 'loading' && l.visible).map(l => `${jp[l.key]}${l.progress ? ` ${l.progress}%` : ''}`), failed = LAYERS.map(([k]) => this.layers.get(k)).filter(l => l.status === 'error' && l.visible);
+    this.status.show('load', loading.length > 0 && h('span', {}, `${loading.join('・')}の 3D を読み込んでいます`));
     this.status.show('fail', failed.length > 0 && [h('span', {}, `${failed.map(l => jp[l.key]).join('・')}の 3D を読み込めませんでした`),
       h('button', { type: 'button', onclick: () => failed.forEach(l => this.layers.load(l.key)) }, 'もう一度読み込む')]);
   }

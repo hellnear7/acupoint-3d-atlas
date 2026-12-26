@@ -53,3 +53,21 @@ export function bestView(stage, { meshes, blockers, prefer }) {
   cache.set(meshes[0], best);
   return best;
 }
+
+/**
+ * 部品が見える向きから寄る。blocker の層がまだ届いていないときは false を返す（届いたらもう一度呼ぶ）。
+ * region は手足の中心線を決めるために使う。
+ */
+export function focusParts(stage, layers, { layer, parts, side = null, region = null, blocker = null }) {
+  const meshes = parts.flatMap(base => layers.meshes(layer, base, side));
+  const box = layers.box(layer, parts, side);
+  if (!box) return false;
+  const at = ['x', 'y', 'z'].map(k => (box.min[k] + box.max[k]) / 2);
+  const out = outward(at, { region });
+  // 正面と真後ろからは奥行きが分かりにくいので、少し斜めから見る
+  const prefer = Math.abs(at[0]) < 0.03 ? out + 0.35 : out;
+  const cover = blocker && layers.get(blocker);
+  const { theta, phi } = bestView(stage, { meshes, blockers: cover?.group.visible ? layers.near(blocker, box) : [], prefer });
+  stage.frame(box, { theta, phi, margin: 1.45, min: 0.7 });
+  return cover?.status !== 'loading';
+}

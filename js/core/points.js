@@ -33,3 +33,14 @@ export function filterPoints(points, f, { meridianById, favorites }) {
     ].join(' ')).includes(q);
   });
 }
+
+/**
+ * 選んだ症状と言葉が重なる、別の症状。「しびれ」だけを選んだ人に「めまい・しびれ」もあることを知らせる。
+ * count は、足すと新しく見つかるツボの数。
+ */
+export function relatedEffects(points, chosen) {
+  if (!chosen.size) return [];
+  const words = [...chosen].flatMap(e => e.split('・'));
+  const all = [...new Set(points.flatMap(p => p.effects))].filter(e => !chosen.has(e) && e.split('・').some(w => words.some(c => w.includes(c) || c.includes(w))));
+  return all.map(effect => ({ effect, count: points.filter(p => p.effects.includes(effect) && !p.effects.some(e => chosen.has(e))).length })).filter(x => x.count > 0);
+}
