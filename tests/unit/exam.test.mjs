@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Exam, NO_CLUE, stepFromRatio, stepOf } from '../../js/core/exam.js';
 import { Timeline, MOVE, HOLD } from '../../js/core/timeline.js';
-import { toEuler, weightsAt, mixPose, addPose, expandPairs } from '../../js/core/pose.js';
+import { turns, weightsAt, mixPose, addPose, expandPairs } from '../../js/core/pose.js';
 import { layoutFlow } from '../../js/core/flow-layout.js';
 import { detailLinks } from '../../js/features/exam-map.js';
 import { checkSymptom, checkRig, loadContext, loadSymptoms } from '../../scripts/check-symptoms.mjs';
@@ -265,9 +265,13 @@ test('SLR の 3 コマ目では、右脚だけが膝を伸ばしたまま上が�
 });
 
 test('関節の曲がる向き: 股関節は前へ、膝は後ろへ、開く向きは左右で反対', () => {
-  assert.ok(toEuler('hipR', { flex: 30 })[0] < 0);
-  assert.ok(toEuler('kneeR', { flex: 30 })[0] > 0);
-  assert.equal(toEuler('hipL', { abd: 10 })[2], -toEuler('hipR', { abd: 10 })[2]);
+  const angle = (joint, pose, axis) => turns(joint, pose).filter(([a]) => a === axis).reduce((s, [, v]) => s + v, 0);
+  assert.ok(angle('hipR', { flex: 30 }, 'x') < 0);
+  assert.ok(angle('kneeR', { flex: 30 }, 'x') > 0);
+  assert.equal(angle('hipL', { abd: 10 }, 'z'), -angle('hipR', { abd: 10 }, 'z'));
+  // 腕は、骨の軸のひねり（最後に書いた回転）が先に効く
+  assert.deepEqual(turns('shoulderL', { abd: 90, rot: -90 }).map(([a]) => a), ['y', 'x', 'z', 'y']);
+  assert.ok(turns('shoulderL', { rot: 30 }).at(-1)[1] < 0);
   assert.deepEqual(mixPose({ hipR: { flex: 0 } }, { hipR: { flex: 40 } }, 0.5), { hipR: { flex: 20 } });
   const j = expandPairs(rig.joints);
   assert.deepEqual([j.kneeL.parent, j.kneeR.parent, j.hipL.parent], ['hipL', 'hipR', 'pelvis']);

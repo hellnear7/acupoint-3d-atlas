@@ -14,22 +14,26 @@ export function expandPairs(defs, link = 'parent') {
 const PAIRED_JOINTS = new Set(['hip', 'knee', 'ankle', 'toe', 'shoulder', 'elbow', 'wrist']);
 
 /**
- * 関節の角度（度）を、x・y・z の回転（ラジアン）にする。
- * flex: 曲げる（腰・首は前へ、股関節・肩はももや腕を前へ、膝は後ろへ、足首・足の親指は反らせる）。abd: 外へ開く。rot: 内へ回す。side: 体の右へ倒す。twist: 体の右へ回す。
+ * 関節の角度（度）を、軸ごとの回転 [軸, ラジアン] の並びにする。並びの後ろのものほど、骨に近い所で先に回す。
+ * flex: 曲げる（腰・首は前へ、股関節・肩はももや腕を前へ、膝は後ろへ、足首・足の親指は反らせる、手首は手のひらの側へ）。abd: 外へ開く。rot: 内へ回す。side: 体の右へ倒す。twist: 体の右へ回す。
+ * 肩だけの front は、横へ上げた腕を前へ寄せる。肘の rot は、手のひらを下へ向ける（回内）。手首の dev は、小指の側へ曲げる。
  * 関節ではない body だけは lift を持ち、体全体を上へ動かす（つま先立ちなど）。
  */
-export function toEuler(joint, { flex = 0, abd = 0, rot = 0, side = 0, twist = 0 } = {}) {
+export function turns(joint, { flex = 0, abd = 0, rot = 0, side = 0, twist = 0, front = 0, dev = 0 } = {}) {
   const left = joint.endsWith('L') ? 1 : -1;
   const base = joint.replace(/[LR]$/, '');
-  if (base === 'hip' || base === 'shoulder') return [-flex * D, -left * rot * D, left * abd * D];
-  if (base === 'knee') return [flex * D, 0, left * abd * D];
-  if (base === 'elbow') return [-flex * D, 0, 0];
-  if (base === 'ankle' || base === 'toe') return [-flex * D, 0, 0];
-  if (base === 'wrist') return [-flex * D, 0, 0];
-  return [flex * D, -twist * D, side * D];
+  const x = v => ['x', v * D], y = v => ['y', v * D], z = v => ['z', v * D];
+  // 腕は、骨の軸でひねってから上げる。順番が逆だと、横へ上げた腕のひねりが、前後の動きになってしまう
+  if (base === 'shoulder') return [y(-left * front), x(-flex), z(left * abd), y(-left * rot)];
+  if (base === 'hip') return [x(-flex), y(-left * rot), z(left * abd)];
+  if (base === 'knee') return [x(flex), z(left * abd)];
+  if (base === 'elbow') return [x(-flex), y(left * rot)];
+  if (base === 'wrist') return [x(-flex), z(left * dev)];
+  if (base === 'ankle' || base === 'toe') return [x(-flex)];
+  return [x(flex), y(-twist), z(side)];
 }
 
-const KEYS = ['flex', 'abd', 'rot', 'side', 'twist', 'lift'];
+const KEYS = ['flex', 'abd', 'rot', 'side', 'twist', 'front', 'dev', 'lift'];
 /** 2 つの姿勢の間。t は 0〜1。 */
 export function mixPose(a, b, t) {
   const out = {};
@@ -44,6 +48,14 @@ export function mixPose(a, b, t) {
 }
 export const ease = t => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
+/** 立った体の、腕と胴のすき間の中央。[高さ, 正中からの距離]。皮膚のモデルから測った。 */
+const GAP = [[-0.45, 0.41], [-0.3, 0.42], [-0.1, 0.405], [0.1, 0.388], [0.3, 0.342], [0.5, 0.328], [0.6, 0.33], [0.7, 0.325], [0.8, 0.31], [0.9, 0.29], [1, 0.262], [1.2, 0.25]];
+function gapAt(y) {
+  const i = GAP.findIndex(([h]) => h >= y);
+  if (i <= 0) return GAP.at(i)[1];
+  const [a, b] = [GAP[i - 1], GAP[i]];
+  return a[1] + ((b[1] - a[1]) * (y - a[0])) / (b[0] - a[0]);
+}
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 /** 姿勢に、別の動きを k 倍して足す。 */
@@ -63,8 +75,9 @@ export function addPose(pose, extra, k) {
 export function weightsAt(x, y, z = 0) {
   const s = x >= 0 ? 'L' : 'R', ax = Math.abs(x), w = {};
   const add = (j, v) => { if (v > 0.001) w[j] = (w[j] ?? 0) + v; };
-  let arm = y > 0.4 ? smooth(0.29, 0.36, ax) : smooth(0.33, 0.4, ax);
-  if (y > 1.12 || y < -0.45) arm = 0;
+  // 腕と胴のすき間は斜めに下りるので、高さごとの境目を測った値で分ける。肩ではなだらかに、脇から下でははっきり分ける
+  const blur = 0.012 + 0.03 * smooth(0.72, 0.95, y);
+  const arm = y < -0.45 ? 0 : smooth(-blur, blur, ax - gapAt(y)) * smooth(1.19, 1.08, y);
   if (arm > 0) {
     const elbow = smooth(0.56, 0.42, y), wrist = smooth(0.05, -0.03, y);
     add(`shoulder${s}`, arm * (1 - elbow)); add(`elbow${s}`, arm * elbow * (1 - wrist)); add(`wrist${s}`, arm * elbow * wrist);

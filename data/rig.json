@@ -55,6 +55,20 @@
   "chin": { "joint": "head", "at": [0, 1.32, 0.12] },
   "head-top": { "joint": "head", "at": [0, 1.72, 0] },
   "eyes": { "joint": "head", "at": [0, 1.5, 0.15] },
+  "clavicle": { "joint": "thorax", "at": [0.12, 1.16, 0.05], "pair": true },
+  "acromion": { "joint": "thorax", "at": [0.33, 1.13, -0.08], "pair": true },
+  "groove": { "joint": "shoulder", "at": [0.345, 1.03, 0.02], "pair": true },
+  "upper-arm": { "joint": "shoulder", "at": [0.41, 0.72, -0.07], "pair": true },
+  "elbow-in": { "joint": "elbow", "at": [0.37, 0.47, -0.1], "pair": true },
+  "elbow-out": { "joint": "elbow", "at": [0.53, 0.47, -0.06], "pair": true },
+  "forearm": { "joint": "elbow", "at": [0.51, 0.25, 0.0], "pair": true },
+  "wrist-palm": { "joint": "wrist", "at": [0.524, 0.0, 0.08], "pair": true },
+  "wrist-thumb": { "joint": "wrist", "at": [0.595, 0.0, 0.05], "pair": true },
+  "hand-back": { "joint": "wrist", "at": [0.585, -0.12, 0.0], "pair": true },
+  "thumb": { "joint": "wrist", "at": [0.655, -0.13, 0.14], "pair": true },
+  "middle-finger": { "joint": "wrist", "at": [0.575, -0.27, 0.15], "pair": true },
+  "neck-side": { "joint": "neck", "at": [0.06, 1.22, -0.06], "pair": true },
+  "temple": { "joint": "head", "at": [0.14, 1.55, 0.02], "pair": true },
   "ischium": { "joint": "pelvis", "at": [0.09, -0.1, -0.14], "pair": true }
  },
  "targets": {
@@ -70,6 +84,17 @@
   "back-muscles": { "name": "腰とお尻の筋肉", "kana": "", "parts": { "muscle": ["Quadratus lumborum muscle", "Gluteus medius muscle", "Iliocostalis lumborum muscle", "Longissimus thoracis muscle", "Multifidus lumborum muscle"] }, "view": { "at": "waist", "turn": 180, "tilt": 80, "distance": 3.2 } },
   "calf": { "name": "ふくらはぎの筋肉", "kana": "", "parts": { "muscle": ["Medial head of gastrocnemius", "Lateral head of gastrocnemius", "Soleus muscle"] } },
   "shin": { "name": "すねの筋肉", "kana": "", "parts": { "muscle": ["Tibialis anterior muscle", "Extensor hallucis longus"] } },
+  "neck-roots": { "name": "首の神経の根元", "kana": "", "parts": { "nerve": ["Roots of brachial plexus"] }, "spots": ["neck-sideL", "neck-sideR"] },
+  "brachial": { "name": "腕神経叢", "kana": "わんしんけいそう", "parts": { "nerve": ["Roots of brachial plexus", "Superior trunk of brachial plexus", "Middle trunk of brachial plexus", "Inferior trunk of brachial plexus", "Posterior cord of brachial plexus", "Anterior division of superior trunk of brachial plexus", "Anterior division of middle trunk of brachial plexus", "Anterior division of inferior trunk of brachial plexus"] } },
+  "median": { "name": "正中神経", "kana": "せいちゅうしんけい", "parts": { "nerve": ["Median nerve", "Common palmar digital branches of median nerve"] } },
+  "ulnar": { "name": "尺骨神経", "kana": "しゃっこつしんけい", "parts": { "nerve": ["Ulnar nerve", "Superficial branch of ulnar nerve", "Deep branch of ulnar nerve"] } },
+  "scalene": { "name": "斜角筋", "kana": "しゃかくきん", "parts": { "muscle": ["Scalenus anterior muscle", "Scalenus medius muscle"] } },
+  "cuff": { "name": "棘上筋", "kana": "きょくじょうきん", "parts": { "muscle": ["Supraspinatus muscle"] } },
+  "subacromial": { "name": "肩峰の下", "kana": "", "parts": { "muscle": ["Supraspinatus muscle", "Infraspinatus muscle"] }, "spots": ["acromionL", "acromionR"] },
+  "biceps-long": { "name": "上腕二頭筋の長頭", "kana": "じょうわんにとうきんのちょうとう", "parts": { "muscle": ["Long head of biceps brachii"] } },
+  "wrist-extensors": { "name": "手首を反らせる筋肉", "kana": "", "parts": { "muscle": ["Extensor carpi radialis brevis", "Extensor carpi radialis longus"] }, "spots": ["elbow-outL", "elbow-outR"] },
+  "thumb-tendons": { "name": "親指の腱（長母指外転筋・短母指伸筋）", "kana": "", "parts": { "muscle": ["Abductor pollicis longus", "Extensor pollicis brevis"] } },
+  "adductor-thumb": { "name": "母指内転筋", "kana": "ぼしないてんきん", "parts": { "muscle": ["Oblique head of adductor pollicis", "Transverse head of adductor pollicis"] } },
   "hip-joint": { "name": "股関節", "kana": "こかんせつ", "spots": ["hip-jointL", "hip-jointR"], "view": { "at": "hip-jointR", "turn": -25, "tilt": 82, "distance": 3 } }
  }
 }

@@ -164,20 +164,28 @@
      },
      "pose": {
       "shoulderL": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -41,
+       "abd": 8,
+       "rot": 74
       },
       "elbowL": {
-       "flex": 60
+       "flex": 61,
+       "rot": 17
+      },
+      "wristL": {
+       "flex": 6
       },
       "shoulderR": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -41,
+       "abd": 8,
+       "rot": 74
       },
       "elbowR": {
-       "flex": 60
+       "flex": 61,
+       "rot": 17
+      },
+      "wristR": {
+       "flex": 6
       }
      }
     },
@@ -192,20 +200,28 @@
      },
      "pose": {
       "shoulderL": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -26,
+       "abd": 12,
+       "rot": 87
       },
       "elbowL": {
-       "flex": 60
+       "flex": 66,
+       "rot": 43
+      },
+      "wristL": {
+       "flex": 15
       },
       "shoulderR": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -26,
+       "abd": 12,
+       "rot": 87
       },
       "elbowR": {
-       "flex": 60
+       "flex": 66,
+       "rot": 43
+      },
+      "wristR": {
+       "flex": 15
       },
       "lumbar": {
        "flex": 26
@@ -239,20 +255,28 @@
      },
      "pose": {
       "shoulderL": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -26,
+       "abd": 12,
+       "rot": 87
       },
       "elbowL": {
-       "flex": 60
+       "flex": 66,
+       "rot": 43
+      },
+      "wristL": {
+       "flex": 15
       },
       "shoulderR": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -26,
+       "abd": 12,
+       "rot": 87
       },
       "elbowR": {
-       "flex": 60
+       "flex": 66,
+       "rot": 43
+      },
+      "wristR": {
+       "flex": 15
       },
       "lumbar": {
        "flex": 26
@@ -304,20 +328,28 @@
      },
      "pose": {
       "shoulderL": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -26,
+       "abd": 12,
+       "rot": 87
       },
       "elbowL": {
-       "flex": 60
+       "flex": 66,
+       "rot": 43
+      },
+      "wristL": {
+       "flex": 15
       },
       "shoulderR": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -26,
+       "abd": 12,
+       "rot": 87
       },
       "elbowR": {
-       "flex": 60
+       "flex": 66,
+       "rot": 43
+      },
+      "wristR": {
+       "flex": 15
       },
       "lumbar": {
        "flex": 26
@@ -365,20 +397,28 @@
      },
      "pose": {
       "shoulderL": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -26,
+       "abd": 12,
+       "rot": 87
       },
       "elbowL": {
-       "flex": 60
+       "flex": 66,
+       "rot": 43
+      },
+      "wristL": {
+       "flex": 15
       },
       "shoulderR": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -26,
+       "abd": 12,
+       "rot": 87
       },
       "elbowR": {
-       "flex": 60
+       "flex": 66,
+       "rot": 43
+      },
+      "wristR": {
+       "flex": 15
       },
       "lumbar": {
        "flex": 26
@@ -428,20 +468,28 @@
      },
      "pose": {
       "shoulderL": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -26,
+       "abd": 12,
+       "rot": 87
       },
       "elbowL": {
-       "flex": 60
+       "flex": 66,
+       "rot": 43
+      },
+      "wristL": {
+       "flex": 15
       },
       "shoulderR": {
-       "flex": -55,
-       "abd": 15,
-       "rot": 70
+       "flex": -26,
+       "abd": 12,
+       "rot": 87
       },
       "elbowR": {
-       "flex": 60
+       "flex": 66,
+       "rot": 43
+      },
+      "wristR": {
+       "flex": 15
       },
       "lumbar": {
        "flex": 26

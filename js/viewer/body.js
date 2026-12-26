@@ -3,12 +3,12 @@ import {
   Group, Bone, Skeleton, SkinnedMesh, BufferGeometry, BufferAttribute, Uint16BufferAttribute, Float32BufferAttribute, Matrix4, Vector3, Quaternion, Euler,
   MeshStandardMaterial, MeshBasicMaterial, Mesh, SphereGeometry, BoxGeometry, ConeGeometry, CylinderGeometry, DoubleSide,
 } from '../../lib/three.js';
-import { expandPairs, toEuler, weightsAt } from '../core/pose.js';
+import { expandPairs, turns, weightsAt } from '../core/pose.js';
 
 const COLORS = { skin: '#c9b8a8', bone: '#e7dfd0', nerve: '#e8d36a' };
 const LIT = '#ffb52e', ARROW = '#ff6a45';
 const D = Math.PI / 180;
-const UP = new Vector3(0, 1, 0);
+const UP = new Vector3(0, 1, 0), AXES = { x: new Vector3(1, 0, 0), y: UP, z: new Vector3(0, 0, 1) };
 
 export class Body {
   constructor(stage, layers, rig) {
@@ -139,7 +139,12 @@ export class Body {
     const q = p => new Quaternion().setFromEuler(new Euler(...p.root.map(x => x * D)));
     this.root.quaternion.slerpQuaternions(q(a), q(b), t);
     this.root.position.y = pose.body?.lift ?? 0;
-    for (const n of this.names) this.bones.get(n).rotation.set(...toEuler(n, pose[n]));
+    const one = new Quaternion();
+    for (const n of this.names) {
+      const { quaternion } = this.bones.get(n);
+      quaternion.identity();
+      for (const [axis, angle] of turns(n, pose[n])) if (angle) quaternion.multiply(one.setFromAxisAngle(AXES[axis], angle));
+    }
     this.root.updateMatrixWorld(true);
     const settled = t > 0.5 ? b : a;
     this.table.visible = this.root.visible && Boolean(settled.table);
