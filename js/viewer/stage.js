@@ -217,6 +217,8 @@ export class Stage {
     this.raycaster.setFromCamera(ndc, this.camera);
     return this.raycaster.intersectObjects(meshes, false);
   }
+  /** 画面の 1 点から、奥へ向かう線。 */
+  ray(ndc) { this.raycaster.setFromCamera(ndc, this.camera); return this.raycaster.ray; }
   /** 3D の位置を画面上の位置にする。画面の外なら null。 */
   project(v) {
     const p = v.clone().project(this.camera);
