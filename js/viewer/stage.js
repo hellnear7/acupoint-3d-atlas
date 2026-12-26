@@ -63,9 +63,11 @@ export class Stage {
     this.scene.add(floor);
   }
 
+  /** 詳細の開け閉めで領域が変わった直後にも正しい距離を出せるように、寄る前にも呼ぶ。 */
   #resize() {
     const { clientWidth: w, clientHeight: h } = this.container;
-    if (!w || !h) return;
+    if (!w || !h || (w === this.size?.w && h === this.size?.h)) return;
+    this.size = { w, h };
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
@@ -92,6 +94,7 @@ export class Stage {
     if (radius) this.goal.radius = clamp(radius, RADIUS.min, RADIUS.max);
     if (theta !== undefined) this.goal.theta = this.#nearestTurn(theta);
     if (phi !== undefined) this.goal.phi = clamp(phi, PHI.min, PHI.max);
+    this.container.dataset.camera = 'moving';
     this.invalidate();
   }
   #nearestTurn(theta) {
@@ -100,6 +103,7 @@ export class Stage {
   }
   /** 全身を見る。 */
   home(name = 'front') {
+    this.#resize();
     this.flyTo({ target: HOME.target, radius: this.#homeRadius(), theta: VIEWS[name], phi: HOME.phi });
     this.homeView = true;
   }
@@ -112,6 +116,7 @@ export class Stage {
   }
   /** 箱が収まるように寄る。 */
   frame(box, { theta, phi = 1.42, margin = 1.3, min = 0.5 } = {}) {
+    this.#resize();
     const c = box.getCenter(new Vector3());
     const size = box.getSize(new Vector3());
     const t = Math.tan((this.camera.fov * Math.PI) / 360);

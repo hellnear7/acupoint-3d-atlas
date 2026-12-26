@@ -160,7 +160,7 @@ test('ツアー中にツボを選ぶか、3D に触ると止まる', async ({ pa
   await app.tapAt(...(await app.corner()));
   await expect(app.$('[data-toast="tour"]')).toHaveCount(0);
   await app.tour();
-  await app.$('#btn-tour-stop').click();
+  await app.$(test.info().project.use.hasTouch ? '#btn-tour' : '#btn-tour-stop').click();
   expect(await app.tourStatus()).toBeNull();
 });
 
@@ -271,4 +271,25 @@ test('壊れた URL で開いても、最初の画面が出る', async ({ page }
   const app = new App(page);
   await app.open('#/points/%E0');
   expect(await app.codes()).toHaveLength(67);
+});
+
+test('スマホの絞り込みは広く開き、「○ 穴を見る」や入口の移動で元の高さに戻る', async ({ page }) => {
+  test.skip(!test.info().project.use.hasTouch, 'スマホ幅だけ');
+  await page.setViewportSize({ width: 390, height: 664 });
+  const app = new App(page);
+  await app.open();
+  const sheet = want => expect(app.$('#app')).toHaveAttribute('data-sheet', want);
+  await app.toggle('effect', 'しびれ');
+  await sheet('high');
+  // 選んだ直後に、近い症状の知らせと、見る件数が画面の中にある
+  await expect(app.$('#related-effects')).toBeInViewport();
+  await expect(app.$('#btn-filter-done')).toHaveText('3 穴を見る');
+  await expect(app.$('#btn-filter-done')).toBeInViewport();
+  await app.$('#btn-filter-done').click();
+  await sheet('mid');
+  await expect(app.$('#filters')).toBeHidden();
+  await app.$('#btn-filter').click();
+  await sheet('high');
+  await app.section('quiz');
+  await sheet('mid');
 });

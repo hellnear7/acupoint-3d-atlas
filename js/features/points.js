@@ -49,17 +49,25 @@ export function createPoints(ctx) {
 
   function renderPoints() {
     refs.count = h('p', { class: 'count', role: 'status' });
-    refs.filterButton = h('button', { type: 'button', class: 'btn', id: 'btn-filter', onclick: () => { filterOpen = !filterOpen; if (filterOpen) ui.expand(); renderFilters(); } });
+    refs.filterButton = h('button', { type: 'button', class: 'btn', id: 'btn-filter', onclick: () => openFilters(!filterOpen) });
     refs.favorites = h('button', { type: 'button', class: 'chip', id: 'btn-favorites', onclick: () => { filter.favoritesOnly = !filter.favoritesOnly; renderFilters(); update(); } });
     refs.active = h('div', { class: 'chips', id: 'active-filters' });
+    refs.related = h('div');
+    refs.done = h('button', { type: 'button', class: 'btn primary', id: 'btn-filter-done', onclick: () => openFilters(false) });
     refs.filters = h('div', { class: 'filters', id: 'filters' });
     refs.cross = h('div');
     refs.list = h('div', { id: 'point-list' });
-    refs.head.append(h('div', { class: 'row between' }, refs.count, h('div', { class: 'row' }, refs.favorites, refs.filterButton)), refs.active);
+    refs.head.append(h('div', { class: 'row between' }, refs.count, h('div', { class: 'row' }, refs.favorites, refs.filterButton)), refs.active, refs.related);
     replace(refs.body, refs.filters, refs.cross, refs.list, credits());
     renderFilters();
   }
 
+  function openFilters(on) {
+    filterOpen = on;
+    if (on) ui.expand(); else ui.collapse();
+    renderFilters();
+    ui.panel.scrollTop = 0;
+  }
   const toggleIn = (set, v) => { set.has(v) ? set.delete(v) : set.add(v); renderFilters(); update(); };
   const chip = (label, on, act, content = label) => h('button', { type: 'button', class: 'chip', dataset: { chip: label }, 'aria-pressed': String(on), onclick: act }, content);
   const showAllMeridians = () => { filter.meridians = null; shared.lines = everyMeridian(); renderPanel(); };
@@ -78,19 +86,21 @@ export function createPoints(ctx) {
     refs.filters.hidden = !filterOpen;
     const set = (title, kind, all, values, content) => h('section', { dataset: { kind } }, h('h2', {}, title), h('div', { class: 'chips' }, all.map(v => chip(v, values.has(v), () => toggleIn(values, v), content?.(v)))));
     if (filterOpen) {
-      const near = relatedEffects(data.points, filter.effects);
       replace(refs.filters,
         h('section', { dataset: { kind: 'effect' } },
           h('div', { class: 'row between', style: { 'margin-bottom': '7px' } }, h('h2', { style: { margin: '0' } }, '症状・効果'),
             h('div', { class: 'segment', role: 'group', 'aria-label': '症状を 2 つ以上選んだとき' }, ...[['OR', 'どれかに合う'], ['AND', 'すべてに合う']].map(([v, l]) =>
               h('button', { type: 'button', dataset: { logic: v }, 'aria-pressed': String(filter.effectLogic === v), onclick: () => { filter.effectLogic = v; renderFilters(); update(); } }, l)))),
-          h('div', { class: 'chips' }, data.effects.map(v => chip(v, filter.effects.has(v), () => toggleIn(filter.effects, v)))),
-          near.length > 0 && h('div', { class: 'note', id: 'related-effects', style: { 'margin-top': '10px' } }, h('p', {}, '近い症状もあります。足すと広く探せます'),
-            h('div', { class: 'chips', style: { 'margin-top': '6px' } }, near.map(({ effect, count }) => h('button', { type: 'button', class: 'chip', onclick: () => { filter.effectLogic = 'OR'; toggleIn(filter.effects, effect); } }, `${effect}（ほかに ${count} 穴）`))))),
+          h('div', { class: 'chips' }, data.effects.map(v => chip(v, filter.effects.has(v), () => toggleIn(filter.effects, v))))),
         set('要穴（国試の分類）', 'group', data.groups, filter.groups, g => ruby(g, data.groupKana[g])),
         set('体の部位', 'region', data.regions, filter.regions),
-        set('科学的な根拠の多さ', 'evidence', data.evidence, filter.evidence));
-    }
+        set('科学的な根拠の多さ', 'evidence', data.evidence, filter.evidence),
+        h('div', { class: 'sticky-actions' }, refs.related, refs.done));
+    } else refs.head.append(refs.related);
+    // 「すべてに合う」で絞っているときに足すと、かえって減るので出さない
+    const near = filter.effectLogic === 'OR' ? relatedEffects(data.points, filter.effects) : [];
+    replace(refs.related, near.length > 0 && h('div', { class: 'note', id: 'related-effects' }, h('p', {}, '近い症状もあります。足すと広く探せます'),
+      h('div', { class: 'chips', style: { 'margin-top': '6px' } }, near.map(({ effect, count }) => h('button', { type: 'button', class: 'chip', onclick: () => toggleIn(filter.effects, effect) }, `${effect}（ほかに ${count} 穴）`)))));
     const on = [
       ...[filter.effects, filter.groups, filter.regions, filter.evidence].flatMap(s => [...s].map(v => [v, () => toggleIn(s, v)])),
       filter.meridians && [meridianChip(), showAllMeridians],
@@ -117,6 +127,7 @@ export function createPoints(ctx) {
       const points = result();
       replace(refs.count, h('b', {}, String(points.length)), ` / ${data.points.length} 穴`);
       refs.clear.hidden = !filter.search;
+      refs.done.textContent = `${points.length} 穴を見る`;
       const hits = filter.search.trim() ? ['muscle', 'bone'].map(k => [k, data.anatomy.search(k, filter.search).length]).filter(([, n]) => n) : [];
       replace(refs.cross, hits.map(([k, n]) => h('a', { class: 'cross', href: `#/anatomy/${k}`, onclick: () => { shared.anatomySearch = filter.search; } }, `${k === 'muscle' ? '筋肉' : '骨'}にも ${n} 件あります`, icon('next'))));
       replace(refs.list, points.length ? points.map(row) : emptyList());

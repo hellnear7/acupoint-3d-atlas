@@ -98,6 +98,11 @@ test('筋肉の画面で骨を押しても、筋肉は消えず、閉じると�
   await app.tapAt(...(await app.screenAt([-0.17, -0.82]))); // 右の膝の皿
   await expect(app.field('title')).toContainText('膝蓋骨');
   expect(await app.layersOn()).toEqual(['muscle', 'bone']);
+  // 筋肉へ移ってから「戻る」で戻っても、同じ見え方のまま
+  await page.goto('/#/anatomy/muscle/deltoid');
+  await page.goBack();
+  await expect(app.field('title')).toContainText('膝蓋骨');
+  expect(await app.layersOn()).toEqual(['muscle', 'bone']);
   await app.closeDetail();
   await expect(app.$('#panel [data-kind="muscle"]')).toHaveAttribute('aria-selected', 'true');
   expect(await app.layersOn()).toEqual(['muscle', 'bone']);
@@ -172,7 +177,7 @@ test('3D を押すクイズ: 押すと仮に選ばれ、決めると正誤が出
   // 表面にあって押せる筋肉が出るまで進める
   const easy = ['trapezius', 'latissimus-dorsi-muscle'].map(id => anatomy.get('muscle', id));
   let answer;
-  for (let n = 0; n < 400 && !answer; n++) {
+  for (let n = 0; n < 17 && !answer; n++) {
     const q = await app.$('#quiz-question').textContent();
     answer = easy.find(i => q.startsWith(i.ja));
     if (!answer) { await app.giveUp(); await app.nextQuiz(); }
@@ -205,7 +210,7 @@ test('3D を押すクイズでまちがえると、押したものと正解の�
   expect(await app.tapUntil(async () => (await app.highlight()) === lit)).toBe(true);
   // 隠しても、戻せる
   await app.$('#btn-quiz-hide').click();
-  await expect(app.$('[data-toast="hidden"]')).toContainText('部位を隠しています');
+  await expect(app.$('[data-toast="hidden"]')).toContainText('を隠しています');
   await app.$('#btn-unhide').click();
   await expect(app.$('[data-toast="hidden"]')).toHaveCount(0);
   expect(await app.tapUntil(async () => (await app.highlight()) === lit)).toBe(true);

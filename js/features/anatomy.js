@@ -17,9 +17,11 @@ export function createAnatomy(ctx) {
   let active = false, kind = 'muscle', selected = null, showPoints = false, refs = {};
   /** 一覧とは違う種類のものを 3D で押したか。押しただけなら、一覧と出ている層は変えない。 */
   let crossing = false;
+  /** 押して種類をまたいだもの。ブラウザの「戻る」で戻ったときも、同じ見え方にする。 */
+  const crossed = new Set();
   /** side は詳細で選んだ側、tapped は 3D で押した側。 */
   let side = null, tapped = null, focused = null;
-  const viewSide = () => side ?? tapped ?? defaultSide(layers, selected);
+  const viewSide = () => (layers.hasSides(selected.kind, selected.parts) ? side ?? tapped ?? defaultSide(layers, selected) : null);
 
   labels.add('anatomy', h('div', { class: 'active' }), [[0, 0, 0]]);
 
@@ -141,11 +143,15 @@ export function createAnatomy(ctx) {
       for (const p of data.points) labels.set(`point:${p.code}`, { show: false });
       selected = focused = null;
       crossing = false;
+      crossed.clear();
     },
     route([k, id]) {
       const want = Object.hasOwn(KINDS, k) ? k : kind;
       const item = id ? anatomy.get(want, id) : null;
       if (!item) crossing = false;
+      else if (item.kind === kind) crossing = false;
+      else if (crossing) crossed.add(item.key);
+      else crossing = crossed.has(item.key);
       const next = crossing ? kind : want;
       if (item !== selected) { focused = null; side = null; showPoints = false; }
       if (!item) tapped = null;

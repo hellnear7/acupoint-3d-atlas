@@ -31,35 +31,31 @@ export function makeOptions(answer, items, others = [], random = Math.random) {
   return shuffle([answer, ...wrong], random);
 }
 
-/** 1 回のクイズの進行。items は { id, label, near, parts } の配列。only を渡すと、その問題だけを順に出す（まちがい直し）。 */
+/** 1 回のクイズの進行。items は { id, label, near, parts } の配列。範囲を 1 回ずつ出したら終わる。only を渡すと、その問題だけを順に出す（まちがい直し）。 */
 export class QuizGame {
   constructor(items, { others = [], only = null, random = Math.random } = {}) {
-    Object.assign(this, { items, others, random, queue: only && [...only], score: 0, total: 0, wrong: new Map(), answer: null, options: [], picked: null, done: false, hidden: [] });
+    Object.assign(this, { items, others, random, queue: only ? [...only] : shuffle(items, random).map(i => i.id), score: 0, total: 0, wrong: new Map(), answer: null, options: [], picked: null, done: false, hidden: [] });
     this.next();
   }
-  /** 次の問題へ。まちがい直しを出し切ったら false。 */
+  /** 次の問題へ。出し切ったら false。 */
   next() {
-    if (this.queue && !this.queue.length) return false;
-    if (this.queue) {
-      const id = this.queue.shift();
-      this.answer = this.items.find(i => i.id === id);
-    } else {
-      const pool = this.items.length > 1 ? this.items.filter(i => i !== this.answer) : this.items;
-      this.answer = pool[Math.floor(this.random() * pool.length)];
-    }
+    if (!this.queue.length) return false;
+    const id = this.queue.shift();
+    this.answer = this.items.find(i => i.id === id);
     this.options = makeOptions(this.answer, this.items, this.others, this.random);
     Object.assign(this, { picked: null, done: false, hidden: [] });
     return true;
   }
   get right() { return this.done && this.picked?.id === this.answer.id; }
-  get left() { return this.queue?.length ?? null; }
+  get left() { return this.queue.length; }
 
   /** 3D で押した部品が、範囲の中のどれを指すか。正解に含まれていれば正解とみなす。 */
   itemAt(part) { return this.answer.parts.includes(part) ? this.answer : this.items.find(i => i.parts.includes(part)) ?? null; }
   /** outside が付いたもの（出題の範囲の外）も選べるが、隠すためだけで、答えにはできない。 */
   pick(item) { if (!this.done) this.picked = item; }
   get canDecide() { return !this.done && Boolean(this.picked) && !this.picked.outside; }
-  hidePicked() { this.hidden.push(...this.picked.parts); this.picked = null; }
+  hidePicked() { this.hidden.push(this.picked); this.picked = null; }
+  get hiddenParts() { return this.hidden.flatMap(i => i.parts); }
   unhide() { this.hidden = []; }
 
   decide(item = this.picked) {

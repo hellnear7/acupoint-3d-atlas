@@ -77,7 +77,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
   const lines = new MeridianLines(stage, meridians, meridianData.meridianPaths);
   const status = new Status($('stage-status'));
 
-  let current = null, openDetail = false, sheetBefore = null;
+  let current = null, openDetail = false, sheetBefore = null, sheetAuto = false;
   const ui = {
     panel: $('panel'), detail: $('detail'), status,
     showDetail(key, ...content) {
@@ -91,8 +91,9 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
       if (app.dataset.sheet === 'high') { sheetBefore = 'high'; app.dataset.sheet = 'mid'; }
       if (!same && getComputedStyle(ui.panel).display === 'none') ui.detail.focus({ preventScroll: true });
     },
-    /** スマホで、一覧を一番高くする。 */
-    expand() { app.dataset.sheet = 'high'; },
+    /** スマホで、一覧を一番高くする。collapse で、利用者が自分で変えていなければ元に戻す。 */
+    expand() { if (app.dataset.sheet !== 'high') { app.dataset.sheet = 'high'; sheetAuto = true; } },
+    collapse() { if (sheetAuto && app.dataset.sheet === 'high') app.dataset.sheet = 'mid'; if (sheetAuto) sheetBefore = null; sheetAuto = false; },
     /** 一覧で選んだ行に印を付け、見えていなければそこまで動かす。 */
     markCurrent(list, is) {
       for (const e of list.querySelectorAll('.item')) {
@@ -149,6 +150,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
       current?.leave();
       ui.tooltip(null);
       ui.hideDetail();
+      ui.collapse();
       for (const key of ['part', 'hint', 'tour']) status.show(key, null);
       current = section;
       const name = SECTIONS.find(([k]) => sections[k] === section)[0];

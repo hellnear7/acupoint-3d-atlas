@@ -1,4 +1,4 @@
-// 3D の位置に重ねる文字。毎回の描画で位置を合わせ、重なるものは優先度の低い方を消す。
+// 3D の位置に重ねる文字。毎回の描画で位置を合わせ、重なるものは優先度の低い方を消す。優先度 10 以上は消さずに下へずらす。
 import { Vector3 } from '../../lib/three.js';
 
 export class Labels {
@@ -46,7 +46,9 @@ export class Labels {
       const [w, hgt] = sizes[i];
       const x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, p.x));
       const box = { l: x - w / 2, r: x + w / 2, t: p.y - hgt - 10, b: p.y - 10 };
-      const hit = it.priority < 10 && boxes.some(b => box.l < b.r + 2 && box.r > b.l - 2 && box.t < b.b + 2 && box.b > b.t - 2);
+      const over = () => boxes.find(b => box.l < b.r + 2 && box.r > b.l - 2 && box.t < b.b + 2 && box.b > b.t - 2);
+      if (it.priority >= 10) for (let b = over(); b; b = over()) { box.t = b.b + 4; box.b = box.t + hgt; }
+      const hit = it.priority < 10 && Boolean(over());
       it.el.style.visibility = hit ? 'hidden' : 'visible';
       if (hit) return;
       boxes.push(box);

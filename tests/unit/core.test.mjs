@@ -77,13 +77,14 @@ test('4 択は、正解を 1 つ含み、名前が重ならず、近いものを
 test('範囲が狭いときは、選択肢だけを範囲の外から足し、問題は範囲の中から出す', () => {
   const items = quizItems(2), others = quizItems(10, () => 1, 100);
   const g = new QuizGame(items, { others });
-  for (let n = 0; n < 50; n++) {
-    assert.ok(items.includes(g.answer));
+  const asked = [];
+  do {
+    asked.push(g.answer);
     assert.equal(g.options.length, 4);
     assert.ok(items.every(i => g.options.includes(i)));
-    g.next();
-  }
-  assert.equal(new QuizGame(items.slice(0, 1), { others }).answer, items[0]);
+  } while (g.next());
+  assert.deepEqual(new Set(asked), new Set(items));
+  assert.equal(asked.length, 2, '1 回ずつ出したら終わる');
 });
 
 test('近い症状は、足すと増えるツボの数と一緒に出る', () => {
@@ -100,8 +101,9 @@ test('クイズの進行: 点数・まちがいの記録・まちがい直し', 
   assert.deepEqual([g.score, g.total, g.right, [...g.wrong.keys()]], [0, 1, false, [first.id]]);
   g.decide(first);
   assert.equal(g.total, 1, '1 問に 2 回は答えられない');
-  assert.ok(g.next());
-  assert.notEqual(g.answer, first, '同じ問題を続けて出さない');
+  const seen = new Set([first.id]);
+  while (g.next()) { assert.ok(!seen.has(g.answer.id), '同じ問題を 2 回出さない'); seen.add(g.answer.id); }
+  assert.equal(seen.size, 8);
 
   const retry = new QuizGame(quizItems(8), { only: ['i1', 'i2', 'i3'] });
   assert.deepEqual([retry.answer.id, retry.left], ['i1', 2]);
@@ -126,9 +128,9 @@ test('3D を押すクイズ: 選び直せて、隠すと選択が外れ、戻せ
   g.pick(g.itemAt('p3'));
   assert.equal(g.picked.id, 'i3');
   g.hidePicked();
-  assert.deepEqual([g.hidden, g.picked], [['p3'], null]);
+  assert.deepEqual([g.hiddenParts, g.picked], [['p3'], null]);
   g.unhide();
-  assert.deepEqual(g.hidden, []);
+  assert.deepEqual(g.hiddenParts, []);
   assert.equal(g.itemAt('どれでもない'), null);
   g.pick({ id: 'x', parts: ['x'], outside: true });
   assert.equal(g.canDecide, false);

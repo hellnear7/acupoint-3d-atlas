@@ -74,7 +74,7 @@ export function createQuiz(ctx) {
   const name = x => [ruby(x.ja, x.kana), x.code && h('span', { class: 'code' }, x.code)];
   const button = (id, label, act, { primary = false, disabled = false, ic = null } = {}) => h('button', { type: 'button', class: `btn${primary ? ' primary' : ''}`, id, disabled, onclick: act }, ic && icon(ic), label);
   const head = game => h('div', { class: 'panel-head' }, h('div', { class: 'row between' }, h('h1', {}, `${SUBJECTS[play.subject]}のクイズ`),
-    h('span', { class: 'row' }, game.left !== null && !play.finished && h('span', { class: 'muted', id: 'quiz-left' }, `残り ${game.left + (game.done ? 0 : 1)} 問`), h('span', { class: 'score' }, '正解 ', h('span', { id: 'quiz-score' }, `${game.score} / ${game.total}`), ' 問'))));
+    h('span', { class: 'row' }, !play.finished && h('span', { class: 'muted', id: 'quiz-left' }, `残り ${game.left + (game.done ? 0 : 1)} 問`), h('span', { class: 'score' }, '正解 ', h('span', { id: 'quiz-score' }, `${game.score} / ${game.total}`), ' 問'))));
 
   function render() {
     const { game, way, subject } = play;
@@ -101,7 +101,7 @@ export function createQuiz(ctx) {
   }
   function renderPicking(game) {
     const { picked } = game;
-    const say = !picked ? '3D を回して探し、ここだと思う所を押してください。' : picked.outside ? 'そこは今回の出題に含まれていません。隠すと、下にあるものを押せます。' : '色の付いた所を選んでいます。違う所を押すと選び直せます。';
+    const say = !picked ? '3D を回して探し、ここだと思う所を押してください。' : picked.outside ? `そこは今回の出題に含まれていません。${play.subject === 'points' ? '' : '隠すと、下にあるものを押せます。'}` : '色の付いた所を選んでいます。違う所を押すと選び直せます。';
     return h('div', { class: 'row' }, h('p', { class: 'note', id: 'quiz-picked', style: { flex: '1 1 100%' } }, say),
       button('btn-quiz-decide', 'これで答える', () => decide(), { primary: true, disabled: !game.canDecide }),
       play.subject !== 'points' && button('btn-quiz-hide', '選んだ部位を隠す', () => { game.hidePicked(); update(); }, { disabled: !picked, ic: 'hide' }));
@@ -124,7 +124,9 @@ export function createQuiz(ctx) {
   }
 
   // ---------- 3D ----------
-  const lookAt = x => { if (x.point) { markers.focus(x.id); return true; } return focusItem(ctx, x.item); };
+  /** 選んだ答えは、押した側を見る。 */
+  const sideOf = x => (x === play.game.picked && x.side) || defaultSide(layers, x.item);
+  const lookAt = x => { if (x.point) { markers.focus(x.id); return true; } return focusItem(ctx, x.item, sideOf(x)); };
   function look() {
     if (!play) return;
     const { game, way } = play;
@@ -142,7 +144,7 @@ export function createQuiz(ctx) {
     if (subject === 'points') { layers.highlight(null); layers.hide([]); showPoints(); } else { markers.group.visible = false; markers.setActive(null); showParts(subject); }
     for (const [key, x, word] of [['answer', game?.answer, '正解'], ['picked', game?.right ? null : game?.picked, '選んだ答え']]) nameTag(key, game?.done ? x : null, word);
     // 部位を隠したまま正解を探し続けないように、隠した数と戻す操作を出しておく
-    ui.status.show('hidden', Boolean(game && !game.done && game.hidden.length) && [h('span', {}, `${game.hidden.length} 部位を隠しています`), h('button', { type: 'button', id: 'btn-unhide', onclick: () => { game.unhide(); update(); } }, 'すべて戻す')]);
+    ui.status.show('hidden', Boolean(game && !game.done && game.hidden.length) && [h('span', {}, game.hidden.length === 1 ? `${game.hidden[0].ja}を隠しています` : `${game.hidden.length} 件を隠しています`), h('button', { type: 'button', id: 'btn-unhide', onclick: () => { game.unhide(); update(); } }, 'すべて戻す')]);
     ui.status.show('decide', Boolean(game && play.way === 'place' && game.canDecide) && h('button', { type: 'button', onclick: () => decide() }, 'これで答える'));
   }
   function nameTag(key, x, word) {
@@ -150,7 +152,7 @@ export function createQuiz(ctx) {
     let at;
     if (x.point) at = markers.byCode.get(x.id).at;
     else {
-      const box = layers.box(x.item.kind, x.parts, defaultSide(layers, x.item));
+      const box = layers.box(x.item.kind, x.parts, sideOf(x));
       if (!box) return labels.set(`quiz:${key}`, { show: false });
       at = [[(box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2]];
     }
@@ -170,7 +172,7 @@ export function createQuiz(ctx) {
     const sub = game?.done && game.picked && !game.right ? game.picked.parts : [];
     // 仮に押しただけのときは、選び直せるように、まわりを薄くしない
     layers.highlight(main ? { layer, main: main.parts, sub, fade: way === 'name' || game.done } : null);
-    layers.hide(!game || game.done ? [] : game.hidden);
+    layers.hide(!game || game.done ? [] : game.hiddenParts);
   }
   layers.onLoad(() => { if (active) { refresh3d(); if (play && !play.focused) look(); } });
 
@@ -191,10 +193,12 @@ export function createQuiz(ctx) {
     tap(ndc) {
       if (!play || play.finished || play.game.done || play.way !== 'place') return;
       const { game, subject } = play;
-      const hit = subject === 'points' ? markers.pick(ndc)?.code : layers.pick(ndc, [subject])?.base;
+      const part = subject === 'points' ? null : layers.pick(ndc, [subject]);
+      const hit = part?.base ?? (subject === 'points' ? markers.pick(ndc)?.code : null);
       if (!hit) return;
       const outside = () => (subject === 'points' ? asPoint(data.pointByCode.get(hit)) : asItem(data.anatomy.fromPart(subject, hit)));
-      game.pick(game.itemAt(hit) ?? { ...outside(), outside: true });
+      const inside = game.itemAt(hit);
+      game.pick({ ...(inside ?? outside()), side: part?.side ?? null, outside: !inside });
       render();
       refresh3d();
     },

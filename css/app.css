@@ -248,4 +248,9 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .sticky-actions { position: sticky; bottom: 0; display: grid; gap: 8px; margin: 0 -16px -16px; padding: 10px 16px 16px; background: linear-gradient(transparent, var(--paper) 14px); }
 /* 3D を広げて押しているときだけ、3D の上にも決めるボタンを出す */
 .toast[data-toast="decide"] { display: none; }
-@media (max-width: 719.98px) { #app[data-sheet="low"] .toast[data-toast="decide"] { display: flex; } }
+@media (max-width: 719.98px) {
+  #app[data-sheet="low"] .toast[data-toast="decide"] { display: flex; }
+  /* 一覧側にも「止める」があるときは、体に重ねない */
+  #app:not([data-sheet="low"]) .toast[data-toast="tour"] { display: none; }
+}
+.filters .sticky-actions { margin: 0 -16px -18px; z-index: 1; }
