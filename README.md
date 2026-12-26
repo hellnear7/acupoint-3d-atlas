@@ -6,6 +6,8 @@
 - リポジトリ: https://github.com/hellnear7/acupoint-3d-atlas
 - GitHub Pages: https://hellnear7.github.io/acupoint-3d-atlas/
 
+![脊柱起立筋を選んだときの図鑑の画面](docs/images/atlas.webp)
+
 ## 主な機能
 
 - **ツボと経絡**: 主要 67 穴を、名前・よみがな・番号・症状・神経・経絡から探す。症状・要穴・部位・根拠の多さで絞り込める。流注（るちゅう）の向きを粒と矢印で示し、12 本を続けて見る循環ツアーがある
