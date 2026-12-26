@@ -20,7 +20,7 @@ test('漢字・よみがな・英語で探し、選ぶと 3D で光ってカメ�
   await expect(app.field('en')).toHaveText('Piriformis muscle');
   expect(await app.highlight()).toBe('Piriformis muscle');
   await app.cameraStill();
-  await expect(app.$('#labels .active')).toBeVisible();
+  await expect(app.$('#labels .active:visible')).toBeVisible();
   // 光った筋肉が、画面の中央に見えるところまで寄っている
   expect(await app.litShare()).toBeGreaterThan(0.04);
   // 手前に薄く見えている筋肉ではなく、光っている筋肉が指せる
@@ -62,15 +62,15 @@ test('まとまりを選ぶと全部光り、左右を切り替えられ、隠�
   await app.$('#sides [data-side="r"]').click();
   expect((await app.highlight()).split('|').every(n => n.endsWith('.r'))).toBe(true);
   await app.$('#btn-hide').click();
-  await expect(app.$('[data-toast="hidden"]')).toContainText('3 部位を隠しています');
+  await expect(app.$('[data-toast="hidden"]')).toContainText('三角筋を隠しています');
   await app.$('#btn-unhide').click();
   await expect(app.$('[data-toast="hidden"]')).toHaveCount(0);
-  // 重ねて隠しても、同じ部位を 2 回数えない
-  await app.open('#/anatomy/muscle/acromial-part-of-deltoid-muscle');
-  await app.$('#btn-hide').click();
+  // 側を選んでいるときは、その側だけを隠す
   await page.goto('/#/anatomy/muscle/deltoid');
+  await app.$('#sides [data-side="l"]').click();
+  await expect(app.$('#btn-hide')).toContainText('左だけ隠す');
   await app.$('#btn-hide').click();
-  await expect(app.$('[data-toast="hidden"]')).toContainText('3 部位を隠しています');
+  await expect(app.$('[data-toast="hidden"]')).toContainText('左の三角筋を隠しています');
 });
 
 test('右側を押したら、名前も「もう一度寄る」も右側を指す', async ({ page }) => {
@@ -83,10 +83,24 @@ test('右側を押したら、名前も「もう一度寄る」も右側を指�
   await expect(app.field('title')).toContainText('大腿骨');
   for (let i = 0; i < 2; i++) {
     await app.cameraStill();
-    const l = await app.$('#labels .active').boundingBox(), box = await app.$('#view canvas').boundingBox();
+    const l = await app.$('#labels .active:visible').boundingBox(), box = await app.$('#view canvas').boundingBox();
     expect(Math.abs(l.x + l.width / 2 - (box.x + box.width / 2))).toBeLessThan(box.width * 0.3);
     await app.$('#btn-zoom').click();
   }
+});
+
+test('筋肉の画面で骨を押しても、筋肉は消えず、閉じると筋肉の一覧に戻る', async ({ page }) => {
+  const app = new App(page);
+  await app.open('#/anatomy/muscle');
+  await app.loaded();
+  await app.$('#btn-home').click();
+  await app.cameraStill();
+  await app.tapAt(...(await app.screenAt([-0.17, -0.82]))); // 右の膝の皿
+  await expect(app.field('title')).toContainText('膝蓋骨');
+  expect(await app.layersOn()).toEqual(['muscle', 'bone']);
+  await app.closeDetail();
+  await expect(app.$('#panel [data-kind="muscle"]')).toHaveAttribute('aria-selected', 'true');
+  expect(await app.layersOn()).toEqual(['muscle', 'bone']);
 });
 
 test('選んだ部位の層も、自分で消せる', async ({ page }) => {
@@ -125,23 +139,28 @@ for (const kind of ['muscle', 'bone']) {
   test(`${kind} の 4 択クイズ: 正誤・点数・まちがい直しが動く`, async ({ page }) => {
     const app = new App(page);
     await app.open();
-    await app.startQuiz({ subject: kind, region: 'leg' });
+    await app.startQuiz({ subject: kind, region: 'foot' });
     await app.loaded();
     const ids = () => app.$('#quiz-options button').evaluateAll(b => b.map(x => x.dataset.id));
     const lit = await app.highlight();
-    const answer = anatomy.quizItems(kind, 'leg').find(i => i.parts.join('|') === lit);
+    const answer = anatomy.quizItems(kind, 'foot').find(i => i.parts.join('|') === lit);
     const opts = await ids();
     expect(opts).toHaveLength(4);
     expect(opts).toContain(answer.key);
     await app.answer(opts.findIndex(o => o !== answer.key));
     expect(await app.quizScore()).toEqual({ score: 0, total: 1 });
     expect(await app.quizFeedback()).toContain(answer.ja);
+    await app.$('#btn-quiz-end').click();
+    await expect(app.$('#quiz-finish')).toContainText('1 問のうち 0 問正解');
+    await expect(app.$('#quiz-finish')).toContainText(answer.ja);
     await app.$('#btn-quiz-retry').click();
     expect(await app.highlight()).toBe(lit);
     await app.answer((await ids()).indexOf(answer.key));
     expect(await app.quizFeedback()).toContain('正解');
     expect(await app.quizScore()).toEqual({ score: 1, total: 1 });
-    await expect(app.$('#btn-quiz-retry')).toHaveCount(0);
+    await expect(app.$('#btn-quiz-next')).toHaveText('結果を見る');
+    await app.nextQuiz();
+    await expect(app.$('#quiz-finish')).toContainText('まちがえた問題はありません');
   });
 }
 
@@ -150,22 +169,23 @@ test('3D を押すクイズ: 押すと仮に選ばれ、決めると正誤が出
   await app.open();
   await app.startQuiz({ subject: 'muscle', way: 'place', region: 'back' });
   await app.loaded();
-  // 表面にあって押せる筋肉が出るまでとばす
+  // 表面にあって押せる筋肉が出るまで進める
   const easy = ['trapezius', 'latissimus-dorsi-muscle'].map(id => anatomy.get('muscle', id));
   let answer;
   for (let n = 0; n < 400 && !answer; n++) {
     const q = await app.$('#quiz-question').textContent();
     answer = easy.find(i => q.startsWith(i.ja));
-    if (!answer) await app.nextQuiz();
+    if (!answer) { await app.giveUp(); await app.nextQuiz(); }
   }
+  const before = await app.quizScore();
   await expect(app.$('#btn-quiz-decide')).toBeDisabled();
   await app.$('[data-view="back"]').click();
   const target = answer.parts.join('|');
   expect(await app.tapUntil(async () => (await app.highlight()) === target)).toBe(true);
-  expect(await app.quizScore()).toEqual({ score: 0, total: 0 });
+  expect(await app.quizScore()).toEqual(before);
   await app.$('#btn-quiz-decide').click();
   expect(await app.quizFeedback()).toContain('正解');
-  expect(await app.quizScore()).toEqual({ score: 1, total: 1 });
+  expect(await app.quizScore()).toEqual({ score: before.score + 1, total: before.total + 1 });
 });
 
 test('3D を押すクイズでまちがえると、押したものと正解の両方が出る', async ({ page }) => {
@@ -176,8 +196,19 @@ test('3D を押すクイズでまちがえると、押したものと正解の�
   await app.$('[data-view="back"]').click();
   const q = await app.$('#quiz-question').textContent();
   const answer = anatomy.quizItems('muscle', 'back').find(i => q.startsWith(i.ja));
-  expect(await app.tapUntil(async () => { const h = await app.highlight(); return h !== '' && h !== answer.parts.join('|'); })).toBe(true);
+  const inRange = anatomy.quizItems('muscle', 'back');
+  const isWrong = async () => { const h = await app.highlight(); return h !== answer.parts.join('|') && inRange.some(i => i.parts.join('|') === h); };
+  expect(await app.tapUntil(isWrong)).toBe(true);
   const lit = await app.highlight();
+  // 仮に押しただけでは、まわりは薄くならず、別の所を選び直せる
+  expect(await app.tapUntil(async () => (await app.highlight()) !== lit)).toBe(true);
+  expect(await app.tapUntil(async () => (await app.highlight()) === lit)).toBe(true);
+  // 隠しても、戻せる
+  await app.$('#btn-quiz-hide').click();
+  await expect(app.$('[data-toast="hidden"]')).toContainText('部位を隠しています');
+  await app.$('#btn-unhide').click();
+  await expect(app.$('[data-toast="hidden"]')).toHaveCount(0);
+  expect(await app.tapUntil(async () => (await app.highlight()) === lit)).toBe(true);
   const picked = anatomy.quizItems('muscle', 'back').find(i => i.parts.join('|') === lit);
   await app.$('#btn-quiz-decide').click();
   const fb = await app.quizFeedback();
@@ -186,12 +217,24 @@ test('3D を押すクイズでまちがえると、押したものと正解の�
   expect(fb).toContain(`答えは${answer.ja}`);
   expect(await app.quizScore()).toEqual({ score: 0, total: 1 });
   expect(await app.highlight()).toBe(answer.parts.join('|'));
+  await expect(app.$('#labels .active:visible')).toContainText('正解');
+});
+
+test('範囲の外の部位は、隠せるが答えにはできない', async ({ page }) => {
+  const app = new App(page);
+  await app.open();
+  await app.startQuiz({ subject: 'muscle', way: 'place', region: 'foot' });
+  await app.loaded();
+  expect(await app.tapUntil(async () => (await app.highlight()) !== '')).toBe(true);
+  await expect(app.$('#quiz-picked')).toContainText('出題に含まれていません');
+  await expect(app.$('#btn-quiz-decide')).toBeDisabled();
+  await expect(app.$('#btn-quiz-hide')).toBeEnabled();
 });
 
 test('クイズの途中で別の入口へ移って戻っても、続きができて出題の場所が見える', async ({ page }) => {
   const app = new App(page);
   await app.open();
-  await app.startQuiz({ subject: 'bone', region: 'leg' });
+  await app.startQuiz({ subject: 'bone', region: 'foot' });
   await app.loaded();
   const lit = await app.highlight();
   await app.cameraStill();
@@ -205,7 +248,7 @@ test('クイズの途中で別の入口へ移って戻っても、続きがで�
   expect(Math.abs((await app.litShare()) - share)).toBeLessThan(0.02);
 });
 
-test('ツボのクイズは、絞り込んだ範囲から出る。少なすぎるときは知らせる', async ({ page }) => {
+test('ツボのクイズは、絞り込んだ範囲から出る。1 穴に絞っても 4 択になる', async ({ page }) => {
   const app = new App(page);
   await app.open();
   await app.toggle('effect', '腰痛');
@@ -215,10 +258,13 @@ test('ツボのクイズは、絞り込んだ範囲から出る。少なすぎ�
   const inFilter = new Set(POINTS.filter(p => p.effects.includes('腰痛')).map(p => p.code));
   for (const o of await app.$('#quiz-options button').evaluateAll(b => b.map(x => x.dataset.id))) expect(inFilter.has(o)).toBe(true);
   await app.section('points');
-  await app.search('合谷');
+  await app.search('腎兪');
   await app.section('quiz');
   await app.$('#btn-quiz-end').click();
-  await expect(app.$('#quiz-range')).toContainText('少ないため');
+  await expect(app.$('#quiz-range')).toContainText('絞り込んだ 1 穴');
+  await app.$('#btn-quiz-start').click();
+  expect((await app.quizOptions()).filter(o => o.includes('腎兪'))).toHaveLength(1);
+  expect(await app.quizOptions()).toHaveLength(4);
 });
 
 test('入口ごとに、最初に見える層が違う。切り替えは入口ごとに覚える', async ({ page }) => {

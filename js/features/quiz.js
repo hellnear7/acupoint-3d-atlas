@@ -1,8 +1,8 @@
 // クイズ: ツボ・筋肉・骨の、位置から名前（4 択）と、名前から位置（3D を押す）。進行の計算は core/quiz.js。
 import { h, icon, ruby, replace } from '../ui/dom.js';
 import { makeDisplay } from '../ui/display.js';
-import { focusItem } from '../ui/focus.js';
-import { QuizGame, chooseRange } from '../core/quiz.js';
+import { focusItem, defaultSide } from '../ui/focus.js';
+import { QuizGame } from '../core/quiz.js';
 import { filterPoints, isFiltering } from '../core/points.js';
 
 const SUBJECTS = { points: 'ツボ', muscle: '筋肉', bone: '骨' };
@@ -12,8 +12,10 @@ export function createQuiz(ctx) {
   const { data, shared, stage, layers, labels, markers, lines, ui } = ctx;
   const displays = { points: makeDisplay(['skin', 'nerve']), muscle: makeDisplay(['muscle', 'bone']), bone: makeDisplay(['bone']) };
   const setup = { subject: 'points', way: 'name', region: null, useFilter: true };
-  /** play は出題中のクイズ。{ subject, way, game, focused } */
+  /** play は出題中のクイズ。{ subject, way, game, focused, finished } */
   let active = false, play = null;
+
+  for (const key of ['answer', 'picked']) labels.add(`quiz:${key}`, h('div', { class: key === 'answer' ? 'active' : '' }), [[0, 0, 0]]);
 
   // ---------- 出題の範囲 ----------
   const asPoint = p => ({ id: p.code, label: p.name, near: p.region, ja: p.name, kana: p.kana, code: p.code, point: p, parts: [p.code] });
@@ -22,11 +24,12 @@ export function createQuiz(ctx) {
     const { subject, region, useFilter } = setup;
     const all = subject === 'points' ? data.points.map(asPoint) : data.anatomy.quizItems(subject).map(asItem);
     const filtered = subject === 'points' && useFilter && isFiltering(shared.filter);
-    const chosen = subject !== 'points' ? data.anatomy.quizItems(subject, region).map(asItem)
+    const items = subject !== 'points' ? data.anatomy.quizItems(subject, region).map(asItem)
       : filtered ? filterPoints(data.points, shared.filter, { meridianById: data.meridianById, favorites: shared.favorites }).map(asPoint) : all;
-    const { items, small } = chooseRange(chosen, all), unit = UNIT[subject];
+    const unit = UNIT[subject];
+    if (!items.length) return { items: all, others: [], text: `絞り込んだツボが無いため、全 ${all.length} ${unit}から出します` };
     const from = filtered ? 'ツボの画面で絞り込んだ' : region ? '選んだ範囲の' : '全';
-    return { items, text: small ? `選んだ範囲が ${chosen.length} ${unit}と少ないため、全 ${all.length} ${unit}から出します` : `${from} ${items.length} ${unit}から出します` };
+    return { items, others: all.filter(a => !items.some(i => i.id === a.id)), text: `${from} ${items.length} ${unit}から出します` };
   }
 
   // ---------- 始める前 ----------
@@ -39,75 +42,93 @@ export function createQuiz(ctx) {
     replace(ui.panel, h('div', { class: 'panel-head' }, h('h1', {}, 'クイズ')),
       h('div', { class: 'quiz' },
         seg('何を覚える', 'subject', Object.entries(SUBJECTS), setup.subject, v => { setup.subject = v; setup.region = null; }),
-        seg('答え方', 'way', [['name', '光った所の名前'], ['place', '名前の場所を押す']], setup.way, v => { setup.way = v; }),
+        seg('答え方', 'way', [['name', '光った所の名前を選ぶ'], ['place', '3D で場所を押す']], setup.way, v => { setup.way = v; }),
         h('section', {}, h('h2', {}, '範囲'),
           regions.length > 0 && h('div', { class: 'chips', style: { 'margin-top': '6px' } }, [[null, 'すべて'], ...regions.map(x => [x.id, x.ja])].map(([v, l]) => h('button', { type: 'button', class: 'chip', dataset: { region: v ?? 'all' }, 'aria-pressed': String(setup.region === v), onclick: () => { setup.region = v; renderSetup(); } }, l))),
-          setup.subject === 'points' && isFiltering(shared.filter) && h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'quiz-use-filter', checked: setup.useFilter, onchange: e => { setup.useFilter = e.target.checked; renderSetup(); } }), 'ツボの画面の絞り込みを使う'),
-          h('p', { class: 'muted', id: 'quiz-range', style: { 'margin-top': '6px' } }, r.text)),
-        h('button', { type: 'button', class: 'btn primary', id: 'btn-quiz-start', onclick: () => begin(r.items) }, 'はじめる')));
+          setup.subject === 'points' && isFiltering(shared.filter) && h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'quiz-use-filter', checked: setup.useFilter, onchange: e => { setup.useFilter = e.target.checked; renderSetup(); } }), 'ツボの画面の絞り込みを使う')),
+        h('div', { class: 'sticky-actions' }, h('p', { class: 'muted', id: 'quiz-range' }, r.text),
+          h('button', { type: 'button', class: 'btn primary', id: 'btn-quiz-start', onclick: () => begin(r) }, 'はじめる'))));
   }
 
   // ---------- 進行 ----------
-  function begin(items, only = null) {
+  function begin({ items, others }, only = null) {
     const { subject, way } = play ?? setup;
-    play = { subject, way, game: new QuizGame(items, { only }), focused: false };
+    play = { subject, way, game: new QuizGame(items, { others, only }), focused: false, finished: false };
     update();
   }
-  function next() { if (play.game.next()) { play.focused = false; update(); } else end(); }
-  function end() { play = null; renderSetup(); show(); }
-  function decide(item) {
-    play.game.decide(item);
+  function next() { if (play.game.next()) { play.focused = false; update(); } else finish(); }
+  /** 1 問でも答えていれば、結果を見せてから終わる。 */
+  function finish() { if (play.game.total === 0) return quit(); play.finished = true; update(); }
+  function quit() { play = null; renderSetup(); show(); }
+  function answered() {
     play.focused = false;
     update();
     document.getElementById('btn-quiz-next')?.focus();
   }
-  function update() { render(); show(); }
+  const decide = item => { play.game.decide(item); if (play.game.done) answered(); };
+  const giveUp = () => { play.game.giveUp(); answered(); };
+  const retry = () => begin(play.game, [...play.game.wrong.keys()]);
+  function update() { play.finished ? renderFinish() : render(); show(); }
 
   // ---------- 出題の画面 ----------
   const name = x => [ruby(x.ja, x.kana), x.code && h('span', { class: 'code' }, x.code)];
+  const button = (id, label, act, { primary = false, disabled = false, ic = null } = {}) => h('button', { type: 'button', class: `btn${primary ? ' primary' : ''}`, id, disabled, onclick: act }, ic && icon(ic), label);
+  const head = game => h('div', { class: 'panel-head' }, h('div', { class: 'row between' }, h('h1', {}, `${SUBJECTS[play.subject]}のクイズ`),
+    h('span', { class: 'row' }, game.left !== null && !play.finished && h('span', { class: 'muted', id: 'quiz-left' }, `残り ${game.left + (game.done ? 0 : 1)} 問`), h('span', { class: 'score' }, '正解 ', h('span', { id: 'quiz-score' }, `${game.score} / ${game.total}`), ' 問'))));
+
   function render() {
     const { game, way, subject } = play;
     ui.hideDetail();
-    replace(ui.panel, h('div', { class: 'panel-head' }, h('div', { class: 'row between' }, h('h1', {}, `${SUBJECTS[subject]}のクイズ`), h('span', { class: 'score', id: 'quiz-score' }, `${game.score} / ${game.total}`))),
+    replace(ui.panel, head(game),
       h('div', { class: 'quiz' },
         h('p', { class: 'question', id: 'quiz-question' }, way === 'place' ? [name(game.answer), ' はどこ？'] : subject === 'points' ? '点滅しているツボはどれ？' : '光っている所の名前は？'),
         way === 'name' ? renderOptions(game) : !game.done && renderPicking(game),
         game.done && renderResult(game),
         h('div', { class: 'row between' },
           h('button', { type: 'button', class: 'btn quiet', id: 'btn-quiz-focus', onclick: () => look() }, way === 'name' || game.done ? '見える向きに戻す' : '全身に戻す'),
-          h('button', { type: 'button', class: game.done ? 'btn primary' : 'btn', id: 'btn-quiz-next', onclick: next }, game.done ? '次の問題' : 'とばす')),
-        h('div', { class: 'row' },
-          game.canRetry && h('button', { type: 'button', class: 'btn', id: 'btn-quiz-retry', onclick: () => begin(game.items, [...game.wrong.keys()]) }, `まちがえた ${game.wrong.size} 問をもう一度`),
-          h('button', { type: 'button', class: 'btn quiet', id: 'btn-quiz-end', onclick: end }, 'クイズをやめる'))));
+          game.done ? button('btn-quiz-next', game.left === 0 ? '結果を見る' : '次の問題', next, { primary: true }) : button('btn-quiz-giveup', '分からない（答えを見る）', giveUp)),
+        h('button', { type: 'button', class: 'btn quiet', id: 'btn-quiz-end', onclick: finish }, 'クイズをやめる')));
     ui.panel.scrollTop = 0;
   }
   function renderOptions(game) {
     const { point } = game.answer;
     const option = o => {
-      const right = game.done && o.id === game.answer.id, wrong = game.done && o.id === game.picked.id && !right;
+      const right = game.done && o.id === game.answer.id, wrong = game.done && o.id === game.picked?.id && !right;
       return h('button', { type: 'button', class: `option${right ? ' right' : wrong ? ' wrong' : ''}`, disabled: game.done, dataset: { id: o.id }, onclick: () => decide(o) }, h('span', {}, name(o)), (right || wrong) && h('span', { class: 'mark' }, right ? '正解' : '選んだ答え'));
     };
     return [!game.done && point && h('p', { class: 'muted' }, `ヒント: ${data.meridianById.get(point.meridian).short}・${point.region}・近くの筋肉は${point.muscle}`),
-      h('div', { class: 'options', id: 'quiz-options' }, game.question.options.map(option))];
+      h('div', { class: 'options', id: 'quiz-options' }, game.options.map(option))];
   }
   function renderPicking(game) {
-    return h('div', { class: 'row' },
-      h('p', { class: 'note', id: 'quiz-picked', style: { flex: '1 1 100%' } }, game.picked ? '色の付いた所を選んでいます。違う所を押すと選び直せます。' : '3D を回して探し、ここだと思う所を押してください。'),
-      h('button', { type: 'button', class: 'btn primary', id: 'btn-quiz-decide', disabled: !game.picked, onclick: () => decide() }, 'これで答える'),
-      play.subject !== 'points' && h('button', { type: 'button', class: 'btn', id: 'btn-quiz-hide', disabled: !game.picked, onclick: () => { game.hidePicked(); update(); } }, icon('hide'), '選んだ部位を隠す'));
+    const { picked } = game;
+    const say = !picked ? '3D を回して探し、ここだと思う所を押してください。' : picked.outside ? 'そこは今回の出題に含まれていません。隠すと、下にあるものを押せます。' : '色の付いた所を選んでいます。違う所を押すと選び直せます。';
+    return h('div', { class: 'row' }, h('p', { class: 'note', id: 'quiz-picked', style: { flex: '1 1 100%' } }, say),
+      button('btn-quiz-decide', 'これで答える', () => decide(), { primary: true, disabled: !game.canDecide }),
+      play.subject !== 'points' && button('btn-quiz-hide', '選んだ部位を隠す', () => { game.hidePicked(); update(); }, { disabled: !picked, ic: 'hide' }));
   }
   function renderResult(game) {
     const { answer, picked, right } = game;
     return h('div', { class: `note ${right ? 'ok' : 'danger'}`, id: 'quiz-feedback', role: 'status' },
-      h('b', {}, right ? '正解 ' : '残念 '), !right && play.way === 'place' && ['押したのは', name(picked), '。'], '答えは', name(answer), '。',
-      answer.en && h('span', { lang: 'en' }, ` ${answer.en}`), answer.point && ` 神経: ${answer.point.nerve}`);
+      picked && h('b', {}, right ? '正解 ' : '残念 '), picked && !right && play.way === 'place' && ['押したのは', name(picked), '。'], '答えは', name(answer), '。',
+      answer.en && h('span', { lang: 'en' }, ` ${answer.en}`), answer.point && ` 神経: ${answer.point.nerve}`,
+      picked && !right && play.way === 'place' && h('div', { class: 'row', style: { 'margin-top': '8px' } }, button('btn-quiz-look-picked', '押した所を見る', () => lookAt(picked)), button('btn-quiz-look-answer', '正解の所を見る', () => lookAt(answer))));
+  }
+  function renderFinish() {
+    const { game } = play, wrong = [...game.wrong.values()];
+    ui.hideDetail();
+    replace(ui.panel, head(game), h('div', { class: 'quiz', id: 'quiz-finish' },
+      h('p', { class: 'question' }, `${game.total} 問のうち ${game.score} 問正解`),
+      wrong.length > 0 ? h('section', {}, h('h2', {}, 'もう一度覚えたいもの'), h('ul', { class: 'chips', style: { 'margin-top': '8px' } }, wrong.map(w => h('li', {}, h('a', { class: 'chip', href: w.point ? `#/points/${w.id}` : `#/anatomy/${w.id}` }, ruby(w.ja, w.kana)))))) : h('p', {}, 'まちがえた問題はありません。'),
+      h('div', { class: 'row' }, wrong.length > 0 && button('btn-quiz-retry', `まちがえた ${wrong.length} 問をもう一度`, retry, { primary: true }), button('btn-quiz-setup', '範囲を選び直す', quit))));
+    ui.panel.scrollTop = 0;
   }
 
   // ---------- 3D ----------
+  const lookAt = x => { if (x.point) { markers.focus(x.id); return true; } return focusItem(ctx, x.item); };
   function look() {
     if (!play) return;
-    const { game, way } = play, { answer } = game;
-    if (way === 'place' && !game.done) { stage.home(); play.focused = true; } else if (answer.point) { markers.focus(answer.id); play.focused = true; } else play.focused = focusItem(ctx, answer.item);
+    const { game, way } = play;
+    if (way === 'place' && !game.done) { stage.home(); play.focused = true; } else play.focused = lookAt(game.answer);
   }
   function show() {
     ctx.display.use(displays[play?.subject ?? setup.subject]);
@@ -116,34 +137,45 @@ export function createQuiz(ctx) {
   }
   function refresh3d() {
     if (!active) return;
-    const subject = play?.subject ?? setup.subject;
+    const subject = play?.subject ?? setup.subject, game = play?.game;
     lines.update({ visible: false, flow: false, ids: new Set(), dim: new Set() });
     if (subject === 'points') { layers.highlight(null); layers.hide([]); showPoints(); } else { markers.group.visible = false; markers.setActive(null); showParts(subject); }
-    for (const p of data.points) {
-      const { done, answer, picked } = play?.game ?? {};
-      const on = subject === 'points' && Boolean(done) && (p.code === answer.id || p.code === picked.id);
-      labels.set(`point:${p.code}`, { show: on, priority: 20 });
-      labels.items.get(`point:${p.code}`).el.classList.toggle('active', on && p.code === answer.id);
+    for (const [key, x, word] of [['answer', game?.answer, '正解'], ['picked', game?.right ? null : game?.picked, '選んだ答え']]) nameTag(key, game?.done ? x : null, word);
+    // 部位を隠したまま正解を探し続けないように、隠した数と戻す操作を出しておく
+    ui.status.show('hidden', Boolean(game && !game.done && game.hidden.length) && [h('span', {}, `${game.hidden.length} 部位を隠しています`), h('button', { type: 'button', id: 'btn-unhide', onclick: () => { game.unhide(); update(); } }, 'すべて戻す')]);
+    ui.status.show('decide', Boolean(game && play.way === 'place' && game.canDecide) && h('button', { type: 'button', onclick: () => decide() }, 'これで答える'));
+  }
+  function nameTag(key, x, word) {
+    if (!x) return labels.set(`quiz:${key}`, { show: false });
+    let at;
+    if (x.point) at = markers.byCode.get(x.id).at;
+    else {
+      const box = layers.box(x.item.kind, x.parts, defaultSide(layers, x.item));
+      if (!box) return labels.set(`quiz:${key}`, { show: false });
+      at = [[(box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2]];
     }
+    replace(labels.items.get(`quiz:${key}`).el, `${word} `, ruby(x.ja, x.kana));
+    labels.set(`quiz:${key}`, { show: true, priority: key === 'answer' ? 20 : 19, at });
   }
   function showPoints() {
     const { game, way } = play ?? {};
     markers.group.visible = true;
-    const only = !game ? range().items : way === 'place' ? game.items : [game.answer, game.done && game.picked].filter(Boolean);
+    const only = !game ? range().items : way === 'place' && !game.done ? [...game.items, ...game.others] : [game.answer, game.picked].filter(Boolean);
     markers.show(new Set(only.map(i => i.id)));
     markers.setActive(!game ? null : way === 'name' || game.done ? game.answer.id : game.picked?.id ?? null);
   }
   function showParts(layer) {
     const { game, way } = play ?? {};
     const main = !game ? null : way === 'name' || game.done ? game.answer : game.picked;
-    const sub = game?.done && !game.right ? game.picked.parts : [];
-    layers.highlight(main ? { layer, main: main.parts, sub } : null);
+    const sub = game?.done && game.picked && !game.right ? game.picked.parts : [];
+    // 仮に押しただけのときは、選び直せるように、まわりを薄くしない
+    layers.highlight(main ? { layer, main: main.parts, sub, fade: way === 'name' || game.done } : null);
     layers.hide(!game || game.done ? [] : game.hidden);
   }
   layers.onLoad(() => { if (active) { refresh3d(); if (play && !play.focused) look(); } });
 
   return {
-    enter() { active = true; if (play) render(); else renderSetup(); show(); },
+    enter() { active = true; if (!play) renderSetup(); else if (play.finished) renderFinish(); else render(); show(); },
     leave() {
       active = false;
       if (play) play.focused = false;
@@ -151,18 +183,18 @@ export function createQuiz(ctx) {
       markers.group.visible = false;
       layers.highlight(null);
       layers.hide([]);
-      for (const p of data.points) labels.set(`point:${p.code}`, { show: false });
+      for (const key of ['answer', 'picked']) labels.set(`quiz:${key}`, { show: false });
+      for (const key of ['hidden', 'decide']) ui.status.show(key, null);
     },
     route() {},
     refresh3d,
     tap(ndc) {
-      if (!play || play.game.done || play.way !== 'place') return;
+      if (!play || play.finished || play.game.done || play.way !== 'place') return;
       const { game, subject } = play;
       const hit = subject === 'points' ? markers.pick(ndc)?.code : layers.pick(ndc, [subject])?.base;
       if (!hit) return;
-      const item = game.itemAt(hit);
-      if (!item) return ui.status.show('part', h('span', {}, 'そこは今回の出題に含まれていません'), 2500);
-      game.pick(item);
+      const outside = () => (subject === 'points' ? asPoint(data.pointByCode.get(hit)) : asItem(data.anatomy.fromPart(subject, hit)));
+      game.pick(game.itemAt(hit) ?? { ...outside(), outside: true });
       render();
       refresh3d();
     },

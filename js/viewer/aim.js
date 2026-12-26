@@ -1,11 +1,12 @@
 import { Raycaster, Vector3 } from '../../lib/three.js';
 
 // 体の表面のある場所を、どの向きから見ると見やすいか。体や手足の中心線から外へ向かう向きを返す。
-export function outward([x, y, z], { region = null } = {}) {
+export function outward([x, y, z], { limb } = {}) {
   const side = Math.sign(x) || 1;
   const ax = Math.abs(x);
-  const arm = region ? region === 'arm' && ax > 0.24 : ax > 0.3 && y > -0.5;
-  const leg = region ? region === 'leg' && y < 0.1 : ax < 0.3 && y < -0.12;
+  // limb（arm か leg）を渡さないときは、場所から見当を付ける
+  const arm = limb ? limb === 'arm' && ax > 0.24 : ax > 0.3 && y > -0.5;
+  const leg = limb ? limb === 'leg' && y < 0.1 : ax < 0.3 && y < -0.12;
   const [cx, cz] = arm ? [0.33 + Math.max(0, Math.min(1, (1 - y) / 1)) * 0.19, y < 0.4 ? 0.0 : -0.07] : leg ? [0.165, -0.05] : [0, -0.06];
   const dx = (arm || leg ? ax - cx : ax * 0.7) * (arm ? 0.6 : 1), dz = z - cz;
   if (Math.hypot(dx, dz) < 0.012) return 0;
@@ -56,14 +57,14 @@ export function bestView(stage, { meshes, blockers, prefer }) {
 
 /**
  * 部品が見える向きから寄る。blocker の層がまだ届いていないときは false を返す（届いたらもう一度呼ぶ）。
- * region は手足の中心線を決めるために使う。
+ * limb は手足の中心線を決めるために使う。
  */
-export function focusParts(stage, layers, { layer, parts, side = null, region = null, blocker = null }) {
+export function focusParts(stage, layers, { layer, parts, side = null, limb = '', blocker = null }) {
   const meshes = parts.flatMap(base => layers.meshes(layer, base, side));
   const box = layers.box(layer, parts, side);
   if (!box) return false;
   const at = ['x', 'y', 'z'].map(k => (box.min[k] + box.max[k]) / 2);
-  const out = outward(at, { region });
+  const out = outward(at, { limb: limb || 'none' });
   // 正面と真後ろからは奥行きが分かりにくいので、少し斜めから見る
   const prefer = Math.abs(at[0]) < 0.03 ? out + 0.35 : out;
   const cover = blocker && layers.get(blocker);

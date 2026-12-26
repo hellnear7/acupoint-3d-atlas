@@ -109,9 +109,10 @@ export class Layers {
   /**
    * 部品を目立たせる。main は主役、sub は関連するもの。ほかの部品は薄くする。null で解除。
    * names は左右を含む GLB の名前でも、左右を除いた名前でもよい。
+   * fade を false にすると、ほかの部品は薄くせず、色だけを付ける。
    */
   highlight(spec) {
-    this.highlighted = spec && { layer: spec.layer, main: new Set(spec.main), sub: new Set(spec.sub ?? []) };
+    this.highlighted = spec && { layer: spec.layer, main: new Set(spec.main), sub: new Set(spec.sub ?? []), rest: spec.fade === false ? 'base' : 'ghost' };
     // 何が光っているかを、テストから分かるようにする
     this.stage.container.dataset.highlight = spec ? spec.main.join('|') : '';
     for (const layer of this.layers.values()) this.#paint(layer);
@@ -157,10 +158,10 @@ export class Layers {
     for (const mesh of layer.meshes) {
       const { name, base } = mesh.userData.part;
       const has = set => set.has(name) || set.has(base);
-      const state = !hl ? 'base' : has(hl.main) ? 'main' : has(hl.sub) ? 'sub' : 'ghost';
+      const state = !hl ? 'base' : has(hl.main) ? 'main' : has(hl.sub) ? 'sub' : hl.rest;
       mesh.visible = state === 'main' || state === 'sub' || (!has(this.hidden) && (!mesh.userData.cover || this.showCovers));
       mesh.material = this.#material(layer, mesh.userData.tint, state);
-      mesh.userData.lit = state === 'main';
+      mesh.userData.lit = state === 'main' && hl.rest === 'ghost';
       mesh.renderOrder = state === 'main' || state === 'sub' ? 2 : 0;
     }
   }

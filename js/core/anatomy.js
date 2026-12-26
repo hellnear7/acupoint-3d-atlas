@@ -11,7 +11,7 @@ export class Anatomy {
     for (const p of data.parts) this.#add({ ...p, type: 'part', parts: [p.part], members: [p.id] });
     for (const f of data.families) {
       const members = f.members.map(id => this.partById.get(`${f.kind}/${id}`));
-      this.#add({ ...f, type: 'family', region: f.region ?? members[0].region, category: members[0].category, parts: members.map(m => m.part) });
+      this.#add({ ...f, type: 'family', region: f.region ?? members[0].region, category: members.some(m => m.category === 'muscle') ? 'muscle' : members[0].category, parts: members.map(m => m.part) });
     }
     // 一覧で親の下に並べる関係。1 つの部品の親は 1 つだけ（脊柱起立筋のように、ほかのまとまりと重なるものは親にしない）
     this.parentOf = new Map();
@@ -25,6 +25,7 @@ export class Anatomy {
     this.byKey.set(item.key, item);
   }
   get(kind, id) { return this.byKey.get(`${kind}/${id}`) ?? null; }
+  region(id) { return this.regions.find(r => r.id === id); }
   /** GLB の部品名（左右を除いたもの）から項目を引く。 */
   fromPart(kind, base) { return this.byPart.get(`${kind}/${base}`) ?? null; }
   has(kind, base) { return this.byPart.has(`${kind}/${base}`); }

@@ -161,6 +161,7 @@ export class App {
   async quizOptions() { return this.$('#quiz-options button').allTextContents(); }
   async answer(i) { await this.$('#quiz-options button').nth(i).click(); }
   async quizFeedback() { return this.$('#quiz-feedback').textContent(); }
+  async giveUp() { await this.$('#btn-quiz-giveup').click(); }
   async quizScore() { const [score, total] = (await this.$('#quiz-score').textContent()).split('/').map(Number); return { score, total }; }
   async nextQuiz() { await this.$('#btn-quiz-next').click(); }
 }

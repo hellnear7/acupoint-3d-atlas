@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { normalize, matches } from '../../js/core/text.js';
 import { loadSaved, save, STORAGE_KEY } from '../../js/core/storage.js';
 import { emptyFilter, filterPoints, isFiltering, relatedEffects } from '../../js/core/points.js';
-import { makeQuestion, chooseRange, QuizGame } from '../../js/core/quiz.js';
+import { makeOptions, QuizGame } from '../../js/core/quiz.js';
 import { Kana } from '../../js/core/kana.js';
 import { outward } from '../../js/viewer/aim.js';
 import { createTour } from '../../js/features/tour.js';
@@ -60,24 +60,30 @@ test('壊れた記録でも起動でき、保存できないときは false を�
   assert.equal(save({ setItem() { throw new Error('quota'); } }, { favorites: [], notes: {} }), false);
 });
 
+const quizItems = (n, near = () => 0, from = 0) => Array.from({ length: n }, (_, i) => ({ id: `i${from + i}`, label: `名前${from + i}`, near: near(i), parts: [`p${from + i}`] }));
+
 test('4 択は、正解を 1 つ含み、名前が重ならず、近いものを優先する', () => {
-  const items = Array.from({ length: 12 }, (_, i) => ({ id: `p${i}`, label: `名前${i % 11}`, near: i % 3 }));
-  let seed = 7;
-  const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const items = quizItems(12, i => i % 3);
+  items[7].label = items[1].label;
   for (let n = 0; n < 300; n++) {
-    const { answer, options } = makeQuestion(items, { random, exclude: 'p3' });
-    assert.notEqual(answer.id, 'p3');
+    const answer = items[n % 12], options = makeOptions(answer, items);
     assert.equal(options.length, 4);
     assert.equal(new Set(options.map(o => o.label)).size, 4);
     assert.ok(options.includes(answer));
-    const nearAvailable = new Set(items.filter(i => i.near === answer.near && i.label !== answer.label).map(i => i.label)).size;
-    assert.ok(options.filter(o => o !== answer && o.near === answer.near).length >= Math.min(3, nearAvailable) - 1);
+    assert.ok(options.filter(o => o.near === answer.near).length >= 3);
   }
 });
 
-test('選べるものが少なくても出題できる', () => {
-  const one = [{ id: 'a', label: 'A', near: 1 }];
-  assert.equal(makeQuestion(one).options.length, 1);
+test('範囲が狭いときは、選択肢だけを範囲の外から足し、問題は範囲の中から出す', () => {
+  const items = quizItems(2), others = quizItems(10, () => 1, 100);
+  const g = new QuizGame(items, { others });
+  for (let n = 0; n < 50; n++) {
+    assert.ok(items.includes(g.answer));
+    assert.equal(g.options.length, 4);
+    assert.ok(items.every(i => g.options.includes(i)));
+    g.next();
+  }
+  assert.equal(new QuizGame(items.slice(0, 1), { others }).answer, items[0]);
 });
 
 test('近い症状は、足すと増えるツボの数と一緒に出る', () => {
@@ -87,38 +93,33 @@ test('近い症状は、足すと増えるツボの数と一緒に出る', () =>
   assert.deepEqual(relatedEffects(acupoints, new Set(['腰痛'])), []);
 });
 
-test('4 件に満たない範囲は、全体から出す', () => {
-  const all = Array.from({ length: 10 }, (_, i) => i);
-  assert.deepEqual(chooseRange(all.slice(0, 4), all), { items: all.slice(0, 4), small: false });
-  assert.deepEqual(chooseRange(all.slice(0, 3), all), { items: all, small: true });
-  assert.deepEqual(chooseRange(all, all), { items: all, small: false });
-});
-
-const quizItems = n => Array.from({ length: n }, (_, i) => ({ id: `i${i}`, label: `名前${i}`, near: 0, parts: [`p${i}`] }));
-
 test('クイズの進行: 点数・まちがいの記録・まちがい直し', () => {
   const g = new QuizGame(quizItems(8));
-  const other = g.items.find(i => i.id !== g.answer.id);
-  g.decide(other);
-  assert.deepEqual([g.score, g.total, g.right, [...g.wrong.keys()], g.canRetry], [0, 1, false, [g.answer.id], true]);
-  g.decide(g.answer);
+  const first = g.answer;
+  g.decide(g.items.find(i => i !== first));
+  assert.deepEqual([g.score, g.total, g.right, [...g.wrong.keys()]], [0, 1, false, [first.id]]);
+  g.decide(first);
   assert.equal(g.total, 1, '1 問に 2 回は答えられない');
+  assert.ok(g.next());
+  assert.notEqual(g.answer, first, '同じ問題を続けて出さない');
 
   const retry = new QuizGame(quizItems(8), { only: ['i1', 'i2', 'i3'] });
-  assert.equal(retry.answer.id, 'i1');
+  assert.deepEqual([retry.answer.id, retry.left], ['i1', 2]);
   retry.decide(retry.items[5]);
-  assert.equal(retry.canRetry, false, '残りがあるうちは、やり直しを出さない');
-  assert.ok(retry.next());
-  assert.equal(retry.answer.id, 'i2');
-  retry.decide(retry.answer);
-  assert.ok(retry.next());
-  assert.equal(retry.answer.id, 'i3');
-  retry.decide(retry.answer);
-  assert.deepEqual([retry.score, retry.total, [...retry.wrong.keys()], retry.canRetry], [2, 3, ['i1'], true]);
+  for (const id of ['i2', 'i3']) { assert.ok(retry.next()); assert.equal(retry.answer.id, id); retry.decide(retry.answer); }
+  assert.deepEqual([retry.score, retry.total, [...retry.wrong.keys()], retry.left], [2, 3, ['i1'], 0]);
   assert.equal(retry.next(), false);
 });
 
-test('3D を押すクイズ: 選び直せて、隠すと選択が外れる', () => {
+test('答えを見たら、まちがえた問題に入る', () => {
+  const g = new QuizGame(quizItems(6));
+  g.giveUp();
+  assert.deepEqual([g.done, g.right, g.score, g.total, g.picked, g.wrong.has(g.answer.id)], [true, false, 0, 1, null, true]);
+  g.giveUp();
+  assert.equal(g.total, 1);
+});
+
+test('3D を押すクイズ: 選び直せて、隠すと選択が外れ、戻せる。範囲の外のものは答えにできない', () => {
   const g = new QuizGame(quizItems(6));
   g.decide();
   assert.equal(g.done, false, '選ぶ前には答えられない');
@@ -126,17 +127,24 @@ test('3D を押すクイズ: 選び直せて、隠すと選択が外れる', () 
   assert.equal(g.picked.id, 'i3');
   g.hidePicked();
   assert.deepEqual([g.hidden, g.picked], [['p3'], null]);
+  g.unhide();
+  assert.deepEqual(g.hidden, []);
   assert.equal(g.itemAt('どれでもない'), null);
+  g.pick({ id: 'x', parts: ['x'], outside: true });
+  assert.equal(g.canDecide, false);
+  g.decide();
+  assert.equal(g.done, false);
   g.pick(g.answer);
   g.decide();
   assert.equal(g.right, true);
 });
 
 test('環椎が正解のとき、環椎を含む頚椎を誤答に出さない', () => {
-  const items = [{ id: 'atlas', label: '環椎', near: 1, parts: ['C1'] }, { id: 'neck', label: '頚椎', near: 1, parts: ['C1', 'C2', 'C3'] }, ...quizItems(6)];
+  const atlas = { id: 'atlas', label: '環椎', near: 1, parts: ['C1'] }, neck = { id: 'neck', label: '頚椎', near: 1, parts: ['C1', 'C2', 'C3'] };
+  const items = [atlas, neck, ...quizItems(6)];
   for (let i = 0; i < 200; i++) {
-    assert.ok(!makeQuestion(items, { answerId: 'atlas' }).options.some(o => o.id === 'neck'));
-    assert.ok(!makeQuestion(items, { answerId: 'neck' }).options.some(o => o.id === 'atlas'));
+    assert.ok(!makeOptions(atlas, items).includes(neck));
+    assert.ok(!makeOptions(neck, items).includes(atlas));
   }
 });
 

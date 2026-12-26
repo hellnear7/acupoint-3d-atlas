@@ -44,6 +44,16 @@ test('一覧は、部品を 1 回ずつ出し、まとまりの下に並べる',
   assert.deepEqual(deltoid.map(r => [r.item.ja, names(r.children)]), [['三角筋', ['三角筋 肩峰部']]]);
 });
 
+test('筋肉の部品を含むまとまりは、腱の分類にしない', () => {
+  assert.equal(anatomy.get('muscle', 'digastric').category, 'muscle');
+  assert.equal(anatomy.get('muscle', 'thoracolumbar-fascia').category, 'connective');
+});
+
+test('クイズの範囲は、骨でも筋肉でも、選んだ部位のものだけになる', () => {
+  for (const kind of ['muscle', 'bone']) for (const r of anatomy.regions) assert.ok(anatomy.quizItems(kind, r.id).every(i => i.region === r.id));
+  assert.deepEqual(names(anatomy.quizItems('muscle', 'upper-arm')).sort(), ['上腕三頭筋', '上腕二頭筋', '上腕筋', '烏口腕筋'].sort());
+});
+
 test('クイズには、未確認の名前・歯・空洞・腱や筋膜を出さない', () => {
   for (const kind of ['muscle', 'bone']) {
     const items = anatomy.quizItems(kind);
