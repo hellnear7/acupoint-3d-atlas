@@ -110,9 +110,11 @@ export class Layers {
    * 部品を目立たせる。main は主役、sub は関連するもの。ほかの部品は薄くする。null で解除。
    * names は左右を含む GLB の名前でも、左右を除いた名前でもよい。
    * fade を false にすると、ほかの部品は薄くせず、色だけを付ける。
+   * also に { layer, main } を渡すと、別の層の部品にも色を付ける（筋肉と一緒に骨を見せるときなど）。
    */
   highlight(spec) {
     this.highlighted = spec && { layer: spec.layer, main: new Set(spec.main), sub: new Set(spec.sub ?? []), rest: spec.fade === false ? 'base' : 'ghost' };
+    this.alsoLit = spec?.also ? { layer: spec.also.layer, main: new Set(), sub: new Set(spec.also.main), rest: 'base' } : null;
     // 何が光っているかを、テストから分かるようにする
     this.stage.container.dataset.highlight = spec ? spec.main.join('|') : '';
     for (const layer of this.layers.values()) this.#paint(layer);
@@ -154,7 +156,7 @@ export class Layers {
   #paint(layer) {
     layer.group.visible = layer.visible && layer.opacity > 0.01 && layer.status === 'loaded';
     if (layer.status !== 'loaded') return;
-    const hl = this.highlighted?.layer === layer.key ? this.highlighted : null;
+    const hl = [this.highlighted, this.alsoLit].find(x => x?.layer === layer.key) ?? null;
     for (const mesh of layer.meshes) {
       const { name, base } = mesh.userData.part;
       const has = set => set.has(name) || set.has(base);

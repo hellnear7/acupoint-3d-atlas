@@ -128,6 +128,8 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
     loadExam: () => (examFiles ??= Promise.all(['./data/rig.json', './data/animations.json', './data/symptoms/index.json'].map(getJson))
       .then(([rig, { animations }, { symptoms }]) => ({ rig, animations, symptoms, body: new Body(stage, layers, rig) }))
       .catch(err => { console.warn('検査のデータを読み込めませんでした', err); examFiles = null; return null; })),
+    /** 評価の基本と、運動の練習。読めなければ null。 */
+    loadLessons: () => getJson('./data/lessons.json').catch(err => { console.warn('評価の基本と運動の練習を読み込めませんでした', err); return null; }),
     /** 原因の候補ごとの施術。候補の名前は症状のデータにあるので、一緒に読む。[症状, 施術] の並び。 */
     loadCare: () => getJson('./data/care/index.json')
       .then(({ care }) => Promise.all(care.map(c => Promise.all([getJson(`./data/symptoms/${c.symptom}.json`), getJson(`./data/care/${c.file}`)]))))
@@ -143,10 +145,10 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
       if (swap) { history.replaceState(null, '', `#/${path}`); route(); } else location.hash = `#/${path}`;
     },
     /** ツボの分け方のオンオフ。ツボの画面・図鑑・クイズで同じ設定を使う。 */
-    toggleTier(id) { if (!shared.tiers.delete(id)) shared.tiers.add(id); saveView(localStorage, shared); },
-    persist() {
-      status.show('save', !save(localStorage, shared) && h('span', {}, 'この端末に保存できませんでした。ブラウザの保存容量か設定を確かめてください'), 6000);
-    },
+    toggleTier(id) { if (!shared.tiers.delete(id)) shared.tiers.add(id); this.keep(saveView(localStorage, shared)); },
+    persist() { this.keep(save(localStorage, shared)); },
+    /** 保存できなかったときに知らせる。 */
+    keep(ok) { status.show('save', !ok && h('span', {}, 'この端末に保存できませんでした。ブラウザの保存容量か設定を確かめてください'), 6000); },
   };
   ctx.display = new DisplayControls({ top: $('stage-top'), bottom: $('stage-bottom'), status, stage, layers, onChange: () => { current?.refresh3d(); updateFixedLabels(); } });
 
@@ -165,8 +167,8 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
   replace($('nav'), h('img', { class: 'brand', src: './favicon.svg', alt: '経穴・経絡 3D逆引きスタディ' }), links);
 
   function route() {
-    const [id, ...rest] = readHash();
-    const section = sections[id] ?? sections.points;
+    const [id = '', ...rest] = readHash();
+    const known = Object.hasOwn(sections, id), section = known ? sections[id] : sections.points;
     if (section !== current) {
       current?.leave();
       ui.tooltip(null);
@@ -180,7 +182,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
       ui.panel.scrollTop = 0;
       section.enter();
     }
-    section.route(sections[id] ? rest : []);
+    section.route(known ? rest : []);
   }
   addEventListener('hashchange', route);
   // 選んであるものをもう一度押したら、もう一度そこへ寄る

@@ -234,7 +234,7 @@ export function createExam(ctx) {
   // ---------- 終わり ----------
   const tags = list => h('div', { class: 'chips' }, list.map(({ candidate: c }) => h('span', { class: 'tag', title: c.name }, ruby(c.short, c.shortKana))));
   /** 施術への道。受診・紹介になったときは出さない。 */
-  const careLink = (cause, label) => exam.data.care && h('a', { class: 'btn', dataset: { care: cause }, href: `#/care/${exam.data.care.id}/${cause}` }, label, icon('next'));
+  const careLink = (cause, label) => exam.data.care && h('a', { class: 'btn', dataset: { care: cause }, href: `#/care/${exam.data.care.id}/${cause}`, onclick: () => { ctx.shared.summary = location.hash; } }, label, icon('next'));
   function renderOutcome(o) {
     const again = h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: back }, icon('back'), '1 つ前に戻って、別の答えを試す'), h('button', { type: 'button', class: 'btn', onclick: askRestart }, icon('reset'), '最初から'));
     const last = path.at(-1);

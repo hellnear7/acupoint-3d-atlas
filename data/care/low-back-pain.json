@@ -522,6 +522,10 @@
     },
     {
      "text": "体幹の筋力をつける運動や、体幹の筋肉を意識して使う運動を続ける。",
+     "lessons": [
+      "trunk-stability",
+      "strengthening"
+     ],
      "sources": [
       "m-jospt2021"
      ]
@@ -896,12 +900,20 @@
    "exercise": [
     {
      "text": "腰を軽く曲げる方向の運動、自転車こぎ、体幹と脚の筋力の運動、ストレッチを組み合わせる。",
+     "lessons": [
+      "strengthening",
+      "stretching",
+      "trunk-stability"
+     ],
      "sources": [
       "m-lss-exercise2024"
      ]
     },
     {
      "text": "歩く運動と、腰を曲げる運動・筋力の運動を家で続ける。日本の試験では 6 週続けた。",
+     "lessons": [
+      "strengthening"
+     ],
      "sources": [
       "m-minetama2022"
      ]
@@ -941,7 +953,7 @@
      {
       "code": "BL30",
       "name": "白環兪",
-      "kana": "はくかんゆ",
+      "kana": "はっかんゆ",
       "area": "近く",
       "kind": "経穴",
       "note": "",
@@ -1191,6 +1203,9 @@
     },
     {
      "text": "股関節を外に開く筋肉と、後ろへ伸ばす筋肉の運動をする。",
+     "lessons": [
+      "strengthening"
+     ],
      "sources": [
       "m-piri-review2026"
      ]
@@ -1444,12 +1459,18 @@
    "exercise": [
     {
      "text": "骨盤と体幹を安定させる運動を続ける。40 人を割り付けた試験（治療を受けたのは 30 人）で、4 週の運動と 2 週のマニピュレーションの結果に差が無かった。",
+     "lessons": [
+      "trunk-stability"
+     ],
      "sources": [
       "m-kamali2019"
      ]
     },
     {
      "text": "お尻の横の筋肉（中殿筋）の運動をする。",
+     "lessons": [
+      "strengthening"
+     ],
      "sources": [
       "m-soomro2024"
      ]
@@ -1732,6 +1753,9 @@
     },
     {
      "text": "痛みが落ち着いたら、体幹の筋肉の運動を足す。",
+     "lessons": [
+      "trunk-stability"
+     ],
      "sources": [
       "m-stops-protocol",
       "m-jospt2021"
@@ -1999,6 +2023,9 @@
     },
     {
      "text": "手技のあとは、体幹の筋肉の運動を家で続ける。",
+     "lessons": [
+      "trunk-stability"
+     ],
      "sources": [
       "m-stops-protocol"
      ]
@@ -2364,6 +2391,9 @@
    "exercise": [
     {
      "text": "ふだんの活動を続け、寝続けない。腰の運動やストレッチをする。痛みが強くなるなら止める。",
+     "lessons": [
+      "stretching"
+     ],
      "sources": [
       "m-nhs-back"
      ]
@@ -2659,6 +2689,10 @@
    "exercise": [
     {
      "text": "股関節の動き・筋力・体力の運動を、週 1〜5 回、1 回 30〜120 分、5〜16 週続ける。",
+     "lessons": [
+      "rom-exercise",
+      "strengthening"
+     ],
      "sources": [
       "m-jospt-hip2025"
      ]
@@ -2996,6 +3030,10 @@
    "exercise": [
     {
      "text": "慢性の腰痛には運動を続ける。種類は、筋力・有酸素・水中・体幹の運動などから続けやすいものを選ぶ。",
+     "lessons": [
+      "strengthening",
+      "trunk-stability"
+     ],
      "sources": [
       "m-jospt2021",
       "m-cochrane-exercise2021"

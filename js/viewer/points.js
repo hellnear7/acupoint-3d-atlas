@@ -2,6 +2,7 @@
 // 361 穴は左右で 670 個になるので、同じ色の印を 1 つにまとめて描く。押した印は、線と点の距離から計算で選ぶ。
 import { Group, SphereGeometry, Mesh, InstancedMesh, MeshStandardMaterial, MeshBasicMaterial, Matrix4, Color, Vector3 } from '../../lib/three.js';
 import { pointView } from './aim.js';
+import { pickNearest } from '../core/pick.js';
 
 const BALL = 0.018, HIT = 0.036;
 
@@ -53,19 +54,11 @@ export class PointMarkers {
   /** カメラからの距離に合わせた大きさ。 */
   #size(spot) { return Math.max(0.14, Math.min(1.15, spot.distanceTo(this.stage.camera.position) * 0.2)); }
 
-  /** 押した所の印。手前にあるものを優先し、同じくらいの奥行きなら、押した所に一番近いものを選ぶ。 */
+  /** 押した所の印。 */
   pick(ndc) {
     if (!this.group.visible) return null;
-    const { origin, direction } = this.stage.ray(ndc), to = new Vector3(), hits = [];
-    for (const e of this.byCode.values()) if (e.visible) for (const s of e.spots) {
-      to.copy(s).sub(origin);
-      const distance = to.dot(direction), off = Math.sqrt(Math.max(0, to.lengthSq() - distance * distance));
-      if (distance > 0 && off < HIT * this.#size(s)) hits.push({ code: e.code, distance, off });
-    }
-    if (!hits.length) return null;
-    const front = Math.min(...hits.map(h => h.distance));
-    const { code, distance } = hits.filter(h => h.distance < front + 0.1).reduce((a, b) => (b.off < a.off ? b : a));
-    return { code, distance };
+    const spots = [...this.byCode.values()].filter(e => e.visible).flatMap(e => e.spots.map(at => ({ code: e.code, at })));
+    return pickNearest(this.stage.ray(ndc), spots, at => HIT * this.#size(at));
   }
 
   /** そのツボが見える向きから寄る。 */

@@ -24,6 +24,14 @@ export function isFiltering(f) {
     f.evidence.size > 0 || f.favoritesOnly || f.meridians !== null;
 }
 
+/** なぜその分け方に入るか。 */
+export function tierReason(p) {
+  const why = [];
+  if (p.practical) why.push('日本の調査か、比べた試験でよく使われている');
+  if (p.study) why.push(p.groups.some(g => g !== '交会穴') ? '要穴' : '教育で重視される一覧にある');
+  return why.length ? `${why.join('。')}。` : 'よく使うツボと、要穴などの一覧には入らない。国家試験の範囲には入る。';
+}
+
 /** 名指しで探しているか。このときは、分け方のオンオフで消しているツボも出す。 */
 export const isNaming = f => f.search.trim() !== '' || f.groups.size > 0 || f.favoritesOnly;
 

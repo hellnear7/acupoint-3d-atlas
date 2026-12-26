@@ -80,3 +80,25 @@ test('ツボの詳細に、取り方・深さの測り方ごとの値・注意�
     expect(wide, code).toBe(0);
   }
 });
+
+test('症状で絞って、合うツボがオフの分け方にだけあるときは、無いと言わずに知らせて出せる', async ({ page }) => {
+  const app = new TierApp(page);
+  await app.open();
+  const hit = points.filter(p => p.effects.includes('歯痛'));
+  await app.toggle('effect', '歯痛');
+  const on = hit.filter(p => p.practical).length;
+  if (on) await expect(app.$('#btn-show-off')).toContainText(`あと ${hit.length - on} 穴`); else await expect(app.$('#point-list')).toContainText(`オフの分け方に ${hit.length} 穴ある`);
+  await app.$(on ? '#btn-show-off' : '#point-list .empty button').click();
+  await expect(app.rows()).toHaveCount(hit.length);
+});
+
+test('分け方のオンオフは、詳細の前後のツボと、図鑑の近くのツボにも効く', async ({ page }) => {
+  const app = new TierApp(page);
+  await app.open('#/points/ST36');
+  const stomach = points.filter(p => p.meridian === 'ST'), at = stomach.findIndex(p => p.code === 'ST36'), before = stomach.slice(0, at).filter(p => p.practical).at(-1);
+  await expect(app.$(`#detail a.btn[href="#/points/${before.code}"]`)).toBeVisible();
+  await app.open('#/anatomy/muscle/piriformis-muscle');
+  const near = points.filter(p => p.muscleIds.includes('piriformis-muscle')), on = near.filter(p => p.practical);
+  await expect(app.$('#detail a.chip[href^="#/points/"]')).toHaveCount(on.length);
+  if (near.length > on.length) await expect(app.$('#detail')).toContainText(`オフの分け方のツボが ${near.length - on.length} 穴`);
+});

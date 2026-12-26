@@ -135,7 +135,7 @@ export class Body {
   }
 
   // ---------- 姿勢 ----------
-  /** from から to の姿勢（postures の名前）へ、t（0〜1）だけ進んだ体にする。table は、台を体の左へずらす量（片脚を台の外へ出すとき）。 */
+  /** from から to の姿勢（postures の名前）へ、t（0〜1）だけ進んだ体にする。table は、台を体の左へずらす量（片脚を台の外へ出すとき）。[左へ, 足のほうへ] と書くと、足のほうへもずらす（足を台の端から出すときは、マイナス）。 */
   set(from, to, t, pose, { table = 0 } = {}) {
     const a = this.rig.postures[from], b = this.rig.postures[to];
     const q = p => new Quaternion().setFromEuler(new Euler(...p.root.map(x => x * D)));
@@ -145,14 +145,15 @@ export class Body {
     for (const n of this.names) {
       const { quaternion, position } = this.bones.get(n), slide = pose[n]?.slide;
       position.copy(this.home.get(n));
-      if (slide) position.z += slide;
       quaternion.identity();
       for (const [axis, angle] of turns(n, pose[n])) if (angle) quaternion.multiply(one.setFromAxisAngle(AXES[axis], angle));
+      // ずらす向きは、曲げたあとの骨の前後。曲げる前の向きに足すと、膝を曲げた姿勢で、すねの長さの方向へ動いてしまう
+      if (slide) position.add(new Vector3(0, 0, slide).applyQuaternion(quaternion));
     }
     this.root.updateMatrixWorld(true);
     const settled = t > 0.5 ? b : a;
     this.table.visible = this.root.visible && Boolean(settled.table);
-    if (settled.table) this.table.position.set(table, -settled.table - 0.05, 0);
+    if (settled.table) { const [x, z = 0] = [table].flat(); this.table.position.set(x, -settled.table - 0.05, z); }
     this.seat.visible = this.root.visible && Boolean(settled.seat);
     this.seat.position.set(0, -0.19, 0.08);
     this.floor = settled.floor;

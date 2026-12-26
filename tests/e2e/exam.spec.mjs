@@ -469,3 +469,66 @@ test('検査の一覧が読めないときは知らせ、もう一度読み込�
   await app.$('#btn-tests-reload').click();
   await expect(app.$('.item.test')).not.toHaveCount(0);
 });
+
+test('検査の一覧で、体のモデルが後から届いても、選んだコマのまま止まっている', async ({ page }) => {
+  let deliver;
+  const held = new Promise(r => { deliver = r; });
+  await page.route('**/models/skin.glb', async r => { await held; await r.continue(); });
+  const app = new ExamApp(page);
+  await app.open('#/exam/tests/hawkins');
+  await app.$('[data-step="2"]').click();
+  await expect(app.$('#frame-count')).toHaveText(/^3 \//);
+  deliver();
+  await expect(app.$('[data-toast="load"]')).toHaveCount(0, { timeout: 20_000 });
+  await expect(app.$('#frame-count')).toHaveText(/^3 \//);
+  await expect(app.$('#btn-play')).toHaveAttribute('data-playing', 'false');
+});
+
+test('腰の検査にも、先に見る受診のサインが出る', async ({ page }) => {
+  const app = new ExamApp(page);
+  await app.open('#/exam/tests/slr');
+  await app.$('#test-flags summary').first().click();
+  await expect(app.$('#test-flags')).toContainText('すぐ救急のサイン');
+});
+
+test('評価の基本: 関節の動きを選ぶと、軸と参考の角度が出て、体がその角度まで動く', async ({ page }) => {
+  const app = new ExamApp(page);
+  await app.open('#/exam/tests');
+  await app.$('[data-group="basics"] [data-test="rom"]').click();
+  await expect(app.$('.exam[data-lesson="rom"] [data-field="title"]')).toContainText('関節可動域');
+  await app.$('[data-move="knee-flex"]').first().click();
+  await expect(app.$('#lesson-move')).toContainText('130°');
+  await expect(app.$('#lesson-move')).toContainText('大腿骨');
+  await expect(app.$('[data-toast="load"]')).toHaveCount(0, { timeout: 20_000 });
+  await app.$('#lesson-move [data-step="0"]').click();
+  await app.settled();
+  const before = await app.frame();
+  await app.$('#lesson-move [data-step="1"]').click();
+  await app.settled();
+  expect(await app.changed(before, await app.frame()), '膝が曲がる').toBeGreaterThan(0.003);
+  await expect(app.$('.label3d.hand:visible').first()).toContainText('屈曲 130°');
+  await app.$('#btn-tests-back').click();
+  await expect(app.$('#test-regions')).toBeVisible();
+});
+
+test('引き出しテストのすねと、足首の引き出しのかかとは、矢印の向きへ動く', async ({ page }) => {
+  const app = new ExamApp(page);
+  await app.open();
+  const off = await page.evaluate(async () => {
+    const { Body } = await import('/js/viewer/body.js'), { Stage } = await import('/js/viewer/stage.js'), { Layers } = await import('/js/viewer/layers.js'), { Vector3 } = await import('/lib/three.js');
+    const get = async u => (await fetch(u)).json(), rig = await get('/data/rig.json'), { animations } = await get('/data/animations.json');
+    const stage = new Stage(document.createElement('div')), body = new Body(stage, new Layers(stage, await get('/models/manifest.json'), { colorOf: () => null, hiddenIn: () => false, coverIn: () => false }), rig), out = [];
+    for (const [id, a] of Object.entries(animations)) for (const f of a.frames) for (const [joint, swing] of Object.entries(f.swing ?? {})) {
+      if (!swing.slide) continue;
+      const pose = { ...rig.postures[f.posture].pose, ...f.pose }, [arrow] = f.arrows;
+      body.set(f.posture, f.posture, 1, pose);
+      const from = body.at(arrow.at).clone();
+      body.set(f.posture, f.posture, 1, { ...pose, [joint]: { ...pose[joint], slide: swing.slide } });
+      const angle = body.at(arrow.at).sub(from).angleTo(new Vector3(...arrow.dir)) * 180 / Math.PI;
+      out.push([id, Math.round(angle)]);
+    }
+    return out;
+  });
+  expect(off.length).toBeGreaterThanOrEqual(4);
+  expect(off.filter(([, angle]) => angle > 30)).toEqual([]);
+});

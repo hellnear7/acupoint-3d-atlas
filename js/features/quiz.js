@@ -31,7 +31,9 @@ export function createQuiz(ctx) {
     if (!all.length) return { items: [], others: [], text: '出すツボがすべてオフになっています。どれかをオンにしてください' };
     if (!items.length) return { items: all, others: [], text: `絞り込んだツボが無いため、全 ${all.length} ${unit}から出します` };
     const from = filtered ? 'ツボの画面で絞り込んだ' : region ? '選んだ範囲の' : '全';
-    return { items, others: all.filter(a => !items.some(i => i.id === a.id)), text: `${from} ${items.length} ${unit}から出します` };
+    // 名指しの絞り込みでは、分け方がオフのツボも出る。スイッチが効いていないように見えないよう、数を添える
+    const off = filtered ? items.filter(i => !inTiers(i.point, shared.tiers)).length : 0;
+    return { items, others: all.filter(a => !items.some(i => i.id === a.id)), text: `${from} ${items.length} ${unit}から出します${off ? `（オフの分け方の ${off} 穴を含む）` : ''}` };
   }
 
   // ---------- 始める前 ----------

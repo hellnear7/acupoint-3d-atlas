@@ -46,10 +46,15 @@ test('使うツボが 3D に出て、押すと位置と注意が読め、ツボ�
   await app.cameraStill();
   expect(await app.changed(before, await app.frame()), 'そのツボへ寄る').toBeGreaterThan(0.02);
   await expect(app.$('[data-point="BL23"] .care-detail')).toContainText(points.get('BL23').location);
+  // 注意は、ツボの画面と同じだけ出す
+  const cautions = [points.get('BL23').caution, ...points.get('BL23').cautions.map(c => c.text)].filter(Boolean);
+  await expect(app.$('[data-point="BL23"] [data-field="caution"] li')).toHaveCount(cautions.length);
   await app.$('[data-point="BL23"] a.btn').click();
   await expect(app.$('#detail [data-field="title"]')).toContainText('腎兪');
-  await page.goBack();
+  await app.$('#btn-return').click();
   await expect(app.$('.exam[data-cause="muscle"]')).toBeVisible();
+  // 戻ると、開いていた札が見えている
+  await expect(app.$('[data-point="BL23"] .care-detail')).toBeInViewport();
 });
 
 test('徒手の手順が 3D で動き、止めてコマ送りできる。資格の決まりと、中止する反応が出る', async ({ page }) => {
@@ -80,6 +85,8 @@ test('どの候補にも、始めない場合・効果の確かさ・出典が�
     await expect(app.$('[data-field="level"]')).toContainText('効果の大きさではない');
     await expect(app.$('[data-field="evidence"] > details')).toHaveCount(care.causes[id].needle.evidence.length);
     await expect(app.$('.care-points > li')).toHaveCount(care.causes[id].needle.points.length);
+    await expect(app.$('.care-points > li[data-point]')).toHaveCount(care.causes[id].needle.points.filter(p => p.code).length);
+    await expect(app.$('#care-stop')).toContainText('施術の前に受診をすすめる');
     await app.tab('manual').click();
     await expect(app.$('section[data-technique] .steps li')).toHaveCount(care.causes[id].manual.techniques[0].steps.length);
     expect(await page.evaluate(() => [...document.querySelectorAll('#panel *')].filter(e => e.getBoundingClientRect().width && e.getBoundingClientRect().right > innerWidth + 1).length), id).toBe(0);
@@ -97,4 +104,34 @@ test('施術のデータが読めないときは知らせ、もう一度読み�
   broken = false;
   await app.$('#btn-care-reload').click();
   await expect(app.$('[data-cause="root"]')).toBeVisible();
+});
+
+test('3D の印を押すと、そのツボの札が開く。受診をすすめるサインをその場で見られる', async ({ page }) => {
+  const app = new CareApp(page);
+  await app.cause('muscle');
+  await app.loaded();
+  await app.cameraStill();
+  // 候補を開いた直後は、全身を後ろから見ている。左右が、前から見たときと逆になる
+  const [x, y] = points.get('BL23').pos;
+  await app.tapAt(...await app.screenAt([-x, y]));
+  await expect(app.$('.care-point.open')).toHaveAttribute('data-point', 'BL23');
+  await app.$('#care-flags > summary').click();
+  await expect(app.$('#care-flags')).toContainText('尿や便が出にくい');
+});
+
+test('運動と助言から、その運動の練習へ移り、動きを見て戻れる', async ({ page }) => {
+  const app = new CareApp(page);
+  await app.cause('sij');
+  await app.tab('exercise').click();
+  await app.$('a[href="#/care/exercise/trunk-stability"]').click();
+  await app.$('[data-move="bridge"]').first().click();
+  await expect(app.$('#frame-count')).toHaveText(/\/ 4$/);
+  await expect(app.$('#lesson-move')).toContainText('量');
+  await app.$('#btn-care-back').click();
+  await expect(app.$('.exam[data-cause="sij"]')).toBeVisible();
+  await expect(app.$('#stage-player')).toBeEmpty();
+  // 施術の入口からも選べる
+  await app.open('#/care');
+  await app.$('#care-lessons [data-lesson="stretching"]').click();
+  await expect(app.$('.exam[data-lesson="stretching"] [data-field="title"]')).toContainText('ストレッチ');
 });

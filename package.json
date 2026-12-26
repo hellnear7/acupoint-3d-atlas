@@ -12,6 +12,7 @@
     "check:points": "node scripts/check-points.mjs",
     "check:symptoms": "node scripts/check-symptoms.mjs",
     "check:tests": "node scripts/check-tests.mjs",
+    "check:lessons": "node scripts/check-lessons.mjs",
     "check:care": "node scripts/check-care.mjs"
   },
   "devDependencies": {

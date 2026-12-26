@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Care } from '../js/core/care.js';
+import { checkMotion, checkSources } from './check-common.mjs';
 import { loadContext } from './check-symptoms.mjs';
 
 const load = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -28,13 +29,12 @@ export function checkCare([symptom, data], points, { rig, animations }) {
     bad(m?.aim.length && m.techniques.length && m.avoid.length && m.evidence.length, `${c.id}: 徒手の、ねらい・手技・しないこと・効果の確かさのどれかが無い`);
     bad(exercise?.length > 0, `${c.id}: 運動と助言が無い`);
     for (const x of [n, m]) bad(LEVELS.includes(x?.level) && x.levelReason, `${c.id}: 根拠の区分か、その理由が無い`);
-    for (const p of n.points) bad(!p.code || points.has(p.code), `${c.id}: ツボ ${p.code} ${p.name} が、ツボのデータに無い`);
+    for (const p of n.points) if (p.code) { const q = points.get(p.code); bad(q, `${c.id}: ツボ ${p.code} ${p.name} が、ツボのデータに無い`); bad(!q || (q.name === p.name && q.kana === p.kana), `${c.id}: ツボ ${p.code} の名前かよみがなが、ツボのデータと違う`); }
     for (const t of m.techniques) {
       const a = animations[t.animation];
       bad(t.position && t.steps.length && t.dose && t.stop, `${t.id}: 姿勢・手順・量・中止する反応のどれかが無い`);
-      if (!a) { problems.push(`${t.id}: 動きが無い`); continue; }
-      t.steps.forEach((_, i) => bad(a.frames.some(f => f.step === i), `${t.id}: 手順 ${i + 1} の動きが無い`));
-      bad(a.frames.every(f => f.step < t.steps.length && rig.postures[f.posture]) && t.targets.every(x => rig.targets[x]), `${t.id}: 手順・姿勢・強調する場所の指定が正しくない`);
+      checkMotion(t.id, t.steps, a, rig, bad);
+      bad(t.targets.every(x => rig.targets[x]), `${t.id}: 強調する場所の指定が正しくない`);
     }
   }
   const walk = (x, at) => {
@@ -45,7 +45,7 @@ export function checkCare([symptom, data], points, { rig, animations }) {
   };
   const { sources: _, ...content } = data;
   walk(content, data.id);
-  for (const s of data.sources) bad(/^https?:\/\//.test(s.url) && s.title && s.kind && s.read, `出典 ${s.id}: 題名・URL・確かめ方のどれかが無い`);
+  checkSources(data.sources, bad);
   return { problems: [...new Set(problems)], care };
 }
 

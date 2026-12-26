@@ -16,6 +16,10 @@ test('点検のスクリプトは、データの間違いを見つける', () =>
   assert.match(broken(f => { f.tests[0].steps.push('増やした手順'); }), /の動きが無い/);
   assert.match(broken(f => { f.tests[0].limits = ''; }), /limits が無い/);
   assert.match(broken(f => { f.tests[0].sources.push('x'); }), /出典 x が無い/);
+  assert.match(broken(f => { f.tests[0].explain.sources = ['x']; }), /出典 x が無い/);
+  assert.match(broken(f => { f.sources[0].url = ''; }), /題名・URL・確かめ方のどれかが無い/);
+  assert.match(broken(f => { f.sources[0].title = ''; }), /題名・URL・確かめ方のどれかが無い/);
+  assert.match(broken(f => { f.redflags = []; }), /受診をすすめるサインが無い/);
   assert.match(broken(f => { f.tests[0].region = 'x'; }), /部位 x が無い/);
   assert.match(broken(f => { f.tests[0].explain.positive.limits = []; }), /なぜ分かるか/);
   assert.match(broken(f => { f.tests[1].id = f.tests[0].id; }), /ID が重なっている/);

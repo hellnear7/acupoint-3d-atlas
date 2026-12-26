@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkCare, loadCare, loadPoints } from '../../scripts/check-care.mjs';
 import { loadContext } from '../../scripts/check-symptoms.mjs';
+import { checkLessons, loadLessons } from '../../scripts/check-lessons.mjs';
 import { filterPoints, emptyFilter, tiersOf, inTiers } from '../../js/core/points.js';
 import { loadView, saveView } from '../../js/core/storage.js';
 
@@ -15,6 +16,7 @@ test('点検のスクリプトは、施術のデータの間違いを見つけ�
   const broken = change => { const d = structuredClone(pair); change(d[1]); return checkCare(d, points, context).problems.join('\n'); };
   assert.match(broken(d => { delete d.causes.root; }), /root: 原因の候補の施術が無い/);
   assert.match(broken(d => { d.causes.root.needle.points[0].code = 'XX1'; }), /ツボ XX1/);
+  assert.match(broken(d => { d.causes.root.needle.points.find(p => p.code).name = '合谷'; }), /名前かよみがなが、ツボのデータと違う/);
   assert.match(broken(d => { d.causes.root.manual.techniques[0].steps.push('増やした手順'); }), /の動きが無い/);
   assert.match(broken(d => { d.causes.root.manual.techniques[0].stop = ''; }), /中止する反応/);
   assert.match(broken(d => { d.causes.root.needle.aim = ['この鍼で必ず治る。']; }), /言い切る言い方/);
@@ -40,4 +42,14 @@ test('分け方の設定を読み書きする。壊れていても起動でき�
   assert.deepEqual(loadView(storage).tiers, ['study']);
   box.set([...box.keys()][0], '{壊れた');
   assert.equal(loadView(storage).tiers, null);
+});
+
+test('評価の基本と運動の練習のデータに、項目・動き・出典の欠けが無い', () => {
+  const data = loadLessons();
+  assert.deepEqual(checkLessons(data, context, loadCare()), []);
+  const broken = change => { const d = structuredClone(data); change(d.lessons, d); return checkLessons(d, context, loadCare()).join('\n'); };
+  assert.match(broken(l => { l[0].moves.find(m => m.animation).animation = 'x'; }), /動きが無い/);
+  assert.match(broken(l => { l[0].sources = ['x']; }), /出典 x が無い/);
+  assert.match(broken(l => { l[1].sections.find(s => s.kind === 'table').rows[0].pop(); }), /中身が正しくない/);
+  assert.match(broken((l, d) => { d.lessons = l.filter(x => x.id !== 'trunk-stability'); }), /運動の練習 trunk-stability が無い/);
 });

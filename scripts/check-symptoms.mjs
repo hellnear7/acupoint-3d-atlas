@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Exam, stepOf } from '../js/core/exam.js';
+import { checkMotion, checkSources } from './check-common.mjs';
 import { glbParts } from './glb-parts.mjs';
 
 const at = p => new URL(`../${p}`, import.meta.url);
@@ -126,7 +127,7 @@ export function checkSymptom(data, { rig, animations }) {
 
   // --- 中身 ---
   const sources = new Set(data.sources.map(s => s.id));
-  for (const s of data.sources) bad(/^https?:\/\//.test(s.url) && s.title && s.kind && s.read, `出典 ${s.id}: 題名・URL・確かめ方のどれかが無い`);
+  checkSources(data.sources, bad);
   for (const i of data.items) {
     bad(i.sources?.length > 0, `${i.id}: 出典が無い`);
     for (const s of i.sources ?? []) bad(sources.has(s), `${i.id}: 出典 ${s} が無い`);
@@ -140,12 +141,7 @@ export function checkSymptom(data, { rig, animations }) {
       bad(Math.abs(stepOf(e)) <= (e.lr === undefined || e.weak ? 1 : 2), `${i.id}/${a.id}: 動く幅が大きすぎる`);
     }
     if (i.animation) {
-      const anim = animations[i.animation];
-      if (!anim) problems.push(`${i.id}: 動き ${i.animation} が無い`);
-      else {
-        i.steps.forEach((_, n) => bad(anim.frames.some(f => f.step === n), `${i.id}: 手順 ${n + 1} の動きが無い`));
-        for (const f of anim.frames) bad(f.step < i.steps.length && rig.postures[f.posture], `${i.id}: 手順か姿勢の指定が正しくない`);
-      }
+      checkMotion(i.id, i.steps, animations[i.animation], rig, bad);
     }
   }
   for (const x of [...data.candidates, ...data.outcomes.filter(o => o.kind === 'refer')]) {

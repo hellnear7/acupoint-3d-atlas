@@ -8860,7 +8860,10 @@
        "flex": 125
       },
       "hipR": {
-       "flex": 14
+       "flex": 12
+      },
+      "kneeR": {
+       "flex": 24
       }
      },
      "hands": [
@@ -8889,6 +8892,9 @@
       },
       "hipR": {
        "flex": 20
+      },
+      "kneeR": {
+       "flex": 40
       }
      },
      "hands": [
@@ -8951,12 +8957,12 @@
      },
      "pose": {
       "hipR": {
-       "flex": 62,
-       "abd": 44,
-       "rot": -42
+       "flex": 79,
+       "abd": 49,
+       "rot": -54
       },
       "kneeR": {
-       "flex": 112
+       "flex": 118
       }
      },
      "hands": [
@@ -8978,12 +8984,12 @@
      },
      "pose": {
       "hipR": {
-       "flex": 62,
-       "abd": 44,
-       "rot": -42
+       "flex": 79,
+       "abd": 49,
+       "rot": -54
       },
       "kneeR": {
-       "flex": 112
+       "flex": 118
       }
      },
      "hands": [
@@ -9018,12 +9024,12 @@
      },
      "pose": {
       "hipR": {
-       "flex": 56,
-       "abd": 54,
-       "rot": -46
+       "flex": 90,
+       "abd": 66,
+       "rot": -57
       },
       "kneeR": {
-       "flex": 112
+       "flex": 118
       }
      },
      "hands": [
@@ -9058,12 +9064,12 @@
      },
      "pose": {
       "hipR": {
-       "flex": 62,
-       "abd": 44,
-       "rot": -42
+       "flex": 79,
+       "abd": 49,
+       "rot": -54
       },
       "kneeR": {
-       "flex": 112
+       "flex": 118
       }
      },
      "hands": [
@@ -9085,12 +9091,12 @@
      },
      "pose": {
       "hipL": {
-       "flex": 62,
-       "abd": 44,
-       "rot": -42
+       "flex": 79,
+       "abd": 49,
+       "rot": -54
       },
       "kneeL": {
-       "flex": 112
+       "flex": 118
       }
      },
      "hands": [
@@ -9329,13 +9335,28 @@
      },
      "pose": {
       "hipR": {
-       "flex": 14
+       "flex": 8
       },
       "kneeR": {
        "flex": 118
       },
-      "pelvis": {
-       "flex": 6
+      "hipL": {
+       "flex": 8
+      },
+      "kneeL": {
+       "flex": 8
+      },
+      "body": {
+       "lift": 0.12
+      },
+      "lumbar": {
+       "flex": 10
+      },
+      "thorax": {
+       "flex": -4
+      },
+      "neck": {
+       "flex": -4
       }
      },
      "hands": [
@@ -10523,6 +10544,33 @@
      },
      "pose": {
       "hipR": {
+       "flex": 112
+      },
+      "kneeR": {
+       "flex": 128,
+       "abd": -5,
+       "rot": 24
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "もう一度深く曲げ、内へひねる"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -56,
+      "tilt": 62,
+      "distance": 3.8
+     },
+     "pose": {
+      "hipR": {
        "flex": 66
       },
       "kneeR": {
@@ -10650,7 +10698,8 @@
        "flex": 0
       },
       "kneeR": {
-       "flex": 90
+       "flex": 90,
+       "rot": -24
       }
      },
      "hands": [
@@ -10674,7 +10723,7 @@
      ],
      "swing": {
       "kneeR": {
-       "rot": 24
+       "rot": 48
       }
      }
     },
@@ -10692,7 +10741,8 @@
        "flex": 0
       },
       "kneeR": {
-       "flex": 90
+       "flex": 90,
+       "rot": -24
       }
      },
      "hands": [
@@ -10714,7 +10764,7 @@
      ],
      "swing": {
       "kneeR": {
-       "rot": 24
+       "rot": 48
       }
      }
     },
@@ -11163,6 +11213,10 @@
        "who": "self",
        "text": "足を、台の端から出す"
       }
+     ],
+     "table": [
+      0,
+      -0.36
      ]
     },
     {
@@ -11198,7 +11252,11 @@
        "flex": -14
       }
      },
-     "side": "L"
+     "side": "L",
+     "table": [
+      0,
+      -0.36
+     ]
     },
     {
      "step": 2,
@@ -11213,10 +11271,14 @@
       {
        "at": "forefootL",
        "who": "ask",
-       "text": "足先が下がるのを確かめる"
+       "text": "足首が底屈するのを確かめる"
       }
      ],
-     "side": "L"
+     "side": "L",
+     "table": [
+      0,
+      -0.36
+     ]
     },
     {
      "step": 3,
@@ -11245,6 +11307,10 @@
        "push": true,
        "size": 0.6
       }
+     ],
+     "table": [
+      0,
+      -0.36
      ]
     },
     {
@@ -11262,6 +11328,10 @@
        "who": "ask",
        "text": "左右の動きを比べる"
       }
+     ],
+     "table": [
+      0,
+      -0.36
      ]
     }
    ]
@@ -11282,7 +11352,7 @@
       {
        "at": "calfR",
        "who": "ask",
-       "text": "片脚の腫れ・熱・赤み・圧痛は無いか"
+       "text": "腫れ・熱・赤み・圧痛、息切れ・胸の痛みは"
       }
      ]
     },
@@ -11299,7 +11369,7 @@
       {
        "at": "calfR",
        "who": "ask",
-       "text": "1 つでもあれば、行わず受診をすすめる"
+       "text": "息切れ・胸の痛みは救急車。腫れなどは受診"
       }
      ]
     },
@@ -11485,6 +11555,4380 @@
       }
      ],
      "side": "L"
+    }
+   ]
+  },
+  "rom-shoulder-flex": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "shoulderR",
+      "turn": -82,
+      "tilt": 84,
+      "distance": 5.2
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "shoulderR",
+      "turn": -82,
+      "tilt": 84,
+      "distance": 5.2
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 180,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": -70
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "spot",
+       "text": "屈曲 180°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-shoulder-ext": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "shoulderR",
+      "turn": -82,
+      "tilt": 84,
+      "distance": 5.2
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "shoulderR",
+      "turn": -82,
+      "tilt": 84,
+      "distance": 5.2
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": -50,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "spot",
+       "text": "伸展 50°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-shoulder-abd": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "shoulderR",
+      "turn": -8,
+      "tilt": 84,
+      "distance": 5.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "shoulderR",
+      "turn": -8,
+      "tilt": 84,
+      "distance": 5.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 176,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": -90
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "spot",
+       "text": "外転 180°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-shoulder-er": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "elbowR",
+      "turn": -20,
+      "tilt": 46,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 6,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-thumbR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "elbowR",
+      "turn": -20,
+      "tilt": 46,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 6,
+       "rot": -60
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-thumbR",
+       "who": "spot",
+       "text": "外旋 60°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-shoulder-ir": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "elbowR",
+      "turn": -20,
+      "tilt": 46,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": -6,
+       "abd": 14,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-thumbR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "elbowR",
+      "turn": -20,
+      "tilt": 46,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": -6,
+       "abd": 14,
+       "rot": 80
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-thumbR",
+       "who": "spot",
+       "text": "内旋 80°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-shoulder-hflex": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "shoulderR",
+      "turn": -10,
+      "tilt": 34,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 90,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "shoulderR",
+      "turn": -10,
+      "tilt": 34,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 90,
+       "rot": 0,
+       "front": 135
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "spot",
+       "text": "水平屈曲 135°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-shoulder-hext": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "shoulderR",
+      "turn": -10,
+      "tilt": 34,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 90,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "shoulderR",
+      "turn": -10,
+      "tilt": 34,
+      "distance": 4.6
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 90,
+       "rot": 0,
+       "front": -30
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-outR",
+       "who": "spot",
+       "text": "水平伸展 30°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-elbow-flex": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "elbowR",
+      "turn": -72,
+      "tilt": 84,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": -90
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-palmR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "elbowR",
+      "turn": -72,
+      "tilt": 84,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 145,
+       "rot": -90
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-palmR",
+       "who": "spot",
+       "text": "屈曲 145°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-elbow-ext": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "elbowR",
+      "turn": -72,
+      "tilt": 84,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": -90
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-palmR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "elbowR",
+      "turn": -72,
+      "tilt": 84,
+      "distance": 3.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": -5,
+       "rot": -90
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "wrist-palmR",
+       "who": "spot",
+       "text": "伸展 5°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-forearm-pro": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "forearmR",
+      "turn": -8,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "forearmR",
+      "turn": -8,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 6
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 90
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbR",
+       "who": "spot",
+       "text": "回内 90°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-forearm-sup": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "forearmR",
+      "turn": -8,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "forearmR",
+      "turn": -8,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": -20
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": -90
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "thumbR",
+       "who": "spot",
+       "text": "回外 90°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-wrist-flex": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "wristR",
+      "turn": -60,
+      "tilt": 70,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "wristR",
+      "turn": -60,
+      "tilt": 70,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "spot",
+       "text": "屈曲 90°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-wrist-ext": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "wristR",
+      "turn": -60,
+      "tilt": 70,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "wristR",
+      "turn": -60,
+      "tilt": 70,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": -70
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "spot",
+       "text": "伸展 70°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-wrist-rad": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "wristR",
+      "turn": -30,
+      "tilt": 40,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 6
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 90
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "wristR",
+      "turn": -30,
+      "tilt": 40,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 6
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 90
+      },
+      "wristR": {
+       "flex": 0,
+       "dev": -25
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "spot",
+       "text": "橈屈 25°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-wrist-uln": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "wristR",
+      "turn": -30,
+      "tilt": 40,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 6
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 90
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "wristR",
+      "turn": -30,
+      "tilt": 40,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 0,
+       "rot": 6
+      },
+      "elbowR": {
+       "flex": 90,
+       "rot": 90
+      },
+      "wristR": {
+       "flex": 0,
+       "dev": 55
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "spot",
+       "text": "尺屈 55°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-hip-flex": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 125
+      },
+      "kneeR": {
+       "flex": 125
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "spot",
+       "text": "屈曲 125°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-hip-ext": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "prone",
+     "view": {
+      "at": "hipR",
+      "turn": 80,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "prone",
+     "view": {
+      "at": "hipR",
+      "turn": 80,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": -15
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "spot",
+       "text": "伸展 15°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-hip-abd": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "pelvis",
+      "turn": 0,
+      "tilt": 14,
+      "distance": 6.4
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "pelvis",
+      "turn": 0,
+      "tilt": 14,
+      "distance": 6.4
+     },
+     "pose": {
+      "hipR": {
+       "abd": 45
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "spot",
+       "text": "外転 45°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-hip-add": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "pelvis",
+      "turn": 0,
+      "tilt": 14,
+      "distance": 6.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 50
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "pelvis",
+      "turn": 0,
+      "tilt": 14,
+      "distance": 6.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 50
+      },
+      "hipR": {
+       "abd": -20
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "spot",
+       "text": "内転 20°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-hip-er": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": 4,
+      "tilt": 52,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipR": {
+       "flex": 90
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": 4,
+      "tilt": 52,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipR": {
+       "flex": 90,
+       "rot": -45
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "spot",
+       "text": "外旋 45°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-hip-ir": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": 4,
+      "tilt": 52,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipR": {
+       "flex": 90
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": 4,
+      "tilt": 52,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipR": {
+       "flex": 90,
+       "rot": 45
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "spot",
+       "text": "内旋 45°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-knee-flex": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 90
+      },
+      "kneeR": {
+       "flex": 90
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "hipR",
+      "turn": -78,
+      "tilt": 72,
+      "distance": 5.6
+     },
+     "pose": {
+      "hipR": {
+       "flex": 90
+      },
+      "kneeR": {
+       "flex": 130
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "spot",
+       "text": "屈曲 130°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-ankle-df": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "ankleR",
+      "turn": -80,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "hands": [
+      {
+       "at": "forefootR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "ankleR",
+      "turn": -80,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "pose": {
+      "ankleR": {
+       "flex": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "forefootR",
+       "who": "spot",
+       "text": "背屈 20°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-ankle-pf": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "ankleR",
+      "turn": -80,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 70
+      }
+     },
+     "hands": [
+      {
+       "at": "forefootR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "ankleR",
+      "turn": -80,
+      "tilt": 80,
+      "distance": 2.6
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 70
+      },
+      "ankleR": {
+       "flex": -45
+      }
+     },
+     "hands": [
+      {
+       "at": "forefootR",
+       "who": "spot",
+       "text": "底屈 45°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-neck-flex": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "flex": 36.0
+      },
+      "head": {
+       "flex": 24.0
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "spot",
+       "text": "屈曲 60°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-neck-ext": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "flex": -30.0
+      },
+      "head": {
+       "flex": -20.0
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "spot",
+       "text": "伸展 50°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-neck-rot": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": 0,
+      "tilt": 34,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": 0,
+      "tilt": 34,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "twist": 36.0
+      },
+      "head": {
+       "twist": 24.0
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "spot",
+       "text": "回旋 60°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-neck-side": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": 180,
+      "tilt": 82,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "head-top",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "neck",
+      "turn": 180,
+      "tilt": 82,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "neck": {
+       "side": 30.0
+      },
+      "head": {
+       "side": 20.0
+      }
+     },
+     "hands": [
+      {
+       "at": "head-top",
+       "who": "spot",
+       "text": "側屈 50°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-trunk-flex": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 6.2
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 6.2
+     },
+     "pose": {
+      "lumbar": {
+       "flex": 27.0
+      },
+      "thorax": {
+       "flex": 18.0
+      },
+      "shoulderR": {
+       "flex": 45,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 45,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "spot",
+       "text": "屈曲 45°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-trunk-ext": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 6.2
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 6.2
+     },
+     "pose": {
+      "lumbar": {
+       "flex": -18.0
+      },
+      "thorax": {
+       "flex": -12.0
+      },
+      "shoulderR": {
+       "flex": -22,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": -22,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "spot",
+       "text": "伸展 30°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-trunk-rot": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": 0,
+      "tilt": 30,
+      "distance": 4.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      }
+     },
+     "hands": [
+      {
+       "at": "shoulder-topR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "waist",
+      "turn": 0,
+      "tilt": 30,
+      "distance": 4.8
+     },
+     "pose": {
+      "shoulderL": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowL": {
+       "flex": 58,
+       "rot": 20
+      },
+      "shoulderR": {
+       "flex": 14,
+       "abd": -2
+      },
+      "elbowR": {
+       "flex": 58,
+       "rot": 20
+      },
+      "lumbar": {
+       "twist": 24.0
+      },
+      "thorax": {
+       "twist": 16.0
+      }
+     },
+     "hands": [
+      {
+       "at": "shoulder-topR",
+       "who": "spot",
+       "text": "回旋 40°"
+      }
+     ]
+    }
+   ]
+  },
+  "rom-trunk-side": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "waist",
+      "turn": 180,
+      "tilt": 84,
+      "distance": 6.2
+     },
+     "hands": [
+      {
+       "at": "shoulder-topR",
+       "who": "spot",
+       "text": "0°"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "waist",
+      "turn": 180,
+      "tilt": 84,
+      "distance": 6.2
+     },
+     "pose": {
+      "lumbar": {
+       "side": 30.0
+      },
+      "thorax": {
+       "side": 20.0
+      },
+      "shoulderR": {
+       "flex": 0,
+       "abd": 46,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 0,
+       "abd": -12,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "shoulder-topR",
+       "who": "spot",
+       "text": "側屈 50°"
+      }
+     ]
+    }
+   ]
+  },
+  "reflex-biceps": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": -24,
+      "tilt": 64,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 16,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 82,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 16,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 82,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-frontR",
+       "who": "op",
+       "text": "肘の前の腱に、親指を当てる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": -24,
+      "tilt": 64,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 16,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 82,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 16,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 82,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-frontR",
+       "who": "op",
+       "text": "軽くたたく"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "elbow-frontR",
+       "dir": [
+        0,
+        0,
+        -1
+       ],
+       "push": true,
+       "size": 0.5
+      }
+     ],
+     "swing": {
+      "elbowR": {
+       "flex": 14
+      }
+     }
+    }
+   ]
+  },
+  "reflex-brachioradialis": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "forearmR",
+      "turn": -40,
+      "tilt": 60,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 16,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 82,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 16,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 82,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "radiusR",
+       "who": "op",
+       "text": "手首の上、親指の側の骨"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "forearmR",
+      "turn": -40,
+      "tilt": 60,
+      "distance": 2.4
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 16,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 82,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 16,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 82,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "radiusR",
+       "who": "op",
+       "text": "軽くたたく"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "radiusR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "push": true,
+       "size": 0.5
+      }
+     ],
+     "swing": {
+      "elbowR": {
+       "flex": 14
+      }
+     }
+    }
+   ]
+  },
+  "reflex-triceps": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": -150,
+      "tilt": 76,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 8,
+       "abd": 74,
+       "rot": 70
+      },
+      "elbowR": {
+       "flex": 88,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 16,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 82,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-backR",
+       "who": "op",
+       "text": "肘のすぐ上の腱"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "elbowR",
+      "turn": -150,
+      "tilt": 76,
+      "distance": 3.0
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 8,
+       "abd": 74,
+       "rot": 70
+      },
+      "elbowR": {
+       "flex": 88,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 16,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 82,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "elbow-backR",
+       "who": "op",
+       "text": "軽くたたく"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "elbow-backR",
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "push": true,
+       "size": 0.5
+      }
+     ],
+     "swing": {
+      "elbowR": {
+       "flex": -14
+      }
+     }
+    }
+   ]
+  },
+  "reflex-patellar": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "kneeR",
+      "turn": -62,
+      "tilt": 78,
+      "distance": 3.4
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 82
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-tendonR",
+       "who": "op",
+       "text": "膝の皿の下の腱"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "kneeR",
+      "turn": -62,
+      "tilt": 78,
+      "distance": 3.4
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 82
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-tendonR",
+       "who": "op",
+       "text": "軽くたたく"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "knee-tendonR",
+       "dir": [
+        0,
+        -0.1,
+        -1
+       ],
+       "push": true,
+       "size": 0.5
+      }
+     ],
+     "swing": {
+      "kneeR": {
+       "flex": -22
+      }
+     }
+    }
+   ]
+  },
+  "reflex-achilles": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "kneeR",
+      "turn": -112,
+      "tilt": 82,
+      "distance": 3.4
+     },
+     "pose": {
+      "ankleR": {
+       "flex": 12
+      }
+     },
+     "hands": [
+      {
+       "at": "achillesR",
+       "who": "op",
+       "text": "かかとのすぐ上の腱"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "kneeR",
+      "turn": -112,
+      "tilt": 82,
+      "distance": 3.4
+     },
+     "pose": {
+      "ankleR": {
+       "flex": 12
+      }
+     },
+     "hands": [
+      {
+       "at": "achillesR",
+       "who": "op",
+       "text": "軽くたたく"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "achillesR",
+       "dir": [
+        0,
+        -0.1,
+        1
+       ],
+       "push": true,
+       "size": 0.5
+      }
+     ],
+     "swing": {
+      "ankleR": {
+       "flex": -20
+      }
+     }
+    }
+   ]
+  },
+  "mmt-knee": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "sit",
+     "view": {
+      "at": "kneeR",
+      "turn": -66,
+      "tilt": 78,
+      "distance": 4.6
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 60
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "op",
+       "text": "他動で動く範囲を確かめる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        0.5,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "sit",
+     "view": {
+      "at": "kneeR",
+      "turn": -66,
+      "tilt": 78,
+      "distance": 4.6
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "self",
+       "text": "座って、すねを垂らす"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "sit",
+     "view": {
+      "at": "kneeR",
+      "turn": -66,
+      "tilt": 78,
+      "distance": 4.6
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 4
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "自分で膝を伸ばす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        0.6,
+        1
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "sit",
+     "view": {
+      "at": "kneeR",
+      "turn": -66,
+      "tilt": 78,
+      "distance": 4.6
+     },
+     "pose": {
+      "kneeR": {
+       "flex": 8
+      }
+     },
+     "hands": [
+      {
+       "at": "shinR",
+       "who": "op",
+       "text": "すねを下へ押し、耐えてもらう"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        -1,
+        -0.2
+       ],
+       "push": true
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "posture": "side",
+     "view": {
+      "at": "kneeR",
+      "turn": 90,
+      "tilt": 30,
+      "distance": 5.2
+     },
+     "pose": {
+      "hipL": {
+       "flex": 10
+      },
+      "kneeR": {
+       "flex": 40
+      },
+      "hipR": {
+       "flex": 10
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "横向きで、もう一度伸ばす"
+      }
+     ],
+     "swing": {
+      "kneeR": {
+       "flex": 32
+      }
+     }
+    },
+    {
+     "step": 5,
+     "posture": "supine",
+     "view": {
+      "at": "thigh-frontR",
+      "turn": -50,
+      "tilt": 62,
+      "distance": 3.4
+     },
+     "hands": [
+      {
+       "at": "thigh-frontR",
+       "who": "op",
+       "text": "ももの前に触れ、縮みを確かめる"
+      }
+     ]
+    }
+   ]
+  },
+  "sense-lower": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "instepR",
+      "turn": -12,
+      "tilt": 40,
+      "distance": 1.7
+     },
+     "hands": [
+      {
+       "at": "inner-ankleR",
+       "who": "spot",
+       "text": "L4 すねの内側から足首の内側",
+       "aside": "right"
+      },
+      {
+       "at": "instepR",
+       "who": "spot",
+       "text": "L5 すねの前外側と足の甲",
+       "aside": "left"
+      },
+      {
+       "at": "outer-footR",
+       "who": "spot",
+       "text": "S1 ふくらはぎと足の外側",
+       "aside": "left"
+      }
+     ]
+    }
+   ]
+  },
+  "sense-upper": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "forearmR",
+      "turn": -30,
+      "tilt": 78,
+      "distance": 3.6
+     },
+     "pose": {
+      "shoulderR": {
+       "flex": 0,
+       "abd": 10,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": -60
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "upper-armR",
+       "who": "spot",
+       "text": "C5 腕の背側",
+       "aside": "left"
+      },
+      {
+       "at": "thumbR",
+       "who": "spot",
+       "text": "C6 親指の側",
+       "aside": "left"
+      },
+      {
+       "at": "middle-fingerR",
+       "who": "spot",
+       "text": "C7 中指の側",
+       "aside": "right"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-heel-slide": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.4
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": 62
+      },
+      "kneeR": {
+       "flex": 112
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "かかとを、お尻のほうへ滑らせる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        0,
+        -1
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": 8
+      },
+      "kneeR": {
+       "flex": 12
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "ゆっくり伸ばす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "who": "self"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-leg-raise": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 50
+      },
+      "kneeL": {
+       "flex": 95
+      }
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 50
+      },
+      "kneeL": {
+       "flex": 95
+      },
+      "hipR": {
+       "flex": 17
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "膝を伸ばしたまま 15〜25 cm 上げる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        1,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 50
+      },
+      "kneeL": {
+       "flex": 95
+      },
+      "hipR": {
+       "flex": 17
+      }
+     },
+     "hands": [
+      {
+       "at": "thigh-frontR",
+       "who": "self",
+       "text": "5 秒保ち、ゆっくり下ろす"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-squat": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": -78,
+      "tilt": 82,
+      "distance": 6.4
+     }
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": -78,
+      "tilt": 82,
+      "distance": 6.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 67.32000000000001
+      },
+      "hipR": {
+       "flex": 67.32000000000001
+      },
+      "kneeL": {
+       "flex": 80.52
+      },
+      "kneeR": {
+       "flex": 80.52
+      },
+      "ankleL": {
+       "flex": 38.279999999999994
+      },
+      "ankleR": {
+       "flex": 38.279999999999994
+      },
+      "pelvis": {
+       "flex": 25.080000000000002
+      },
+      "body": {
+       "lift": -0.373
+      },
+      "shoulderR": {
+       "flex": 59.4,
+       "abd": 2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 59.4,
+       "abd": 2,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "buttockR",
+       "who": "self",
+       "text": "お尻を後ろへ引いて曲げる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "buttockR",
+       "dir": [
+        0,
+        -0.7,
+        -1
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": -78,
+      "tilt": 82,
+      "distance": 6.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 8.16
+      },
+      "hipR": {
+       "flex": 8.16
+      },
+      "kneeL": {
+       "flex": 9.76
+      },
+      "kneeR": {
+       "flex": 9.76
+      },
+      "ankleL": {
+       "flex": 4.64
+      },
+      "ankleR": {
+       "flex": 4.64
+      },
+      "pelvis": {
+       "flex": 3.04
+      },
+      "body": {
+       "lift": -0.005
+      },
+      "shoulderR": {
+       "flex": 7.2,
+       "abd": 2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 7.2,
+       "abd": 2,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "knee-frontR",
+       "who": "self",
+       "text": "ゆっくり戻る"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-heel-raise": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "kneeR",
+      "turn": -96,
+      "tilt": 82,
+      "distance": 5.6
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "壁や机のそばに立つ"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "kneeR",
+      "turn": -96,
+      "tilt": 82,
+      "distance": 5.6
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "かかとを上げ、ゆっくり下ろす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        1,
+        0
+       ],
+       "who": "self"
+      }
+     ],
+     "swing": {
+      "ankleR": {
+       "flex": -28
+      },
+      "ankleL": {
+       "flex": -28
+      },
+      "body": {
+       "lift": 0.115
+      }
+     }
+    }
+   ]
+  },
+  "ex-side-raise": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": 90,
+      "tilt": 72,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 40
+      },
+      "kneeL": {
+       "flex": 60
+      }
+     }
+    },
+    {
+     "step": 1,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": 90,
+      "tilt": 72,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 40
+      },
+      "kneeL": {
+       "flex": 60
+      },
+      "hipR": {
+       "abd": 42
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "伸ばしたまま 45° まで上げる"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        1,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "side",
+     "view": {
+      "at": "hipR",
+      "turn": 90,
+      "tilt": 72,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipL": {
+       "flex": 40
+      },
+      "kneeL": {
+       "flex": 60
+      },
+      "hipR": {
+       "abd": 42
+      }
+     },
+     "hands": [
+      {
+       "at": "buttockR",
+       "who": "self",
+       "text": "5 秒保ち、ゆっくり下ろす"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-calf-stretch": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 6.8
+     },
+     "pose": {
+      "body": {
+       "lift": -0.055
+      },
+      "hipR": {
+       "flex": -16
+      },
+      "ankleR": {
+       "flex": 10
+      },
+      "hipL": {
+       "flex": 20
+      },
+      "kneeL": {
+       "flex": 14
+      },
+      "ankleL": {
+       "flex": 2
+      },
+      "shoulderR": {
+       "flex": 80,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 10,
+       "rot": 70
+      },
+      "wristR": {
+       "flex": -60
+      },
+      "shoulderL": {
+       "flex": 80,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 10,
+       "rot": 70
+      },
+      "wristL": {
+       "flex": -60
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "伸ばす脚を後ろへ引く"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 6.8
+     },
+     "pose": {
+      "body": {
+       "lift": -0.12
+      },
+      "pelvis": {
+       "flex": 6
+      },
+      "hipR": {
+       "flex": -22
+      },
+      "ankleR": {
+       "flex": 20
+      },
+      "hipL": {
+       "flex": 34
+      },
+      "kneeL": {
+       "flex": 34
+      },
+      "ankleL": {
+       "flex": 12
+      },
+      "shoulderR": {
+       "flex": 78,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 30,
+       "rot": 70
+      },
+      "wristR": {
+       "flex": -60
+      },
+      "shoulderL": {
+       "flex": 78,
+       "abd": 0,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 30,
+       "rot": 70
+      },
+      "wristL": {
+       "flex": -60
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "かかとを床につけたまま"
+      },
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "腰を前へ近づける"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "who": "self"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-hamstring-stretch": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": 88
+      },
+      "kneeR": {
+       "flex": 80
+      },
+      "shoulderR": {
+       "flex": 24,
+       "abd": -2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 8,
+       "rot": 20
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 26,
+       "abd": -12,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 10,
+       "rot": 20
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "thigh-backR",
+       "who": "self",
+       "text": "ももの裏を両手で持つ"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "kneeR",
+      "turn": -78,
+      "tilt": 74,
+      "distance": 5.4
+     },
+     "pose": {
+      "hipR": {
+       "flex": 88
+      },
+      "kneeR": {
+       "flex": 18
+      },
+      "shoulderR": {
+       "flex": 24,
+       "abd": -2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 8,
+       "rot": 20
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 26,
+       "abd": -12,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 10,
+       "rot": 20
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "膝をゆっくり伸ばす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        1,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-quad-stretch": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "hipR",
+      "turn": -84,
+      "tilt": 84,
+      "distance": 6.0
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "椅子や壁につかまる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "hipR",
+      "turn": -84,
+      "tilt": 84,
+      "distance": 6.0
+     },
+     "pose": {
+      "hipR": {
+       "flex": -6
+      },
+      "kneeR": {
+       "flex": 128
+      },
+      "shoulderR": {
+       "flex": -42,
+       "abd": 0,
+       "rot": -10
+      },
+      "elbowR": {
+       "flex": 26,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "かかとをお尻へ近づける"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        0,
+        0.6,
+        -1
+       ],
+       "who": "self"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-pelvic-tilt": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 76,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 52
+      },
+      "kneeL": {
+       "flex": 100
+      },
+      "hipR": {
+       "flex": 52
+      },
+      "kneeR": {
+       "flex": 100
+      }
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 76,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 44
+      },
+      "kneeL": {
+       "flex": 100
+      },
+      "hipR": {
+       "flex": 44
+      },
+      "kneeR": {
+       "flex": 100
+      },
+      "pelvis": {
+       "flex": -9
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "腰を床へ押しつける"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "waist",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 76,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 52
+      },
+      "kneeL": {
+       "flex": 100
+      },
+      "hipR": {
+       "flex": 52
+      },
+      "kneeR": {
+       "flex": 100
+      }
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "ゆっくり離す"
+      }
+     ],
+     "swing": {
+      "pelvis": {
+       "flex": -7
+      },
+      "hipL": {
+       "flex": -7
+      },
+      "hipR": {
+       "flex": -7
+      }
+     }
+    }
+   ]
+  },
+  "ex-draw-in": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 76,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 52
+      },
+      "kneeL": {
+       "flex": 100
+      },
+      "hipR": {
+       "flex": 52
+      },
+      "kneeR": {
+       "flex": 100
+      }
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 76,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 52
+      },
+      "kneeL": {
+       "flex": 100
+      },
+      "hipR": {
+       "flex": 52
+      },
+      "kneeR": {
+       "flex": 100
+      }
+     },
+     "hands": [
+      {
+       "at": "groinR",
+       "who": "self",
+       "text": "下腹を軽く引き込む"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 76,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 52
+      },
+      "kneeL": {
+       "flex": 100
+      },
+      "hipR": {
+       "flex": 52
+      },
+      "kneeR": {
+       "flex": 100
+      }
+     },
+     "hands": [
+      {
+       "at": "chin",
+       "who": "self",
+       "text": "息を続けたまま保つ"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-bridge": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "supine",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 76,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 52
+      },
+      "kneeL": {
+       "flex": 100
+      },
+      "hipR": {
+       "flex": 52
+      },
+      "kneeR": {
+       "flex": 100
+      }
+     }
+    },
+    {
+     "step": 1,
+     "posture": "supine",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 76,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 52
+      },
+      "kneeL": {
+       "flex": 100
+      },
+      "hipR": {
+       "flex": 52
+      },
+      "kneeR": {
+       "flex": 100
+      }
+     },
+     "hands": [
+      {
+       "at": "groinR",
+       "who": "self",
+       "text": "お腹とお尻に力を入れる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "supine",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 76,
+      "distance": 5.0
+     },
+     "pose": {
+      "body": {
+       "lift": 0.35
+      },
+      "pelvis": {
+       "flex": -20
+      },
+      "neck": {
+       "flex": 14
+      },
+      "hipL": {
+       "flex": 5
+      },
+      "hipR": {
+       "flex": 5
+      },
+      "kneeL": {
+       "flex": 77
+      },
+      "kneeR": {
+       "flex": 77
+      },
+      "shoulderR": {
+       "flex": -18,
+       "abd": 6,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": -18,
+       "abd": 6,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "buttockR",
+       "who": "self",
+       "text": "背骨を下から順に離す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "buttockR",
+       "dir": [
+        0,
+        1,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "posture": "supine",
+     "view": {
+      "at": "waist",
+      "turn": -80,
+      "tilt": 76,
+      "distance": 5.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 52
+      },
+      "kneeL": {
+       "flex": 100
+      },
+      "hipR": {
+       "flex": 52
+      },
+      "kneeR": {
+       "flex": 100
+      }
+     },
+     "hands": [
+      {
+       "at": "buttockR",
+       "who": "self",
+       "text": "ゆっくり下ろす"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "buttockR",
+       "dir": [
+        0,
+        -1,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-one-leg": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 16,
+      "tilt": 84,
+      "distance": 7.0
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "つかまれる物のそばで"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 16,
+      "tilt": 84,
+      "distance": 7.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 24
+      },
+      "kneeL": {
+       "flex": 50
+      }
+     },
+     "hands": [
+      {
+       "at": "heelL",
+       "who": "self",
+       "text": "床につかない程度に上げる"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 16,
+      "tilt": 84,
+      "distance": 7.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 24
+      },
+      "kneeL": {
+       "flex": 50
+      }
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "self",
+       "text": "支えが要れば手をつく"
+      }
+     ],
+     "swing": {
+      "lumbar": {
+       "side": 2
+      }
+     }
+    }
+   ]
+  },
+  "ex-tandem": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "kneeR",
+      "turn": -62,
+      "tilt": 78,
+      "distance": 6.0
+     },
+     "hands": [
+      {
+       "at": "waist",
+       "who": "self",
+       "text": "壁のそばに立つ"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "kneeR",
+      "turn": -62,
+      "tilt": 78,
+      "distance": 6.0
+     },
+     "pose": {
+      "hipR": {
+       "flex": 15,
+       "abd": -8
+      },
+      "hipL": {
+       "flex": -13,
+       "abd": -7
+      },
+      "ankleL": {
+       "flex": 12
+      },
+      "ankleR": {
+       "flex": -14
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "かかとを、つま先の前につける"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "posture": "stand",
+     "view": {
+      "at": "kneeR",
+      "turn": -62,
+      "tilt": 78,
+      "distance": 6.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 15,
+       "abd": -8
+      },
+      "hipR": {
+       "flex": -13,
+       "abd": -7
+      },
+      "ankleR": {
+       "flex": 12
+      },
+      "ankleL": {
+       "flex": -14
+      }
+     },
+     "hands": [
+      {
+       "at": "heelL",
+       "who": "self",
+       "text": "同じように進む"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-side-step": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 7.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 14.280000000000001
+      },
+      "hipR": {
+       "flex": 14.280000000000001
+      },
+      "kneeL": {
+       "flex": 17.08
+      },
+      "kneeR": {
+       "flex": 17.08
+      },
+      "ankleL": {
+       "flex": 8.12
+      },
+      "ankleR": {
+       "flex": 8.12
+      },
+      "pelvis": {
+       "flex": 5.32
+      },
+      "body": {
+       "lift": -0.017
+      },
+      "shoulderR": {
+       "flex": 12.6,
+       "abd": 2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 12.6,
+       "abd": 2,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     }
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 7.0
+     },
+     "pose": {
+      "hipL": {
+       "flex": 14.3,
+       "abd": 4
+      },
+      "hipR": {
+       "flex": 14.3,
+       "abd": 18
+      },
+      "kneeL": {
+       "flex": 17.08
+      },
+      "kneeR": {
+       "flex": 17.08
+      },
+      "ankleL": {
+       "flex": 8.12
+      },
+      "ankleR": {
+       "flex": 8.12
+      },
+      "pelvis": {
+       "flex": 5.32
+      },
+      "body": {
+       "lift": -0.017
+      },
+      "shoulderR": {
+       "flex": 12.6,
+       "abd": 2,
+       "rot": 0
+      },
+      "elbowR": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristR": {
+       "flex": 0
+      },
+      "shoulderL": {
+       "flex": 12.6,
+       "abd": 2,
+       "rot": 0
+      },
+      "elbowL": {
+       "flex": 0,
+       "rot": 0
+      },
+      "wristL": {
+       "flex": 0
+      }
+     },
+     "hands": [
+      {
+       "at": "heelR",
+       "who": "self",
+       "text": "片足を横へ出す"
+      }
+     ],
+     "arrows": [
+      {
+       "at": "heelR",
+       "dir": [
+        -1,
+        0,
+        0
+       ],
+       "who": "self"
+      }
+     ]
+    }
+   ]
+  },
+  "ex-weight-shift": {
+   "side": "R",
+   "frames": [
+    {
+     "step": 0,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 7.0
+     },
+     "hands": [
+      {
+       "at": "middle-fingerR",
+       "who": "self",
+       "text": "動かない台につかまる"
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": 0,
+      "tilt": 84,
+      "distance": 7.0
+     },
+     "hands": [
+      {
+       "at": "iliacR",
+       "who": "self",
+       "text": "体重を左右へ移す"
+      }
+     ],
+     "swing": {
+      "pelvis": {
+       "side": 4
+      },
+      "hipL": {
+       "abd": -4
+      },
+      "hipR": {
+       "abd": 4
+      }
+     }
+    },
+    {
+     "step": 2,
+     "posture": "stand",
+     "view": {
+      "at": "pelvis",
+      "turn": -80,
+      "tilt": 84,
+      "distance": 7.0
+     },
+     "hands": [
+      {
+       "at": "iliacR",
+       "who": "self",
+       "text": "前後へも移す"
+      }
+     ],
+     "swing": {
+      "ankleL": {
+       "flex": 5
+      },
+      "ankleR": {
+       "flex": 5
+      }
+     }
     }
    ]
   }

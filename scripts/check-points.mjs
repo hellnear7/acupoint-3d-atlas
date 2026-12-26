@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { TIERS, tiersOf } from '../js/core/points.js';
+import { checkSources } from './check-common.mjs';
 
 const load = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 /** WHO 標準の、経脈ごとの数。 */
@@ -45,7 +46,8 @@ export function checkPoints(data) {
   const count = g => P.filter(p => p.groups.some(x => x === g || x.startsWith(`${g}(`))).length;
   for (const [g, n] of Object.entries(GROUPS)) bad(count(g) === n, `${g}: ${count(g)} 穴（正しくは ${n} 穴）`);
   for (const [m, n] of Object.entries(COUNTS)) if (n && m !== 'GV' && m !== 'CV') for (const k of ['井穴', '滎穴', '兪穴', '経穴', '合穴']) bad(P.filter(p => p.meridian === m && p.groups.includes(`五兪穴(${k})`)).length === 1, `${m}: ${k}が 1 つでない`);
-  for (const s of data.sources) bad(used.has(s.id) && /^https?:\/\//.test(s.url) && s.title && s.kind && s.read, `出典 ${s.id}: 使っていないか、題名・URL・確かめ方のどれかが無い`);
+  checkSources(data.sources, bad);
+  for (const s of data.sources) bad(used.has(s.id), `出典 ${s.id}: 使っていない`);
   const tiers = Object.fromEntries(TIERS.map(t => [t.name, P.filter(p => tiersOf(p).includes(t.id)).length]));
   return { problems, tiers, depth: P.filter(p => p.depths?.length).length };
 }

@@ -11,6 +11,15 @@ export function saveView(storage, { tiers }) {
   try { storage.setItem(VIEW_KEY, JSON.stringify({ tiers: [...tiers] })); return true; } catch { return false; }
 }
 
+/** 科目の問題の結果。問題の ID から、最後に解いたときの結果（1 が正解、0 がまちがい）を引く。 */
+const STUDY_KEY = 'acupoint_3d_atlas_study';
+export function loadStudy(storage) {
+  try { return { answers: Object.fromEntries(Object.entries(JSON.parse(storage.getItem(STUDY_KEY))?.answers ?? {}).filter(([, v]) => v === 0 || v === 1)) }; } catch { return { answers: {} }; }
+}
+export function saveStudy(storage, { answers }) {
+  try { storage.setItem(STUDY_KEY, JSON.stringify({ answers })); return true; } catch { return false; }
+}
+
 const isRecord = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 export function loadSaved(storage) {

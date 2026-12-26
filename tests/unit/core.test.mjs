@@ -17,6 +17,7 @@ test('検索はカタカナ・全角・大文字・空白の違いを無視す�
   assert.equal(normalize('第10胸椎'), '第十胸椎');
   assert.equal(normalize('第１２胸椎'), '第十二胸椎');
   assert.equal(normalize('鼠径靭帯'), '鼡径靱帯');
+  assert.equal(normalize('列缺 懸鐘 攢竹'), '列欠 懸鍾 攅竹');
   assert.equal(normalize('大臀筋 頸椎 彎曲'), '大殿筋 頚椎 弯曲');
   assert.ok(matches('ソウボウキン', '僧帽筋 そうぼうきん'));
   assert.ok(matches('', 'なんでも'));

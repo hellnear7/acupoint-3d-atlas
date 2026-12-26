@@ -6,9 +6,8 @@ export class Kana {
     const keys = [...this.terms.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     this.pattern = keys.length ? new RegExp(`(${keys.join('|')})`) : null;
   }
-  /** [{ text, kana }] に分ける。同じ名前には最初の 1 回だけよみがなを付ける。 */
-  split(text) {
-    const seen = new Set();
+  /** [{ text, kana }] に分ける。同じ名前には最初の 1 回だけよみがなを付ける。seen を渡すと、いくつかの文章を通して 1 回だけにする。 */
+  split(text, seen = new Set()) {
     const parts = this.pattern ? text.split(this.pattern) : [text];
     return parts.filter(Boolean).map(t => {
       const kana = this.terms.get(t);

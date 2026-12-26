@@ -199,6 +199,7 @@ test('フローチャートの言葉: 受診とまとめへの道は箱の中の
   assert.deepEqual(of('place'), ['線 骨の出っ張り → sij-cluster', '線 それ以外 → centralization']);
   assert.deepEqual(of('palpation'), ['線 どの結果でも（お尻のとき） → piriformis-late', '行 どの結果でも（ほかのとき） → summary']);
   assert.deepEqual(of('hip-late'), ['線 どの結果でも → summary']);
+  assert.ok(of('slump').some(x => /（歩くと症状が出るとき） → neuro$/.test(x)), of('slump').join(' / '));
 });
 
 test('動きの再生: 進む・止める・1 コマずつ・最後で止まる', () => {
@@ -272,7 +273,13 @@ test('関節の曲がる向き: 股関節は前へ、膝は後ろへ、開く向
   // 腕は、骨の軸のひねり（最後に書いた回転）が先に効く
   assert.deepEqual(turns('shoulderL', { abd: 90, rot: -90 }).map(([a]) => a), ['y', 'x', 'z', 'y']);
   assert.ok(turns('shoulderL', { rot: 30 }).at(-1)[1] < 0);
+  // 横へ上げた腕を前へ寄せる・手のひらを下へ向ける・手首を小指の側へ曲げる向き。左右で反対になる
+  for (const [joint, pose, axis, left] of [['shoulder', { front: 30 }, 'y', -1], ['elbow', { rot: 90 }, 'y', 1], ['wrist', { dev: 20 }, 'z', 1], ['knee', { abd: 5 }, 'z', 1], ['knee', { rot: 20 }, 'y', -1]]) {
+    assert.equal(Math.sign(angle(`${joint}L`, pose, axis)), left, joint);
+    assert.equal(Math.sign(angle(`${joint}R`, pose, axis)), -left, joint);
+  }
   assert.deepEqual(mixPose({ hipR: { flex: 0 } }, { hipR: { flex: 40 } }, 0.5), { hipR: { flex: 20 } });
+  assert.deepEqual(mixPose({ kneeR: { slide: 0 } }, { kneeR: { slide: 0.04 } }, 0.5), { kneeR: { slide: 0.02 } });
   const j = expandPairs(rig.joints);
   assert.deepEqual([j.kneeL.parent, j.kneeR.parent, j.hipL.parent], ['hipL', 'hipR', 'pelvis']);
   assert.equal(j.kneeL.at[0], -j.kneeR.at[0]);
@@ -282,5 +289,18 @@ test('体のどの点も、付いて動く関節の重みの合計が 1 にな�
   for (let x = -0.7; x <= 0.7; x += 0.05) for (let y = -1.7; y <= 1.7; y += 0.05) for (const z of [0, 0.17, 0.22]) {
     const sum = Object.values(weightsAt(x, y, z)).reduce((a, b) => a + b, 0);
     assert.ok(Math.abs(sum - 1) < 0.01, `${x.toFixed(2)}, ${y.toFixed(2)}: ${sum}`);
+  }
+});
+
+test('垂らした腕と胴の境目を、皮膚のすき間で分ける', () => {
+  const arm = x => Object.entries(weightsAt(x, -0.3)).filter(([j]) => /^(shoulder|elbow|wrist)/.test(j)).reduce((n, [, w]) => n + w, 0);
+  assert.equal(arm(0.4), 0);
+  assert.equal(arm(0.44), 1);
+});
+
+test('動きのデータに書いた関節の角度は、どれも体を動かす', () => {
+  for (const [id, a] of Object.entries(animations)) for (const f of a.frames) for (const [joint, angles] of Object.entries({ ...f.pose, ...f.swing })) for (const [k, v] of Object.entries(angles)) {
+    if (!v || k === 'slide' || k === 'lift') continue;
+    assert.ok(turns(joint, { [k]: v }).some(([, r]) => Math.abs(r) > 1e-6), `${id}: ${joint} の ${k} は使われていない`);
   }
 });

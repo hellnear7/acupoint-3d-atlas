@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { TestLibrary } from '../js/core/tests.js';
+import { checkMotion, checkSources } from './check-common.mjs';
 import { DECIDE, loadContext, loadSymptoms } from './check-symptoms.mjs';
 
 const load = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -25,7 +26,8 @@ export function checkTests({ index, files }, symptoms, { rig, animations }) {
   }
   for (const f of files) {
     const own = new Set(f.sources.map(s => s.id));
-    for (const x of [...f.tests, ...f.redflags]) for (const s of x.sources) bad(own.has(s), `${x.id}: 出典 ${s} が無い`);
+    checkSources(f.sources, bad);
+    for (const x of [...f.tests, ...f.redflags]) for (const s of [...x.sources, ...(x.explain?.sources ?? [])]) bad(own.has(s), `${x.id}: 出典 ${s} が無い`);
     for (const r of f.redflags) bad(r.signs.length && r.urgency && r.sources.length && r.regions.every(x => index.regions.some(y => y.id === x)), `${r.id}: 受診をすすめるサインの、中身・急ぐ度合い・出典・部位のどれかが無い`);
   }
   for (const t of library.tests) {
@@ -34,11 +36,9 @@ export function checkTests({ index, files }, symptoms, { rig, animations }) {
     bad(Array.isArray(t.unverified), `${t.id}: 未確認の欄が無い`);
     bad(t.explain?.mechanism.length >= 2 && t.explain.positive.shows && t.explain.positive.limits.length > 0, `${t.id}: なぜ分かるかの解説が欠けている`);
     for (const id of t.targets) bad(rig.targets[id], `${t.id}: 強調する場所 ${id} が無い`);
-    const a = animations[t.animation];
-    if (!a) { problems.push(`${t.id}: 動きが無い`); continue; }
-    t.steps.forEach((_, i) => bad(a.frames.some(f => f.step === i), `${t.id}: 手順 ${i + 1} の動きが無い`));
-    for (const f of a.frames) bad(f.step < t.steps.length && rig.postures[f.posture], `${t.id}: 手順か姿勢の指定が正しくない`);
+    checkMotion(t.id, t.steps, animations[t.animation], rig, bad);
   }
+  for (const r of index.regions) bad(!library.in(r.id).length || library.flagsFor(r.id).length, `${r.name}: 受診をすすめるサインが無い`);
   for (const s of JSON.stringify(files.map(f => [f.tests, f.redflags])).match(/[^"。]+/g)) bad(!DECIDE.test(s), `決めつける言い方: ${s}`);
   return { problems, library };
 }

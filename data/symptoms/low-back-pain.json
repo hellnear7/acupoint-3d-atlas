@@ -4073,5 +4073,6 @@
  "care": {
   "id": "low-back-pain",
   "undetermined": "general"
- }
+ },
+ "region": "back"
 }
