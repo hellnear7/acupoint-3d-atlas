@@ -8,8 +8,8 @@ import { MeridianLines } from './viewer/meridians.js';
 import { Labels } from './viewer/labels.js';
 import { Anatomy, PointLinks } from './core/anatomy.js';
 import { Kana } from './core/kana.js';
-import { emptyFilter } from './core/points.js';
-import { loadSaved, save } from './core/storage.js';
+import { emptyFilter, TIERS } from './core/points.js';
+import { loadSaved, save, loadView, saveView } from './core/storage.js';
 import { organColor } from './features/organs.js';
 import { createPoints } from './features/points.js';
 import { createAnatomy } from './features/anatomy.js';
@@ -64,7 +64,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
     anatomy, links: new PointLinks(acupoints.acupoints, anatomy), manifest, sources: anatomyData.sources,
   };
   const saved = loadSaved(localStorage);
-  const shared = { favorites: new Set(saved.favorites), notes: saved.notes, filter: emptyFilter(), lines: new Set(meridians.map(m => m.id)) };
+  const shared = { favorites: new Set(saved.favorites), notes: saved.notes, filter: emptyFilter(), tiers: new Set((loadView(localStorage).tiers ?? ['practical']).filter(t => TIERS.some(x => x.id === t))), lines: new Set(meridians.map(m => m.id)) };
 
   const app = $('app');
   const stage = new Stage($('view'));
@@ -136,6 +136,8 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
       if (location.hash === `#/${path}`) return route();
       if (swap) { history.replaceState(null, '', `#/${path}`); route(); } else location.hash = `#/${path}`;
     },
+    /** ツボの分け方のオンオフ。ツボの画面・図鑑・クイズで同じ設定を使う。 */
+    toggleTier(id) { if (!shared.tiers.delete(id)) shared.tiers.add(id); saveView(localStorage, shared); },
     persist() {
       status.show('save', !save(localStorage, shared) && h('span', {}, 'この端末に保存できませんでした。ブラウザの保存容量か設定を確かめてください'), 6000);
     },

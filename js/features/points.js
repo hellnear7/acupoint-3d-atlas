@@ -1,7 +1,8 @@
 // ツボ: 検索・絞り込み・経絡・詳細。
 import { h, icon, ruby, replace } from '../ui/dom.js';
+import { tierSwitch } from '../ui/tiers.js';
 import { makeDisplay } from '../ui/display.js';
-import { emptyFilter, filterPoints, isFiltering, relatedEffects } from '../core/points.js';
+import { emptyFilter, filterPoints, isFiltering, relatedEffects, TIERS, tiersOf, inTiers } from '../core/points.js';
 import { createTour } from './tour.js';
 
 const EVIDENCE_TAG = { 臨床研究多: 'ok', '基礎・一部臨床': 'info', '伝統・経験中心': '' };
@@ -26,7 +27,8 @@ export function createPoints(ctx) {
     onEnd() { renderTour(); refresh3d(); },
   });
 
-  const result = () => filterPoints(data.points, filter, { meridianById: data.meridianById, favorites: shared.favorites });
+  const result = () => filterPoints(data.points, filter, { meridianById: data.meridianById, favorites: shared.favorites, tiers: shared.tiers });
+  const isOn = p => inTiers(p, shared.tiers);
   const meridianOn = id => !filter.meridians || filter.meridians.has(id);
 
   // ---------- 一覧 ----------
@@ -58,9 +60,12 @@ export function createPoints(ctx) {
     refs.cross = h('div');
     refs.list = h('div', { id: 'point-list' });
     refs.head.append(h('div', { class: 'row between' }, refs.count, h('div', { class: 'row' }, refs.favorites, refs.filterButton)), refs.active, refs.related);
-    replace(refs.body, refs.filters, refs.cross, refs.list, credits());
+    refs.tiers = h('div');
+    replace(refs.body, refs.filters, refs.tiers, refs.cross, refs.list, credits());
+    renderTiers();
     renderFilters();
   }
+  function renderTiers() { replace(refs.tiers, tierSwitch({ points: data.points, tiers: shared.tiers, onToggle: id => { ctx.toggleTier(id); renderTiers(); update(); refs.tiers.querySelector(`[data-tier="${id}"]`).focus(); } })); }
 
   function openFilters(on) {
     filterOpen = on;
@@ -124,8 +129,8 @@ export function createPoints(ctx) {
   }
   function update() {
     if (refs.list) {
-      const points = result();
-      replace(refs.count, h('b', {}, String(points.length)), ` / ${data.points.length} 穴`);
+      const points = result(), off = points.filter(p => !isOn(p)).length;
+      replace(refs.count, h('b', {}, String(points.length)), ` / ${data.points.length} 穴`, off > 0 && h('span', { class: 'muted', id: 'off-count' }, `（オフの分け方から ${off} 穴）`));
       refs.clear.hidden = !filter.search;
       refs.done.textContent = `${points.length} 穴を見る`;
       const hits = filter.search.trim() ? ['muscle', 'bone'].map(k => [k, data.anatomy.search(k, filter.search).length]).filter(([, n]) => n) : [];
@@ -136,7 +141,7 @@ export function createPoints(ctx) {
     refresh3d();
   }
   const row = p => h('a', { class: 'item', href: `#/points/${p.code}`, dataset: { code: p.code }, 'aria-current': String(p.code === selected), style: { '--c': data.meridianById.get(p.meridian).color } },
-    h('span', { class: 'bar' }), h('span', {}, h('span', { class: 'name' }, ruby(p.name, p.kana)), h('span', { class: 'sub' }, p.effects.join('／'))),
+    h('span', { class: 'bar' }), h('span', {}, h('span', { class: 'name' }, ruby(p.name, p.kana)), h('span', { class: 'sub' }, !isOn(p) && h('span', { class: 'tag' }, 'オフ'), p.effects.join('／'))),
     h('span', { class: 'code' }, shared.favorites.has(p.code) && '★ ', p.code));
 
   // ---------- 経絡 ----------
@@ -211,7 +216,7 @@ export function createPoints(ctx) {
   function showPoint() {
     const p = data.pointByCode.get(selected);
     const m = data.meridianById.get(p.meridian);
-    const same = pointsOf(p.meridian), at = same.indexOf(p);
+    const same = pointsOf(p.meridian).filter(q => q === p || isOn(q)), at = same.indexOf(p);
     const { muscles, bone } = data.links.forPoint(p.code);
     const link = i => h('a', { class: 'chip', href: `#/anatomy/${i.key}` }, ruby(i.ja, i.kana), icon('next'));
     const neighbor = (d, ic) => { const q = same[at + d]; return q ? h('a', { class: 'btn', href: `#/points/${q.code}` }, d < 0 && icon(ic), h('span', {}, ruby(q.name, q.kana), ` ${q.code}`), d > 0 && icon(ic)) : h('span'); };
@@ -221,6 +226,7 @@ export function createPoints(ctx) {
         [h('button', { type: 'button', class: 'btn quiet icon-only', id: 'btn-zoom', 'aria-label': 'さらに寄る', title: 'さらに寄る', onclick: () => markers.focus(p.code, true) }, icon('zoom')),
           h('button', { type: 'button', class: 'btn quiet icon-only', id: 'btn-favorite', 'aria-pressed': String(shared.favorites.has(p.code)), 'aria-label': 'お気に入り', title: 'お気に入り', onclick: () => toggleFavorite(p.code) }, icon('star')), closeButton()]),
       h('div', { class: 'detail-body' },
+        h('div', { class: 'chips', id: 'point-tiers' }, tiersOf(p).map(t => h('span', { class: 'tag info' }, TIERS.find(x => x.id === t).name))),
         p.groups.length > 0 && h('div', { class: 'chips' }, p.groups.map(g => h('span', { class: 'tag' }, ruby(g, data.groupKana[g])))),
         sec('場所', h('p', { dataset: { field: 'location' } }, p.location)),
         sec('刺す深さの目安', h('p', { dataset: { field: 'depth' } }, p.depth), p.caution && h('p', { class: 'note warn', style: { 'margin-top': '6px' } }, h('b', {}, '注意: '), p.caution)),
@@ -242,7 +248,7 @@ export function createPoints(ctx) {
         h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', id: 'btn-solo', 'aria-pressed': String(isSolo(m.id)), onclick: () => { toggleSolo(m.id); showMeridian(); } }, isSolo(m.id) ? 'ほかの経絡も出す' : 'この経絡だけを出す')),
         sec('始まり', h('p', { dataset: { field: 'origin' } }, m.origin)), sec('終わり', h('p', { dataset: { field: 'termination' } }, m.termination)),
         sec('働き', h('p', { dataset: { field: 'role' } }, m.role)), m.next && sec('次につながる経絡', h('p', { dataset: { field: 'next' } }, m.next)),
-        sec('収録しているツボ', h('div', { class: 'chips' }, pointsOf(m.id).map(p => h('a', { class: 'chip', href: `#/points/${p.code}` }, ruby(p.name, p.kana)))))));
+        sec('収録しているツボ', h('div', { class: 'chips' }, pointsOf(m.id).map(p => h('a', { class: `chip${isOn(p) ? '' : ' faint'}`, href: `#/points/${p.code}` }, ruby(p.name, p.kana)))))));
   }
 
   function credits() {
@@ -257,7 +263,7 @@ export function createPoints(ctx) {
     if (!active) return;
     // ツアー中と経絡を選んでいる間は、その経絡だけを濃く出す。利用者の絞り込みは書き換えない
     const only = tour.current ?? meridian;
-    const points = tour.current ? pointsOf(tour.current) : result();
+    const points = tour.current ? pointsOf(tour.current).filter(isOn) : result();
     shown = new Set(points.map(p => p.code));
     if (selected) shown.add(selected);
     markers.show(shown);

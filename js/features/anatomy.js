@@ -2,6 +2,7 @@
 import { h, icon, ruby, replace } from '../ui/dom.js';
 import { makeDisplay } from '../ui/display.js';
 import { focusItem, defaultSide } from '../ui/focus.js';
+import { inTiers } from '../core/points.js';
 
 const KINDS = { muscle: '筋肉', bone: '骨' };
 const CATEGORY = { connective: '腱・筋膜', tooth: '歯', cavity: '空洞' };
@@ -95,11 +96,11 @@ export function createAnatomy(ctx) {
     return parents.length > 0 && section('まとまり', parents.map(chip));
   }
   function nearPoints(i) {
-    const near = links.forItem(i);
-    return h('section', {}, h('h3', {}, '近くのツボ', h('span', { class: 'muted' }, `（収録 ${data.points.length} 穴から）`)),
+    const all = links.forItem(i), near = all.filter(p => inTiers(p, shared.tiers)), off = all.length - near.length;
+    return h('section', {}, h('h3', {}, '近くのツボ', h('span', { class: 'muted' }, off > 0 ? `（ほかに、オフの分け方のツボが ${off} 穴）` : '')),
       near.length ? [h('div', { class: 'chips' }, near.map(p => h('a', { class: 'chip', href: `#/points/${p.code}` }, ruby(p.name, p.kana), h('span', { class: 'muted' }, p.code)))),
         h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', id: 'btn-points', 'aria-pressed': String(showPoints), onclick: () => { showPoints = !showPoints; showItem(); refresh3d(); } }, showPoints ? '3D のツボを消す' : '3D にツボを重ねる'))]
-        : h('p', { class: 'muted' }, '収録しているツボの中には、ありません。'));
+        : h('p', { class: 'muted' }, off > 0 ? 'オンにしている分け方の中には、ありません。' : 'ありません。'));
   }
   function source(i) {
     if (i.how === 'none') return null;
@@ -114,7 +115,7 @@ export function createAnatomy(ctx) {
     const names = [...hidden.muscle.keys(), ...hidden.bone.keys()];
     layers.hide([...hidden.muscle.values(), ...hidden.bone.values()].flat());
     ui.status.show('hidden', names.length > 0 && [h('span', {}, names.length === 1 ? `${names[0]}を隠しています` : `${names.length} 件を隠しています`), h('button', { type: 'button', id: 'btn-unhide', onclick: () => { hidden.muscle.clear(); hidden.bone.clear(); refresh3d(); } }, names.length === 1 ? '戻す' : 'すべて戻す')]);
-    const near = selected && showPoints ? links.forItem(selected) : [];
+    const near = selected && showPoints ? links.forItem(selected).filter(p => inTiers(p, shared.tiers)) : [];
     markers.group.visible = near.length > 0;
     markers.show(new Set(near.map(p => p.code)));
     for (const p of data.points) labels.set(`point:${p.code}`, { show: near.includes(p), priority: 5 });

@@ -2,6 +2,15 @@
 export const STORAGE_KEY = 'acupoint_3d_atlas_v2';
 const OLD_KEYS = ['acupoint_3d_atlas_v1'];
 
+/** 見え方の設定。記録（お気に入りとメモ）とは分けて置く。 */
+const VIEW_KEY = 'acupoint_3d_atlas_view';
+export function loadView(storage) {
+  try { const v = JSON.parse(storage.getItem(VIEW_KEY)); return { tiers: Array.isArray(v?.tiers) ? v.tiers : null }; } catch { return { tiers: null }; }
+}
+export function saveView(storage, { tiers }) {
+  try { storage.setItem(VIEW_KEY, JSON.stringify({ tiers: [...tiers] })); return true; } catch { return false; }
+}
+
 const isRecord = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 export function loadSaved(storage) {

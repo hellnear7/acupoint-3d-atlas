@@ -3,7 +3,8 @@ import { h, icon, ruby, replace } from '../ui/dom.js';
 import { makeDisplay } from '../ui/display.js';
 import { focusItem, defaultSide } from '../ui/focus.js';
 import { QuizGame } from '../core/quiz.js';
-import { filterPoints, isFiltering } from '../core/points.js';
+import { filterPoints, isFiltering, inTiers } from '../core/points.js';
+import { tierSwitch } from '../ui/tiers.js';
 
 const SUBJECTS = { points: 'ツボ', muscle: '筋肉', bone: '骨' };
 const UNIT = { points: '穴', muscle: '件', bone: '件' };
@@ -22,11 +23,12 @@ export function createQuiz(ctx) {
   const asItem = i => ({ id: i.key, label: i.ja, near: i.region, ja: i.ja, kana: i.kana, en: i.en, item: i, parts: i.parts });
   function range() {
     const { subject, region, useFilter } = setup;
-    const all = subject === 'points' ? data.points.map(asPoint) : data.anatomy.quizItems(subject).map(asItem);
+    const all = subject === 'points' ? data.points.filter(p => inTiers(p, shared.tiers)).map(asPoint) : data.anatomy.quizItems(subject).map(asItem);
     const filtered = subject === 'points' && useFilter && isFiltering(shared.filter);
     const items = subject !== 'points' ? data.anatomy.quizItems(subject, region).map(asItem)
-      : filtered ? filterPoints(data.points, shared.filter, { meridianById: data.meridianById, favorites: shared.favorites }).map(asPoint) : all;
+      : filtered ? filterPoints(data.points, shared.filter, { meridianById: data.meridianById, favorites: shared.favorites, tiers: shared.tiers }).map(asPoint) : all;
     const unit = UNIT[subject];
+    if (!all.length) return { items: [], others: [], text: '出すツボがすべてオフになっています。どれかをオンにしてください' };
     if (!items.length) return { items: all, others: [], text: `絞り込んだツボが無いため、全 ${all.length} ${unit}から出します` };
     const from = filtered ? 'ツボの画面で絞り込んだ' : region ? '選んだ範囲の' : '全';
     return { items, others: all.filter(a => !items.some(i => i.id === a.id)), text: `${from} ${items.length} ${unit}から出します` };
@@ -45,9 +47,10 @@ export function createQuiz(ctx) {
         seg('答え方', 'way', [['name', '光った所の名前を選ぶ'], ['place', '3D で場所を押す']], setup.way, v => { setup.way = v; }),
         h('section', {}, h('h2', {}, '範囲'),
           regions.length > 0 && h('div', { class: 'chips', style: { 'margin-top': '6px' } }, [[null, 'すべて'], ...regions.map(x => [x.id, x.ja])].map(([v, l]) => h('button', { type: 'button', class: 'chip', dataset: { region: v ?? 'all' }, 'aria-pressed': String(setup.region === v), onclick: () => { setup.region = v; renderSetup(); } }, l))),
+          setup.subject === 'points' && tierSwitch({ points: data.points, tiers: shared.tiers, onToggle: id => { ctx.toggleTier(id); renderSetup(); show(); } }),
           setup.subject === 'points' && isFiltering(shared.filter) && h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'quiz-use-filter', checked: setup.useFilter, onchange: e => { setup.useFilter = e.target.checked; renderSetup(); } }), 'ツボの画面の絞り込みを使う')),
         h('div', { class: 'sticky-actions' }, h('p', { class: 'muted', id: 'quiz-range' }, r.text),
-          h('button', { type: 'button', class: 'btn primary', id: 'btn-quiz-start', onclick: () => begin(r) }, 'はじめる'))));
+          h('button', { type: 'button', class: 'btn primary', id: 'btn-quiz-start', disabled: !r.items.length, onclick: () => begin(r) }, 'はじめる'))));
   }
 
   // ---------- 進行 ----------

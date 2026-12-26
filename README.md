@@ -74,7 +74,7 @@ _headers             Cloudflare Pages 用のキャッシュ設定
 
 本リポジトリの `models/*.glb` および `data/meridians.json` / `data/acupoints.json` の 3D 座標データは、以下のオープンソースデータセットを改変（Draco 圧縮・座標変換・サンプリング）して利用しています。これらは **Creative Commons Attribution-ShareAlike** の条件のもとで公開されています。
 
-- **Acu361** (`v1.0.1`): <https://github.com/Elwyn921/Acu361>
+- **Acu361** (`v1.0.2`、3D モデルは v1.0.1 と同じ): <https://github.com/Elwyn921/Acu361>
   - Data (`points.json`, `meridians.json`, `data/body/*.glb`): **CC BY-SA 4.0**
   - Code: MIT
 - **"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"**: Gauthier Kervyn, Marcin Zielinski and contributors — <https://github.com/Z-Anatomy/Models-of-human-anatomy>

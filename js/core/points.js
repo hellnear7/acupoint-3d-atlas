@@ -1,6 +1,19 @@
 // ツボの絞り込み。画面を知らない純粋な関数。
 import { normalize } from './text.js';
 
+/**
+ * ツボの分け方。1 つのツボが「実務」と「試験・教育」の両方に入ることがある。
+ * どれに入るかの決まりと出典は docs/points.md。試験の範囲は 361 穴すべてで、「そのほか」も出題される。
+ */
+export const TIERS = [
+  { id: 'practical', name: '実務でよく使う' },
+  { id: 'study', name: '試験・教育で重視' },
+  { id: 'rest', name: 'そのほか' },
+];
+export const tiersOf = p => (p.practical || p.study ? ['practical', 'study'].filter(t => p[t]) : ['rest']);
+/** 出す設定になっているか。入っている分け方のどれか 1 つでもオンなら出す。 */
+export const inTiers = (p, tiers) => tiersOf(p).some(t => tiers.has(t));
+
 export const emptyFilter = () => ({
   search: '', effects: new Set(), effectLogic: 'OR', groups: new Set(), regions: new Set(), evidence: new Set(),
   meridians: null, favoritesOnly: false,
@@ -11,10 +24,14 @@ export function isFiltering(f) {
     f.evidence.size > 0 || f.favoritesOnly || f.meridians !== null;
 }
 
-/** meridians が null のときは全経絡が対象。 */
-export function filterPoints(points, f, { meridianById, favorites }) {
-  const q = normalize(f.search);
+/** 名指しで探しているか。このときは、分け方のオンオフで消しているツボも出す。 */
+export const isNaming = f => f.search.trim() !== '' || f.groups.size > 0 || f.favoritesOnly;
+
+/** meridians が null のときは全経絡が対象。tiers は出す分け方で、渡さなければすべて。 */
+export function filterPoints(points, f, { meridianById, favorites, tiers = null }) {
+  const q = normalize(f.search), narrow = tiers && !isNaming(f);
   return points.filter(p => {
+    if (narrow && !inTiers(p, tiers)) return false;
     if (f.meridians && !f.meridians.has(p.meridian)) return false;
     if (f.favoritesOnly && !favorites.has(p.code)) return false;
     if (f.regions.size && !f.regions.has(p.region)) return false;

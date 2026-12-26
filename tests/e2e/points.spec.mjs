@@ -7,6 +7,9 @@ const golden = JSON.parse(readFileSync(new URL('./golden-filters.json', import.m
 const POINTS = load('acupoints.json').acupoints;
 const V2_KEY = 'acupoint_3d_atlas_v2';
 
+
+test.use({ first67: true });
+
 test('検索と絞り込みの結果が、作り替える前と同じ', async ({ page }) => {
   const app = new App(page);
   await app.open();

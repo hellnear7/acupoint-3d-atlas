@@ -402,3 +402,16 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .item.test { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 4px; } .item.test svg { width: 18px; color: var(--ink-3); align-self: center; }
 .steps .step { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 6px 8px; }
 #test-flags dd .dots { margin: 2px 0 6px; }
+/* ---------- ツボの分け方のオンオフ ---------- */
+.tiers { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 8px; }
+.tier { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 10px 4px 6px; border-radius: 9px; font-size: 14px; }
+.tier:hover { background: var(--paper-2); }
+.tier .knob { position: relative; width: 34px; height: 20px; border-radius: 10px; background: #a9a293; flex: none; transition: background .15s; }
+.tier .knob::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.tier[aria-checked="true"] .knob { background: var(--ai); } .tier[aria-checked="true"] .knob::after { transform: translateX(14px); }
+.item .sub .tag { margin-right: 5px; } .chip.faint { opacity: .6; }
+@media (max-width: 719.98px) {
+  .tiers { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px 2px; padding-inline: 8px; }
+  .tier { flex: none; min-height: 38px; font-size: 13px; padding: 2px 6px; gap: 5px; }
+  .tier .knob { width: 30px; height: 18px; } .tier .knob::after { width: 14px; height: 14px; } .tier[aria-checked="true"] .knob::after { transform: translateX(12px); }
+}
