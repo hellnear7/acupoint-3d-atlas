@@ -995,6 +995,15 @@
       "kenpo",
       "kokuho"
      ]
+    },
+    {
+     "text": "同意書は、療養費の支給を申請するときに添える。償還払いでは、患者が申請書に付けて保険者へ出す。受領委任では、施術者が、同意書ごとに、その期間の初めの施術を含む申請書に原本を付けて出す。",
+     "sources": [
+      "ryui25",
+      "juryo",
+      "juryo-kitei",
+      "kyokai-hari"
+     ]
     }
    ],
    "terms": [
@@ -2229,6 +2238,20 @@
    "id": "coi",
    "title": "厚生労働科学研究における利益相反の管理に関する指針（厚生労働省）",
    "url": "https://www.mhlw.go.jp/general/seido/kousei/i-kenkyu/rieki/txt/sisin.txt",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "juryo-kitei",
+   "title": "厚生労働省: はり師、きゅう師及びあん摩マッサージ指圧師の施術に係る療養費に関する受領委任の取扱いについて（取扱規程。令和8年6月5日改正）",
+   "url": "https://www.mhlw.go.jp/bunya/iryouhoken/iryouhoken13/dl/260721_01.pdf",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "kyokai-hari",
+   "title": "全国健康保険協会: はり・きゅう等のかかり方",
+   "url": "https://www.kyoukaikenpo.or.jp/benefit/acupuncture_and_moxibustion/index.html",
    "kind": "公的",
    "read": "全文"
   }

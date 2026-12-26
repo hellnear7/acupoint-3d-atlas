@@ -58,6 +58,9 @@ const ICONS = {
   pause: 'M8 5v14 M16 5v14',
   reset: 'M4 12a8 8 0 1 0 2.500-5.800 M4 4v4.500h4.500',
   zoom: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z M20 20l-4-4 M11 8v6 M8 11h6',
+  plus: 'M12 5v14 M5 12h14',
+  minus: 'M5 12h14',
+  down: 'M5 9l7 7 7-7',
   hide: 'M4 4l16 16 M9.500 5.500A9.500 9.500 0 0 1 21 12a14 14 0 0 1-2.500 3.300 M6 7.500A13.500 13.500 0 0 0 3 12c2 4 5.500 6 9 6 1.300 0 2.500-.3 3.600-.7',
 };
 export const icon = name => svg('svg', { viewBox: '0 0 24 24', class: 'icon', 'aria-hidden': 'true' }, svg('path', { d: ICONS[name] }));

@@ -1,0 +1,622 @@
+{
+ "version": 1,
+ "id": "hygiene",
+ "figures": [
+  {
+   "id": "hygiene-05-a",
+   "unit": "hygiene-05",
+   "title": "生まれる前後の死亡の期間",
+   "lead": "どこからどこまでを数えるかを、出生の線をはさんで比べる。",
+   "height": 380,
+   "pick": "見る期間",
+   "parts": [
+    { "t": "rect", "at": [188, 50], "size": [50, 206], "tone": "ki", "fill": "soft", "w": 0 },
+    { "t": "line", "pts": [[46, 50], [46, 256]], "tone": "gray", "w": 1.2, "dash": true, "under": true },
+    { "t": "line", "pts": [[112, 50], [112, 256]], "tone": "gray", "w": 1.2, "dash": true, "under": true },
+    { "t": "line", "pts": [[188, 50], [188, 256]], "tone": "gray", "w": 1.2, "dash": true, "under": true },
+    { "t": "line", "pts": [[238, 50], [238, 256]], "tone": "gray", "w": 1.2, "dash": true, "under": true },
+    { "t": "line", "pts": [[288, 50], [288, 256]], "tone": "gray", "w": 1.2, "dash": true, "under": true },
+    { "t": "line", "pts": [[342, 50], [342, 256]], "tone": "gray", "w": 1.2, "dash": true, "under": true },
+    { "t": "line", "pts": [[20, 50], [352, 50]], "w": 2 },
+    { "t": "rect", "at": [76, 47], "size": [6, 6], "tone": "gray", "fill": "paper", "w": 0 },
+    { "t": "line", "pts": [[74, 56], [79, 44]], "w": 1.4 },
+    { "t": "line", "pts": [[79, 56], [84, 44]], "w": 1.4 },
+    { "t": "rect", "at": [147, 47], "size": [6, 6], "tone": "gray", "fill": "paper", "w": 0 },
+    { "t": "line", "pts": [[145, 56], [150, 44]], "w": 1.4 },
+    { "t": "line", "pts": [[150, 56], [155, 44]], "w": 1.4 },
+    { "t": "rect", "at": [210, 47], "size": [6, 6], "tone": "gray", "fill": "paper", "w": 0 },
+    { "t": "line", "pts": [[208, 56], [213, 44]], "w": 1.4 },
+    { "t": "line", "pts": [[213, 56], [218, 44]], "w": 1.4 },
+    { "t": "rect", "at": [260, 47], "size": [6, 6], "tone": "gray", "fill": "paper", "w": 0 },
+    { "t": "line", "pts": [[258, 56], [263, 44]], "w": 1.4 },
+    { "t": "line", "pts": [[263, 56], [268, 44]], "w": 1.4 },
+    { "t": "rect", "at": [312, 47], "size": [6, 6], "tone": "gray", "fill": "paper", "w": 0 },
+    { "t": "line", "pts": [[310, 56], [315, 44]], "w": 1.4 },
+    { "t": "line", "pts": [[315, 56], [320, 44]], "w": 1.4 },
+    { "t": "line", "pts": [[46, 45], [46, 55]], "w": 2 },
+    { "t": "text", "at": [46, 24], "text": "妊娠\n満 12 週", "size": 13.5 },
+    { "t": "line", "pts": [[112, 45], [112, 55]], "w": 2 },
+    { "t": "text", "at": [112, 24], "text": "妊娠\n満 22 週", "size": 13.5 },
+    { "t": "line", "pts": [[188, 45], [188, 55]], "w": 2 },
+    { "t": "text", "at": [188, 33], "text": "出生", "size": 13.5, "bold": true },
+    { "t": "line", "pts": [[238, 45], [238, 55]], "w": 2 },
+    { "t": "text", "at": [238, 24], "text": "生後\n7 日", "size": 13.5 },
+    { "t": "line", "pts": [[288, 45], [288, 55]], "w": 2 },
+    { "t": "text", "at": [288, 33], "text": "28 日", "size": 13.5 },
+    { "t": "line", "pts": [[342, 45], [342, 55]], "w": 2 },
+    { "t": "text", "at": [340, 33], "text": "1 年", "size": 13.5 },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [46, 75], "size": [142, 18], "tone": "ink", "fill": "soft", "w": 1.8 },
+      { "t": "circle", "at": [46, 84], "r": 5.5, "tone": "ink", "fill": "full" },
+      { "t": "text", "at": [117, 84], "text": "死産", "size": 14.5, "bold": true }
+     ],
+     "on": ["all", "peri"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [112, 113], "size": [76, 18], "tone": "ink", "fill": "soft", "w": 1.8 },
+      { "t": "circle", "at": [112, 122], "r": 5.5, "tone": "ink", "fill": "full" },
+      { "t": "rect", "at": [188, 113], "size": [50, 18], "tone": "ai", "fill": "soft", "w": 1.8 },
+      { "t": "circle", "at": [238, 122], "r": 5.5, "tone": "ai", "fill": "paper", "w": 2.2 },
+      { "t": "text", "at": [150, 122], "text": "死産", "size": 13.5 },
+      { "t": "text", "at": [210, 122], "text": "早期", "size": 13.5 },
+      { "t": "tag", "at": [250, 122], "text": "周産期死亡", "anchor": "start", "size": 14.5, "bold": true }
+     ],
+     "on": ["all", "peri"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [188, 151], "size": [50, 18], "tone": "ai", "fill": "soft", "w": 1.8 },
+      { "t": "circle", "at": [238, 160], "r": 5.5, "tone": "ai", "fill": "paper", "w": 2.2 },
+      { "t": "tag", "at": [180, 160], "text": "早期新生児死亡", "anchor": "end", "size": 14.5, "bold": true }
+     ],
+     "on": ["all", "peri", "after"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [188, 189], "size": [100, 18], "tone": "ok", "fill": "soft", "w": 1.8 },
+      { "t": "circle", "at": [288, 198], "r": 5.5, "tone": "ok", "fill": "paper", "w": 2.2 },
+      { "t": "tag", "at": [180, 198], "text": "新生児死亡", "anchor": "end", "size": 14.5, "bold": true }
+     ],
+     "on": ["all", "after"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [188, 227], "size": [154, 18], "tone": "mu", "fill": "soft", "w": 1.8 },
+      { "t": "circle", "at": [342, 236], "r": 5.5, "tone": "mu", "fill": "paper", "w": 2.2 },
+      { "t": "tag", "at": [180, 236], "text": "乳児死亡", "anchor": "end", "size": 14.5, "bold": true }
+     ],
+     "on": ["all", "after"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "line", "pts": [[8, 268], [352, 268]], "tone": "gray", "w": 1 },
+      { "t": "text", "at": [8, 290], "text": "母親の死亡", "anchor": "start", "bold": true, "size": 14.5 },
+      { "t": "text", "at": [100, 290], "text": "（上とは別の目盛り）", "anchor": "start", "size": 13.5, "tone": "gray" },
+      { "t": "text", "at": [52, 317], "text": "妊娠の始まり", "size": 13.5 },
+      { "t": "line", "pts": [[40, 331], [40, 341]], "w": 2 },
+      { "t": "line", "pts": [[40, 336], [40, 351]], "tone": "gray", "w": 1.2, "dash": true },
+      { "t": "text", "at": [196, 317], "text": "妊娠の終わり", "size": 13.5 },
+      { "t": "line", "pts": [[196, 331], [196, 341]], "w": 2 },
+      { "t": "line", "pts": [[196, 336], [196, 351]], "tone": "gray", "w": 1.2, "dash": true },
+      { "t": "text", "at": [300, 317], "text": "満 42 日", "size": 13.5 },
+      { "t": "line", "pts": [[300, 331], [300, 341]], "w": 2 },
+      { "t": "line", "pts": [[300, 336], [300, 351]], "tone": "gray", "w": 1.2, "dash": true },
+      { "t": "line", "pts": [[20, 336], [352, 336]], "w": 2 },
+      { "t": "rect", "at": [40, 352], "size": [260, 20], "tone": "ink", "fill": "soft", "w": 1.8 },
+      { "t": "circle", "at": [300, 362], "r": 5.5, "tone": "ink", "fill": "paper", "w": 2.2 },
+      { "t": "text", "at": [164, 362], "text": "妊産婦死亡", "size": 14.5, "bold": true }
+     ],
+     "on": ["all", "mom"]
+    }
+   ],
+   "states": [
+    { "id": "all", "label": "全体", "text": "黄色の帯（出生から生後 7 日未満）は、周産期・早期新生児・新生児・乳児の、どの死亡にも入る。" },
+    { "id": "peri", "label": "周産期", "text": "周産期死亡は、妊娠満 22 週以後の死産と、早期新生児死亡を合わせたもの。死産は、妊娠満 12 週以後をいう。" },
+    { "id": "after", "label": "生まれた後", "text": "早期新生児死亡（7 日未満）は新生児死亡（28 日未満）に入り、新生児死亡は乳児死亡（1 年未満）に入る。" },
+    { "id": "mom", "label": "母親", "text": "妊産婦死亡は、妊娠中か、妊娠が終わってから満 42 日未満に、妊娠や出産に関わって亡くなること。" }
+   ],
+   "key": [
+    { "tone": "ink", "fill": "full", "text": "黒い丸: その時から（以後）" },
+    { "tone": "ink", "fill": "paper", "text": "白い丸: その時は入らない（未満）" }
+   ],
+   "words": ["死産: 妊娠満 12 週以後に、死んだ子を出産すること。", "周産期死亡: 妊娠満 22 週以後の死産と、早期新生児死亡を合わせたもの。", "早期新生児死亡: 生後 1 週（7 日）未満の死亡。", "新生児死亡: 生後 4 週（28 日）未満の死亡。早期新生児死亡を含む。", "乳児死亡: 生後 1 年未満の死亡。新生児死亡を含む。乳児死亡率は、出生 1,000 人あたりで表す。", "妊産婦死亡: 妊娠中か妊娠が終わってから満 42 日未満に、妊娠や出産に関わって亡くなること。"],
+   "notes": ["目盛りの間は省いてあり、長さは実際の比ではない。"],
+   "from": { "points": [3, 4, 5], "terms": ["死産", "周産期", "乳児死亡率"] },
+   "stamp": "ed5eefd854"
+  },
+  {
+   "id": "hygiene-07-a",
+   "unit": "hygiene-07",
+   "title": "感染の連鎖と、断つ所",
+   "lead": "感染は、上の 3 つがつながると起こる。経路を選ぶと、うつり方と断ち方が変わる。",
+   "height": 352,
+   "pick": "感染経路",
+   "parts": [
+    { "t": "box", "at": [60, 38], "w": 100, "text": "感染源", "sub": "病原体を持つ人・物", "tone": "gray", "h": 68, "size": 15.5 },
+    { "t": "box", "at": [180, 38], "w": 100, "text": "感染経路", "sub": "うつる道", "tone": "ai", "h": 68, "size": 15.5 },
+    { "t": "box", "at": [300, 38], "w": 100, "text": "感受性宿主", "sub": "感染するおそれのある人", "tone": "gray", "h": 68, "size": 15.5 },
+    { "t": "line", "pts": [[112, 38], [126, 38]], "arrow": "end", "tone": "shu", "w": 3 },
+    { "t": "line", "pts": [[232, 38], [246, 38]], "arrow": "end", "tone": "shu", "w": 3 },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "line", "pts": [[60, 120], [60, 78]], "arrow": "end", "tone": "ok", "w": 3 },
+      { "t": "rect", "at": [5, 122], "size": [110, 86], "r": 8, "tone": "ok", "fill": "soft", "w": 1.8 },
+      { "t": "text", "at": [60, 165], "text": "滅菌済みの\n使い捨ての\n鍼を使う", "size": 14, "bold": true },
+      { "t": "line", "pts": [[180, 120], [180, 78]], "arrow": "end", "tone": "ok", "w": 3 },
+      { "t": "rect", "at": [125, 122], "size": [110, 86], "r": 8, "tone": "ok", "fill": "soft", "w": 1.8 },
+      { "t": "text", "at": [180, 165], "text": "手袋・マスク\nなど、経路に\n合わせた対策", "size": 14, "bold": true },
+      { "t": "line", "pts": [[300, 120], [300, 78]], "arrow": "end", "tone": "ok", "w": 3 },
+      { "t": "rect", "at": [245, 122], "size": [110, 86], "r": 8, "tone": "ok", "fill": "soft", "w": 1.8 },
+      { "t": "text", "at": [300, 165], "text": "B 型肝炎の\nワクチン", "size": 14, "bold": true },
+      { "t": "text", "at": [180, 242], "text": "3 つのどこかで断てば、広がりを防げる", "size": 15, "bold": true, "tone": "ok" }
+     ],
+     "in": ["all"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "line", "pts": [[6, 199], [354, 199]], "tone": "gray", "w": 1.6 },
+      { "t": "path", "d": "M20 198V176Q20 158 44 158Q68 158 68 176V198Z", "tone": "shu", "fill": "soft", "w": 2 },
+      { "t": "circle", "at": [44, 140], "r": 15, "tone": "shu", "fill": "soft", "w": 2 },
+      { "t": "path", "d": "M292 198V176Q292 158 316 158Q340 158 340 176V198Z", "tone": "gray", "fill": "soft", "w": 2 },
+      { "t": "circle", "at": [316, 140], "r": 15, "tone": "gray", "fill": "soft", "w": 2 },
+      { "t": "path", "d": "M62.0 180.0L150.0 180.0A6 6 0 0 0 150.0 168.0L62.0 168.0Z", "tone": "skin", "fill": "soft", "w": 1.4 },
+      { "t": "path", "d": "M298.0 168.0L218.0 168.0A6 6 0 0 0 218.0 180.0L298.0 180.0Z", "tone": "skin", "fill": "soft", "w": 1.4 },
+      { "t": "rect", "at": [160, 158], "size": [42, 34], "r": 5, "tone": "gray", "fill": "soft", "w": 2 },
+      { "t": "text", "at": [181, 212], "text": "物", "size": 14 },
+      { "t": "circle", "at": [60, 166], "r": 4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [96, 168], "r": 4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [134, 167], "r": 4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [166, 154], "r": 4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [180, 152], "r": 4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [196, 154], "r": 4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "line", "pts": [[216, 158], [270, 158]], "arrow": "end", "tone": "shu", "w": 2.4, "dash": true },
+      { "t": "rect", "at": [205, 165], "size": [26, 18], "r": 6, "tone": "ok", "fill": "full", "w": 0 },
+      { "t": "tag", "at": [218, 134], "text": "手袋で断つ", "tone": "ok", "bold": true }
+     ],
+     "in": ["t"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "line", "pts": [[6, 199], [354, 199]], "tone": "gray", "w": 1.6 },
+      { "t": "path", "d": "M20 198V176Q20 158 44 158Q68 158 68 176V198Z", "tone": "shu", "fill": "soft", "w": 2 },
+      { "t": "circle", "at": [44, 140], "r": 15, "tone": "shu", "fill": "soft", "w": 2 },
+      { "t": "path", "d": "M292 198V176Q292 158 316 158Q340 158 340 176V198Z", "tone": "gray", "fill": "soft", "w": 2 },
+      { "t": "circle", "at": [316, 140], "r": 15, "tone": "gray", "fill": "soft", "w": 2 },
+      { "t": "circle", "at": [72, 138], "r": 5, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [86, 144], "r": 6, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [98, 136], "r": 5, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [104, 154], "r": 6, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [118, 150], "r": 5, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [116, 170], "r": 6, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [132, 166], "r": 5, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [130, 186], "r": 6, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [144, 184], "r": 5, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [146, 193], "r": 5, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "line", "pts": [[64, 128], [110, 130], [144, 160], [156, 192]], "smooth": true, "arrow": "end", "tone": "shu", "w": 2.4 },
+      { "t": "line", "pts": [[60, 212], [160, 212]], "arrow": "both", "tone": "ink", "w": 1.8 },
+      { "t": "text", "at": [102, 227], "text": "1 m 以内に落ちる", "size": 13.5, "bold": true },
+      { "t": "rect", "at": [50, 141], "size": [13, 10], "r": 3, "tone": "ok", "fill": "full", "w": 0 },
+      { "t": "line", "pts": [[168, 212], [290, 212]], "arrow": "both", "tone": "ok", "w": 1.8 },
+      { "t": "text", "at": [230, 227], "text": "間をあける", "size": 13.5, "tone": "ok", "bold": true },
+      { "t": "tag", "at": [110, 108], "text": "マスクで断つ", "tone": "ok", "bold": true }
+     ],
+     "in": ["d"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "line", "pts": [[6, 199], [354, 199]], "tone": "gray", "w": 1.6 },
+      { "t": "path", "d": "M20 198V176Q20 158 44 158Q68 158 68 176V198Z", "tone": "shu", "fill": "soft", "w": 2 },
+      { "t": "circle", "at": [44, 140], "r": 15, "tone": "shu", "fill": "soft", "w": 2 },
+      { "t": "path", "d": "M292 198V176Q292 158 316 158Q340 158 340 176V198Z", "tone": "gray", "fill": "soft", "w": 2 },
+      { "t": "circle", "at": [316, 140], "r": 15, "tone": "gray", "fill": "soft", "w": 2 },
+      { "t": "circle", "at": [66.9, 120.4], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [77.5, 116.1], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [85.4, 132.5], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [91.1, 140.4], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [99.6, 136.3], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [108.4, 117.1], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [119.1, 158.3], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [125.9, 124.5], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [137.6, 165.1], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [145.9, 134.2], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [156.9, 114.6], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [164.8, 128.2], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [169.1, 118.6], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [178.7, 157.7], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [186.5, 144.6], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [197.8, 132.9], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [205.9, 115.5], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [211.6, 123.5], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [223.9, 135.9], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [230.3, 144.8], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [239.7, 128.8], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [250.4, 151.1], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [255.7, 144.2], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [266, 161], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [275.8, 128.1], "r": 2.4, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "line", "pts": [[66, 120], [130, 108], [200, 126], [284, 130]], "smooth": true, "arrow": "end", "tone": "shu", "w": 2.4 },
+      { "t": "text", "at": [180, 214], "text": "乾いた小さな粒（飛沫核）が、遠くまで漂う", "size": 13.5, "bold": true },
+      { "t": "rect", "at": [295, 141], "size": [15, 11], "r": 3, "tone": "ok", "fill": "full", "w": 0 },
+      { "t": "tag", "at": [270, 106], "text": "N95 マスクで断つ", "tone": "ok", "bold": true }
+     ],
+     "in": ["a"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "line", "pts": [[6, 199], [354, 199]], "tone": "gray", "w": 1.6 },
+      { "t": "path", "d": "M20 198V176Q20 158 44 158Q68 158 68 176V198Z", "tone": "shu", "fill": "soft", "w": 2 },
+      { "t": "circle", "at": [44, 140], "r": 15, "tone": "shu", "fill": "soft", "w": 2 },
+      { "t": "path", "d": "M292 198V176Q292 158 316 158Q340 158 340 176V198Z", "tone": "gray", "fill": "soft", "w": 2 },
+      { "t": "circle", "at": [316, 140], "r": 15, "tone": "gray", "fill": "soft", "w": 2 },
+      { "t": "path", "d": "M86 157Q95 170 93 174A7.6 7.6 0 0 1 79 174Q77 170 86 157Z", "tone": "red", "fill": "full", "w": 0 },
+      { "t": "path", "d": "M106 162.2Q113.2 172.6 111.6 175.8A7.6 7.6 0 0 1 100.4 175.8Q98.8 172.6 106 162.2Z", "tone": "red", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [86, 170], "r": 3, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "circle", "at": [106, 173], "r": 2.6, "tone": "shu", "fill": "full", "w": 0 },
+      { "t": "path", "d": "M298.0 164.0L252.0 164.0A6 6 0 0 0 252.0 176.0L298.0 176.0Z", "tone": "skin", "fill": "soft", "w": 1.4 },
+      { "t": "line", "pts": [[122, 170], [234, 170]], "arrow": "end", "tone": "shu", "w": 2.4, "dash": true },
+      { "t": "rect", "at": [240, 161], "size": [26, 18], "r": 6, "tone": "ok", "fill": "full", "w": 0 },
+      { "t": "tag", "at": [180, 146], "text": "手袋: 血液が手に付くのを防ぐ", "tone": "ok", "bold": true, "size": 13.5 },
+      { "t": "line", "pts": [[120, 188], [214, 188]], "tone": "ink", "w": 2.2 },
+      { "t": "line", "pts": [[120, 188], [150, 188]], "tone": "gray", "w": 6 },
+      { "t": "line", "pts": [[200, 188], [214, 188]], "tone": "red", "w": 4 },
+      { "t": "text", "at": [180, 214], "text": "血液の付いた鍼: 針刺しは別に防ぐ", "size": 14, "bold": true }
+     ],
+     "in": ["b"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [4, 240], "size": [352, 58], "r": 8, "tone": "gray", "fill": "paper", "w": 1.4 },
+      { "t": "text", "at": [14, 257], "text": "代表の病原体", "anchor": "start", "size": 13.5, "tone": "shu", "bold": true },
+      { "t": "text", "at": [112, 257], "text": "ノロウイルス・MRSA", "anchor": "start", "size": 14 },
+      { "t": "text", "at": [14, 281], "text": "加える対策", "anchor": "start", "size": 13.5, "tone": "ok", "bold": true },
+      { "t": "text", "at": [112, 281], "text": "手袋、必要ならガウン", "anchor": "start", "size": 14 }
+     ],
+     "in": ["t"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [4, 240], "size": [352, 58], "r": 8, "tone": "gray", "fill": "paper", "w": 1.4 },
+      { "t": "text", "at": [14, 257], "text": "代表の病原体", "anchor": "start", "size": 13.5, "tone": "shu", "bold": true },
+      { "t": "text", "at": [112, 257], "text": "インフルエンザ・風しん", "anchor": "start", "size": 14 },
+      { "t": "text", "at": [14, 281], "text": "加える対策", "anchor": "start", "size": 13.5, "tone": "ok", "bold": true },
+      { "t": "text", "at": [112, 281], "text": "マスク、間をあける", "anchor": "start", "size": 14 }
+     ],
+     "in": ["d"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [4, 240], "size": [352, 58], "r": 8, "tone": "gray", "fill": "paper", "w": 1.4 },
+      { "t": "text", "at": [14, 257], "text": "代表の病原体", "anchor": "start", "size": 13.5, "tone": "shu", "bold": true },
+      { "t": "text", "at": [112, 257], "text": "結核菌・麻しん・水痘", "anchor": "start", "size": 14 },
+      { "t": "text", "at": [14, 281], "text": "加える対策", "anchor": "start", "size": 13.5, "tone": "ok", "bold": true },
+      { "t": "text", "at": [112, 281], "text": "N95 マスク、個室", "anchor": "start", "size": 14 }
+     ],
+     "in": ["a"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [4, 240], "size": [352, 58], "r": 8, "tone": "gray", "fill": "paper", "w": 1.4 },
+      { "t": "text", "at": [14, 257], "text": "代表の病原体", "anchor": "start", "size": 13.5, "tone": "shu", "bold": true },
+      { "t": "text", "at": [112, 257], "text": "B 型・C 型肝炎・HIV", "anchor": "start", "size": 14 },
+      { "t": "text", "at": [14, 281], "text": "加える対策", "anchor": "start", "size": 13.5, "tone": "ok", "bold": true },
+      { "t": "text", "at": [112, 281], "text": "手袋、針刺しを防ぐ", "anchor": "start", "size": 14 }
+     ],
+     "in": ["b"]
+    },
+    { "t": "rect", "at": [4, 310], "size": [352, 34], "r": 6, "tone": "ok", "fill": "soft", "w": 1.8 },
+    { "t": "text", "at": [180, 327], "text": "土台: 標準予防策（どの経路でも、すべての人に）", "size": 14, "bold": true }
+   ],
+   "states": [
+    { "id": "all", "label": "全体", "text": "どこかで断てば、広がりを防げる。施術者には、B 型肝炎のワクチンがすすめられている。" },
+    { "id": "t", "label": "接触", "text": "接触感染は、手や物を介してうつる。" },
+    { "id": "d", "label": "飛沫", "text": "飛沫感染は、咳などで出た 5 μm 以上のしぶきでうつる。しぶきは 1 m 以内に落ちる。" },
+    { "id": "a", "label": "空気", "text": "空気感染は、しぶきが乾いた小さな粒（飛沫核）が、空気の流れに乗って遠くまで漂ってうつる。" },
+    { "id": "b", "label": "血液", "text": "病原体を含む血液が体に入ってうつる。鍼では、B 型肝炎・C 型肝炎・HIV に特に注意する。" }
+   ],
+   "key": [
+    { "tone": "shu", "fill": "full", "text": "病原体・うつる向き" },
+    { "tone": "ok", "fill": "full", "text": "断つための対策" }
+   ],
+   "words": ["感染は、感染源、感染経路、感受性宿主の 3 つがつながると起こる。どこかで断てば、広がりを防げる。", "感染源では滅菌済みの使い捨ての鍼、感染経路では手袋・マスクなど、宿主では B 型肝炎のワクチンが、断つ手段の例である。", "接触感染: 手や物を介する。ノロウイルス、MRSA。手袋、必要ならガウンを加える。", "飛沫感染: 5 μm 以上のしぶきが、1 m 以内に落ちる。インフルエンザ、風しん。マスクをし、間をあける。", "空気感染: 小さな粒が、空気中を長く漂う。結核菌、麻しん、水痘。N95 マスクと個室を使う。", "血液媒介感染: 血液が体に入る。B 型・C 型肝炎、HIV。手袋は血液が手に付くのを防ぐ。針刺しは、手袋とは別に防ぐ。", "標準予防策は、どの経路でも土台になる。その上に、経路ごとの対策を加える。"],
+   "notes": ["人の大きさと距離、粒の大きさの比は模式。"],
+   "from": {
+    "points": [1, 2, 3, 4],
+    "tables": [2],
+    "also": [
+     { "unit": "hygiene-08", "points": [1, 2, 3, 10] }
+    ]
+   },
+   "stamp": "e7db5f0db8"
+  },
+  {
+   "id": "hygiene-09-a",
+   "unit": "hygiene-09",
+   "title": "研究の種類と、時間の向き",
+   "lead": "縦の破線が「いま」。何で分けるか、矢印が過去と将来のどちらへ向くかを比べる。",
+   "height": 486,
+   "pick": "研究の種類",
+   "parts": [
+    { "t": "line", "pts": [[70, 20], [350, 20]], "arrow": "end", "tone": "gray", "w": 2.2 },
+    { "t": "tag", "at": [100, 20], "text": "過去", "tone": "gray", "bold": true },
+    { "t": "tag", "at": [196, 20], "text": "いま", "bold": true, "size": 15 },
+    { "t": "tag", "at": [312, 20], "text": "将来", "tone": "gray", "bold": true },
+    { "t": "line", "pts": [[196, 34], [196, 480]], "tone": "ink", "w": 1.6, "dash": true, "under": true },
+    { "t": "rect", "at": [147, 140], "size": [98, 94], "r": 6, "tone": "gray", "fill": "paper", "w": 0 },
+    { "t": "rect", "at": [147, 260], "size": [98, 94], "r": 6, "tone": "gray", "fill": "paper", "w": 0 },
+    { "t": "rect", "at": [147, 390], "size": [98, 96], "r": 6, "tone": "gray", "fill": "paper", "w": 0 },
+    { "t": "circle", "at": [196, 84], "r": 10, "tone": "gray", "fill": "paper", "w": 0 },
+    { "t": "rect", "at": [4, 44], "size": [46, 304], "r": 8, "tone": "gray", "fill": "soft", "w": 1.6 },
+    { "t": "text", "at": [27, 196], "text": "観\n察\n研\n究", "size": 14.5, "bold": true },
+    { "t": "rect", "at": [4, 362], "size": [46, 118], "r": 8, "tone": "ok", "fill": "soft", "w": 1.6 },
+    { "t": "text", "at": [27, 421], "text": "介\n入\n研\n究", "size": 14.5, "bold": true },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "text", "at": [60, 55], "text": "横断研究", "anchor": "start", "size": 15.5, "bold": true },
+      { "t": "circle", "at": [196, 84], "r": 9, "tone": "mu", "fill": "full" },
+      { "t": "text", "at": [214, 84], "text": "ある時点だけを調べる", "anchor": "start", "size": 14 }
+     ],
+     "on": ["all", "s"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "text", "at": [60, 127], "text": "症例対照研究", "anchor": "start", "size": 15.5, "bold": true },
+      { "t": "rect", "at": [148, 141], "size": [96, 26], "r": 6, "tone": "shu", "fill": "paper", "w": 1.8 },
+      { "t": "text", "at": [196, 154], "text": "病気の人", "size": 14, "bold": true },
+      { "t": "rect", "at": [148, 175], "size": [96, 26], "r": 6, "tone": "gray", "fill": "paper", "w": 1.8 },
+      { "t": "text", "at": [196, 188], "text": "病気でない人", "size": 14, "bold": true },
+      { "t": "line", "pts": [[144, 154], [118, 154]], "arrow": "end", "tone": "shu", "w": 2.6 },
+      { "t": "line", "pts": [[144, 188], [118, 188]], "arrow": "end", "tone": "shu", "w": 2.6 },
+      { "t": "text", "at": [86, 171], "text": "過去の\n原因を\n比べる", "size": 13.5, "bold": true, "tone": "shu" },
+      { "t": "text", "at": [304, 171], "text": "まれな病気に向く\n罹患率は\n計算できない", "size": 13.5 },
+      { "t": "tag", "at": [196, 213], "text": "病気の有無で分ける", "size": 13.5, "tone": "gray" }
+     ],
+     "on": ["all", "c"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "text", "at": [60, 247], "text": "コホート研究", "anchor": "start", "size": 15.5, "bold": true },
+      { "t": "rect", "at": [148, 261], "size": [96, 26], "r": 6, "tone": "ai", "fill": "paper", "w": 1.8 },
+      { "t": "text", "at": [196, 274], "text": "原因あり", "size": 14, "bold": true },
+      { "t": "rect", "at": [148, 295], "size": [96, 26], "r": 6, "tone": "gray", "fill": "paper", "w": 1.8 },
+      { "t": "text", "at": [196, 308], "text": "原因なし", "size": 14, "bold": true },
+      { "t": "line", "pts": [[248, 274], [276, 274]], "arrow": "end", "tone": "ai", "w": 2.6 },
+      { "t": "line", "pts": [[248, 308], [276, 308]], "arrow": "end", "tone": "ai", "w": 2.6 },
+      { "t": "text", "at": [318, 291], "text": "病気の\n起こり方を\n比べる", "size": 13.5, "bold": true, "tone": "ai" },
+      { "t": "text", "at": [94, 297], "text": "まれな病気\nに向かない\n罹患率を\n計算できる", "size": 13.5 },
+      { "t": "tag", "at": [196, 335], "text": "原因の有無で分ける", "size": 13.5, "tone": "gray" }
+     ],
+     "on": ["all", "k"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "text", "at": [60, 373], "text": "無作為化比較試験", "anchor": "start", "size": 15.5, "bold": true },
+      { "t": "rect", "at": [148, 391], "size": [96, 26], "r": 6, "tone": "ok", "fill": "paper", "w": 1.8 },
+      { "t": "text", "at": [196, 404], "text": "治療の群", "size": 14, "bold": true },
+      { "t": "rect", "at": [148, 425], "size": [96, 26], "r": 6, "tone": "gray", "fill": "paper", "w": 1.8 },
+      { "t": "text", "at": [196, 438], "text": "比べる群", "size": 14, "bold": true },
+      { "t": "line", "pts": [[248, 404], [276, 404]], "arrow": "end", "tone": "ok", "w": 2.6 },
+      { "t": "line", "pts": [[248, 438], [276, 438]], "arrow": "end", "tone": "ok", "w": 2.6 },
+      { "t": "text", "at": [318, 421], "text": "効果を\n比べる", "size": 13.5, "bold": true, "tone": "ok" },
+      { "t": "text", "at": [98, 421], "text": "研究する人が\n割り当てる", "size": 13.5 },
+      { "t": "tag", "at": [196, 464], "text": "くじのように無作為に分ける", "size": 13.5, "tone": "gray" }
+     ],
+     "on": ["all", "r"]
+    }
+   ],
+   "states": [
+    { "id": "all", "label": "全体", "text": "観察研究は、研究する人が手を加えない。介入研究は、治療などを割り当てる。" },
+    { "id": "s", "label": "横断", "text": "横断研究は、ある時点を調べる観察研究。" },
+    { "id": "c", "label": "症例対照", "text": "症例対照研究（ケース・コントロール研究）は、病気の人とそうでない人で、過去の原因を比べる。人数・時間・費用が少なくて済む。" },
+    { "id": "k", "label": "コホート", "text": "コホート研究は、原因のある集団と無い集団を追い、病気の起こり方を比べる。罹患率を直接計算できるが、人数・時間・費用がかかる。" },
+    { "id": "r", "label": "無作為化", "text": "無作為化比較試験（ランダム化比較試験）は、くじのように群を分けて、効果を比べる。効果を確かめる力が強い。" }
+   ],
+   "words": ["観察研究は、研究する人が手を加えず、集団の様子を見る。横断研究・症例対照研究・コホート研究が入る。", "横断研究: ある時点を調べる。", "症例対照研究: 病気の有無で分け、過去へさかのぼって原因を比べる。まれな病気に向く。罹患率は計算できない。人数・時間・費用は少なくて済む。", "コホート研究: 原因の有無で分け、多くは将来へ追って、病気の起こり方を比べる。まれな病気には向かない。罹患率を計算できる。人数・時間・費用が多くかかる。", "介入研究は、研究する人が治療などを割り当てる。無作為化比較試験は、くじのように無作為に群を分け、効果を比べる。"],
+   "notes": ["コホート研究は、多くは将来へ追うが、そうでないものもある。"],
+   "from": {
+    "points": [6, 7, 8],
+    "tables": [1],
+    "terms": ["無作為化比較試験"],
+    "also": [
+     { "unit": "oriental-clinical-12", "points": [3, 4] }
+    ]
+   },
+   "stamp": "93dbcd0f17"
+  },
+  {
+   "id": "hygiene-09-b",
+   "unit": "hygiene-09",
+   "title": "有病率と罹患率の数え方",
+   "lead": "太い棒が、病気の間。青い線にかかる棒を数えると有病率、赤い丸を数えて緑の線の合計で割ると罹患率になる。",
+   "height": 437,
+   "pick": "病気の長さ",
+   "parts": [
+    { "t": "text", "at": [48, 46], "text": "1", "anchor": "end", "size": 13.5, "tone": "gray" },
+    { "t": "line", "pts": [[58, 46], [338, 46]], "tone": "gray", "w": 1.2 },
+    { "t": "text", "at": [48, 67], "text": "2", "anchor": "end", "size": 13.5, "tone": "gray" },
+    { "t": "line", "pts": [[58, 67], [338, 67]], "tone": "gray", "w": 1.2 },
+    { "t": "text", "at": [48, 88], "text": "3", "anchor": "end", "size": 13.5, "tone": "gray" },
+    { "t": "line", "pts": [[58, 88], [338, 88]], "tone": "gray", "w": 1.2 },
+    { "t": "text", "at": [48, 109], "text": "4", "anchor": "end", "size": 13.5, "tone": "gray" },
+    { "t": "line", "pts": [[58, 109], [338, 109]], "tone": "gray", "w": 1.2 },
+    { "t": "text", "at": [48, 130], "text": "5", "anchor": "end", "size": 13.5, "tone": "gray" },
+    { "t": "line", "pts": [[58, 130], [338, 130]], "tone": "gray", "w": 1.2 },
+    { "t": "text", "at": [48, 151], "text": "6", "anchor": "end", "size": 13.5, "tone": "gray" },
+    { "t": "line", "pts": [[58, 151], [338, 151]], "tone": "gray", "w": 1.2 },
+    { "t": "text", "at": [48, 172], "text": "7", "anchor": "end", "size": 13.5, "tone": "gray" },
+    { "t": "line", "pts": [[58, 172], [338, 172]], "tone": "gray", "w": 1.2 },
+    { "t": "text", "at": [48, 193], "text": "8", "anchor": "end", "size": 13.5, "tone": "gray" },
+    { "t": "line", "pts": [[58, 193], [338, 193]], "tone": "gray", "w": 1.2 },
+    { "t": "text", "at": [48, 214], "text": "9", "anchor": "end", "size": 13.5, "tone": "gray" },
+    { "t": "line", "pts": [[58, 214], [338, 214]], "tone": "gray", "w": 1.2 },
+    { "t": "text", "at": [48, 235], "text": "10", "anchor": "end", "size": 13.5, "tone": "gray" },
+    { "t": "line", "pts": [[58, 235], [338, 235]], "tone": "gray", "w": 1.2 },
+    { "t": "text", "at": [48, 24], "text": "人", "size": 13.5, "tone": "gray", "anchor": "end" },
+    { "t": "line", "pts": [[58, 46], [338, 46]], "tone": "ok", "w": 4 },
+    { "t": "line", "pts": [[58, 67], [81.3, 67]], "tone": "ok", "w": 4 },
+    { "t": "line", "pts": [[58, 88], [338, 88]], "tone": "ok", "w": 4 },
+    { "t": "line", "pts": [[58, 109], [118.7, 109]], "tone": "ok", "w": 4 },
+    { "t": "line", "pts": [[58, 130], [338, 130]], "tone": "ok", "w": 4 },
+    { "t": "line", "pts": [[58, 151], [230.7, 151]], "tone": "ok", "w": 4 },
+    { "t": "line", "pts": [[58, 172], [165.3, 172]], "tone": "ok", "w": 4 },
+    { "t": "line", "pts": [[58, 193], [338, 193]], "tone": "ok", "w": 4 },
+    { "t": "line", "pts": [[58, 214], [198, 214]], "tone": "ok", "w": 4 },
+    { "t": "line", "pts": [[58, 235], [338, 235]], "tone": "ok", "w": 4 },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [81.3, 60], "size": [256.7, 14], "tone": "shu", "fill": "soft", "w": 1.6 },
+      { "t": "rect", "at": [118.7, 102], "size": [219.3, 14], "tone": "shu", "fill": "soft", "w": 1.6 },
+      { "t": "rect", "at": [230.7, 144], "size": [107.3, 14], "tone": "shu", "fill": "soft", "w": 1.6 },
+      { "t": "rect", "at": [165.3, 165], "size": [172.7, 14], "tone": "shu", "fill": "soft", "w": 1.6 },
+      { "t": "rect", "at": [198, 207], "size": [140, 14], "tone": "shu", "fill": "soft", "w": 1.6 }
+     ],
+     "in": ["long"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [81.3, 60], "size": [25.7, 14], "tone": "shu", "fill": "soft", "w": 1.6 },
+      { "t": "rect", "at": [118.7, 102], "size": [25.7, 14], "tone": "shu", "fill": "soft", "w": 1.6 },
+      { "t": "rect", "at": [230.7, 144], "size": [25.7, 14], "tone": "shu", "fill": "soft", "w": 1.6 },
+      { "t": "rect", "at": [165.3, 165], "size": [25.7, 14], "tone": "shu", "fill": "soft", "w": 1.6 },
+      { "t": "rect", "at": [198, 207], "size": [25.7, 14], "tone": "shu", "fill": "soft", "w": 1.6 }
+     ],
+     "in": ["short"]
+    },
+    { "t": "line", "pts": [[249.3, 32], [249.3, 251]], "tone": "ai", "w": 3, "under": true },
+    { "t": "tag", "at": [249.3, 20], "text": "ある時点", "tone": "ai", "bold": true },
+    { "t": "circle", "at": [81.3, 67], "r": 6, "tone": "shu", "fill": "full" },
+    { "t": "circle", "at": [118.7, 109], "r": 6, "tone": "shu", "fill": "full" },
+    { "t": "circle", "at": [230.7, 151], "r": 6, "tone": "shu", "fill": "full" },
+    { "t": "circle", "at": [165.3, 172], "r": 6, "tone": "shu", "fill": "full" },
+    { "t": "circle", "at": [198, 214], "r": 6, "tone": "shu", "fill": "full" },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [243.3, 61], "size": [12, 12], "tone": "ai", "fill": "full", "w": 0 },
+      { "t": "rect", "at": [243.3, 103], "size": [12, 12], "tone": "ai", "fill": "full", "w": 0 },
+      { "t": "rect", "at": [243.3, 145], "size": [12, 12], "tone": "ai", "fill": "full", "w": 0 },
+      { "t": "rect", "at": [243.3, 166], "size": [12, 12], "tone": "ai", "fill": "full", "w": 0 },
+      { "t": "rect", "at": [243.3, 208], "size": [12, 12], "tone": "ai", "fill": "full", "w": 0 }
+     ],
+     "in": ["long"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [243.3, 145], "size": [12, 12], "tone": "ai", "fill": "full", "w": 0 }
+     ],
+     "in": ["short"]
+    },
+    { "t": "line", "pts": [[58, 251], [346, 251]], "w": 1.8 },
+    { "t": "line", "pts": [[58, 251], [58, 256]], "w": 1.4 },
+    { "t": "text", "at": [58, 266], "text": "0", "size": 13.5 },
+    { "t": "line", "pts": [[198, 251], [198, 256]], "w": 1.4 },
+    { "t": "text", "at": [198, 266], "text": "6 か月", "size": 13.5 },
+    { "t": "line", "pts": [[338, 251], [338, 256]], "w": 1.4 },
+    { "t": "text", "at": [334, 266], "text": "1 年", "size": 13.5 },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [4, 287], "size": [160, 122], "r": 8, "tone": "ai", "fill": "soft", "w": 1.8 },
+      { "t": "text", "at": [84, 303], "text": "有病率", "size": 15.5, "bold": true },
+      { "t": "rect", "at": [20, 324], "size": [12, 12], "tone": "ai", "fill": "full", "w": 0 },
+      { "t": "text", "at": [38, 330], "text": "線にかかる 5 人", "anchor": "start", "size": 13.5 },
+      { "t": "text", "at": [84, 363], "text": "5 人 ÷ 10 人", "size": 14.5 },
+      { "t": "text", "at": [84, 389], "text": "＝ 50％", "size": 17, "bold": true, "tone": "ai" },
+      { "t": "rect", "at": [168, 287], "size": [188, 122], "r": 8, "tone": "shu", "fill": "soft", "w": 1.8 },
+      { "t": "text", "at": [262, 303], "text": "罹患率", "size": 15.5, "bold": true },
+      { "t": "circle", "at": [182, 325], "r": 6, "tone": "shu", "fill": "full" },
+      { "t": "text", "at": [193, 325], "text": "新しく始まった 5 人", "anchor": "start", "size": 13.5 },
+      { "t": "line", "pts": [[176, 345], [188, 345]], "tone": "ok", "w": 4 },
+      { "t": "text", "at": [193, 345], "text": "の合計: 5＋1.8 人年", "anchor": "start", "size": 13.5 },
+      { "t": "text", "at": [262, 367], "text": "5 人 ÷ 6.8 人年", "size": 14.5 },
+      { "t": "text", "at": [262, 390], "text": "＝ 約 0.74／人年", "size": 16, "bold": true, "tone": "shu" }
+     ],
+     "in": ["long"]
+    },
+    {
+     "t": "group",
+     "at": [0, 0],
+     "parts": [
+      { "t": "rect", "at": [4, 287], "size": [160, 122], "r": 8, "tone": "ai", "fill": "soft", "w": 1.8 },
+      { "t": "text", "at": [84, 303], "text": "有病率", "size": 15.5, "bold": true },
+      { "t": "rect", "at": [20, 324], "size": [12, 12], "tone": "ai", "fill": "full", "w": 0 },
+      { "t": "text", "at": [38, 330], "text": "線にかかる 1 人", "anchor": "start", "size": 13.5 },
+      { "t": "text", "at": [84, 363], "text": "1 人 ÷ 10 人", "size": 14.5 },
+      { "t": "text", "at": [84, 389], "text": "＝ 10％", "size": 17, "bold": true, "tone": "ai" },
+      { "t": "rect", "at": [168, 287], "size": [188, 122], "r": 8, "tone": "shu", "fill": "soft", "w": 1.8 },
+      { "t": "text", "at": [262, 303], "text": "罹患率", "size": 15.5, "bold": true },
+      { "t": "circle", "at": [182, 325], "r": 6, "tone": "shu", "fill": "full" },
+      { "t": "text", "at": [193, 325], "text": "新しく始まった 5 人", "anchor": "start", "size": 13.5 },
+      { "t": "line", "pts": [[176, 345], [188, 345]], "tone": "ok", "w": 4 },
+      { "t": "text", "at": [193, 345], "text": "の合計: 5＋1.8 人年", "anchor": "start", "size": 13.5 },
+      { "t": "text", "at": [262, 367], "text": "5 人 ÷ 6.8 人年", "size": 14.5 },
+      { "t": "text", "at": [262, 390], "text": "＝ 約 0.74／人年", "size": 16, "bold": true, "tone": "shu" }
+     ],
+     "in": ["short"]
+    },
+    { "t": "text", "at": [180, 425], "text": "架空の例: 10 人を 1 年間観察した", "size": 13.5, "tone": "gray" }
+   ],
+   "states": [
+    { "id": "long", "label": "長く続く病気", "text": "新しく病気になった 5 人は治りにくいので、ある時点でも 5 人が病気を持っている。有病率は高くなる。" },
+    { "id": "short", "label": "すぐ治る病気", "text": "新しく病気になった人は同じ 5 人でも、すぐ治るので、ある時点では 1 人になる。罹患率が同じでも、有病率は低い。" }
+   ],
+   "key": [
+    { "tone": "shu", "text": "病気の間" },
+    { "tone": "shu", "fill": "full", "text": "丸: 病気の始まり" },
+    { "tone": "ok", "line": true, "text": "人年に数える間（病気になるまで）" },
+    { "tone": "ai", "line": true, "text": "ある時点" }
+   ],
+   "words": ["架空の 10 人を、1 年間観察した図。1 人が 1 本の横線で、病気の間だけ太い棒になっている。1 年の間に、5 人が新しく病気になる。", "有病率は、ある時点で病気を持っている人の割合。長く続く病気では 10 人のうち 5 人で 50％、すぐ治る病気では 10 人のうち 1 人で 10％。", "罹患率は、決まった期間に新しく病気になった人の多さ。人年は、1 人ずつ、病気になるまでの期間（ならなければ 1 年）を足す。病気にならなかった 5 人で 5 人年、なった 5 人は 1 か月・2.6 か月・4.6 か月・6 か月・7.4 か月で、合わせて 21.6 か月＝1.8 人年。どちらの病気も 5 人 ÷ 6.8 人年で、約 0.74／人年になる。", "治りにくく長く続く病気では有病率が高くなる。急に起こり、すぐ治る病気では、罹患率が高くても有病率は低い。"],
+   "notes": ["人数と時期は、説明のために作った架空の値で、実際の病気の数字ではない。", "人年は、病気になるまでの期間を足した。すぐ治る病気でも、最初の 1 回だけを数えた。"],
+   "from": { "points": [1, 2, 3], "terms": ["有病率", "罹患率", "人年"] },
+   "stamp": "1d1bae0d38"
+  }
+ ]
+}

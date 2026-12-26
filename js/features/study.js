@@ -5,10 +5,13 @@ import { Kana } from '../core/kana.js';
 import { Drill, Study, muscleQuestions, muscleTally, pickQuestions, progress, share } from '../core/study.js';
 import { loadStudy, saveStudy } from '../core/storage.js';
 import { articleParts } from './article.js';
+import { figureView } from '../ui/figure.js';
 import { focusItem } from '../ui/focus.js';
 import { Box3, Vector3 } from '../../lib/three.js';
 
 const SMALL = 10, LARGE = 20;
+/** 要点を出す前に、図を待つ時間（ミリ秒）。ふつうの通信なら、図と要点が一緒に出る。 */
+const PATIENCE = 600;
 const KINDS = { 覚える: 'info', 理解する: '', 手で練習する: 'good' };
 
 export function createStudy(ctx) {
@@ -21,9 +24,15 @@ export function createStudy(ctx) {
   const runs = new Map();
   /** 戻ったときに見せる位置。一覧はすべて、単元は最後に読んだものだけを覚える。 */
   const tops = new Map();
+  /** 図で共通に使う形（体の輪郭など）。 */
+  let shapes = null;
+  /** 図を読んでいる途中の科目。 */
+  const drawing = new Set();
   let read = null, path = null, unsaved = false;
   /** 問題から要点を読みに来たときの、元の問題の場所。 */
   let from = null;
+  /** 問題から「要点を読む」で来たときの、読みたい単元。図より先に要点を見せる。 */
+  let aim = null;
   let study = null, active = false, turn = 0, page = null, drill = null, kana = data.kana, seen = new Set(), seenFrame = null;
   /** よみがなは、1 つの画面の中で最初に出た所だけに付ける。 */
   const parts = subject => articleParts({ kana: { split: t => kana.split(t, seen) }, source: id => (subject ? study.source(subject, id) ?? muscles?.sources.get(id) : study.sources.get(id)) });
@@ -75,8 +84,15 @@ export function createStudy(ctx) {
   // ---------- 単元 ----------
   const shownItems = u => ['bone', 'muscle'].flatMap(kind => (u.show?.[`${kind}s`] ?? []).map(id => data.anatomy.get(kind, id)).filter(Boolean));
   const shownPoints = u => (u.show?.points ?? []).map(c => data.pointByCode.get(c)).filter(Boolean);
+  /** 図の元にした要点・表の出典。用語だけが元の図は、単元の要点の出典を使う。 */
+  const basis = (u, f) => { const from = [...(f.from.points ?? []).map(n => u.points[n - 1]), ...(f.from.tables ?? []).map(n => u.tables[n - 1])]; return [...new Set((from.length ? from : u.points).flatMap(x => x.sources))]; };
+  /** 図の注に付ける、元の出典。ほかの単元の要点も元にした図には、その単元へのリンクを付ける。 */
+  function origin(u, f, refs) {
+    const others = [...new Set((f.from.also ?? []).map(x => x.unit))].map(id => { const s = study.subjects.find(s => s.units.some(x => x.id === id)); return [s, s.units.find(x => x.id === id)]; });
+    return [refs({ sources: basis(u, f) }), others.length > 0 && h('span', { class: 'fig-also' }, 'ほかの単元の要点も元にした: ', others.map(([s, x], i) => [i > 0 && '、', h('a', { href: `#/study/${s.id}/${x.id}` }, s === u.subject ? x.name : `${s.name}「${x.name}」`)]))];
+  }
   function renderUnit(u) {
-    const p = parts(u.subject.id), { text, sec, list } = p, { before, after } = study.beside(u.subject.id, u.id);
+    const p = parts(u.subject.id), { text, sec, list } = p, { before, after } = study.beside(u.subject.id, u.id), figures = study.figures(u.subject.id, u.id);
     // 出典は最後に 1 つにまとめ、要点と表には番号だけを付ける
     const ids = [...new Set([...u.points, ...(u.tables ?? []), ...u.questions].flatMap(x => x.sources))], refs = x => h('span', { class: 'refs' }, `［${x.sources.map(id => ids.indexOf(id) + 1).join('・')}］`);
     const items = shownItems(u), points = shownPoints(u), move = (x, label, id) => (x ? h('a', { class: 'btn', id, href: `#/study/${u.subject.id}/${x.id}` }, label === '前へ' && icon('back'), label, label === '次へ' && icon('next')) : h('span'));
@@ -85,6 +101,9 @@ export function createStudy(ctx) {
       h('div', { class: 'step-head' }, h('span', { class: `tag ${KINDS[u.kind]}` }, u.kind), h('h2', { dataset: { field: 'title' } }, text(u.name)), h('p', {}, text(u.about))),
       items.length + points.length > 0 && h('section', { id: 'study-show' }, h('div', { class: 'row between' }, h('h3', {}, '3D で光っている所'), h('button', { type: 'button', class: 'btn', id: 'btn-study-look', onclick: () => { ui.collapse(); look(); } }, icon('zoom'), '3D で見る')),
         h('div', { class: 'chips' }, items.map(i => h('a', { class: 'chip', href: `#/anatomy/${i.key}` }, ruby(i.ja, i.kana))), points.map(x => h('a', { class: 'chip', href: `#/points/${x.code}` }, ruby(x.name, x.kana))))),
+      figures.length > 0 && h('section', { id: 'unit-figures' }, h('div', { class: 'row between' }, h('h3', {}, '図で見る'), h('button', { type: 'button', class: 'btn quiet', id: 'btn-to-points', onclick: toPoints }, '要点へ', icon('down'))), h('div', { class: 'figs' }, figures.map(f => figureView(f, { shapes: shapes.shapes, text, list, refs: origin(u, f, refs) })))),
+      study.lacksFigures(u.subject.id) && (drawing.has(u.subject.id) ? h('p', { class: 'note', id: 'figures-wait', role: 'status' }, '図を読み込んでいます')
+        : h('div', { class: 'note warn', id: 'figures-failed' }, h('p', { role: 'status' }, '図を読み込めなかった。要点と問題は、このまま使える。'), h('button', { type: 'button', class: 'btn', id: 'btn-figures-reload', onclick: () => { loadFigures(u.subject.id).then(() => redraw(u)); redraw(u); } }, icon('reset'), 'もう一度読み込む'))),
       sec('要点', h('ol', { class: 'keypoints', dataset: { field: 'points' } }, u.points.map(k => h('li', {}, text(k.text), refs(k))))),
       (u.tables ?? []).map(t => sec(text(t.title), h('table', { class: `grid${t.head.length > 3 ? ' wide' : ''}` }, h('thead', {}, h('tr', {}, t.head.map(x => h('th', { scope: 'col' }, text(x))))), h('tbody', {}, t.rows.map(r => h('tr', {}, r.map((x, i) => h(i ? 'td' : 'th', i ? { dataset: { label: t.head[i] } } : { scope: 'row' }, text(x))))))), h('p', {}, refs(t)))),
       sec('用語', h('dl', { class: 'compare', dataset: { field: 'terms' } }, u.terms.map(t => [h('dt', {}, ruby(t.name, t.kana)), h('dd', {}, text(t.text))]))),
@@ -94,6 +113,25 @@ export function createStudy(ctx) {
       h('details', { id: 'unit-sources' }, h('summary', {}, h('b', {}, `出典（${ids.length} 件）`)), p.sources(ids), of('how').length > 0 && h('div', { class: 'muted', dataset: { field: 'how' } }, h('b', {}, '確かめ方'), list(of('how')))),
       h('div', { class: 'sticky-actions' }, from && resume(from, 'btn-drill-back', '元の問題'), starter(`${u.subject.id}/${u.id}/drill`, 'btn-drill-unit', 'この単元の問題', `この単元の問題を解く（${u.questions.length} 問）`, from ? 'btn' : 'btn primary')),
       h('div', { class: 'row between' }, move(before, '前へ', 'btn-unit-before'), move(after, '次へ', 'btn-unit-after'))));
+  }
+
+  const toPoints = () => ui.panel.querySelector('[data-field="points"]').closest('section').scrollIntoView();
+  /** 図を操作している間は、下に固定したボタンを引っ込めて、図を広く見せる。一覧を動かしたら戻す。 */
+  let floor = 0;
+  const actions = () => ui.panel.querySelector('.sticky-actions');
+  ui.panel.addEventListener('click', e => { if (e.target.closest('#unit-figures .fig-steps, #unit-figures .chips')) { floor = ui.panel.scrollTop; actions()?.toggleAttribute('data-away', true); } });
+  ui.panel.addEventListener('scroll', () => { if (Math.abs(ui.panel.scrollTop - floor) > 40) actions()?.removeAttribute('data-away'); }, { passive: true });
+  /** 図の読み込みが進んだときに、単元を描き直す。図より下を読んでいるときは、読んでいる所を動かさない。 */
+  function redraw(u) {
+    const place = ui.panel.querySelector('#figures-wait, #figures-failed');
+    if (!active || !place || page?.unit !== u) return;
+    const edge = ui.panel.getBoundingClientRect().top, sections = () => [...ui.panel.querySelectorAll('section:not(#unit-figures)')], spot = i => sections()[i].getBoundingClientRect().top;
+    // いま読んでいる節。図より上を見ているときは無い
+    const reading = place.getBoundingClientRect().bottom < edge ? sections().findIndex(e => e.getBoundingClientRect().bottom > edge) : -1, was = reading < 0 ? 0 : spot(reading);
+    remember();
+    fresh();
+    renderUnit(u);
+    if (reading >= 0) ui.panel.scrollTop += spot(reading) - was;
   }
 
   // ---------- 問題 ----------
@@ -107,7 +145,7 @@ export function createStudy(ctx) {
       h('p', { class: 'question small' }, text(q.q)), h('div', { class: 'options', id: 'drill-options' }, run.options.map(option)),
       !run.done && h('div', {}, h('button', { type: 'button', class: 'btn', id: 'btn-drill-giveup', onclick: () => settle(() => run.giveUp()) }, '分からない（答えを見る）')),
       run.done && [lost(), h('div', { class: `note ${run.right ? 'ok' : 'danger'}`, id: 'drill-feedback', role: 'status' }, run.right ? h('b', {}, '正解 ') : [!run.picked.shown && h('b', {}, '残念 '), '答えは「', text(q.choices[0]), '」。'], text(q.why)),
-        h('div', { class: 'exam study bare' }, cite(p, q.sources), q.muscle ? h('a', { class: 'btn quiet', href: `#/anatomy/muscle/${q.muscle}` }, '図鑑でこの筋肉を見る', icon('next')) : h('a', { class: 'btn quiet', id: 'btn-drill-read', href: `#/study/${q.unit.subject.id}/${q.unit.id}` }, `「${q.unit.name}」の要点を読む`, icon('next'))),
+        h('div', { class: 'exam study bare' }, cite(p, q.sources), q.muscle ? h('a', { class: 'btn quiet', href: `#/anatomy/muscle/${q.muscle}` }, '図鑑でこの筋肉を見る', icon('next')) : h('a', { class: 'btn quiet', id: 'btn-drill-read', href: `#/study/${q.unit.subject.id}/${q.unit.id}`, onclick: () => { aim = q.unit.id; } }, `「${q.unit.name}」の要点を読む`, icon('next'))),
         h('div', { class: 'sticky-actions' }, h('button', { type: 'button', class: 'btn primary', id: 'btn-drill-next', onclick: () => { run.next(); render(); if (run.question.muscle) show(); } }, run.left ? '次の問題' : '結果を見る'))]));
   }
   /** 答えを決める。結果を残し、解説が見える所まで動かす。 */
@@ -189,13 +227,24 @@ export function createStudy(ctx) {
   const fresh = () => { seen = new Set(); };
   function wait(text) { draw(head('科目'), h('div', { class: 'panel-body exam' }, h('p', { role: 'status' }, text))); }
   function failed(again) { draw(head('科目'), h('div', { class: 'panel-body exam' }, h('p', { class: 'note warn', role: 'alert', id: 'study-failed' }, '科目のデータを読み込めなかった。通信の状態を確かめて、もう一度読み込む。'), h('button', { type: 'button', class: 'btn primary', id: 'btn-study-reload', onclick: again }, icon('reset'), 'もう一度読み込む'))); }
-  /** 要る科目のファイルだけを読む。 */
-  async function ready(ids) {
+  /** 科目の図を読む。読めなくても失敗にせず、読めるまで、単元を開くたびに試す。 */
+  async function loadFigures(id) {
+    if (!study.byId.has(id) || !study.lacksFigures(id) || drawing.has(id)) return;
+    drawing.add(id);
+    const [file, common] = await Promise.all([loadStudyFile(study.byId.get(id).figures), shapes ?? loadStudyFile('figures/shapes.json')]);
+    drawing.delete(id);
+    shapes ??= common;
+    if (file && common) study.addFigures(id, file);
+  }
+  /** 要る科目のファイルだけを読む。図も一緒に読むが、遅いときは待たずに要点を出し、図は届いてから足す。 */
+  async function ready(ids, withFigures) {
     if (!study) { const index = await loadStudyFile('index.json'); if (!index) return false; study ??= new Study(index); }
     const need = (ids ?? study.subjects.map(s => s.id)).filter(id => study.byId.has(id) && !study.has(id));
+    const drawn = withFigures && Promise.all(ids.map(loadFigures)).then(() => page?.unit && redraw(page.unit));
     const files = await Promise.all(need.map(id => loadStudyFile(study.byId.get(id).file)));
     if (files.some(f => !f)) return false;
     need.forEach((id, i) => study.add(id, files[i]));
+    if (drawn) await Promise.race([drawn, new Promise(done => { setTimeout(done, PATIENCE); })]);
     return true;
   }
 
@@ -218,7 +267,7 @@ export function createStudy(ctx) {
       ui.hideDetail();
       ui.expand();
       if (!study || (subjectId && (all || !study.has(subjectId)))) wait('科目のデータを読み込んでいます');
-      const ok = await ready(!subjectId ? [] : all ? null : [subjectId]);
+      const ok = await ready(!subjectId ? [] : all ? null : [subjectId], Boolean(unitId) && !isDrill);
       if (!active || mine !== turn) return;
       if (!ok) return failed(() => this.route([subjectId, unitId, last]));
       const subject = study.byId.get(subjectId) ?? null, unit = subject && study.unit(subject.id, unitId);
@@ -239,6 +288,8 @@ export function createStudy(ctx) {
       fresh();
       if (table) ui.collapse();
       if (page.drill) { openDrill(); render(); } else if (unit) renderUnit(unit); else if (subject) renderSubject(subject); else renderIndex();
+      if (aim && aim === unit?.id && !page.drill) toPoints();
+      aim = null;
       const key = table ? 'muscles' : unit && !isDrill ? unit.id : 'plain';
       if (table || key !== seenFrame) { seenFrame = key; show(); } else refresh3d();
     },

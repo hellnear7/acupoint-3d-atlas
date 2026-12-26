@@ -68,6 +68,19 @@
      "sources": [
       "msd-visualfield"
      ]
+    },
+    {
+     "text": "網膜には、視野が左右逆に映る。耳側（外側）の視野は鼻側の網膜に、鼻側（内側）の視野は耳側の網膜に映る。鼻側の網膜から出た線維は、視交叉で反対側へ渡る。耳側の網膜から出た線維は、渡らずに同じ側を進む。",
+     "sources": [
+      "uth-visual"
+     ]
+    },
+    {
+     "text": "視交叉が傷むと、渡る線維が切れるので、両目の耳側の視野が欠ける。視交叉より後ろの左側には両目の右半分、右側には両目の左半分の視野が集まる。片側が傷むと、両目とも、傷んだ側と反対の半分が欠ける。",
+     "sources": [
+      "uth-visual",
+      "msd-optic"
+     ]
     }
    ],
    "terms": [
@@ -115,6 +128,21 @@
      "name": "自覚的耳鳴",
      "kana": "じかくてきじめい",
      "text": "外の音が無いのに、本人だけに聞こえる耳鳴り。耳鳴りの大半を占める。"
+    },
+    {
+     "name": "視交叉",
+     "kana": "しこうさ",
+     "text": "左右の視神経が合わさる所。鼻側の網膜から来た線維が、反対側へ渡る。"
+    },
+    {
+     "name": "耳側",
+     "kana": "じそく",
+     "text": "眼科で、目の外側（こめかみの側）を指す言葉。内側は鼻側という。"
+    },
+    {
+     "name": "鼻側",
+     "kana": "びそく",
+     "text": "眼科で、目の内側（鼻の側）を指す言葉。"
     },
     {
      "name": "半盲",
@@ -4054,6 +4082,20 @@
    "id": "msd-visualfield",
    "title": "MSD マニュアル プロフェッショナル版: 視野欠損の種類（表）",
    "url": "https://www.msdmanuals.com/ja-jp/professional/multimedia/table/視野欠損の種類",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "uth-visual",
+   "title": "Neuroscience Online（テキサス大学ヒューストン校の教科書）: Visual Processing: Cortical Pathways（視覚の道と、傷む場所ごとの視野）",
+   "url": "https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html",
+   "kind": "教科書",
+   "read": "全文"
+  },
+  {
+   "id": "msd-optic",
+   "title": "MSD マニュアル 家庭版: 視神経の病気の基礎知識",
+   "url": "https://www.msdmanuals.com/ja-jp/home/20-眼の病気/視神経の病気/視神経の病気の基礎知識",
    "kind": "教科書",
    "read": "全文"
   },

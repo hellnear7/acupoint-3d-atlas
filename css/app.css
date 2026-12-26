@@ -44,7 +44,8 @@ ruby rt { font-size: 12px; line-height: 1.1; color: var(--ink-2); font-weight: 5
 /* ---------- 配置 ---------- */
 #app { height: 100dvh; display: grid; }
 #nav, #panel, #detail { background: var(--paper); min-width: 0; min-height: 0; }
-#panel, #detail { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+/* position が無いと、中の読み上げ用の文字（absolute）がページの高さを伸ばし、画面全体が動いてしまう */
+#panel, #detail { position: relative; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 #stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 35%, #2a4454 0%, #1b2e3a 55%, #132029 100%); }
 #view, #labels { position: absolute; inset: 0; }
 #view canvas { display: block; touch-action: none; cursor: grab; outline-offset: -4px; }
@@ -250,6 +251,7 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 #boot-title { font: 600 20px/1.5 var(--serif); }
 .noscript { position: fixed; inset: auto 0 0; background: #fff; padding: 20px; z-index: 60; }
 @media (prefers-reduced-motion: no-preference) { .btn, .chip, .item, .option { transition: background-color .12s, border-color .12s; } }
+.sticky-actions[data-away] { visibility: hidden; }
 .sticky-actions { position: sticky; bottom: 0; display: grid; gap: 8px; margin: 0 -16px -16px; padding: 10px 16px 16px; background: linear-gradient(transparent, var(--paper) 14px); }
 /* 3D を広げて押しているときだけ、3D の上にも決めるボタンを出す */
 .toast[data-toast="decide"] { display: none; }
@@ -467,3 +469,48 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
   #study-drill { gap: 10px; padding-top: 10px; } #study-drill .options { gap: 6px; } #study-drill .option { min-height: 46px; font-size: 15px; line-height: 1.5; padding: 4px 12px; }
 }
 @media (max-width: 719.98px) and (max-height: 740px) { #app[data-compact][data-sheet="mid"] { --stage-h: 30%; } #app[data-compact][data-sheet="mid"] .stage-bar { display: none; } }
+
+/* ---------- 科目の図 ---------- */
+/* 図の文字は、図が縮むと一緒に縮む。狭い画面でも 12px を下回らないように、図には一覧の幅をほとんど使う */
+.fig { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin-inline: -10px; padding: 11px 7px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.figs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.fig-title { font: 600 17px/1.5 var(--serif); }
+.fig figcaption .row { flex-wrap: nowrap; align-items: flex-start; } .fig figcaption .btn { flex: none; margin: -5px -6px 0 0; }
+.fig > :not(.fig-svg) { margin-inline: 5px; } 
+.fig-svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+/* 広い画面では、操作と説明と絵が 1 画面に入る高さにする。552px は、一番背の高い図（620）でも、文字が 12px を下回らない高さ */
+@media (min-width: 720px) { .fig-svg { max-height: max(552px, calc(100dvh - 220px)); } }
+.fig-svg text { fill: var(--t, var(--ink)); }
+.fig .c-ink { --c: #3b4a52; --s: #e9edef; } .fig .c-gray { --c: #7d7667; --s: #efebe1; } .fig .c-ai { --c: #1d5f86; --s: #d9e8f1; } .fig .c-shu { --c: #b83a22; --s: #f8dfd6; }
+.fig .c-ok { --c: #22694a; --s: #d8ecdf; } .fig .c-ki { --c: #96690a; --s: #fbeabf; } .fig .c-mu { --c: #6c4a94; --s: #e9dff3; } .fig .c-skin { --c: #8a7763; --s: #f3e9da; }
+.fig .c-bone { --c: #8d8369; --s: #f4eeda; } .fig .c-nerve { --c: #8a6d00; --s: #f7e79a; } .fig .c-red { --c: #c0342b; --s: #f6c9c2; } .fig .c-blue { --c: #2b5fa8; --s: #cfdef4; }
+.fig .ln { fill: none; stroke: var(--c); stroke-linecap: round; stroke-linejoin: round; }
+.fig .sh { stroke: var(--c); stroke-linejoin: round; } .fig .sh.none { fill: none; } .fig .sh.soft { fill: var(--s); } .fig .sh.full { fill: var(--c); } .fig .sh.paper { fill: #fff; } .fig .sh.bare { fill: var(--s); stroke: none; }
+/* 流れる粒。動かない端末では出さない（止まった粒は、点線に見える） */
+.fig .flow { display: none; fill: none; stroke: #fff; stroke-linecap: round; stroke-dasharray: 3 11; }
+.fig .glow { fill: var(--c); opacity: .5; } .fig .tip { fill: var(--c); }
+.fig .tx.c-ink { --t: var(--ink); } .fig .tx:not(.c-ink) { --t: var(--c); } .fig .bx .tx { --t: var(--ink); } .fig .tx.bold text, .fig .bold text { font-weight: 700; } .fig .tag rect { fill: #fff; fill-opacity: .94; stroke: none; }
+.fig .off { display: none; } .fig .dim { opacity: .28; } .fig .mover { transform-box: fill-box; transform-origin: center; }
+.fig .lit.ln, .fig .lit.sh, .fig .lit.flowing .ln { stroke-width: 3.6; } .fig .bx.lit > rect { stroke-width: 3.4; }
+@media (prefers-reduced-motion: no-preference) {
+  .fig .fig-svg > * { transition: transform .8s ease, opacity .3s; }
+  .fig .run .flow { display: inline; animation: fig-flow 1s linear infinite; } .fig .dim .flow { display: none; }
+  @keyframes fig-flow { to { stroke-dashoffset: -14; } }
+}
+.fig-says { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 8px; background: var(--ai-soft); } .fig-say { grid-area: 1 / 1; padding: 8px 11px; } .fig-say[data-off] { visibility: hidden; }
+.fig-aside { align-self: center; font-size: 13.5px; font-weight: 700; color: var(--ink-2); } .fig-warn { font-size: 14.5px; }
+.fig-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; } .fig-key li { display: flex; align-items: center; gap: 6px; } .fig-key svg { width: 30px; height: 14px; flex: none; } .fig-key li[data-off] { display: none; } .fig.large .fig-key li[data-off] { display: flex; visibility: hidden; }
+.fig-steps { align-items: center; } .fig-place { min-width: 3.4em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fig-note { font-size: 13.5px; } .fig-also { display: block; } .fig-note .refs { white-space: normal; overflow-wrap: anywhere; } .fig .fig-words { border-top: 1px solid var(--line); padding-top: 6px; }
+.fig-dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 10px 12px; border: 0; background: var(--paper); color: var(--ink); } .fig-dialog::backdrop { background: rgb(13 24 31 / .7); }
+.fig-dialog[open] { display: flex; flex-direction: column; gap: 8px; }
+.fig.large { flex: 1; min-height: 0; margin: 0; padding: 0; border: 0; background: none; gap: 8px; grid-template-rows: auto minmax(0, 1fr); } .fig.large > * { margin-inline: 0; }
+.fig-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; align-content: start; } .fig-side .fig-warn { padding: 7px 10px; font-size: 14px; }
+/* 目立たせる所が見えるように、図の大きさと位置は ui/figure-large.js が決める */
+.fig-pane { position: relative; min-width: 0; min-height: 0; } .fig-pan { position: absolute; inset: 0; display: flex; overflow: auto; overscroll-behavior: contain; background: #fff; border-radius: 10px; } .fig-pan .fig-svg { flex: none; margin: auto; max-height: none; }
+.fig-dialog > .row { flex-wrap: nowrap; } .fig-tools { flex: none; flex-wrap: nowrap; gap: 6px; } .fig-tools [data-fig="minus"], .fig-tools [data-fig="plus"] { padding: 0; width: 42px; justify-content: center; }
+/* 横に並べられる画面では、左に操作と説明、右に図。横向きのスマホも同じ */
+@media (min-width: 900px), (min-width: 600px) and (max-height: 500px) {
+  .fig.large { grid-template: minmax(0, 1fr) / minmax(260px, 356px) minmax(0, 1fr); gap: 14px; } .fig-side { overflow-y: auto; }
+}
+@media (min-width: 900px) and (min-height: 501px) { .fig-dialog { width: min(98vw, 1560px); height: 97dvh; margin: auto; border-radius: 14px; padding: 12px 16px; } }

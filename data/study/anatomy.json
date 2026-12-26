@@ -2530,6 +2530,13 @@
       "fn-a01",
       "fn-a12-2"
      ]
+    },
+    {
+     "text": "坐骨神経は、ふつう膝の裏の少し上で、脛骨神経と総腓骨神経に分かれる。総腓骨神経は、さらに深腓骨神経と浅腓骨神経に分かれる。",
+     "sources": [
+      "fn-a14-2",
+      "we-common"
+     ]
     }
    ],
    "terms": [
@@ -4566,10 +4573,11 @@
      ]
     },
     {
-     "text": "腕神経叢は C5〜T1 の前枝でできる。上・中・下の神経幹から、外側・内側・後の神経束に組みかわる。後神経束からは、橈骨神経と腋窩神経が出る。",
+     "text": "腕神経叢は C5〜T1 の前枝でできる。上・中・下の神経幹から、外側・内側・後の神経束に組みかわる。後神経束からは、橈骨神経・腋窩神経・胸背神経が出る。",
      "sources": [
       "fn-a14-2",
-      "we-brachial"
+      "we-brachial",
+      "we-postcord"
      ]
     },
     {
@@ -4595,11 +4603,12 @@
      ]
     },
     {
-     "text": "交感神経の節前ニューロンは、T1〜L2 の側角にある。多くは、背骨の両わきの交感神経幹で次のニューロンに代わる。節前線維は短く、節後線維は長い。",
+     "text": "交感神経の節前ニューロンは、T1〜L2 の側角にあり、線維は前根を通って出る。多くは、背骨の両わきの交感神経幹で次のニューロンに代わる。節前線維は短く、節後線維は長い。",
      "sources": [
       "fn-a14-1",
       "fn-a14-3",
-      "os-15-1"
+      "os-15-1",
+      "we-symp"
      ]
     },
     {
@@ -6494,6 +6503,20 @@
    "id": "msd-knee",
    "title": "MSD マニュアル プロフェッショナル版「膝関節捻挫および半月板損傷」",
    "url": "https://www.msdmanuals.com/ja-jp/professional/22-%E5%A4%96%E5%82%B7%E3%81%A8%E4%B8%AD%E6%AF%92/%E6%8D%BB%E6%8C%AB%E3%81%8A%E3%82%88%E3%81%B3%E3%81%9D%E3%81%AE%E4%BB%96%E3%81%AE%E8%BB%9F%E9%83%A8%E7%B5%84%E7%B9%94%E6%90%8D%E5%82%B7/%E8%86%9D%E9%96%A2%E7%AF%80%E6%8D%BB%E6%8C%AB%E3%81%8A%E3%82%88%E3%81%B3%E5%8D%8A%E6%9C%88%E6%9D%BF%E6%90%8D%E5%82%B7",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "we-postcord",
+   "title": "Wikipedia（英語）: Posterior cord（後神経束の枝の一覧）",
+   "url": "https://en.wikipedia.org/wiki/Posterior_cord",
+   "kind": "二次資料",
+   "read": "全文"
+  },
+  {
+   "id": "we-symp",
+   "title": "Wikipedia（英語）: Sympathetic nervous system（節前線維の道）",
+   "url": "https://en.wikipedia.org/wiki/Sympathetic_nervous_system",
    "kind": "二次資料",
    "read": "全文"
   }

@@ -9,12 +9,18 @@ export class Study {
     this.subjects = index.subjects;
     this.byId = new Map(index.subjects.map(s => [s.id, s]));
     this.files = new Map();
+    this.drawings = new Map();
   }
   add(id, file) {
     const subject = this.byId.get(id), byUnit = new Map(file.units.map(u => [u.id, u]));
     this.files.set(id, { sources: new Map(file.sources.map(s => [s.id, s])), units: subject.units.map(u => ({ ...u, ...byUnit.get(u.id), subject })) });
   }
   has(id) { return this.files.has(id); }
+  /** 図のファイルは、要点とは別に足す。読めなくても、要点と問題は使える。 */
+  addFigures(id, file) { this.drawings.set(id, file.figures); }
+  figures(id, unitId) { return this.drawings.get(id)?.filter(f => f.unit === unitId) ?? []; }
+  /** 図があるのに、まだ読めていない科目か。 */
+  lacksFigures(id) { return Boolean(this.byId.get(id).figures) && !this.drawings.has(id); }
   units(id) { return this.files.get(id).units; }
   unit(id, unitId) { return this.files.get(id)?.units.find(u => u.id === unitId) ?? null; }
   source(id, sourceId) { return this.files.get(id).sources.get(sourceId); }

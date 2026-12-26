@@ -205,7 +205,8 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
   stage.onHover((ndc, at) => { if (matchMedia('(hover: hover)').matches) ui.tooltip(ndc ? current.hover?.(ndc) : null, at); });
 
   addEventListener('keydown', e => {
-    if (e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    // 図を大きく見ている間は、下の画面のショートカットを動かさない（Esc は、図を閉じるだけにする）
+    if (e.target.closest?.('input, textarea, select') || document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key.toLowerCase();
     if (key === 'escape') { if (!$('display-menu').hidden) ctx.display.toggleMenu(false); else current.escape?.(); }
     else if (key === 'r') { if (current.home) current.home(); else stage.home(); }

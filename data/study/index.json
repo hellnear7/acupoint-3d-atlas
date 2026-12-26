@@ -22,6 +22,7 @@
    "kana": "けいらくけいけつがいろん",
    "questions": 20,
    "file": "points.json",
+   "figures": "figures/points.json",
    "units": [
     {
      "id": "points-01",
@@ -103,6 +104,7 @@
    "kana": "とうよういがくりんしょうろん",
    "questions": 24,
    "file": "oriental-clinical.json",
+   "figures": "figures/oriental-clinical.json",
    "units": [
     {
      "id": "oriental-clinical-01",
@@ -184,6 +186,7 @@
    "kana": "とうよういがくがいろん",
    "questions": 16,
    "file": "oriental-overview.json",
+   "figures": "figures/oriental-overview.json",
    "units": [
     {
      "id": "oriental-overview-01",
@@ -277,6 +280,7 @@
    "kana": "はりりろん",
    "questions": 10,
    "file": "needling-theory.json",
+   "figures": "figures/needling-theory.json",
    "units": [
     {
      "id": "needling-theory-01",
@@ -346,6 +350,7 @@
    "kana": "きゅうりろん",
    "questions": 10,
    "file": "moxibustion-theory.json",
+   "figures": "figures/moxibustion-theory.json",
    "units": [
     {
      "id": "moxibustion-theory-01",
@@ -397,6 +402,7 @@
    "kana": "かいぼうがく",
    "questions": 9,
    "file": "anatomy.json",
+   "figures": "figures/anatomy.json",
    "units": [
     {
      "id": "anatomy-01",
@@ -496,6 +502,7 @@
    "kana": "せいりがく",
    "questions": 9,
    "file": "physiology.json",
+   "figures": "figures/physiology.json",
    "units": [
     {
      "id": "physiology-01",
@@ -595,6 +602,7 @@
    "kana": "りんしょういがくかくろん",
    "questions": 22,
    "file": "clinical-detail.json",
+   "figures": "figures/clinical-detail.json",
    "units": [
     {
      "id": "clinical-detail-01",
@@ -694,6 +702,7 @@
    "kana": "りんしょういがくそうろん",
    "questions": 10,
    "file": "clinical-general.json",
+   "figures": "figures/clinical-general.json",
    "units": [
     {
      "id": "clinical-general-01",
@@ -781,6 +790,7 @@
    "kana": "りはびりてーしょんいがく",
    "questions": 12,
    "file": "rehab.json",
+   "figures": "figures/rehab.json",
    "units": [
     {
      "id": "rehab-01",
@@ -862,6 +872,7 @@
    "kana": "びょうりがくがいろん",
    "questions": 6,
    "file": "pathology.json",
+   "figures": "figures/pathology.json",
    "units": [
     {
      "id": "pathology-01",
@@ -919,6 +930,7 @@
    "kana": "えいせいがく・こうしゅうえいせいがく",
    "questions": 6,
    "file": "hygiene.json",
+   "figures": "figures/hygiene.json",
    "units": [
     {
      "id": "hygiene-01",
@@ -988,6 +1000,7 @@
    "kana": "かんけいほうき",
    "questions": 4,
    "file": "law.json",
+   "figures": "figures/law.json",
    "units": [
     {
      "id": "law-01",
@@ -1039,6 +1052,7 @@
    "kana": "いりょうがいろん",
    "questions": 4,
    "file": "medical-overview.json",
+   "figures": "figures/medical-overview.json",
    "units": [
     {
      "id": "medical-overview-01",
