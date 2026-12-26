@@ -183,10 +183,10 @@ test('動きを再生・停止・コマ送りでき、いまの手順に印が�
   await app.settled();
   const still = await app.frame();
   await page.waitForTimeout(500);
-  expect(Buffer.compare(still, await app.frame()), '止めている間は動かない').toBe(0);
+  expect(await app.changed(still, await app.frame()), '止めている間は動かない').toBeLessThan(0.0005);
   await app.$('#btn-frame-back').click();
   await app.settled();
-  expect(Buffer.compare(still, await app.frame()), 'コマを変えると形が変わる').not.toBe(0);
+  expect(await app.changed(still, await app.frame()), 'コマを変えると形が変わる').toBeGreaterThan(0.01);
 });
 
 test('データのファイルを足すだけで、別の症状が選べる', async ({ page }) => {

@@ -7,6 +7,32 @@
 
 - `anatomy.json` — 骨・筋肉の図鑑。`parts` は 3D モデルの部品ごと、`families` は三角筋や脊柱起立筋のようなまとまり
 
+- `symptoms/` — 検査フロー。`index.json` が症状の一覧、症状ごとに 1 ファイル
+- `rig.json` — 検査の動きに使う、関節・姿勢・強調する場所
+- `animations.json` — 検査の手順の動き
+- `terms.json` — 文章に出てくる神経の名前のよみがな
+
+## 症状を増やすとき
+
+1. `symptoms/low-back-pain.json` を手本に、症状のファイルを作る。中身は次の 5 つ
+   - `candidates`: 原因の候補
+   - `items`: 危険なサインの確認（`check`）・問診（`question`）・検査（`test`）。答えごとに、どの候補をどう動かすかを `effects` に書く
+   - `flow`: 点と線。`next` に、答えごとの行き先を書く
+   - `outcomes`: 終わり。受診・紹介（`refer`）とまとめ（`summary`）
+   - `sources`: 出典。実際に開いて確かめたものだけを載せる
+2. `symptoms/index.json` に 1 行足す
+3. `npm run check:symptoms` と `npm test` を通す
+
+`effects` の書き方:
+
+| 書くもの | いつ | 動く幅 |
+|---|---|---|
+| `lr`（尤度比）と `source` | 出典に値がある | 値から計算する（`docs/design.md` の表） |
+| `lr` と `weak`（理由） | 値はあるが、小さな研究 1 件だけなど | 1 段階まで |
+| `dir`（`up`・`down`・`none`）と `why` | 値が無い、または研究で食い違う | 1 段階まで。画面に「未確認」と出る |
+
+検査には `steps` と同じ数以上の動きが要る。新しい動きは `animations.json` に足し、`rig.json` にある関節と場所の名前で書く。
+
 ## 骨・筋肉のデータを直すとき
 
 - `id` は URL に入るので変えない。`part` は 3D モデルの中の名前で、変えると部品が見つからなくなる。名前の直しは `ja`・`kana`・`en` だけを変える

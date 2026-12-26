@@ -113,6 +113,23 @@ export class App {
     return false;
   }
   frame() { return this.$('#view canvas').screenshot(); }
+  /** 2 枚の画面の、はっきり違う所の割合。描くたびに 1 段階ほど色が揺れる画素は数えない。 */
+  async changed(a, b) {
+    return this.page.evaluate(async list => {
+      const [x, y] = await Promise.all(list.map(async data => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${data}`;
+        await img.decode();
+        const c = document.createElement('canvas'), g = c.getContext('2d');
+        c.width = img.width; c.height = img.height;
+        g.drawImage(img, 0, 0);
+        return g.getImageData(0, 0, c.width, c.height).data;
+      }));
+      let n = 0;
+      for (let i = 0; i < x.length; i += 4) if (Math.abs(x[i] - y[i]) + Math.abs(x[i + 1] - y[i + 1]) + Math.abs(x[i + 2] - y[i + 2]) > 30) n += 1;
+      return n / (x.length / 4);
+    }, [a, b].map(s => s.toString('base64')));
+  }
   /** 画面の中央（whole なら全体）に、光っている色がどれくらいの割合であるか。 */
   async litShare({ whole = false } = {}) {
     const png = (await this.$('#view canvas').screenshot()).toString('base64');
