@@ -37,11 +37,14 @@ test('ツボの分け方: 両方に入るツボは、どちらかがオンなら
 
 test('分け方の設定を読み書きする。壊れていても起動できる', () => {
   const box = new Map(), storage = { getItem: k => box.get(k) ?? null, setItem: (k, v) => box.set(k, v) };
-  assert.equal(loadView(storage).tiers, null);
-  saveView(storage, { tiers: new Set(['study']) });
-  assert.deepEqual(loadView(storage).tiers, ['study']);
+  assert.deepEqual(loadView(storage), { tiers: null, lines: null });
+  saveView(storage, { tiers: new Set(['study']), lines: new Set(['LU']) });
+  assert.deepEqual(loadView(storage), { tiers: ['study'], lines: ['LU'] });
+  // 線の設定が無い、前の版の記録
+  box.set([...box.keys()][0], '{"tiers":["study"]}');
+  assert.deepEqual(loadView(storage), { tiers: ['study'], lines: null });
   box.set([...box.keys()][0], '{壊れた');
-  assert.equal(loadView(storage).tiers, null);
+  assert.deepEqual(loadView(storage), { tiers: null, lines: null });
 });
 
 test('評価の基本と運動の練習のデータに、項目・動き・出典の欠けが無い', () => {

@@ -160,6 +160,8 @@ export class App {
   highlight() { return this.$('#view').getAttribute('data-highlight'); }
 
   // --- 経絡 ---
+  /** いま 3D に線が出ている経絡。 */
+  async linesOn() { return ((await this.$('#view').getAttribute('data-lines')) ?? '').split(' ').filter(Boolean); }
   async meridianInfo(shortName) {
     await this.tab('meridians');
     await this.$('#meridian-list .meridian').filter({ hasText: shortName }).locator('.item').click();

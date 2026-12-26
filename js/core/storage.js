@@ -5,10 +5,10 @@ const OLD_KEYS = ['acupoint_3d_atlas_v1'];
 /** 見え方の設定。記録（お気に入りとメモ）とは分けて置く。 */
 const VIEW_KEY = 'acupoint_3d_atlas_view';
 export function loadView(storage) {
-  try { const v = JSON.parse(storage.getItem(VIEW_KEY)); return { tiers: Array.isArray(v?.tiers) ? v.tiers : null }; } catch { return { tiers: null }; }
+  try { const v = JSON.parse(storage.getItem(VIEW_KEY)); const list = k => (Array.isArray(v?.[k]) ? v[k] : null); return { tiers: list('tiers'), lines: list('lines') }; } catch { return { tiers: null, lines: null }; }
 }
-export function saveView(storage, { tiers }) {
-  try { storage.setItem(VIEW_KEY, JSON.stringify({ tiers: [...tiers] })); return true; } catch { return false; }
+export function saveView(storage, { tiers, lines }) {
+  try { storage.setItem(VIEW_KEY, JSON.stringify({ tiers: [...tiers], lines: [...lines] })); return true; } catch { return false; }
 }
 
 /** 科目の問題の結果。問題の ID から、最後に解いたときの結果（1 が正解、0 がまちがい）を引く。 */

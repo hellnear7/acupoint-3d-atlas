@@ -184,8 +184,61 @@ test('経絡ごとに線とツボを切り替えられ、一覧の条件に名�
   await app.tab('points');
   await app.$('#active-filters').getByText('膀胱経だけ').click();
   expect(await app.count()).toBe('67/67穴');
+});
+
+test('経絡の線とツボは、別々に消したり出したりできる', async ({ page }) => {
+  const app = new App(page), ids = load('data/meridians.json').meridians.map(m => m.id);
+  await app.open();
+  const all = await app.count();
+  // 最初は、ツボだけを出す
+  expect(await app.linesOn()).toEqual([]);
+  await expect(app.$('#btn-lines')).toHaveAttribute('aria-pressed', 'false');
+  await app.$('#btn-lines').click();
+  expect((await app.linesOn()).sort()).toEqual([...ids].sort());
+  expect(await app.count()).toBe(all);
+  // ツボを全部隠しても線は残り、線を全部隠してもツボは残る
   await app.tab('meridians');
-  await expect(app.$('[data-meridian="LU"] [data-toggle="線"]')).toHaveAttribute('aria-pressed', 'true');
+  await app.$('[data-all="ツボ"]').getByText('すべて隠す').click();
+  expect((await app.linesOn()).length).toBe(ids.length);
+  await app.tab('points');
+  expect(await app.count()).toMatch(/^0\//);
+  await app.tab('meridians');
+  await app.$('[data-all="ツボ"]').getByText('すべて出す').click();
+  await app.$('[data-all="線"]').getByText('すべて隠す').click();
+  expect(await app.linesOn()).toEqual([]);
+  await expect(app.$('#btn-lines')).toHaveAttribute('aria-pressed', 'false');
+  // 1 本だけ出すと、ほかの線は出ない。消して、もう一度出すと、その 1 本に戻る
+  await app.$('[data-meridian="LU"] [data-toggle="線"]').click();
+  expect(await app.linesOn()).toEqual(['LU']);
+  await app.$('#btn-lines').click();
+  expect(await app.linesOn()).toEqual([]);
+  await app.$('#btn-lines').click();
+  expect(await app.linesOn()).toEqual(['LU']);
+  await app.tab('points');
+  expect(await app.count()).toBe(all);
+  // 設定は、開き直しても残る
+  await page.reload();
+  await app.open();
+  expect(await app.linesOn()).toEqual(['LU']);
+});
+
+test('線を消していても、選んだ経絡とツアー中の経絡だけは線が出て、終わると消える', async ({ page }) => {
+  const app = new App(page);
+  await app.open();
+  await app.soloMeridian('膀胱経');
+  expect(await app.linesOn()).toEqual(['BL']);
+  await app.$('#btn-solo').click();
+  await app.$('#btn-close').click();
+  expect(await app.linesOn()).toEqual([]);
+  await app.tour();
+  expect((await app.linesOn()).length).toBe(1);
+  await app.tour();
+  expect(await app.linesOn()).toEqual([]);
+  // ほかの入口に、線とボタンは出ない
+  await app.$('#btn-lines').click();
+  await app.section('quiz');
+  expect(await app.linesOn()).toEqual([]);
+  await expect(app.$('#btn-lines')).toBeHidden();
 });
 
 test('光らせた筋肉と透かした神経は、もう一度押すと元の見え方に戻る', async ({ page }) => {

@@ -18,6 +18,12 @@ export function createPoints(ctx) {
   let active = false, tab = 'points', selected = null, meridian = null, filterOpen = false, refs = {};
   /** 詳細のボタンで一時的に変えた見え方。before に、押す前の見え方を持つ。 */
   let look = null;
+  /** 「この経絡だけを出す」で選んでいる経絡。線の設定は書き換えず、その間だけ線も 1 本にする。 */
+  let solo = null;
+  /** 線をまとめて消す前に出していた経絡。もう一度出すときに戻す。 */
+  let linesBefore = null;
+  function setLines(ids) { shared.lines = new Set(ids); ctx.persistView(); if (tab === 'meridians') renderPanel(); else refresh3d(); }
+  const allLines = { on: () => shared.lines.size > 0, toggle() { tour.stop(); if (allLines.on()) { linesBefore = shared.lines; setLines([]); } else setLines(linesBefore ?? everyMeridian()); } };
 
   for (const p of data.points) labels.add(`point:${p.code}`, h('div', {}, ruby(p.name, p.kana)), markers.byCode.get(p.code).at);
 
@@ -79,10 +85,10 @@ export function createPoints(ctx) {
   }
   const toggleIn = (set, v) => { set.has(v) ? set.delete(v) : set.add(v); renderFilters(); update(); };
   const chip = (label, on, act, content = label) => h('button', { type: 'button', class: 'chip', dataset: { chip: label }, 'aria-pressed': String(on), onclick: act }, content);
-  const showAllMeridians = () => { filter.meridians = null; shared.lines = everyMeridian(); renderPanel(); };
+  const showAllMeridians = () => { filter.meridians = solo = null; renderPanel(); };
   function meridianChip() {
     const ids = [...filter.meridians];
-    if (ids.length === 0) return '経絡をすべて隠し中';
+    if (ids.length === 0) return 'ツボをすべて隠し中';
     return ids.length === 1 ? `${data.meridianById.get(ids[0]).short}だけ` : `経絡 ${ids.length} 本`;
   }
 
@@ -121,13 +127,13 @@ export function createPoints(ctx) {
 
   function reset() {
     Object.assign(filter, emptyFilter());
-    shared.lines = everyMeridian();
+    solo = null;
     renderPanel();
   }
 
   function emptyList() {
     const say = (text, label, act) => h('div', { class: 'empty' }, h('p', {}, text), act && h('button', { type: 'button', class: 'btn', onclick: act }, label));
-    if (filter.meridians?.size === 0) return say('経絡をすべて隠しているため、ツボが出ていません', '経絡をすべて出す', showAllMeridians);
+    if (filter.meridians?.size === 0) return say('どの経絡のツボも隠している', 'ツボをすべて出す', showAllMeridians);
     if (filter.favoritesOnly && shared.favorites.size === 0) return say('お気に入りはまだありません。ツボの詳細にある星の印で追加できます', 'すべてのツボを出す', reset);
     const off = hiddenByTier().length;
     if (off) return say(`条件に合うツボは、オフの分け方に ${off} 穴ある`, `分け方をオンにして ${off} 穴を出す`, showHidden);
@@ -156,29 +162,27 @@ export function createPoints(ctx) {
   /** 数と、分け方のオンオフで 3D に出ていない数。 */
   const meridianCount = id => { const all = pointsOf(id), on = all.filter(isOn).length; return `${all.length} 穴${on < all.length && meridianOn(id) ? `（いま出ているのは ${on} 穴）` : ''}`; };
   function renderMeridians() {
-    const setAll = on => { filter.meridians = on ? null : new Set(); shared.lines = on ? everyMeridian() : new Set(); renderPanel(); };
+    const both = (kind, set) => h('div', { class: 'row between', dataset: { all: kind } }, h('span', {}, kind === '線' ? '経絡の線' : 'ツボ'), h('span', { class: 'row' }, [[true, 'すべて出す'], [false, 'すべて隠す']].map(([on, label]) => h('button', { type: 'button', class: 'btn quiet', 'aria-label': `${kind === '線' ? '経絡の線' : 'ツボ'}を${label}`, onclick: () => { tour.stop(); set(on); } }, label))));
     const toggle = (m, label, on, act) => h('button', { type: 'button', class: 'chip', dataset: { toggle: label }, 'aria-pressed': String(on), 'aria-label': `${m.short}の${label}`, onclick: () => { tour.stop(); act(); renderPanel(); } }, label);
     refs.tour = h('div', { class: 'note' });
     replace(refs.body, refs.tour,
-      h('div', { class: 'row between', style: { margin: '10px 0' } }, h('span', { class: 'muted' }, '3D とツボの一覧に出す経絡'),
-        h('span', { class: 'row' }, h('button', { type: 'button', class: 'btn quiet', onclick: () => setAll(true) }, 'すべて出す'), h('button', { type: 'button', class: 'btn quiet', onclick: () => setAll(false) }, 'すべて隠す'))),
+      h('div', { class: 'both' }, both('線', on => setLines(on ? everyMeridian() : [])), both('ツボ', on => { solo = null; filter.meridians = on ? null : new Set(); renderPanel(); })),
       h('ul', { id: 'meridian-list' }, data.meridians.map(m => h('li', { class: 'meridian', dataset: { meridian: m.id } },
         h('a', { class: 'item', href: `#/points/meridian/${m.id}`, 'aria-current': String(meridian === m.id), style: { '--c': m.color } }, h('span', { class: 'bar' }), h('span', {}, h('span', { class: 'name' }, ruby(m.short, m.shortKana)), h('span', { class: 'sub' }, meridianCount(m.id)))),
         h('span', { class: 'row' },
-          toggle(m, '線', shared.lines.has(m.id), () => { if (shared.lines.has(m.id)) shared.lines.delete(m.id); else { shared.lines.add(m.id); display.lines = true; } }),
+          toggle(m, '線', shared.lines.has(m.id), () => { const s = new Set(shared.lines); s.has(m.id) ? s.delete(m.id) : s.add(m.id); setLines(s); }),
           toggle(m, 'ツボ', meridianOn(m.id), () => {
             const s = new Set(filter.meridians ?? everyMeridian());
             s.has(m.id) ? s.delete(m.id) : s.add(m.id);
+            solo = null;
             filter.meridians = s.size === data.meridians.length ? null : s;
           }))))));
     renderTour();
   }
-  const isSolo = id => filter.meridians?.size === 1 && filter.meridians.has(id);
   function toggleSolo(id) {
-    if (isSolo(id)) return showAllMeridians();
+    if (solo === id) return showAllMeridians();
+    solo = id;
     filter.meridians = new Set([id]);
-    shared.lines = new Set([id]);
-    display.lines = true;
     renderPanel();
   }
 
@@ -191,7 +195,7 @@ export function createPoints(ctx) {
       h('button', { type: 'button', class: 'btn', id: 'btn-tour', onclick: () => (tour.current ? tour.stop() : startTour()) }, icon(tour.current ? 'close' : 'play'), tour.current ? '止める' : '循環ツアー')),
     m && h('p', { style: { 'margin-top': '6px' } }, m.role));
   }
-  function startTour() { shared.hinted = true; ui.status.show('hint', null); display.lines = true; display.flow = true; tour.start(); }
+  function startTour() { shared.hinted = true; ui.status.show('hint', null); display.flow = true; tour.start(); }
 
   // ---------- 詳細 ----------
   const head = (tags, title, actions) => h('div', { class: 'detail-head' }, h('div', { class: 'row between' }, h('div', { class: 'row' }, tags), h('div', { class: 'row', style: { gap: '2px' } }, actions)), title);
@@ -272,7 +276,7 @@ export function createPoints(ctx) {
     ui.showDetail(`meridian:${m.id}`,
       head([h('span', { class: 'tag' }, `五行: ${m.element}`)], h('h2', { class: 'long', dataset: { field: 'meridian' } }, ruby(m.name, m.kana)), closeButton()),
       h('div', { class: 'detail-body' },
-        h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', id: 'btn-solo', 'aria-pressed': String(isSolo(m.id)), onclick: () => { toggleSolo(m.id); showMeridian(); } }, isSolo(m.id) ? 'ほかの経絡も出す' : 'この経絡だけを出す')),
+        h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', id: 'btn-solo', 'aria-pressed': String(solo === m.id), onclick: () => { toggleSolo(m.id); showMeridian(); } }, solo === m.id ? 'ほかの経絡も出す' : 'この経絡だけを出す')),
         sec('始まり', h('p', { dataset: { field: 'origin' } }, m.origin)), sec('終わり', h('p', { dataset: { field: 'termination' } }, m.termination)),
         sec('働き', h('p', { dataset: { field: 'role' } }, m.role)), m.next && sec('次につながる経絡', h('p', { dataset: { field: 'next' } }, m.next)),
         sec('収録しているツボ', h('div', { class: 'chips' }, pointsOf(m.id).map(p => h('a', { class: `chip${isOn(p) ? '' : ' faint'}`, href: `#/points/${p.code}` }, ruby(p.name, p.kana)))))));
@@ -298,7 +302,10 @@ export function createPoints(ctx) {
     markers.setActive(selected);
     const hit = new Set(points.map(p => p.meridian));
     const dim = data.meridians.map(m => m.id).filter(id => (only ? id !== only : isFiltering(filter) && !hit.has(id)));
-    lines.update({ visible: display.lines, flow: display.flow, ids: tour.current ? new Set([tour.current]) : new Set([...shared.lines, ...(meridian ? [meridian] : [])]), dim: new Set(dim) });
+    // 線を消していても、見ている経絡（ツアー中・選んだもの・1 本だけにしたもの）の線は出す
+    const ids = new Set(tour.current ? [tour.current] : [...(solo ? [solo] : shared.lines), ...(meridian ? [meridian] : [])]);
+    lines.update({ visible: ids.size > 0, flow: display.flow, ids, dim: new Set(dim) });
+    ctx.display.markLines();
     const muscles = selected && look?.name === 'muscles' ? data.links.forPoint(selected).muscles : [];
     layers.highlight(muscles.length && display.layers.muscle.visible ? { layer: 'muscle', main: muscles.flatMap(i => i.parts) } : null);
     refreshLabels();
@@ -319,7 +326,7 @@ export function createPoints(ctx) {
   return {
     enter() {
       active = true;
-      ctx.display.use(display, { points: true });
+      ctx.display.use(display, { points: true, lines: allLines });
       renderPanel();
       if (!shared.hinted) ui.status.show('hint', h('span', {}, '点を押すか、一覧から選ぶ。なぞると回る'));
     },

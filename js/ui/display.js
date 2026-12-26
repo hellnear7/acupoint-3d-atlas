@@ -6,7 +6,7 @@ export const LAYERS = [
 ];
 const base = () => ({
   layers: { skin: { visible: false, opacity: 0.3 }, muscle: { visible: false, opacity: 1 }, bone: { visible: false, opacity: 1 }, nerve: { visible: false, opacity: 1 }, organ: { visible: false, opacity: 0.9 } },
-  labels: 'auto', covers: false, nerveLabels: false, organLabels: false, lines: true, flow: !matchMedia('(prefers-reduced-motion: reduce)').matches,
+  labels: 'auto', covers: false, nerveLabels: false, organLabels: false, flow: !matchMedia('(prefers-reduced-motion: reduce)').matches,
 });
 export const makeDisplay = visible => {
   const d = base();
@@ -39,12 +39,16 @@ export class DisplayControls {
       this.toggles.set(key, b);
       return b;
     }));
+    // 経絡の線は、ツボの画面でだけ出す。線を出すかは、経絡ごとに画面の側が持つ
+    this.linesButton = h('button', { type: 'button', id: 'btn-lines', class: 'apart', 'aria-label': '経絡の線', title: '経絡の線', onclick: () => this.options.lines.toggle() },
+      h('span', { class: 'dot', style: { '--c': '#7fd1c7' } }), h('span', { class: 'long' }, '経絡の線'), h('span', { class: 'short' }, '線'));
+    this.bar.append(this.linesButton);
     replace(bottom, this.bar);
     document.addEventListener('pointerdown', e => { if (!this.menu.hidden && !this.menu.parentElement.contains(e.target)) this.toggleMenu(false); });
     layers.onChange(() => this.#progress());
   }
 
-  /** options.points: ツボ・経絡に関する設定も出すか。 */
+  /** options.points: ツボ・経絡に関する設定も出すか。options.lines: 経絡の線の { on(), toggle() }。 */
   use(state, options = {}) {
     this.state = state;
     this.options = options;
@@ -53,11 +57,20 @@ export class DisplayControls {
   }
   apply() {
     this.layers.setCovers(this.state.covers);
+    this.markLines();
     for (const [key] of LAYERS) {
       this.layers.set(key, this.state.layers[key]);
       this.toggles.get(key).setAttribute('aria-pressed', String(this.state.layers[key].visible));
     }
     this.onChange();
+  }
+  /** 経絡の線のボタンを、いまの状態に合わせる。 */
+  markLines() {
+    const { lines } = this.options;
+    this.linesButton.hidden = !lines;
+    if (!lines) return;
+    this.linesButton.setAttribute('aria-pressed', String(lines.on()));
+    if (this.linesCheck) this.linesCheck.checked = lines.on();
   }
   watch(keys) { this.watched = new Set(keys); this.#progress(); }
   setLayer(key, change) {
@@ -98,7 +111,7 @@ export class DisplayControls {
         h('h2', {}, 'ツボの名前'),
         h('div', { class: 'segment wide' }, ...[['auto', '自動'], ['all', 'すべて'], ['off', 'なし']].map(([v, l]) =>
           h('button', { type: 'button', 'aria-pressed': String(s.labels === v), dataset: { labels: v }, onclick: () => this.set({ labels: v }) }, l))),
-        h('h2', {}, '経絡'), check('経絡の線', 'lines'), check('気の流れる向き', 'flow'),
+        h('h2', {}, '経絡'), h('label', { class: 'check' }, this.linesCheck = h('input', { type: 'checkbox', checked: this.options.lines.on(), onchange: () => this.options.lines.toggle() }), '経絡の線'), check('線に、気の流れる向きを出す', 'flow'),
       ],
       h('h2', {}, 'そのほかの名前'), check('神経の名前', 'nerveLabels'), check('臓器の名前', 'organLabels'));
   }

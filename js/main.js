@@ -67,7 +67,12 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
     anatomy, links: new PointLinks(acupoints.acupoints, anatomy), manifest, sources: anatomyData.sources,
   };
   const saved = loadSaved(localStorage);
-  const shared = { favorites: new Set(saved.favorites), notes: saved.notes, filter: emptyFilter(), tiers: new Set((loadView(localStorage).tiers ?? ['practical']).filter(t => TIERS.some(x => x.id === t))), lines: new Set(meridians.map(m => m.id)) };
+  const view = loadView(localStorage);
+  const shared = {
+    favorites: new Set(saved.favorites), notes: saved.notes, filter: emptyFilter(), tiers: new Set((view.tiers ?? ['practical']).filter(t => TIERS.some(x => x.id === t))),
+    /** 線を出す経絡。ツボの絞り込みとは別に持つ。最初は、ツボが見やすいように 1 本も出さない。 */
+    lines: new Set((view.lines ?? []).filter(id => meridians.some(m => m.id === id))),
+  };
 
   const app = $('app');
   const stage = new Stage($('view'));
@@ -150,7 +155,8 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
       if (swap) { history.replaceState(null, '', `#/${path}`); route(); } else location.hash = `#/${path}`;
     },
     /** ツボの分け方のオンオフ。ツボの画面・図鑑・クイズで同じ設定を使う。 */
-    toggleTier(id) { if (!shared.tiers.delete(id)) shared.tiers.add(id); this.keep(saveView(localStorage, shared)); },
+    toggleTier(id) { if (!shared.tiers.delete(id)) shared.tiers.add(id); this.persistView(); },
+    persistView() { this.keep(saveView(localStorage, shared)); },
     persist() { this.keep(save(localStorage, shared)); },
     /** 保存できなかったときに知らせる。 */
     keep(ok) { status.show('save', !ok && h('span', {}, 'この端末に保存できませんでした。ブラウザの保存容量か設定を確かめてください'), 6000); },

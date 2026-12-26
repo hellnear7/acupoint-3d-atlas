@@ -42,6 +42,7 @@ export class MeridianLines {
   /** ids の経絡だけを出す。dim に入るものは薄くする。 */
   update({ visible, ids, dim, flow }) {
     this.group.visible = visible;
+    this.stage.container.dataset.lines = visible ? [...ids].join(' ') : '';
     this.flow = visible && flow;
     for (const [id, m] of this.byId) {
       m.on = ids.has(id);

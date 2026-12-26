@@ -202,6 +202,10 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .tools button { min-width: 38px; min-height: 36px; padding: 2px 9px; border-radius: 7px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
 .tools button:hover { background: var(--deep-line); }
 .tools button[aria-pressed="true"], .tools button[aria-expanded="true"] { background: #eaf1f5; color: var(--deep); }
+.tools .apart { margin-left: 7px; position: relative; } .tools .apart::before { content: ''; position: absolute; left: -5px; top: 6px; bottom: 6px; width: 1px; background: var(--deep-line); } .tools .short { display: none; }
+@media (max-width: 719.98px) { .tools .long { display: none; } .tools .short { display: inline; } }
+@media (max-width: 400px) { #stage-bottom .tools button { padding-inline: 6px; gap: 4px; min-width: 0; } }
+.both { display: grid; gap: 2px; margin: 10px 0; font-weight: 600; font-size: 14px; }
 .tools .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); border: 1px solid rgb(255 255 255 / .5); }
 .tools button[aria-pressed="false"] .dot { background: none; border-color: var(--c); }
 .popover { position: absolute; top: 48px; right: 0; width: min(300px, calc(100vw - 20px)); padding: 14px 16px; border-radius: 12px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 32px rgb(0 0 0 / .35); display: grid; gap: 12px; max-height: calc(100vh - 140px); overflow-y: auto; }
