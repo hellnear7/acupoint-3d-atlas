@@ -1,0 +1,161 @@
+// 皮膚・筋肉・骨・神経・臓器の 3D モデル。部品は GLB の中の名前（例: "Femur.l"）で扱い、日本語名や意味は知らない。
+import { GLTFLoader, DRACOLoader, Group, MeshStandardMaterial, Color, DoubleSide, Box3 } from '../../lib/three.js';
+
+const MUSCLE_COLORS = ['#b4473d', '#c25a48', '#a13f3a', '#cc6a55', '#ab4a45', '#bb5049', '#c9705c'];
+const TENDON = '#e2d8c5';
+const HIGHLIGHT = '#ffb52e';
+const SECONDARY = '#ff8a5c';
+const hash = s => { let n = 2166136261; for (const c of s) n = Math.imul(n ^ c.charCodeAt(0), 16777619); return Math.abs(n); };
+export const baseName = name => name.replace(/\.[lr]$/, '');
+export const sideOf = name => name.match(/\.([lr])$/)?.[1] ?? null;
+
+export class Layers {
+  constructor(stage, manifest, { colorOf, hiddenIn }) {
+    this.stage = stage;
+    this.manifest = manifest;
+    this.colorOf = colorOf;
+    this.hiddenIn = hiddenIn;
+    this.listeners = new Set();
+    this.layers = new Map();
+    this.highlighted = null;
+    this.hidden = new Set();
+    for (const key of Object.keys(manifest.layers)) {
+      const group = new Group();
+      group.visible = false;
+      stage.scene.add(group);
+      this.layers.set(key, { key, group, status: 'idle', visible: false, opacity: 1, meshes: [], byBase: new Map(), materials: new Map(), promise: null });
+    }
+  }
+
+  onChange(f) { this.listeners.add(f); }
+  #changed() { for (const f of this.listeners) f(); this.stage.invalidate(); }
+  get(key) { return this.layers.get(key); }
+
+  #loader() {
+    if (!this.gltf) {
+      const draco = new DRACOLoader().setDecoderPath(new URL('../../lib/draco/', import.meta.url).href);
+      this.gltf = new GLTFLoader().setDRACOLoader(draco);
+    }
+    return this.gltf;
+  }
+
+  /** 必要になったときに 1 回だけ読む。失敗したら次の呼び出しでやり直せる。 */
+  load(key) {
+    const layer = this.layers.get(key);
+    if (layer.promise) return layer.promise;
+    layer.status = 'loading';
+    this.#changed();
+    layer.promise = this.#loader().loadAsync(this.manifest.layers[key].url).then(gltf => {
+      const cfg = this.manifest.layers[key];
+      const root = gltf.scene;
+      root.position.set(...cfg.position);
+      root.scale.set(...cfg.scale);
+      root.updateMatrixWorld(true);
+      const drop = [];
+      root.traverse(o => {
+        if (!o.isMesh) return;
+        const name = o.userData.name || o.name;
+        if (this.hiddenIn(key, name, o.userData)) { drop.push(o); return; }
+        o.userData.part = { layer: key, name, base: baseName(name), side: sideOf(name) };
+        o.userData.tint = this.#tint(key, name, o.userData);
+        layer.meshes.push(o);
+        const list = layer.byBase.get(baseName(name)) ?? [];
+        list.push(o);
+        layer.byBase.set(baseName(name), list);
+      });
+      drop.forEach(o => o.removeFromParent());
+      layer.group.add(root);
+      layer.group.updateMatrixWorld(true);
+      layer.status = 'loaded';
+      this.#paint(layer);
+      this.#changed();
+    }).catch(err => {
+      layer.status = 'error';
+      layer.promise = null;
+      console.warn(`3D モデル（${key}）を読み込めませんでした`, err);
+      this.#changed();
+    });
+    return layer.promise;
+  }
+
+  #tint(key, name, data) {
+    if (key === 'muscle') return /tendon|aponeurosis|fascia|ligament|linea alba|tract|septum|arch|ring|tarsus|trochlea/i.test(name) ? TENDON : MUSCLE_COLORS[hash(baseName(name)) % MUSCLE_COLORS.length];
+    return this.colorOf(key, name, data) ?? this.manifest.layers[key].material.color;
+  }
+
+  set(key, { visible, opacity }) {
+    const layer = this.layers.get(key);
+    if (visible !== undefined) layer.visible = visible;
+    if (opacity !== undefined) layer.opacity = opacity;
+    if (layer.visible && layer.opacity > 0.01) this.load(key);
+    this.#paint(layer);
+    this.#changed();
+  }
+
+  /**
+   * 部品を目立たせる。main は主役、sub は関連するもの。ほかの部品は薄くする。null で解除。
+   * names は左右を含む GLB の名前でも、左右を除いた名前でもよい。
+   */
+  highlight(spec) {
+    this.highlighted = spec && { layer: spec.layer, main: new Set(spec.main), sub: new Set(spec.sub ?? []) };
+    for (const layer of this.layers.values()) this.#paint(layer);
+    this.#changed();
+  }
+  hide(names) {
+    this.hidden = new Set(names);
+    for (const layer of this.layers.values()) this.#paint(layer);
+    this.#changed();
+  }
+
+  #material(layer, tint, state) {
+    const id = `${tint}|${state}`;
+    let m = layer.materials.get(id);
+    if (!m) {
+      const cfg = this.manifest.layers[layer.key].material;
+      m = new MeshStandardMaterial({ color: new Color(tint), roughness: cfg.roughness ?? 0.55, metalness: 0, side: DoubleSide });
+      if (state === 'main') { m.color.set(HIGHLIGHT); m.emissive.set('#7a3b00'); m.emissiveIntensity = 0.55; }
+      if (state === 'sub') { m.color.set(SECONDARY); m.emissive.set('#5c1c08'); m.emissiveIntensity = 0.4; }
+      if (state === 'ghost') m.color.set('#8fa6b5');
+      if (state === 'base' && cfg.emissive) { m.emissive.set(cfg.emissive); m.emissiveIntensity = cfg.emissiveIntensity ?? 0; }
+      layer.materials.set(id, m);
+    }
+    const opacity = state === 'ghost' ? Math.min(0.09, layer.opacity * 0.2) : state === 'base' ? layer.opacity : 1;
+    const solid = opacity > 0.985;
+    if (m.transparent === solid) m.needsUpdate = true;
+    m.transparent = !solid;
+    m.opacity = opacity;
+    m.depthWrite = opacity > (layer.key === 'skin' ? 0.82 : 0.6);
+    return m;
+  }
+
+  #paint(layer) {
+    layer.group.visible = layer.visible && layer.opacity > 0.01 && layer.status === 'loaded';
+    if (layer.status !== 'loaded') return;
+    const hl = this.highlighted?.layer === layer.key ? this.highlighted : null;
+    for (const mesh of layer.meshes) {
+      const { name, base } = mesh.userData.part;
+      const has = set => set.has(name) || set.has(base);
+      const state = !hl ? 'base' : has(hl.main) ? 'main' : has(hl.sub) ? 'sub' : 'ghost';
+      mesh.visible = !has(this.hidden) || state === 'main';
+      mesh.material = this.#material(layer, mesh.userData.tint, state);
+      mesh.renderOrder = state === 'main' || state === 'sub' ? 2 : 0;
+    }
+  }
+
+  meshes(key, base, side = null) {
+    return (this.layers.get(key).byBase.get(base) ?? []).filter(m => !side || m.userData.part.side === side);
+  }
+  box(key, base, side = null) {
+    const list = this.meshes(key, base, side);
+    if (!list.length) return null;
+    return list.reduce((b, m) => b.expandByObject(m), new Box3());
+  }
+
+  /** 指した所にある部品。ghosts を false にすると、薄くなっている部品は素通りする。 */
+  pick(ndc, keys, { ghosts = true } = {}) {
+    const meshes = keys.flatMap(k => { const l = this.layers.get(k); return l.group.visible ? l.meshes.filter(m => m.visible) : []; });
+    const hits = this.stage.cast(ndc, meshes);
+    const hit = ghosts ? hits[0] : hits.find(x => x.object.material.opacity > 0.3) ?? hits[0];
+    return hit ? { ...hit.object.userData.part, distance: hit.distance, point: hit.point } : null;
+  }
+}
