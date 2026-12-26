@@ -11012,7 +11012,16 @@
    "nearestBone": "Hip bone.l",
    "boneDistMm": 20.0,
    "practical": false,
-   "study": false
+   "study": false,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "KI12",
@@ -11065,7 +11074,16 @@
    "nearestBone": "Hip bone.l",
    "boneDistMm": 47.2,
    "practical": false,
-   "study": false
+   "study": false,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "KI13",
@@ -11117,7 +11135,16 @@
    "nearestBone": "Hip bone.l",
    "boneDistMm": 81.6,
    "practical": false,
-   "study": false
+   "study": false,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "KI14",
@@ -11167,7 +11194,16 @@
    "nearestBone": "Vertebra L5",
    "boneDistMm": 110.3,
    "practical": false,
-   "study": false
+   "study": false,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "KI15",
@@ -11217,7 +11253,16 @@
    "nearestBone": "Vertebra L4",
    "boneDistMm": 109.2,
    "practical": false,
-   "study": false
+   "study": false,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "KI16",
@@ -14851,7 +14896,16 @@
    "nearestBone": "Hip bone.l",
    "boneDistMm": 34.1,
    "practical": false,
-   "study": false
+   "study": false,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "GB28",
@@ -14906,7 +14960,16 @@
    "nearestBone": "Hip bone.l",
    "boneDistMm": 49.2,
    "practical": false,
-   "study": false
+   "study": false,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "GB29",
@@ -16979,7 +17042,16 @@
    "nearestBone": "Vertebra L1",
    "boneDistMm": 19.4,
    "practical": false,
-   "study": false
+   "study": false,
+   "cautions": [
+    {
+     "text": "妊婦の腰仙部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "GV6",
@@ -18233,7 +18305,16 @@
    "nearestBone": "Hip bone.r",
    "boneDistMm": 27.4,
    "practical": false,
-   "study": false
+   "study": false,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "CV3",
@@ -18252,7 +18333,7 @@
    ],
    "location": "下腹部、前正中線上、臍（へそ）の下方4寸（恥骨結合上縁の上方1寸）。",
    "depth": "",
-   "caution": "排尿を済ませてから刺入（膀胱損傷防止）・妊婦注意",
+   "caution": "深い所に腸と膀胱がある。深く刺さない。排尿を済ませてから施術する。妊娠中は、時期を問わず腹部への刺鍼に特に注意し、強い刺激を避ける。",
    "desc": "膀胱の募穴。尿の出にくさ・尿もれ・月経不順に使われてきた。",
    "muscle": "白線（腹直筋鞘正中）",
    "muscleIds": [
@@ -18284,7 +18365,16 @@
     "find：臍から恥骨結合までを5寸とする骨度は、いまの位置の記述から計算した"
    ],
    "practical": true,
-   "study": true
+   "study": true,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "CV4",
@@ -18394,7 +18484,16 @@
    "nearestBone": "Vertebra L5",
    "boneDistMm": 109.7,
    "practical": false,
-   "study": true
+   "study": true,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "CV6",
@@ -18501,7 +18600,16 @@
    "nearestBone": "Vertebra L4",
    "boneDistMm": 107.6,
    "practical": false,
-   "study": false
+   "study": false,
+   "cautions": [
+    {
+     "text": "妊婦の下腹部への刺鍼は行わないと WHO が定めている。日本の指針は、どの部位でも強い刺激を避けるとしている。",
+     "sources": [
+      "p1-who2020",
+      "p4-jsam2025"
+     ]
+    }
+   ]
   },
   {
    "code": "CV8",
