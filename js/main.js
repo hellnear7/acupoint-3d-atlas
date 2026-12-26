@@ -15,11 +15,12 @@ import { createPoints } from './features/points.js';
 import { createAnatomy } from './features/anatomy.js';
 import { createExam } from './features/exam.js';
 import { createCare } from './features/care.js';
+import { createStudy } from './features/study.js';
 import { createQuiz } from './features/quiz.js';
 import { Body } from './viewer/body.js';
 
 const $ = id => document.getElementById(id);
-const SECTIONS = [['points', 'ツボ', 'point', createPoints], ['anatomy', '骨・筋肉', 'bone', createAnatomy], ['exam', '検査', 'exam', createExam], ['care', '施術', 'care', createCare], ['quiz', 'クイズ', 'quiz', createQuiz]];
+const SECTIONS = [['points', 'ツボ', 'point', createPoints], ['anatomy', '骨・筋肉', 'bone', createAnatomy], ['exam', '検査', 'exam', createExam], ['care', '施術', 'care', createCare], ['study', '科目', 'study', createStudy], ['quiz', 'クイズ', 'quiz', createQuiz]];
 
 async function getJson(url) {
   const res = await fetch(url, { cache: 'no-cache' });
@@ -136,6 +137,8 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
       .catch(err => { console.warn('施術のデータを読み込めませんでした', err); return null; }),
     /** 筋肉の起始・停止・支配神経・作用の表。読めなければ null。 */
     loadMuscles: () => getJson('./data/muscles.json').catch(err => { console.warn('筋肉の表を読み込めませんでした', err); return null; }),
+    /** 科目のファイル。開いた科目だけを読む。読めなければ null。 */
+    loadStudyFile: file => getJson(`./data/study/${file}`).catch(err => { console.warn('科目のデータを読み込めませんでした', err); return null; }),
     /** 部位ごとの検査の一覧。症状の流れにある検査も一緒に並べるので、症状のデータも読む。 */
     loadTests: symptoms => getJson('./data/tests/index.json')
       .then(async index => [index, await Promise.all(index.files.map(f => getJson(`./data/tests/${f}`))), await Promise.all(symptoms.map(s => getJson(`./data/symptoms/${s.file}`)))])

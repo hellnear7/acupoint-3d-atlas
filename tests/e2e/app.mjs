@@ -23,6 +23,9 @@ export const test = base.extend({
 });
 export { expect };
 
+/** よみがな（rt）を除いた文字。当てはまるもの全部を、並びで返す。 */
+export const plainTexts = locator => locator.evaluateAll(list => list.map(e => { const c = e.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent; }));
+
 export class App {
   constructor(page) {
     this.page = page;
@@ -71,8 +74,7 @@ export class App {
 
   // --- ツボの詳細 ---
   async detail() {
-    // よみがな（rt）を除いた文字
-    const t = n => this.field(n).evaluate(e => { const c = e.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent; });
+    const t = async n => { await expect(this.field(n)).toHaveCount(1); return (await plainTexts(this.field(n)))[0]; };
     const kana = await this.field('title').locator('rt').textContent();
     return { code: await t('code'), name: await t('title'), kana, muscle: await t('muscle'), nerve: await t('nerve'), vessel: await t('vessel'), western: await t('western'), evidence: await t('evidence'), location: await t('location'), depth: await t('depth') };
   }

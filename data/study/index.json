@@ -1,0 +1,1124 @@
+{
+ "version": 1,
+ "exam": {
+  "facts": [
+   "四つの選択肢から一つを選ぶ形で、はり師ときゅう師の両方を受けると 180 問、片方だけなら 170 問。実技の試験は無い。",
+   "第 34 回（2026 年）の合格基準は、170 点満点の 102 点以上だった。基準は、回ごとに合格発表で確かめる。",
+   "受験するには、認定された学校か養成施設で 3 年以上学ぶ必要がある。このサイトで学ぶだけでは受験できない。",
+   "科目ごとの問題数は、2019 年の検討会の報告による目安。残りの 18 問は、科目をまたぐ総合問題。",
+   "単元の分け方は、このサイトで束ねたもの。正式な範囲は、試験財団の出題基準で確かめる。"
+  ],
+  "sources": [
+   "kijun2026",
+   "annai35",
+   "mhlw34",
+   "arikata2019"
+  ]
+ },
+ "subjects": [
+  {
+   "id": "points",
+   "name": "経絡経穴概論",
+   "kana": "けいらくけいけつがいろん",
+   "questions": 20,
+   "file": "points.json",
+   "units": [
+    {
+     "id": "points-01",
+     "name": "正経十二経脈と流注",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "points-02",
+     "name": "奇経八脈・経筋・絡脈・皮部",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "points-03",
+     "name": "経穴の概要と取穴法",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "points-04",
+     "name": "督脈・任脈の経穴",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "points-05",
+     "name": "手の三陰経の経穴",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "points-06",
+     "name": "手の三陽経の経穴",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "points-07",
+     "name": "足の三陰経の経穴",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "points-08",
+     "name": "足の三陽経の経穴",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "points-09",
+     "name": "要穴",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "points-10",
+     "name": "組合せ穴・奇穴",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "points-11",
+     "name": "経絡・経穴の研究と反応点",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "points-12",
+     "name": "経穴の安全",
+     "kind": "理解する",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "oriental-clinical",
+   "name": "東洋医学臨床論",
+   "kana": "とうよういがくりんしょうろん",
+   "questions": 24,
+   "file": "oriental-clinical.json",
+   "units": [
+    {
+     "id": "oriental-clinical-01",
+     "name": "診断と治療計画",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "oriental-clinical-02",
+     "name": "診察と記録",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "oriental-clinical-03",
+     "name": "治療の原則と理学療法の併用",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "oriental-clinical-04",
+     "name": "よく出会う症候 頸肩腕",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "oriental-clinical-05",
+     "name": "よく出会う症候 体幹・下肢",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "oriental-clinical-06",
+     "name": "よく出会う症候 内科・感覚器・婦人科・不眠",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "oriental-clinical-07",
+     "name": "ときどき出会う症候",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "oriental-clinical-08",
+     "name": "知っておく症候と受診の判断",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "oriental-clinical-09",
+     "name": "スポーツ障害",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "oriental-clinical-10",
+     "name": "スポーツ外傷と予防",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "oriental-clinical-11",
+     "name": "社会の中の鍼灸",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "oriental-clinical-12",
+     "name": "根拠に基づく鍼灸",
+     "kind": "理解する",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "oriental-overview",
+   "name": "東洋医学概論",
+   "kana": "とうよういがくがいろん",
+   "questions": 16,
+   "file": "oriental-overview.json",
+   "units": [
+    {
+     "id": "oriental-overview-01",
+     "name": "東洋医学の特色と陰陽論",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "oriental-overview-02",
+     "name": "五行論",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "oriental-overview-03",
+     "name": "精・気・血・水・神",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "oriental-overview-04",
+     "name": "蔵象論",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "oriental-overview-05",
+     "name": "経絡論",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "oriental-overview-06",
+     "name": "病因論",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "oriental-overview-07",
+     "name": "八綱と気血水の病証",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "oriental-overview-08",
+     "name": "臓腑の病証",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "oriental-overview-09",
+     "name": "経脈・奇経の病証",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "oriental-overview-10",
+     "name": "六経病・三陰三陽病・痹証",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "oriental-overview-11",
+     "name": "四診",
+     "kind": "手で練習する",
+     "count": 6
+    },
+    {
+     "id": "oriental-overview-12",
+     "name": "証の立て方",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "oriental-overview-13",
+     "name": "治療の原則と選穴",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "oriental-overview-14",
+     "name": "古代刺法・湯液・導引・日本伝統医学",
+     "kind": "覚える",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "needling-theory",
+   "name": "はり理論",
+   "kana": "はりりろん",
+   "questions": 10,
+   "file": "needling-theory.json",
+   "units": [
+    {
+     "id": "needling-theory-01",
+     "name": "毫鍼と古代九鍼",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "needling-theory-02",
+     "name": "刺鍼の基本操作",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "needling-theory-03",
+     "name": "基本 17 手技",
+     "kind": "手で練習する",
+     "count": 6
+    },
+    {
+     "id": "needling-theory-04",
+     "name": "特殊鍼法",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "needling-theory-05",
+     "name": "臨床応用と適否",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "needling-theory-06",
+     "name": "過誤と副作用",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "needling-theory-07",
+     "name": "感染防止",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "needling-theory-08",
+     "name": "鍼刺激の受容と反射",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "needling-theory-09",
+     "name": "鍼鎮痛と治効理論",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "needling-theory-10",
+     "name": "関連学説",
+     "kind": "理解する",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "moxibustion-theory",
+   "name": "きゅう理論",
+   "kana": "きゅうりろん",
+   "questions": 10,
+   "file": "moxibustion-theory.json",
+   "units": [
+    {
+     "id": "moxibustion-theory-01",
+     "name": "灸の材料",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "moxibustion-theory-02",
+     "name": "有痕灸",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "moxibustion-theory-03",
+     "name": "無痕灸",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "moxibustion-theory-04",
+     "name": "臨床応用と適否",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "moxibustion-theory-05",
+     "name": "過誤と感染防止",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "moxibustion-theory-06",
+     "name": "灸刺激の受容と反射",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "moxibustion-theory-07",
+     "name": "治効理論と関連学説",
+     "kind": "理解する",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "anatomy",
+   "name": "解剖学",
+   "kana": "かいぼうがく",
+   "questions": 9,
+   "file": "anatomy.json",
+   "units": [
+    {
+     "id": "anatomy-01",
+     "name": "細胞・組織・発生",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "anatomy-02",
+     "name": "骨格 総論・脊柱・胸郭",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "anatomy-03",
+     "name": "上肢の骨と関節",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "anatomy-04",
+     "name": "下肢の骨と関節",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "anatomy-05",
+     "name": "頭蓋",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "anatomy-06",
+     "name": "筋 総論と体幹・頭頸部の筋",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "anatomy-07",
+     "name": "上肢の筋",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "anatomy-08",
+     "name": "下肢の筋",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "anatomy-09",
+     "name": "循環器系",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "anatomy-10",
+     "name": "呼吸器系",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "anatomy-11",
+     "name": "消化器系",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "anatomy-12",
+     "name": "泌尿器・生殖器・内分泌系",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "anatomy-13",
+     "name": "中枢神経系",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "anatomy-14",
+     "name": "末梢神経系",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "anatomy-15",
+     "name": "感覚器と皮膚",
+     "kind": "覚える",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "physiology",
+   "name": "生理学",
+   "kana": "せいりがく",
+   "questions": 9,
+   "file": "physiology.json",
+   "units": [
+    {
+     "id": "physiology-01",
+     "name": "生理学の基礎",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "physiology-02",
+     "name": "血液",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "physiology-03",
+     "name": "循環",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "physiology-04",
+     "name": "呼吸",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "physiology-05",
+     "name": "消化と吸収・肝臓",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "physiology-06",
+     "name": "代謝・栄養・体温",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "physiology-07",
+     "name": "排泄",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "physiology-08",
+     "name": "内分泌",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "physiology-09",
+     "name": "生殖・成長・老化",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "physiology-10",
+     "name": "神経の興奮と反射",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "physiology-11",
+     "name": "中枢神経の働き",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "physiology-12",
+     "name": "体性神経・自律神経",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "physiology-13",
+     "name": "筋と運動",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "physiology-14",
+     "name": "感覚",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "physiology-15",
+     "name": "生体防御と生体リズム",
+     "kind": "理解する",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "clinical-detail",
+   "name": "臨床医学各論",
+   "kana": "りんしょういがくかくろん",
+   "questions": 22,
+   "file": "clinical-detail.json",
+   "units": [
+    {
+     "id": "clinical-detail-01",
+     "name": "感染症",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-02",
+     "name": "脳血管疾患・腫瘍・認知症",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-03",
+     "name": "変性疾患・筋疾患・てんかん",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-04",
+     "name": "末梢神経障害・神経痛・頭痛",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-05",
+     "name": "呼吸器・胸壁疾患",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-06",
+     "name": "循環器疾患",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-07",
+     "name": "消化器・肝胆膵疾患",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-08",
+     "name": "腎泌尿器・女性・産科疾患",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-09",
+     "name": "血液・代謝・内分泌疾患",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-10",
+     "name": "アレルギー・膠原病",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-11",
+     "name": "関節・骨・筋腱の疾患",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-12",
+     "name": "脊椎・脊髄疾患",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-13",
+     "name": "外傷・スポーツ障害・胸郭出口症候群",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-14",
+     "name": "皮膚・眼・耳鼻咽喉・乳房の疾患",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "clinical-detail-15",
+     "name": "精神・小児・高齢者の疾患",
+     "kind": "理解する",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "clinical-general",
+   "name": "臨床医学総論",
+   "kana": "りんしょういがくそうろん",
+   "questions": 10,
+   "file": "clinical-general.json",
+   "units": [
+    {
+     "id": "clinical-general-01",
+     "name": "全身・皮膚・感覚器の症候",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-general-02",
+     "name": "内臓の症候",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-general-03",
+     "name": "精神・神経・運動器の症候",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-general-04",
+     "name": "診察の進め方と医療面接",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "clinical-general-05",
+     "name": "視診・触診・打診・聴診",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "clinical-general-06",
+     "name": "身体計測とバイタルサイン",
+     "kind": "手で練習する",
+     "count": 6
+    },
+    {
+     "id": "clinical-general-07",
+     "name": "神経系の検査",
+     "kind": "手で練習する",
+     "count": 6
+    },
+    {
+     "id": "clinical-general-08",
+     "name": "徒手による整形外科学的検査",
+     "kind": "手で練習する",
+     "count": 6
+    },
+    {
+     "id": "clinical-general-09",
+     "name": "検体検査",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "clinical-general-10",
+     "name": "生理学的検査と画像診断",
+     "kind": "理解する",
+     "count": 6
+    },
+    {
+     "id": "clinical-general-11",
+     "name": "治療法",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "clinical-general-12",
+     "name": "救命処置",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "clinical-general-13",
+     "name": "患者の心理と心理療法",
+     "kind": "理解する",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "rehab",
+   "name": "リハビリテーション医学",
+   "kana": "りはびりてーしょんいがく",
+   "questions": 12,
+   "file": "rehab.json",
+   "units": [
+    {
+     "id": "rehab-01",
+     "name": "理念と障害の概念",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "rehab-02",
+     "name": "リハビリテーション医療の進め方",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "rehab-03",
+     "name": "心身機能・活動・参加の評価",
+     "kind": "手で練習する",
+     "count": 5
+    },
+    {
+     "id": "rehab-04",
+     "name": "治療法と補装具",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "rehab-05",
+     "name": "運動学 姿勢と関節",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "rehab-06",
+     "name": "運動学 歩行",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "rehab-07",
+     "name": "脳血管障害・頭部外傷",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "rehab-08",
+     "name": "脊髄損傷",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "rehab-09",
+     "name": "切断・小児疾患",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "rehab-10",
+     "name": "内部障害",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "rehab-11",
+     "name": "運動器疾患",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "rehab-12",
+     "name": "神経・筋疾患",
+     "kind": "理解する",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "pathology",
+   "name": "病理学概論",
+   "kana": "びょうりがくがいろん",
+   "questions": 6,
+   "file": "pathology.json",
+   "units": [
+    {
+     "id": "pathology-01",
+     "name": "疾病の基礎",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "pathology-02",
+     "name": "病因 内因と外因",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "pathology-03",
+     "name": "感染症・代謝異常・発生異常・老化",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "pathology-04",
+     "name": "細胞傷害と修復",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "pathology-05",
+     "name": "循環障害",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "pathology-06",
+     "name": "炎症",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "pathology-07",
+     "name": "免疫とその異常",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "pathology-08",
+     "name": "腫瘍",
+     "kind": "理解する",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "hygiene",
+   "name": "衛生学・公衆衛生学",
+   "kana": "えいせいがく・こうしゅうえいせいがく",
+   "questions": 6,
+   "file": "hygiene.json",
+   "units": [
+    {
+     "id": "hygiene-01",
+     "name": "公衆衛生と健康づくり",
+     "kind": "理解する",
+     "count": 4
+    },
+    {
+     "id": "hygiene-02",
+     "name": "ライフスタイルと健康",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "hygiene-03",
+     "name": "環境と健康",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "hygiene-04",
+     "name": "産業保健と精神保健",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "hygiene-05",
+     "name": "母子保健と学校保健",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "hygiene-06",
+     "name": "成人・高齢者保健",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "hygiene-07",
+     "name": "感染症の成り立ちと対策",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "hygiene-08",
+     "name": "消毒法",
+     "kind": "手で練習する",
+     "count": 6
+    },
+    {
+     "id": "hygiene-09",
+     "name": "疫学",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "hygiene-10",
+     "name": "保健統計と国際保健",
+     "kind": "覚える",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "law",
+   "name": "関係法規",
+   "kana": "かんけいほうき",
+   "questions": 4,
+   "file": "law.json",
+   "units": [
+    {
+     "id": "law-01",
+     "name": "免許の資格要件",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "law-02",
+     "name": "免許の事務",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "law-03",
+     "name": "業務の範囲と禁忌",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "law-04",
+     "name": "施術所の規制",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "law-05",
+     "name": "罰則",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "law-06",
+     "name": "医療関係法規",
+     "kind": "覚える",
+     "count": 6
+    },
+    {
+     "id": "law-07",
+     "name": "福祉・社会保険・個人情報",
+     "kind": "覚える",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "medical-overview",
+   "name": "医療概論",
+   "kana": "いりょうがいろん",
+   "questions": 4,
+   "file": "medical-overview.json",
+   "units": [
+    {
+     "id": "medical-overview-01",
+     "name": "医療と社会",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "medical-overview-02",
+     "name": "医療従事者とチーム医療",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "medical-overview-03",
+     "name": "医療・福祉施設",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "medical-overview-04",
+     "name": "医療経済",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "medical-overview-05",
+     "name": "医療保険と療養費",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "medical-overview-06",
+     "name": "介護保険",
+     "kind": "覚える",
+     "count": 5
+    },
+    {
+     "id": "medical-overview-07",
+     "name": "医療倫理と生命倫理",
+     "kind": "理解する",
+     "count": 5
+    },
+    {
+     "id": "medical-overview-08",
+     "name": "患者の権利と施術者の倫理",
+     "kind": "理解する",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "kijun2026",
+   "title": "あん摩マッサージ指圧師、はり師、きゅう師国家試験出題基準 2026 年（令和 8 年）版（東洋療法研修試験財団）",
+   "url": "https://ahaki.or.jp/wordpress/wp-content/uploads/2026_shikenkijyun.pdf",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "annai35",
+   "title": "第 35 回国家試験 受験案内（東洋療法研修試験財団）",
+   "url": "https://ahaki.or.jp/wordpress/wp-content/uploads/35th_shiken_annai.pdf",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "mhlw34",
+   "title": "第 34 回国家試験の合格発表（厚生労働省）",
+   "url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken13_14_15/about.html",
+   "kind": "公的",
+   "read": "全文"
+  },
+  {
+   "id": "arikata2019",
+   "title": "国家試験あり方検討会報告書（令和元年 5 月）",
+   "url": "https://ahaki.or.jp/wordpress/wp-content/uploads/report_190529.pdf",
+   "kind": "公的",
+   "read": "全文"
+  }
+ ]
+}
