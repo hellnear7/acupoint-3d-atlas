@@ -14,6 +14,8 @@ export function createAnatomy(ctx) {
   const query = { muscle: '', bone: '' }, region = { muscle: null, bone: null };
   /** 隠したもの。鍵は表示に使う名前、値は部品の名前。 */
   const hidden = { muscle: new Map(), bone: new Map() };
+  /** entering は、入口に入ってから最初の route まで。種類が決まる前に出すと、使わないモデルまで読んでしまう。 */
+  let entering = false;
   let active = false, kind = 'muscle', selected = null, showPoints = false, refs = {};
   /** 一覧とは違う種類のものを 3D で押したか。押しただけなら、一覧と出ている層は変えない。 */
   let crossing = false;
@@ -130,8 +132,7 @@ export function createAnatomy(ctx) {
     enter() {
       active = true;
       if (shared.anatomySearch) { query.muscle = query.bone = shared.anatomySearch; region.muscle = region.bone = null; shared.anatomySearch = null; }
-      ctx.display.use(displays[kind]);
-      renderPanel();
+      entering = true;
     },
     leave() {
       active = false;
@@ -156,7 +157,7 @@ export function createAnatomy(ctx) {
       if (item !== selected) { focused = null; side = null; showPoints = false; }
       if (!item) tapped = null;
       selected = item;
-      if (next !== kind) { kind = next; ctx.display.use(displays[kind]); renderPanel(); }
+      if (entering || next !== kind) { entering = false; kind = next; ctx.display.use(displays[kind]); renderPanel(); }
       // 選んだ部位の層が消えていたら出す。選んだ後に消すのは、利用者の自由
       if (selected && focused !== selected && !displays[kind].layers[selected.kind].visible) ctx.display.setLayer(selected.kind, { visible: true });
       ui.markCurrent(refs.list, e => e.dataset.key === selected?.key);

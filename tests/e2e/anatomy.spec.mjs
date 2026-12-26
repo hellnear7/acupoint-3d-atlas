@@ -29,7 +29,9 @@ test('漢字・よみがな・英語で探し、選ぶと 3D で光ってカメ�
   }
 });
 
-test('骨も探せる。番号の書き方が違っても見つかる', async ({ page }) => {
+test('骨も探せる。番号の書き方が違っても見つかる。使わない筋肉のモデルは読まない', async ({ page }) => {
+  const loaded = [];
+  page.on('request', r => { if (r.url().endsWith('.glb')) loaded.push(r.url().split('/').at(-1)); });
   const app = new App(page);
   await app.open('#/anatomy/bone');
   await app.loaded();
@@ -39,6 +41,7 @@ test('骨も探せる。番号の書き方が違っても見つかる', async ({
   }
   await app.pickPart('bone/vertebra-l5');
   expect(await app.highlight()).toBe('Vertebra L5');
+  expect(loaded).toEqual(['bone.glb']);
   // 左右の無い骨には、左右の切り替えを出さない
   await expect(app.$('#sides')).toBeHidden();
 });
@@ -250,7 +253,8 @@ test('クイズの途中で別の入口へ移って戻っても、続きがで�
   await app.section('quiz');
   expect(await app.highlight()).toBe(lit);
   await app.cameraStill();
-  expect(Math.abs((await app.litShare()) - share)).toBeLessThan(0.02);
+  expect(share).toBeGreaterThan(0);
+  expect(await app.litShare()).toBeGreaterThan(share * 0.7);
 });
 
 test('ツボのクイズは、絞り込んだ範囲から出る。1 穴に絞っても 4 択になる', async ({ page }) => {

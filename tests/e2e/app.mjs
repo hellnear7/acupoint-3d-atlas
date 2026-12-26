@@ -66,7 +66,7 @@ export class App {
     const kana = await this.field('title').locator('rt').textContent();
     return { code: await t('code'), name: await t('title'), kana, muscle: await t('muscle'), nerve: await t('nerve'), vessel: await t('vessel'), western: await t('western'), evidence: await t('evidence'), location: await t('location'), depth: await t('depth') };
   }
-  async closeDetail() { await this.$('#btn-close').click(); }
+  async closeDetail() { await this.$('#btn-close').click(); await expect(this.$('#detail')).toBeHidden(); }
   async detailVisible() { return this.$('#detail').isVisible(); }
   async favorite() { await this.$('#btn-favorite').click(); }
   async isFavorite() { return (await this.$('#btn-favorite').getAttribute('aria-pressed')) === 'true'; }
