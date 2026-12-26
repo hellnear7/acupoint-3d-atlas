@@ -59,8 +59,14 @@ export function createExam(ctx) {
   // ---------- 進む・戻る ----------
   // 履歴に積むのは手順の番号だけ。trail は積んだ番号の並びで、depth はそのうち今いる所。
   // 画面の「戻る」は、1 つ前の履歴が 1 つ前の手順ならブラウザの「戻る」と同じにする。混ぜて使っても、行ったり来たりにならない。
-  let trail = [], depth = 0, waiting = false;
-  const entry = () => ({ exam: symptom, step: view, depth });
+  // 選ぶ画面から入り直すと並びは別のものになるので、run で見分ける。知らない並びなら、履歴には頼らない。
+  let trail = [], depth = 0, run = 0, waiting = false;
+  const entry = () => ({ exam: symptom, step: view, depth, run });
+  /** 履歴の 1 つに入ったとき、今いる所をそれに合わせる。 */
+  function adopt(past) {
+    if (past.run !== run) trail = [];
+    ({ depth, run } = past);
+  }
 
   /** 見る手順を変える。 */
   function open(index, { push = true, step = false } = {}) {
@@ -71,7 +77,7 @@ export function createExam(ctx) {
     view = Math.max(0, Math.min(path.length, index));
     confirming = null;
     alerting = false;
-    if (push) { depth += 1; trail = [...trail.slice(0, depth), view]; history.pushState(entry(), ''); }
+    if (push) { depth += 1; trail.length = depth; trail[depth] = view; history.pushState(entry(), ''); }
     render();
   }
   function back() {
@@ -294,7 +300,7 @@ export function createExam(ctx) {
   addEventListener('popstate', e => {
     waiting = false;
     if (!active || !exam || e.state?.exam !== symptom) return;
-    depth = e.state.depth;
+    adopt(e.state);
     open(e.state.step, { push: false });
   });
 
@@ -321,7 +327,8 @@ export function createExam(ctx) {
       map = createExamMap(exam, { onOpen: i => open(i, { step: true }) });
     }
     const past = history.state;
-    if (past?.exam === symptom) { depth = past.depth; view = Math.min(past.step, path.length); } else { depth = 0; trail = [view]; }
+    if (past?.exam === symptom) { adopt(past); view = Math.min(past.step, path.length); } else { depth = 0; run = Date.now(); trail = []; }
+    trail[depth] = view;
     history.replaceState(entry(), '');
     render();
   }

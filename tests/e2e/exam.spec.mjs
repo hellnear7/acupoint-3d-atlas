@@ -166,6 +166,29 @@ test('画面の「戻る」とブラウザの「戻る」を混ぜても 1 つ�
   await at('romberg');
 });
 
+test('選ぶ画面から入り直したあとで前の履歴に戻っても、「戻る」は 1 つ前の手順に戻る', async ({ page }) => {
+  const app = new ExamApp(page);
+  const at = node => expect(app.$(`.exam[data-node="${node}"]`)).toBeVisible();
+  /** 1 つ目の手順まで一気に戻る。 */
+  const first = async () => { await app.part('map'); await app.$('button[data-flow="full"]').click(); await app.$('.flow [data-node="emergency"]').click(); await at('emergency'); };
+  // 手順を 0・1・2・0・2 の順に見る
+  await app.start('no', 'no');
+  await first();
+  await app.$('#btn-latest').click();
+  await at('soon');
+  // 選ぶ画面から入り直して、2・0・0・1 の順に見る
+  await app.$('#nav [data-section="exam"]').click();
+  await app.$('.symptom').click();
+  await at('soon');
+  await first();
+  await first();
+  await app.choose('no');
+  await at('today');
+  for (const node of ['emergency', 'emergency', 'soon', null, 'soon']) { await page.goBack(); if (node) await at(node); else await expect(app.$('.symptom')).toBeVisible(); }
+  await app.$('#btn-exam-back').click();
+  await at('today');
+});
+
 test('「最初から」は確かめてから消す。そのあとブラウザの「戻る」を押しても、消した答えは戻らない', async ({ page }) => {
   const app = new ExamApp(page);
   await app.start(...START, 'below-knee');
