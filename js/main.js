@@ -13,10 +13,12 @@ import { loadSaved, save } from './core/storage.js';
 import { organColor } from './features/organs.js';
 import { createPoints } from './features/points.js';
 import { createAnatomy } from './features/anatomy.js';
+import { createExam } from './features/exam.js';
 import { createQuiz } from './features/quiz.js';
+import { Body } from './viewer/body.js';
 
 const $ = id => document.getElementById(id);
-const SECTIONS = [['points', 'ツボ', 'point', createPoints], ['anatomy', '骨・筋肉', 'bone', createAnatomy], ['quiz', 'クイズ', 'quiz', createQuiz]];
+const SECTIONS = [['points', 'ツボ', 'point', createPoints], ['anatomy', '骨・筋肉', 'bone', createAnatomy], ['exam', '検査', 'exam', createExam], ['quiz', 'クイズ', 'quiz', createQuiz]];
 
 async function getJson(url) {
   const res = await fetch(url, { cache: 'no-cache' });
@@ -31,7 +33,7 @@ async function boot() {
   $('boot-detail').textContent = '';
   let files;
   try {
-    files = await Promise.all(['./data/acupoints.json', './data/meridians.json', './data/anatomy.json', './models/manifest.json', './data/terms.json'].map(getJson));
+    files = await Promise.all(['./data/acupoints.json', './data/meridians.json', './data/anatomy.json', './models/manifest.json', './data/terms.json', './data/rig.json', './data/animations.json', './data/symptoms/index.json'].map(getJson));
   } catch (err) {
     console.warn('データを読み込めませんでした', err);
     $('boot-title').textContent = 'データを読み込めませんでした';
@@ -49,7 +51,7 @@ async function boot() {
   }
 }
 
-function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
+function start(acupoints, meridianData, anatomyData, manifest, { terms }, rig, { animations }, { symptoms }) {
   const meridians = meridianData.meridians.map(m => ({ ...m, ...meridianData.meridianDetails[m.id] }));
   const anatomy = new Anatomy(anatomyData);
   const data = {
@@ -59,7 +61,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
     meridians, meridianById: new Map(meridians.map(m => [m.id, m])), tourOrder: meridianData.tourOrder, groupKana: meridianData.groupKana,
     nerveLabels: meridianData.nerveLabels, organLabels: meridianData.organLabels,
     kana: new Kana([...Object.entries(terms), ...anatomyData.parts.concat(anatomyData.families).filter(i => i.ja.length > 1).map(i => [i.ja.replace(/ /g, ''), i.kana.replace(/ /g, '')])]),
-    anatomy, links: new PointLinks(acupoints.acupoints, anatomy), manifest, sources: anatomyData.sources,
+    anatomy, links: new PointLinks(acupoints.acupoints, anatomy), manifest, sources: anatomyData.sources, rig, animations, symptoms,
   };
   const saved = loadSaved(localStorage);
   const shared = { favorites: new Set(saved.favorites), notes: saved.notes, filter: emptyFilter(), lines: new Set(meridians.map(m => m.id)) };
@@ -79,7 +81,7 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
 
   let current = null, openDetail = false, sheetBefore = null, sheetAuto = false;
   const ui = {
-    panel: $('panel'), detail: $('detail'), status,
+    panel: $('panel'), detail: $('detail'), status, flow: $('flow'), flowMap: $('flow-map'), likelihood: $('flow-likelihood'), player: $('stage-player'),
     showDetail(key, ...content) {
       const same = openDetail && ui.detail.dataset.key === key;
       const top = same ? ui.detail.scrollTop : 0;
@@ -118,7 +120,9 @@ function start(acupoints, meridianData, anatomyData, manifest, { terms }) {
     },
   };
   const ctx = {
-    data, shared, stage, layers, labels, markers, lines, ui,
+    data, shared, stage, layers, labels, markers, lines, ui, body: new Body(stage, layers, rig),
+    /** 症状のデータは大きいので、開いたときに読む。読めなければ null。 */
+    loadSymptom: ({ file }) => getJson(`./data/symptoms/${file}`).catch(err => { console.warn('症状のデータを読み込めませんでした', err); return null; }),
     go(path, { replace: swap = false } = {}) {
       if (location.hash === `#/${path}`) return route();
       if (swap) { history.replaceState(null, '', `#/${path}`); route(); } else location.hash = `#/${path}`;

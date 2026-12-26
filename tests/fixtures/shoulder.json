@@ -1,0 +1,182 @@
+{
+ "version": 1,
+ "id": "example-shoulder",
+ "name": "テスト用の症状",
+ "intro": "テスト用",
+ "disclaimer": "学習用で、診断の代わりにはならない。",
+ "disclaimerSources": [
+  "s"
+ ],
+ "undetermined": {
+  "text": "候補が無い",
+  "facts": [],
+  "sources": [
+   "s"
+  ]
+ },
+ "followUp": {
+  "items": [
+   "テスト用"
+  ],
+  "sources": [
+   "s"
+  ]
+ },
+ "alerts": [
+  {
+   "outcome": "refer",
+   "item": "danger"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "example",
+   "name": "テスト用の候補",
+   "short": "候補",
+   "about": "テスト用",
+   "confirm": "テスト用",
+   "targets": [
+    "disc"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "danger",
+   "type": "check",
+   "name": "危険なサイン",
+   "label": "危険なサイン",
+   "ask": "あるか",
+   "list": [
+    "テスト用"
+   ],
+   "why": "テスト用",
+   "answers": [
+    {
+     "id": "yes",
+     "label": "ある",
+     "short": "ある",
+     "effects": []
+    },
+    {
+     "id": "unclear",
+     "label": "分からない",
+     "short": "分からない",
+     "effects": []
+    },
+    {
+     "id": "no",
+     "label": "ない",
+     "short": "ない",
+     "effects": []
+    }
+   ],
+   "sources": [
+    "s"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "t",
+   "type": "test",
+   "name": "テスト用の検査",
+   "label": "テスト用の検査",
+   "purpose": "テスト用",
+   "steps": [
+    "仰向けになる",
+    "脚を上げる",
+    "止める",
+    "足首を反らせる",
+    "反対も行う"
+   ],
+   "positive": "テスト用",
+   "falsePositive": "テスト用",
+   "cautions": [
+    "テスト用"
+   ],
+   "targets": [
+    "disc"
+   ],
+   "limits": "テスト用",
+   "answers": [
+    {
+     "id": "pos",
+     "label": "陽性",
+     "short": "陽性",
+     "effects": [
+      {
+       "candidate": "example",
+       "lr": 3,
+       "source": "s"
+      }
+     ]
+    },
+    {
+     "id": "unclear",
+     "label": "はっきりしない",
+     "short": "不明",
+     "effects": []
+    }
+   ],
+   "sources": [
+    "s"
+   ],
+   "unverified": [],
+   "animation": "slr"
+  }
+ ],
+ "flow": {
+  "start": "danger",
+  "nodes": [
+   {
+    "id": "danger",
+    "item": "danger",
+    "next": {
+     "yes": "refer",
+     "unclear": "refer",
+     "no": "t"
+    }
+   },
+   {
+    "id": "t",
+    "item": "t",
+    "next": {
+     "pos": "summary",
+     "unclear": "summary"
+    }
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "refer",
+   "kind": "refer",
+   "urgency": "now",
+   "name": "受診へ",
+   "tag": "受診へ",
+   "title": "受診へ",
+   "text": "テスト用",
+   "do": [
+    "テスト用"
+   ],
+   "sources": [
+    "s"
+   ]
+  },
+  {
+   "id": "summary",
+   "kind": "summary",
+   "name": "まとめ",
+   "title": "まとめ"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s",
+   "title": "テスト用",
+   "url": "https://example.com/",
+   "kind": "論文",
+   "read": "全文"
+  }
+ ]
+}

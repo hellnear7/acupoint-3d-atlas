@@ -24,6 +24,7 @@ export class App {
     await this.page.goto(`/${path}`);
     await expect(this.$('#boot')).toBeHidden({ timeout: 30_000 });
   }
+  examField(name) { return this.$(`.exam [data-field="${name}"]`).textContent(); }
   field(name) { return this.$(`#detail [data-field="${name}"]`); }
   /** 入口を移り、切り替わり終わるまで待つ。待たないと、前の画面を読んでしまう。 */
   async section(id) {
@@ -111,21 +112,22 @@ export class App {
     }
     return false;
   }
-  /** 画面の中央に、光っている色がどれくらいの割合であるか。 */
-  async litShare() {
+  frame() { return this.$('#view canvas').screenshot(); }
+  /** 画面の中央（whole なら全体）に、光っている色がどれくらいの割合であるか。 */
+  async litShare({ whole = false } = {}) {
     const png = (await this.$('#view canvas').screenshot()).toString('base64');
-    return this.page.evaluate(async data => {
+    return this.page.evaluate(async ([data, all]) => {
       const img = new Image();
       img.src = `data:image/png;base64,${data}`;
       await img.decode();
       const c = document.createElement('canvas');
       const w = (c.width = img.width), h = (c.height = img.height), g = c.getContext('2d');
       g.drawImage(img, 0, 0);
-      const d = g.getImageData(w / 4, h / 4, w / 2, h / 2).data;
+      const d = (all ? g.getImageData(0, 0, w, h) : g.getImageData(w / 4, h / 4, w / 2, h / 2)).data;
       let n = 0;
       for (let i = 0; i < d.length; i += 4) if (d[i] > 170 && d[i] - d[i + 2] > 90 && d[i + 1] > 90) n += 1;
       return n / (d.length / 4);
-    }, png);
+    }, [png, whole]);
   }
   highlight() { return this.$('#view').getAttribute('data-highlight'); }
 

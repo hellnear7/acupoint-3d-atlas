@@ -234,7 +234,9 @@ export class Stage {
     for (const p of ['radius', 'theta', 'phi']) now[p] += (goal[p] - now[p]) * (moving ? k : 1);
     const state = moving ? 'moving' : 'still';
     if (this.container.dataset.camera !== state) this.container.dataset.camera = state;
-    const draw = moving || this.dirty || this.animating.size > 0;
+    // 止まった瞬間の最後の位置も描く
+    const draw = moving || this.wasMoving || this.dirty || this.animating.size > 0;
+    this.wasMoving = moving;
     if (draw) {
       const s = Math.sin(now.phi);
       this.camera.position.set(

@@ -1,0 +1,10 @@
+{
+ "symptoms": [
+  {
+   "id": "low-back-pain",
+   "name": "腰が痛い",
+   "kana": "こしがいたい",
+   "file": "low-back-pain.json"
+  }
+ ]
+}
