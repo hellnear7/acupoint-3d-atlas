@@ -165,6 +165,7 @@ export function createExam(ctx) {
       item.ask && h('p', { class: 'ask' }, item.ask),
       item.list && list(item.list),
       item.purpose && sec('目的', h('p', { dataset: { field: 'purpose' } }, text(item.purpose))),
+      item.type === 'test' && renderExplain(item),
       item.steps && sec('手順', h('ol', { class: 'steps', dataset: { field: 'steps' } }, item.steps.map((t, i) => h('li', {}, h('button', { type: 'button', dataset: { step: i }, onclick: () => player.goTo(exam.animation(item).frames.findIndex(f => f.step === i)) }, h('span', { class: 'n' }, String(i + 1)), h('span', {}, text(t))))))),
       item.targets && sec('調べている所', h('p', { dataset: { field: 'targets' } }, item.targets.map((id, i) => [i > 0 && '・', name(rig.targets[id])]))),
       item.positive && sec('陽性の見方', h('p', { dataset: { field: 'positive' } }, text(item.positive))),
@@ -172,9 +173,23 @@ export function createExam(ctx) {
       renderAnswers(item, answered),
       item.type === 'test' && h('button', { type: 'button', class: 'btn primary', id: 'btn-to-answers', onclick: () => document.getElementById('answers').scrollIntoView({ block: 'start' }) }, '結果の欄へ', icon('next')),
       item.falsePositive && h('details', {}, h('summary', {}, h('b', {}, '間違えやすいもの')), h('p', { dataset: { field: 'falsePositive' } }, text(item.falsePositive))),
-      item.why && h('details', {}, h('summary', {}, h('b', {}, 'なぜ聞くか')), h('p', {}, text(item.why))),
+      item.type !== 'test' && renderExplain(item),
       renderEvidence(item),
     ];
+  }
+  /** 体の仕組みから見た、この検査・質問で分かることと、分からないこと。 */
+  function renderExplain(item) {
+    const e = item.explain;
+    if (!e) return item.why && h('details', {}, h('summary', {}, h('b', {}, 'なぜ聞くか')), h('p', {}, text(item.why)));
+    const test = item.type === 'test';
+    const both = (title, { shows, limits }, cls) => h('section', { class: `says ${cls}` }, h('h4', {}, title), h('p', {}, h('b', {}, '言えること: '), text(shows)), h('p', {}, h('b', {}, '言えないこと: '), text(limits)));
+    return h('details', { id: 'explain', dataset: { field: 'explain' } }, h('summary', {}, h('b', {}, test ? 'なぜ、この検査で分かるか' : 'なぜ、これを聞くか')),
+      item.why && h('p', {}, text(item.why)),
+      h('ol', { class: 'chain' }, e.mechanism.map(t => { const guess = t.startsWith('【仮説】'); return h('li', { class: guess ? 'guess' : '' }, guess && h('span', { class: 'tag' }, '仮説'), text(t.replace('【仮説】', ''))); })),
+      both(test ? '陽性のとき' : '当てはまるとき', e.positive, 'plus'), both(test ? '陰性のとき' : '当てはまらないとき', e.negative, 'minus'),
+      e.compare.length > 0 && h('section', {}, h('h4', {}, 'まぎらわしいもの'), h('dl', { class: 'compare' }, e.compare.map(c => [h('dt', {}, text(c.with)), h('dd', {}, text(c.difference))]))),
+      e.hypotheses.length > 0 && h('section', {}, h('h4', {}, 'まだ仮説の部分'), list(e.hypotheses)),
+      unsure(e.unverified), h('details', {}, h('summary', {}, `出典（${e.sources.length} 件）`), sourceList(e.sources)));
   }
   function renderAnswers(item, answered) {
     const later = path.length - view - 1;
@@ -203,9 +218,11 @@ export function createExam(ctx) {
   }
   /** 直前の答えで、可能性がどう動いたか。 */
   function renderChange({ item, answer, changes }) {
+    const last = path.at(-1), why = item.explain?.next[last.node]?.[last.answer];
     const line = c => h('li', {}, h('b', {}, name(c.candidate)), ': ', c.move === 0 ? [`動かない（${c.to}）`, c.effect.why && h('span', { class: 'why' }, c.effect.why)] : c.from === c.to ? stay(c) : [c.from, ' → ', h('b', {}, c.to)]);
     return h('div', { class: 'note change', id: 'last-change', role: 'status' }, h('p', {}, h('b', {}, text(item.name)), `「${answer.label}」`),
-      changes.length ? h('ul', {}, changes.map(line)) : h('p', {}, answer.note ?? (item.type === 'check' ? '次へ進む。無いことは、病気を否定する決め手にはならない。' : 'この結果だけでは、可能性は変わらない。')));
+      changes.length ? h('ul', {}, changes.map(line)) : h('p', {}, answer.note ?? (item.type === 'check' ? '次へ進む。無いことは、病気を否定する決め手にはならない。' : 'この結果だけでは、可能性は変わらない。')),
+      why && h('p', { class: 'next-why' }, h('b', {}, 'なぜ次へ進むか: '), text(why)));
   }
 
   function renderEvidence(item) {

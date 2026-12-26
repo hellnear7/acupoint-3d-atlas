@@ -115,6 +115,15 @@ export function checkSymptom(data, { rig, animations }) {
     for (const l of drawn) bad(real.has(l), `おおまかな図: ${l} の線は、詳しい流れに無い`);
   }
 
+  // --- なぜ分かるか ---
+  for (const i of data.items) {
+    const e = i.explain;
+    if (!e) { bad(!data.items.some(x => x.explain), `${i.id}: なぜ分かるかの解説が無い`); continue; }
+    bad(e.mechanism?.length >= 3 && [e.positive, e.negative].every(x => x?.shows && x?.limits), `${i.id}: 解説の、仕組みか、言えること・言えないことが欠けている`);
+    bad(e.sources?.length > 0 && e.sources.every(s => data.sources.some(x => x.id === s)), `${i.id}: 解説の出典が無い`);
+    for (const n of nodes) if (n.item === i.id) for (const a of i.answers) bad(e.next?.[n.id]?.[a.id], `${n.id}: 「${a.short}」のあと、なぜ次へ進むかの説明が無い`);
+  }
+
   // --- 中身 ---
   const sources = new Set(data.sources.map(s => s.id));
   for (const s of data.sources) bad(/^https?:\/\//.test(s.url) && s.title && s.kind && s.read, `出典 ${s.id}: 題名・URL・確かめ方のどれかが無い`);
@@ -195,6 +204,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`問診の答えによって、どの道でも検査で調べない候補: ${r.skipped?.length ?? 0} 件`);
     r.skipped?.forEach(x => console.log(`  - ${x.node}「${x.answer}」: ${x.candidates.join('・')}`));
     const open = [...data.items, ...data.candidates, ...data.outcomes].filter(i => i.unverified?.length);
+    console.log(`なぜ分かるかの解説: ${data.items.filter(i => i.explain).length} / ${data.items.length} 件。仮説の段を含むもの ${data.items.filter(i => i.explain?.mechanism.some(t => t.startsWith('【仮説】'))).length} 件`);
     console.log(`未確認の項目があるもの: ${open.length} 件`);
     open.forEach(i => console.log(`  - ${i.name}: ${i.unverified.join('／')}`));
   }

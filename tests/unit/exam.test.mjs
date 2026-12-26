@@ -48,6 +48,9 @@ test('検査のスクリプトは、データの間違いを見つける', () =>
   assert.match(broken(d => { item(d, 'slr').answers[0].effects[0].candidate = 'x'; }), /候補 x が無い/);
   assert.match(broken(d => { item(d, 'slr').steps.push('動きの無い手順'); }), /手順 6 の動きが無い/);
   assert.match(broken(d => { d.disclaimer = ''; }), /断りが無い/);
+  assert.match(broken(d => { delete item(d, 'slr').explain; }), /slr: なぜ分かるかの解説が無い/);
+  assert.match(broken(d => { delete item(d, 'slr').explain.next['slr-late'].neg; }), /slr-late: 「陰性」のあと、なぜ次へ進むかの説明が無い/);
+  assert.match(broken(d => { item(d, 'slr').explain.negative.limits = ''; }), /言えないことが欠けている/);
 });
 
 test('尤度比から動く幅を決める。境目の値も決まっている', () => {
@@ -87,6 +90,13 @@ test('同じ答えでも、それまでの答えによって次の手順が変�
   assert.equal(exam.walk(after('back', 'center', 'spread')).at, 'slr-late');
   assert.equal(exam.walk(after('back', 'center', 'spread', 'neg')).at, 'kemp');
   assert.equal(exam.walk(after('below-knee', 'no', 'neg', 'neg', 'neg', 'center', 'spread')).at, 'neuro-late');
+  // 仙腸関節の検査が陽性でも、反復運動で真ん中へ寄らないことを確かめてから終わる
+  assert.equal(exam.walk(after('back', 'psis', 'pos')).at, 'centralization');
+  assert.equal(exam.walk(after('back', 'psis', 'pos', 'same')).at, 'summary');
+  assert.equal(exam.walk(after('back', 'psis', 'neg', 'same')).at, 'kemp');
+  // 歩くと症状が出る人は、反射を調べないまま終わらない
+  assert.equal(exam.walk(after('below-knee', 'yes', 'neg', 'neg', 'neg')).at, 'neuro');
+  assert.equal(exam.walk(after('below-knee', 'no', 'neg', 'neg')).at, 'piriformis-stretch');
   // これから通れる道の一覧は、もう答えた条件で絞られる。まだ答えていなければ両方残る
   const to = path => exam.routes('palpation', path).filter(r => r.answer === 'neg').map(r => r.to);
   assert.deepEqual([to([]), to(after('buttock')), to(after('back'))], [['piriformis-late', 'summary'], ['piriformis-late'], ['summary']]);

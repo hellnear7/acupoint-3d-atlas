@@ -40,8 +40,8 @@ export class Exam {
   answer(nodeId, answerId) { return this.item(nodeId)?.answers.find(a => a.id === answerId) ?? null; }
 
   /**
-   * この点から出る道の一覧。[{ answer, to, when, rest }]
-   * 行き先は、それまでの答えで変わることがある（when: { node, answer } の答えを選んでいたときだけ通る道）。rest は、どの when にも合わなかったときの道。
+   * この点から出る道の一覧。[{ answer, to, when, say, rest }]
+   * 行き先は、それまでの答えで変わることがある（when: { node, answer } の答えを選んでいたときだけ通る道）。say は、図に出す条件の言葉。rest は、どの when にも合わなかったときの道。
    * path を渡すと、もう答えた手順に照らして、通れる道だけにする。まだ答えていない条件は、どちらもあり得るものとして残す。
    */
   routes(id, path = []) {
@@ -50,7 +50,7 @@ export class Exam {
       for (const r of all) {
         const said = r.when && path.find(s => s.node === r.when.node);
         if (said && said.answer !== r.when.answer) continue;
-        open.push({ answer, to: r.to, when: r.when ?? null, rest: !r.when && all.length > 1 });
+        open.push({ answer, to: r.to, when: r.when ?? null, say: r.say ?? null, rest: !r.when && all.length > 1 });
         if (!r.when || said) break;
       }
       return open;

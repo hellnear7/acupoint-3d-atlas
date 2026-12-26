@@ -291,6 +291,16 @@ a.chip:hover, button.chip:hover { border-color: var(--ai); }
 .alert-choices { display: grid; gap: 10px; margin-top: 4px; }
 .exam .alert-choices details { border: 0; padding: 10px 14px; }
 .exam .alert-choices summary { text-decoration: none; }
+.chain { display: grid; gap: 14px; counter-reset: chain; }
+.chain li { position: relative; padding: 8px 12px 8px 40px; border-radius: 9px; background: var(--paper-2); counter-increment: chain; }
+.chain li::before { content: counter(chain); position: absolute; left: 10px; top: 9px; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: var(--ai); color: #fff; font-size: 12.5px; font-weight: 700; }
+.chain li:not(:last-child)::after { content: "↓"; position: absolute; left: 14px; bottom: -17px; color: var(--ai); font-size: 13px; line-height: 1; }
+.chain .guess { background: none; border: 1.5px dashed #b3aa97; } .chain .guess .tag { margin-right: 6px; }
+.exam h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+.says { padding: 9px 12px; border-left: 4px solid #d9730d; background: #fff6e2; border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.says.minus { border-color: var(--ai); background: var(--ai-soft); }
+.compare { display: grid; gap: 3px; } .compare dt { font-weight: 700; } .compare dd { margin: 0 0 7px; }
+.next-why { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgb(229 154 47 / .4); }
 .change .why { display: block; color: var(--ink-2); font-size: 13.5px; }
 .alert-choices .btn { margin-top: 8px; }
 @media (min-width: 720px) { .alert-choices { max-height: 50vh; overflow-y: auto; } }

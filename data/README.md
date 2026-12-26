@@ -17,7 +17,8 @@
 1. `symptoms/low-back-pain.json` を手本に、症状のファイルを作る。中身は次のとおり
    - `candidates`: 原因の候補
    - `items`: 危険なサインの確認（`check`）・問診（`question`）・検査（`test`）。答えごとに、どの候補をどう動かすかを `effects` に書く
-   - `flow`: 点と線。`next` に、答えごとの行き先を書く。それまでの答えで行き先を変えるときは、`[{ "when": { "node": "spread", "answer": "buttock" }, "to": "…" }, { "to": "…" }]` のように並べ、最後は条件の無いものにする
+   - `items` の `explain`: なぜ分かるか。`mechanism`（仕組みの段。仮説の段は「【仮説】」で始める）・`positive` と `negative`（言えること `shows`・言えないこと `limits`）・`next`（点と答えごとの、次へ進む理由）・`compare`・`hypotheses`・`sources`・`unverified`
+   - `flow`: 点と線。`next` に、答えごとの行き先を書く。それまでの答えで行き先を変えるときは、`[{ "when": { "node": "spread", "answer": "buttock" }, "to": "…" }, { "to": "…" }]` のように並べ、最後は条件の無いものにする。図には「お尻のとき」のように答えの短い名前が出る。それで意味が通じないときは、`say` に言葉を書く（例: `"say": "仙腸関節が陽性のとき"`）
    - 同じ検査を 2 か所で使うときは、点に `label`（図に出す短い名前）と `note`（もう一度調べる理由）を付ける
    - `flow.overview`: おおまかな図の箱と線。点が多いときに書く。無ければ、詳しい図だけになる
    - `alerts`: 途中で気づいた危険なサインの行き先

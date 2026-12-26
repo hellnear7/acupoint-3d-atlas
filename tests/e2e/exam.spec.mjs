@@ -73,6 +73,7 @@ test('答えると道が進み、可能性が上がり、まとめに支える�
   expect(await app.level('root')).toBe('1');
   await app.choose('no', 'pos');
   await expect(app.$('#last-change')).toContainText('やや高い → 高い');
+  await expect(app.$('#last-change')).toContainText('なぜ次へ進むか');
   expect(await app.level('root')).toBe('2');
   expect(await app.level('stenosis')).toBe('-1');
   expect(await app.level('hip')).toBe('none');
@@ -315,11 +316,15 @@ for (const half of [0, 1]) {
       if (await app.$('#btn-exam-restart').isEnabled()) await app.restart();
       await app.choose(...paths.get(n.id));
       expect(await app.node()).toBe(n.id);
+      // なぜ分かるかの解説: 仕組みの段・言えること・言えないこと
+      await expect(app.$('#explain .chain li')).toHaveCount(item.explain.mechanism.length);
+      await expect(app.$('#explain .says')).toHaveCount(2);
       for (const f of ['purpose', 'steps', 'targets', 'positive', 'cautions']) expect((await app.examField(f)).length, `${n.id}: ${f}`).toBeGreaterThan(5);
       await app.$('#evidence summary').click();
       await expect(app.$('.exam [data-field="limits"]')).toBeVisible();
       expect(await app.$('.exam [data-field="sources"] a').count()).toBe(item.sources.length);
-      expect(await app.$('.exam [data-field="unverified"]').count(), `${n.id}: 未確認の表示`).toBe(item.unverified.length ? 1 : 0);
+      expect(await app.$('#evidence [data-field="unverified"]').count(), `${n.id}: 未確認の表示`).toBe(item.unverified.length ? 1 : 0);
+      expect(await app.$('#explain [data-field="unverified"]').count(), `${n.id}: 解説の未確認の表示`).toBe(item.explain.unverified.length ? 1 : 0);
       const frames = animations[item.animation].frames.length;
       await expect(app.$('#frame-count')).toHaveText(new RegExp(`/ ${frames}$`));
       await app.$('#btn-frame-next').click();

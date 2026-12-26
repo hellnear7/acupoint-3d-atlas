@@ -18,7 +18,7 @@ export function detailLinks(exam) {
     const inside = routes.filter(r => !refer(r.to));
     for (const r of routes) {
       const key = [id, r.to, r.when ? `${r.when.node}=${r.when.answer}` : r.rest].join('>');
-      if (!links.has(key)) links.set(key, { key, from: id, to: r.to, answers: [], when: r.when, rest: r.rest, sole: !refer(r.to) && inside.every(x => x.to === r.to), end: exam.outcomes.has(r.to) });
+      if (!links.has(key)) links.set(key, { key, from: id, to: r.to, answers: [], when: r.when, say: r.say, rest: r.rest, sole: !refer(r.to) && inside.every(x => x.to === r.to), end: exam.outcomes.has(r.to) });
       links.get(key).answers.push(r.answer);
     }
   }
@@ -27,7 +27,7 @@ export function detailLinks(exam) {
     const others = all.filter(x => x.from === l.from && x !== l && !refersOnly(exam, x));
     const words = l.answers.map(a => exam.answer(l.from, a).short);
     l.text = l.answers.length === exam.item(l.from).answers.length ? 'どの結果でも' : words.length > 2 && others.length ? 'それ以外' : words.join('／');
-    l.note = l.when ? `（${exam.answer(l.when.node, l.when.answer).short}のとき）` : l.rest ? '（ほかのとき）' : '';
+    l.note = l.say ? `（${l.say}）` : l.when ? `（${exam.answer(l.when.node, l.when.answer).short}のとき）` : l.rest ? '（ほかのとき）' : '';
     // 終わりへの道は箱の中の行にする。ほかに進む先が無い手順だけは、線でつなぐ
     l.row = l.end && (refersOnly(exam, l) || !l.sole);
   }
